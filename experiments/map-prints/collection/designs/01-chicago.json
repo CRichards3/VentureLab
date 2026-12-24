@@ -1,0 +1,25 @@
+{
+ "size": "18x24",
+ "shape": "portrait",
+ "frame": "none",
+ "variant": "corners",
+ "hide": {},
+ "date": "",
+ "subtitle": "Chicago, Illinois",
+ "inscription": "",
+ "comp": "fineline",
+ "palette": "proof",
+ "type": "gazette",
+ "placeId": "place:41.89300,-87.62800,9000",
+ "spot": {
+  "lat": 41.885,
+  "lon": -87.635
+ },
+ "markers": [],
+ "view": {
+  "cx": 900,
+  "cy": 0,
+  "span": 11000
+ },
+ "title": "Every corner of it"
+}

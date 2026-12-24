@@ -2,7 +2,8 @@ import { loadTerrain } from '../data/terrain';
 import { median } from './util';
 import { elevationAt } from '../data/terrain';
 import { best, contrast, mix, ramp, readable, shade } from '../engine/color';
-import type { Source } from '../engine/credits';
+import { terrainCredit, type Credit } from '../engine/credits';
+import { localFrame } from '../engine/geo';
 import type { Design, RouteInput } from './design';
 import { clampView, fill, flat, fmtDate, fmtInt, group, Kit, Path, polygons, polylines, stroke } from './kit';
 import { bands, blur, pageGrid, routeLine, routeOnTerrain } from './terrainkit';
@@ -10,8 +11,8 @@ import { clock } from '../engine/track';
 
 /** The mountain as a stack of cut paper: one sheet per height band, each casting a hard shadow on the one below. */
 export function strata(d: Design, route: RouteInput | null) {
-  const k = new Kit(d), { W, H, p, m } = k, t = loadTerrain(d.terrainId); const R = route && d.showRoute && routeOnTerrain(t, route) ? route : null;
-  const fh = H * 0.185, area = { x0: -6, y0: -6, x1: W + 6, y1: H - fh + 4 }, F = flat(clampView(d.tview, t, W, H - fh), W, W / 2, (H - fh) / 2);
+  const k = new Kit(d), { W, H, S, p, m } = k, t = loadTerrain(d.terrainId); const R = route && d.showRoute && routeOnTerrain(t, route) ? route : null;
+  const fh = H > W * 1.15 ? H * 0.185 : S * 0.225, area = { x0: -6, y0: -6, x1: W + 6, y1: H - fh + 4 }, F = flat(clampView(d.tview, t, W, H - fh), S, W / 2, (H - fh) / 2);
   const g = blur(pageGrid(t, F, area, Math.max(0.9 * k.k, 0.7)), 2); let lo = Infinity, hi = -Infinity; for (const v of g.z) { if (v < lo) lo = v; if (v > hi) hi = v; }
   const raw = (hi - lo) / 20, step = [10, 20, 25, 30, 40, 50, 60, 75, 80, 100, 150, 200, 250, 300, 400].find(v => v >= raw) ?? 500, first = Math.ceil(lo / step) * step, levels: number[] = []; for (let v = first; v < hi; v += step) levels.push(v);
   const n = levels.length, col = (i: number) => ramp(p.ramp, (i + 1) / n), rings = bands(g, levels); const dx = k.lw(0.75), dy = k.lw(1.05);
@@ -25,9 +26,9 @@ export function strata(d: Design, route: RouteInput | null) {
   // foot: title left, height key right (the actual sheets, in order)
   const y0 = H - fh, kw = W * 0.25, kx = W - m - kw, kh = fh - m * 2.0, cell = kw / (n + 1); for (let i = 0; i <= n; i++) k.push(fill(new Path().rect(kx + i * cell, y0 + m * 0.55 + (kh * (n - i) * 0.72) / n, cell + 0.02, kh * 0.28 + (kh * i * 0.72) / n), i ? col(i - 1) : ramp(p.ramp, 0)));
   k.body(`${fmtInt(lo)} m`, p.ink, kx, y0 + m * 0.55 + kh + k.bs(2.8) * 1.2, 2.8, { font: k.t.figures }); k.body(`${fmtInt(hi)} m`, p.ink, W - m, y0 + m * 0.55 + kh + k.bs(2.8) * 1.2, 2.8, { align: 'right', font: k.t.figures });
-  const tw = kx - m * 1.7, em = k.bs(4.6), tb = k.titleBlock(d.title, p.ink, m, y0 + m * 0.62, tw, fh - m * 1.55 - em * 2.9, { max: W * 0.17, maxLines: 2 }); let y = tb.bottom;
+  const tw = kx - m * 1.7, em = k.bs(4.6), tb = k.titleBlock(d.title, p.ink, m, y0 + m * 0.62, tw, fh - m * 1.55 - em * 2.9, { max: S * 0.17, maxLines: 2 }); let y = tb.bottom;
   const l2 = R ? [`${(R.track.length / (d.unit === 'km' ? 1000 : 1609.344)).toFixed(1)} ${d.unit}`, R.track.seconds ? clock(R.track.seconds, true) : '', `${d.unit === 'km' ? fmtInt(R.track.gain) + ' m' : fmtInt(R.track.gain * 3.28084) + ' ft'} climbed`].filter(Boolean).join('   ') : `${fmtInt(step)} m between sheets`;
   y += em * 1.35; k.body([d.subtitle, fmtDate(d.date)].filter(Boolean).join('   '), p.ink, m, y, 4.6, { width: tw }); y += k.bs(4) * 1.45; k.body([l2, d.inscription].filter(Boolean).join('   '), p.ink, m, y, 4, { width: tw, font: k.t.figures });
-  const src: Source[] = ['terrain']; if (t.water.length) src.push('osm'); if (R) src.push(R.sample ? 'sample' : 'gpx'); k.credit(src, readable(p.paper, mix(p.ink, p.paper, 0.25), p.ink), m, H - m * 0.42);
-  k.notes.push(`${n + 1} sheets, ${step} m apart`); return k.scene('Strata', { view: F.view, metresPerMm: 1 / F.s, sourceToleranceM: 16 });
+  const src: Credit[] = [terrainCredit(t.sources)]; if (t.water.length) src.push('osm'); if (R) src.push(R.sample ? 'sample' : 'gpx'); k.credit(src, readable(p.paper, mix(p.ink, p.paper, 0.25), p.ink), m, H - m * 0.42);
+  k.notes.push(`${n + 1} sheets, ${step} m apart`); return k.scene('Strata', { view: F.view, origin: t, metresPerMm: 1 / F.s, sourceToleranceM: 16 });
 }

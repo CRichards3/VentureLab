@@ -1,0 +1,21 @@
+{
+ "size": "18x24",
+ "shape": "landscape",
+ "frame": "none",
+ "variant": "knockout",
+ "hide": {},
+ "date": "",
+ "subtitle": "Lake of the Ozarks, Missouri",
+ "inscription": "The Marlowe place",
+ "comp": "ripple",
+ "palette": "pine",
+ "type": "atelier",
+ "lakeId": "lake:38.13000,-92.72000,3000",
+ "spot": {
+  "lat": 38.1998,
+  "lon": -92.633
+ },
+ "markers": [],
+ "title": "All those miles of shoreline",
+ "unit": "mi"
+}

@@ -1,0 +1,26 @@
+{
+ "size": "18x24",
+ "shape": "landscape",
+ "frame": "none",
+ "variant": "",
+ "hide": {},
+ "date": "",
+ "subtitle": "New Orleans, Louisiana",
+ "inscription": "",
+ "comp": "blockwork",
+ "crop": "bleed",
+ "palette": "loganberry",
+ "type": "fairground",
+ "placeId": "place:29.95000,-90.07500,8000",
+ "spot": {
+  "lat": 29.9584,
+  "lon": -90.0644
+ },
+ "markers": [],
+ "view": {
+  "cx": 0,
+  "cy": 0,
+  "span": 8200
+ },
+ "title": "Loud streets, slow river"
+}

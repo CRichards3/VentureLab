@@ -1,5 +1,5 @@
 import { loadPlace } from '../data/places';
-import { localFrame, formatLatLon } from '../engine/geo';
+import { localFrame } from '../engine/geo';
 import { moonAge, moonName, moonPhaseFraction } from '../engine/moon';
 import { readable, mix } from '../engine/color';
 import type { Design } from './design';
@@ -15,11 +15,11 @@ export function moonShape(cx: number, cy: number, r: number, f: number) {
 
 /** The place seen from a plane window: streets become dots of light that shrink towards the horizon. */
 export function nightflight(d: Design) {
-  const k = new Kit(d), { W, H, p, m } = k, N = p.night; k.background = N.ground; const place = loadPlace(d.placeId);
+  const k = new Kit(d), { W, H, S, p, m } = k, N = p.night; k.background = N.ground; const place = loadPlace(d.placeId);
   const th = (d.heading * Math.PI) / 180, c = Math.cos(th), s = Math.sin(th), [ox, oy] = localFrame(place).fwd(d.spot);
   const yNear = H + 8, near = d.view.span * 0.36, back = near * 1.75; // spot sits `back` metres ahead of the lens
-  const f = W * 0.95, far = 11500, camH = ((yNear - H * 0.175) * near) / f; // virtual horizon at 0.175 H
-  const vh = H * 0.175; const cam = (x: number, y: number): [number, number] => { const a = x - ox, b = y - oy; return [a * c - b * s, a * s + b * c + back]; };
+  const f = W * 0.95, far = 11500, vh = H > W * 1.15 ? H * 0.175 : S * 0.235, camH = ((yNear - vh) * near) / f; // virtual horizon
+  const cam = (x: number, y: number): [number, number] => { const a = x - ox, b = y - oy; return [a * c - b * s, a * s + b * c + back]; };
   const proj = (l: number, dd: number): [number, number] => [W / 2 + (f * l) / dd, vh + (f * camH) / dd];
   const horizon = vh + (f * camH) / far;
   // water and parks, clipped at the near and far planes
@@ -52,11 +52,11 @@ export function nightflight(d: Design) {
   trails[0].forEach((q, i) => { if (!q.empty) k.push(stroke(q, mix(N.lights[2], N.ground, 0.1), widths[i])); });
   [1, 2, 0].forEach(t => dots[t].forEach((q, i) => { if (!q.empty) k.push(stroke(q, N.lights[t], widths[i])); }));
   // spot: a ring of light on the ground
-  if (d.marker) { const q = new Path(), q2 = new Path(); const pts: number[] = [], pt2: number[] = []; for (let i = 0; i < 64; i++) { const a = (i / 64) * 2 * Math.PI, r1 = near * 0.06, r2 = near * 0.028; pts.push(...proj(Math.cos(a) * r1, back + Math.sin(a) * r1)); pt2.push(...proj(Math.cos(a) * r2, back + Math.sin(a) * r2)); } q.poly(pts); q2.poly(pt2); k.push(fill(q, N.ground), stroke(q, N.lights[2], k.lw(1.1)), fill(q2, N.lights[2])); }
+  if (d.markers.some(q => q.style !== 'none')) { const q = new Path(), q2 = new Path(); const pts: number[] = [], pt2: number[] = []; for (let i = 0; i < 64; i++) { const a = (i / 64) * 2 * Math.PI, r1 = near * 0.06, r2 = near * 0.028; pts.push(...proj(Math.cos(a) * r1, back + Math.sin(a) * r1)); pt2.push(...proj(Math.cos(a) * r2, back + Math.sin(a) * r2)); } q.poly(pts); q2.poly(pt2); k.push(fill(q, N.ground), stroke(q, N.lights[2], k.lw(1.1)), fill(q2, N.lights[2])); }
   // sky
   k.push(fill(new Path().rect(-8, -8, W + 16, horizon + 8), N.sky), fill(new Path().rect(-8, horizon - H * 0.012, W + 16, H * 0.012), N.haze));
   const on = readable(N.sky, N.moon, p.paper, p.ink, '#ffffff', '#101010'), age = d.date ? moonAge(d.date) : null;
-  const R = W * 0.085, mx = W - m - R, my = m * 1.05 + R; let titleW = W - 2 * m;
+  const R = S * 0.085, mx = W - m - R, my = m * 1.05 + R; let titleW = W - 2 * m;
   if (age !== null) {
     const phase = moonPhaseFraction(age); k.push(fill(new Path().ellipse(mx, my, R), mix(N.sky, N.ground, 0.22))); if (phase > 0.02 && phase < 0.98) k.push(group([fill(moonShape(mx, my, R, phase), N.moon)])); titleW = W - 2 * m - 2 * R - m * 0.6;
   }
@@ -64,12 +64,12 @@ export function nightflight(d: Design) {
   lines.forEach((l, i) => k.body(l, on, m, m * 1.05 + em * 0.8 + i * em * 1.35, 4.6, { width: titleW }));
   const base = horizon - H * 0.012 - m * 0.5, textBot = m * 1.05 + lines.length * em * 1.35, titleTop = textBot + m * 0.35;
   const wide = k.t.caps ? W - 2 * m : W - 2 * m; const t0 = age !== null ? Math.max(titleTop, my + R + m * 0.35) : titleTop; // try beside the moon first, then under it
-  const probe: typeof k.nodes = []; const A = k.titleBlock(d.title, on, m, base, titleW, base - titleTop, { anchor: 'bottom', max: W * 0.3 }, probe), B = k.titleBlock(d.title, on, m, base, wide, base - t0, { anchor: 'bottom', max: W * 0.3 }, []);
-  if (A.em >= B.em) k.push(...probe); else k.titleBlock(d.title, on, m, base, wide, base - t0, { anchor: 'bottom', max: W * 0.3 });
+  const probe: typeof k.nodes = []; const A = k.titleBlock(d.title, on, m, base, titleW, base - titleTop, { anchor: 'bottom', max: S * 0.3 }, probe), B = k.titleBlock(d.title, on, m, base, wide, base - t0, { anchor: 'bottom', max: S * 0.3 }, []);
+  if (A.em >= B.em) k.push(...probe); else k.titleBlock(d.title, on, m, base, wide, base - t0, { anchor: 'bottom', max: S * 0.3 });
   // foot: a quiet band so the credit and coordinates can be read over the lights
   const fh = m * 1.35; k.push(fill(new Path().rect(-8, H - fh, W + 16, fh + 8), N.ground)); const foot = readable(N.ground, N.lights[1], N.lights[0], '#ffffff');
-  k.body([d.inscription, formatLatLon(d.spot)].filter(Boolean).join('   '), readable(N.ground, N.lights[0], '#ffffff'), m, H - fh + k.bs(4) * 1.05, 4, { font: k.t.figures, width: W - 2 * m });
+  k.body(k.words(d.inscription, k.coords(d.spot)), readable(N.ground, N.lights[0], '#ffffff'), m, H - fh + k.bs(4) * 1.05, 4, { font: k.t.figures, width: W - 2 * m });
   k.credit(['osm'], foot, m, H - m * 0.4);
   k.notes.push(`${count.toLocaleString('en-US')} lights, one roughly every 13 to 23 m of street`);
-  return k.scene('Night flight', { metresPerMm: back / f, sourceToleranceM: 2.5 });
+  return k.scene('Night flight', { origin: place, metresPerMm: back / f, sourceToleranceM: place.tolerance });
 }

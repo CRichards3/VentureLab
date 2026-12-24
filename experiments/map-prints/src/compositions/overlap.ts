@@ -1,4 +1,4 @@
-import { loadPlace, PLACES, PLACE_TOLERANCE_M } from '../data/places';
+import { loadPlace, placeMeta } from '../data/places';
 import { haversine, localFrame } from '../engine/geo';
 import { contrast, mix, readable } from '../engine/color';
 import type { Design, Trio } from './design';
@@ -7,10 +7,10 @@ import type { SceneNode } from '../engine/scene';
 
 /** Two places as two discs. Where they overlap is a third place: the one you share. All three at one scale. */
 export function overlap(d: Design) {
-  const k = new Kit(d), { W, H, p, m } = k; k.background = p.paper; const zoneB = H * 0.74, R = Math.min(W * 0.4, (zoneB - m * 0.7) * 0.44), A = { x: W * 0.35, y: m * 0.7 + R }, B = { x: W * 0.65, y: zoneB - R }; const span = d.view.span;
-  const spotOf = (t: Trio) => t.spot ?? PLACES.find(q => q.id === t.placeId)!.spot;
+  const k = new Kit(d), { W, H, S, p, m } = k; k.background = p.paper; const zoneB = H * 0.74, R = k.wide ? Math.min(W * 0.27, (zoneB - m * 0.7) * 0.5) : Math.min(W * 0.4, (zoneB - m * 0.7) * 0.44), A = k.wide ? { x: W / 2 - R * 0.6, y: m * 0.7 + R } : { x: W * 0.35, y: m * 0.7 + R }, B = k.wide ? { x: W / 2 + R * 0.6, y: m * 0.7 + R } : { x: W * 0.65, y: zoneB - R }; const span = d.view.span;
+  const spotOf = (t: Trio) => t.spot ?? placeMeta(t.placeId).spot;
   const layer = (t: Trio, cx: number, cy: number, r: number, at: { x: number; y: number }, ground: string, line: string, water: string): SceneNode[] => {
-    const pl = loadPlace(t.placeId), [x, y] = localFrame(pl).fwd(spotOf(t)), F = flat({ cx: x, cy: y, span }, W, at.x, at.y), w = F.world({ x0: cx - r, x1: cx + r, y0: cy - r, y1: cy + r });
+    const pl = loadPlace(t.placeId), [x, y] = localFrame(pl).fwd(spotOf(t)), F = flat({ cx: x, cy: y, span }, S, at.x, at.y), w = F.world({ x0: cx - r, x1: cx + r, y0: cy - r, y1: cy + r });
     const out: SceneNode[] = [fill(new Path().ellipse(cx, cy, r * 1.05), ground), fill(polygons(pl.water, F.f, w), water, { evenodd: true })]; const boost = [1.0, 0.95, 0.85, 0.7, 0.52, 0.45];
     for (let c = 5; c >= 0; c--) out.push(stroke(polylines(pl.streets[c], F.f, w), line, Math.max(k.lw(0.26, 0.14), STREET_M[c] * F.s * boost[c]))); return out;
   };
@@ -20,12 +20,12 @@ export function overlap(d: Design) {
   const dA = new Path().ellipse(A.x, A.y, R), dB = new Path().ellipse(B.x, B.y, R), mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2;
   k.push(group(layer(d.trio[0], A.x, A.y, R, sA, cA, lineOn(cA), wat(cA)), dA), group(layer(d.trio[1], B.x, B.y, R, sB, cB, lineOn(cB), wat(cB)), dB), group([group(layer(d.trio[2], mx, my, R, { x: mx, y: my }, lensC, lineOn(lensC), wat(lensC)), dB)], dA));
   // spots, joined by one line through all three
-  const ink = p.ink, hot = contrast(p.accent, lensC) > 2 ? p.accent : p.pop; if (d.marker) for (const [x, y, c] of [[sA.x, sA.y, cA], [sB.x, sB.y, cB], [mx, my, lensC]] as const) { const r = W * 0.0145; k.push(fill(new Path().ellipse(x, y, r * 1.7), lineOn(c)), fill(new Path().ellipse(x, y, r), contrast(hot, lineOn(c)) > 1.6 && hot !== c ? hot : c)); }
+  const ink = p.ink, hot = contrast(p.accent, lensC) > 2 ? p.accent : p.pop; if (d.markers.some(q => q.style !== 'none')) for (const [x, y, c] of [[sA.x, sA.y, cA], [sB.x, sB.y, cB], [mx, my, lensC]] as const) { const r = S * 0.0145; k.push(fill(new Path().ellipse(x, y, r * 1.7), lineOn(c)), fill(new Path().ellipse(x, y, r), contrast(hot, lineOn(c)) > 1.6 && hot !== c ? hot : c)); }
   // labels sit in the free corners
-  const la = d.trio[0].label, lb = d.trio[1].label, lc = d.trio[2].label; const pa = PLACES.find(q => q.id === d.trio[0].placeId)!, pb = PLACES.find(q => q.id === d.trio[1].placeId)!, dist = haversine(spotOf(d.trio[0]), spotOf(d.trio[1])), U = d.unit === 'km' ? 1000 : 1609.344;
-  const cw = W * 0.24; const lab = (s: string, x: number, y: number, al: 'left' | 'right') => { const ls = k.wrapBody(s, 5.2, cw, k.t.strong).slice(0, 3); ls.forEach((l, i) => k.body(l, ink, x, y + i * k.bs(5.2) * 1.2, 5.2, { font: k.t.strong, align: al, width: cw })); return ls.length; };
-  lab(la, W - m, m * 0.75 + k.bs(5.2) * 0.8, 'right'); const nb = k.wrapBody(lb, 5.2, cw, k.t.strong).slice(0, 3).length; lab(lb, m, zoneB - (nb - 1) * k.bs(5.2) * 1.2, 'left');
-  const em = k.bs(4.6), yL = H - m * 1.35 - em * 0.3; k.titleBlock(d.title, ink, m, yL - em * 1.85, W - 2 * m, yL - em * 1.85 - zoneB - m * 0.7, { anchor: 'bottom', max: W * 0.24, maxLines: 2 });
-  k.body([lc, fmtDate(d.date)].filter(Boolean).join(', '), ink, m, yL, 4.6, { width: W * 0.52 }); k.body(pa.id === pb.id ? d.subtitle : [d.subtitle, `${fmtInt(dist / U)} ${d.unit} apart`].filter(Boolean).join('   '), ink, W - m, yL, 4.6, { align: 'right', font: k.t.figures, width: W * 0.38 });
-  k.credit(['osm'], readable(p.paper, mix(p.ink, p.paper, 0.25), p.ink), m, H - m * 0.5); k.notes.push('All three maps share one scale'); return k.scene('Overlap', { metresPerMm: span / W, sourceToleranceM: PLACE_TOLERANCE_M });
+  const la = d.trio[0].label, lb = d.trio[1].label, lc = d.trio[2].label; const same = d.trio[0].placeId === d.trio[1].placeId, dist = haversine(spotOf(d.trio[0]), spotOf(d.trio[1])), U = d.unit === 'km' ? 1000 : 1609.344;
+  const cw = k.wide ? W / 2 - R * 1.6 - m * 1.4 : W * 0.24; const lab = (s: string, x: number, y: number, al: 'left' | 'right') => { const ls = k.wrapBody(s, 5.2, cw, k.t.strong).slice(0, 3); ls.forEach((l, i) => k.body(l, ink, x, y + i * k.bs(5.2) * 1.2, 5.2, { font: k.t.strong, align: al, width: cw })); return ls.length; };
+  if (k.wide) { lab(la, m, m * 0.75 + k.bs(5.2) * 0.8, 'left'); lab(lb, W - m, m * 0.75 + k.bs(5.2) * 0.8, 'right'); } else { lab(la, W - m, m * 0.75 + k.bs(5.2) * 0.8, 'right'); const nb = k.wrapBody(lb, 5.2, cw, k.t.strong).slice(0, 3).length; lab(lb, m, zoneB - (nb - 1) * k.bs(5.2) * 1.2, 'left'); }
+  const em = k.bs(4.6), yL = H - m * 1.35 - em * 0.3; k.titleBlock(d.title, ink, m, yL - em * 1.85, W - 2 * m, yL - em * 1.85 - zoneB - m * 0.7, { anchor: 'bottom', max: S * 0.24, maxLines: 2 });
+  k.body([lc, fmtDate(d.date)].filter(Boolean).join(', '), ink, m, yL, 4.6, { width: W * 0.52 }); k.body(same ? d.subtitle : [d.subtitle, `${fmtInt(dist / U)} ${d.unit} apart`].filter(Boolean).join('   '), ink, W - m, yL, 4.6, { align: 'right', font: k.t.figures, width: W * 0.38 });
+  k.credit(['osm'], readable(p.paper, mix(p.ink, p.paper, 0.25), p.ink), m, H - m * 0.5); k.notes.push('All three maps share one scale'); return k.scene('Overlap', { metresPerMm: span / S, sourceToleranceM: Math.max(...d.trio.map(t => loadPlace(t.placeId).tolerance)) });
 }

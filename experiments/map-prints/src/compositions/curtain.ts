@@ -1,14 +1,16 @@
-import { loadPlace, PLACES } from '../data/places';
+import { loadPlace, placeMeta, PLACES } from '../data/places';
+import { parseRef } from '../data/need';
 import { haversine } from '../engine/geo';
 import { mix, ramp, readable, shade } from '../engine/color';
 import { clock, resampleLocal, splits, trackCentre, unitMetres, type Split, type Track } from '../engine/track';
-import type { Source } from '../engine/credits';
+import type { Credit } from '../engine/credits';
 import type { SceneNode } from '../engine/scene';
 import type { Design, RouteInput } from './design';
 import { addRing, featureBox, fill, fmtDate, fmtInt, group, hits, Kit, Path, stroke } from './kit';
 
-export function matchPlace(t: Track) {
-  const c = trackCentre(t); let best = PLACES[0], bd = Infinity; for (const p of PLACES) { const d = haversine(c, p); if (d < bd) { bd = d; best = p; } }
+/** the street map under a route: the design's own place if the route runs through it, else the nearest built-in one */
+export function matchPlace(t: Track, own?: string) {
+  const c = trackCentre(t); if (own && parseRef(own) && haversine(c, placeMeta(own)) < placeMeta(own).hx * 1.8) return placeMeta(own); let best = PLACES[0], bd = Infinity; for (const p of PLACES) { const d = haversine(c, p); if (d < bd) { bd = d; best = p; } }
   return bd < 9000 ? best : null;
 }
 /** 0 = slowest … 1 = fastest, clipped at the 6th/94th percentile so one stop does not flatten the rest */
@@ -21,14 +23,14 @@ export function paceScale(sp: Split[]) {
 export const wallRamp = (k: Kit) => k.p.ramp.slice(1);
 
 export function curtain(d: Design, route: RouteInput) {
-  const k = new Kit(d), { W, H, p, m } = k, t = route.track, sp = splits(t, d.unit), ps = paceScale(sp); const srcs: Source[] = [route.sample ? 'sample' : 'gpx'];
-  const place = matchPlace(t), origin = place ?? trackCentre(t), n = Math.max(240, Math.min(1100, Math.round(t.length / 45)));
+  const k = new Kit(d), { W, H, S, p, m } = k, t = route.track, sp = splits(t, d.unit), ps = paceScale(sp); const srcs: Credit[] = [route.sample ? 'sample' : 'gpx'];
+  const place = matchPlace(t, d.placeId), origin = place ?? trackCentre(t), n = Math.max(240, Math.min(1100, Math.round(t.length / 45)));
   const pts = resampleLocal(t, origin, n), th = (d.heading * Math.PI) / 180, c = Math.cos(th), s = Math.sin(th), RAD = Math.PI / 180;
   const cx = (Math.min(...pts.map(q => q.x)) + Math.max(...pts.map(q => q.x))) / 2, cy = (Math.min(...pts.map(q => q.y)) + Math.max(...pts.map(q => q.y))) / 2;
   const rot = (x: number, y: number): [number, number] => [(x - cx) * c - (y - cy) * s, (x - cx) * s + (y - cy) * c];
   const R = pts.map(q => { const [a, b] = rot(q.x, q.y); return { u: a, v: b, z: q.z, s: q.s }; });
   const u0 = Math.min(...R.map(q => q.u)), u1 = Math.max(...R.map(q => q.u)), v0 = Math.min(...R.map(q => q.v)), v1 = Math.max(...R.map(q => q.v));
-  const range = Math.max(1, t.max - t.min), flatRun = !t.hasEle; let wallMax = H * (flatRun ? 0.05 : 0.17); const foot = H * 0.028, zoneTop = H * 0.215, zoneBot = H * 0.745;
+  const range = Math.max(1, t.max - t.min), flatRun = !t.hasEle; let wallMax = H * (flatRun ? 0.05 : 0.17); const foot = H * 0.028, zoneTop = H * 0.215, zoneBot = H > W * 1.15 ? H * 0.745 : H * 0.71;
   // tilt the ground towards the viewer until the route fills the space between title and bars
   const fitS = (deg: number) => Math.min((W - 2 * m) / Math.max(1, u1 - u0), (zoneBot - zoneTop - wallMax * 0.7 - foot) / Math.max(1, (v1 - v0) * Math.sin(deg * RAD)));
   let deg = 38; while (deg < 56 && fitS(deg + 1) >= fitS(38) * 0.985) deg++;
@@ -37,11 +39,11 @@ export function curtain(d: Design, route: RouteInput) {
   // whatever height the route does not need goes to taller walls first, then to the title
   const spare = zoneBot - H * 0.27 - ((v1 - v0) * sp_ * scale + wallMax * 0.8 + foot); if (!flatRun && spare > 0) wallMax = Math.min(H * 0.25, wallMax + spare * 0.85);
   const need = (v1 - v0) * sp_ * scale + wallMax * 0.8 + foot, lineTop = [d.subtitle, d.date, d.inscription].some(Boolean) ? k.bs(4.4) * 1.6 : 0, titleTop = m * 0.95 + lineTop, titleH = Math.max(H * 0.1, Math.min(H * 0.25, zoneBot - need - titleTop - H * 0.03));
-  const head = k.titleBlock(d.title, p.ink, m, titleTop, W - 2 * m, titleH, { max: W * 0.3, maxLines: 2 }, []), zt = Math.max(titleTop, head.bottom) + H * 0.02;
+  const head = k.titleBlock(d.title, p.ink, m, titleTop, W - 2 * m, titleH, { max: S * 0.3, maxLines: 2 }, []), zt = Math.max(titleTop, head.bottom) + H * 0.02;
   const midG = (zoneBot + zt + wallMax * 0.75 + foot) / 2; const Y = (v: number, h: number) => midG - (v - (v0 + v1) / 2) * sp_ * scale - h;
   const Ht = (z: number) => foot + (t.hasEle ? ((z - t.min) / range) * wallMax : wallMax * 0.5);
   // --- ground plate
-  const plate = mix(p.ink, p.paper, 0.0), rr = Math.min(Math.max(...R.map(q => Math.hypot(q.u - (u0 + u1) / 2, q.v - (v0 + v1) / 2))) * 1.13, (H * 0.79 - midG) / (scale * sp_));
+  const plate = mix(p.ink, p.paper, 0.0), rr = Math.min(Math.max(...R.map(q => Math.hypot(q.u - (u0 + u1) / 2, q.v - (v0 + v1) / 2))) * 1.13, (zoneBot + H * 0.045 - midG) / (scale * sp_));
   const ell = new Path().ellipse(X((u0 + u1) / 2), Y((v0 + v1) / 2, 0), rr * scale, rr * scale * sp_); const under = ell.map((x, y) => [x, y + H * 0.012]);
   k.push(fill(under, mix(p.ink, p.paper, 0.42)), fill(ell, plate));
   const ground: SceneNode[] = [];
@@ -75,8 +77,8 @@ export function curtain(d: Design, route: RouteInput) {
   for (const [q, last] of [[R[0], false], [R[n - 1], true]] as const) { const x = X(q.u), y = Y(q.v, Ht(q.z)), r = k.lw(2); k.push(fill(new Path().ellipse(x, y, r * 1.25), p.ink), fill(new Path().ellipse(x, y, r), last ? p.accent : p.paper)); if (last) k.push(fill(new Path().ellipse(x, y, r * 0.42), p.paper)); }
   // --- title over the horizon; one bar per split and the figures underneath
   const line = [d.subtitle, fmtDate(d.date), d.inscription].filter(Boolean).join('   '), em = k.bs(4.4); if (line) k.body(line, p.ink, m, m * 0.95 + em * 0.6, 4.4, { width: W - 2 * m });
-  k.titleBlock(d.title, p.ink, m, titleTop, W - 2 * m, titleH, { max: W * 0.3, maxLines: 2 });
-  const barTop = H * 0.83, barH = H * 0.055, x0 = m, x1 = W - m, total = t.length, slow = ps?.slow ?? 1;
+  k.titleBlock(d.title, p.ink, m, titleTop, W - 2 * m, titleH, { max: S * 0.3, maxLines: 2 });
+  const barTop = H > W * 1.15 ? H * 0.83 : H * 0.8, barH = H * 0.055, x0 = m, x1 = W - m, total = t.length, slow = ps?.slow ?? 1;
   if (ps) for (const q of sp) { const xa = x0 + (q.from / total) * (x1 - x0), xb = x0 + (q.to / total) * (x1 - x0), g = Math.min(k.lw(0.3), (xb - xa) * 0.18), h = barH * (0.25 + 0.75 * Math.min(1, ((q.pace ?? slow) - ps.fast * 0.8) / Math.max(1, slow - ps.fast * 0.8))); k.push(fill(new Path().rect(xa, barTop, xb - xa - g, h), ramp(cols, ps.of(q.pace ?? slow)))); }
   if (ps) { const every = sp.length > 30 ? 5 : sp.length > 14 ? 2 : 1; for (const q of sp) if (q.index % every === 0 && q.full) k.body(String(q.index), p.ink, x0 + ((q.from + q.to) / 2 / total) * (x1 - x0), barTop - k.bs(2.6) * 0.45, 2.6, { align: 'center', font: k.t.figures }); }
   const fig: [string, string][] = [[`${(t.length / U).toFixed(t.length / U < 100 ? 1 : 0)} ${d.unit}`, 'distance']]; if (t.seconds) { fig.push([clock(t.seconds, true), 'time'], [`${clock(t.seconds / (t.length / U))}`, `per ${d.unit}`]); } if (t.hasEle) fig.push([d.unit === 'km' ? `${fmtInt(t.gain)} m` : `${fmtInt(t.gain * 3.28084)} ft`, 'climbed']);

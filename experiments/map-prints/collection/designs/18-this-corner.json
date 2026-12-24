@@ -1,0 +1,32 @@
+{
+ "size": "20x20",
+ "shape": "portrait",
+ "frame": "none",
+ "variant": "",
+ "hide": {},
+ "date": "2021-02-13",
+ "subtitle": "18th and Castro, San Francisco",
+ "inscription": "",
+ "comp": "homeward",
+ "palette": "gilt",
+ "type": "letter",
+ "placeId": "place:37.76000,-122.43000,3500",
+ "spot": {
+  "lat": 37.7609,
+  "lon": -122.435
+ },
+ "markers": [
+  {
+   "lat": 37.7609,
+   "lon": -122.435,
+   "style": "dot",
+   "label": ""
+  }
+ ],
+ "view": {
+  "cx": 0,
+  "cy": 0,
+  "span": 3300
+ },
+ "title": "It started on this corner"
+}

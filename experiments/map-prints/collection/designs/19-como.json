@@ -1,0 +1,38 @@
+{
+ "size": "24x36",
+ "shape": "portrait",
+ "frame": "none",
+ "variant": "",
+ "hide": {},
+ "date": "",
+ "subtitle": "Lago di Como, Italy",
+ "inscription": "",
+ "comp": "ferry",
+ "palette": "apricot",
+ "type": "marquee",
+ "terrainId": "terrain:46.00000,9.26000,26000",
+ "tview": {
+  "cx": 0,
+  "cy": -1000,
+  "span": 30000
+ },
+ "spot": {
+  "lat": 45.9871,
+  "lon": 9.2616
+ },
+ "markers": [
+  {
+   "lat": 45.8128,
+   "lon": 9.0816,
+   "style": "dot",
+   "label": "Como"
+  },
+  {
+   "lat": 45.9871,
+   "lon": 9.2616,
+   "style": "dot",
+   "label": "Bellagio"
+  }
+ ],
+ "title": "The slow boat to dinner"
+}

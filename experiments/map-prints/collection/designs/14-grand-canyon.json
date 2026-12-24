@@ -1,0 +1,23 @@
+{
+ "size": "18x24",
+ "shape": "portrait",
+ "frame": "none",
+ "variant": "",
+ "hide": {},
+ "date": "2026-04-18",
+ "subtitle": "Grand Canyon, Arizona",
+ "inscription": "",
+ "comp": "strata",
+ "palette": "larch",
+ "type": "poster",
+ "terrainId": "grand-canyon",
+ "tview": {
+  "cx": 0,
+  "cy": 300,
+  "span": 12600
+ },
+ "markers": [],
+ "title": "Down, then up",
+ "unit": "mi",
+ "sample": "canyon"
+}

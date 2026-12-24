@@ -1,0 +1,26 @@
+{
+ "size": "18x24",
+ "shape": "portrait",
+ "frame": "none",
+ "variant": "",
+ "hide": {},
+ "date": "",
+ "subtitle": "Lake Tahoe",
+ "inscription": "The Brandt cabin",
+ "comp": "strata",
+ "palette": "slate",
+ "type": "poster",
+ "terrainId": "terrain:39.09500,-120.03500,26000",
+ "tview": {
+  "cx": 0,
+  "cy": 0,
+  "span": 34000
+ },
+ "spot": {
+  "lat": 39.095,
+  "lon": -120.035
+ },
+ "markers": [],
+ "title": "The water stays cold. We stay late.",
+ "unit": "mi"
+}

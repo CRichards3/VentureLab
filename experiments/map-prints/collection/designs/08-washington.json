@@ -1,0 +1,27 @@
+{
+ "size": "18x24",
+ "shape": "portrait",
+ "frame": "neatline",
+ "variant": "",
+ "hide": {},
+ "date": "2025-07-19",
+ "subtitle": "Mount Washington, New Hampshire",
+ "inscription": "6,288 feet",
+ "comp": "hachure",
+ "palette": "sepia",
+ "type": "almanac",
+ "terrainId": "terrain:44.27000,-71.30300,10000",
+ "tview": {
+  "cx": 0,
+  "cy": 0,
+  "span": 11500
+ },
+ "spot": {
+  "lat": 44.2705,
+  "lon": -71.3033
+ },
+ "markers": [],
+ "title": "Above the trees",
+ "unit": "mi",
+ "showRoute": false
+}

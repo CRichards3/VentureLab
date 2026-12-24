@@ -1,0 +1,26 @@
+{
+ "size": "20x20",
+ "shape": "portrait",
+ "frame": "none",
+ "variant": "",
+ "hide": {},
+ "date": "",
+ "subtitle": "Island of Hawaiʻi",
+ "inscription": "",
+ "comp": "relief",
+ "palette": "tideline",
+ "type": "cabin",
+ "terrainId": "terrain:19.60000,-155.50000,90000",
+ "tview": {
+  "cx": 0,
+  "cy": 0,
+  "span": 200000
+ },
+ "spot": {
+  "lat": 19.6,
+  "lon": -155.5
+ },
+ "markers": [],
+ "title": "Snow up there, sand down here",
+ "unit": "mi"
+}

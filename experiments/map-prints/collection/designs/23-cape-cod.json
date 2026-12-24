@@ -1,0 +1,32 @@
+{
+ "size": "18x24",
+ "shape": "portrait",
+ "frame": "none",
+ "variant": "",
+ "hide": {},
+ "date": "",
+ "subtitle": "Outer Cape Cod, Massachusetts",
+ "inscription": "The Okafor-Lunds",
+ "comp": "tideline",
+ "palette": "tideline",
+ "type": "cabin",
+ "placeId": "place:41.90000,-70.03000,32000",
+ "spot": {
+  "lat": 41.93,
+  "lon": -70.03
+ },
+ "markers": [
+  {
+   "lat": 41.9318,
+   "lon": -70.031,
+   "style": "dot",
+   "label": ""
+  }
+ ],
+ "view": {
+  "cx": -1500,
+  "cy": -1500,
+  "span": 44000
+ },
+ "title": "Same week, every summer"
+}

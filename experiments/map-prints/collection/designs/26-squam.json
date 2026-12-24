@@ -1,0 +1,33 @@
+{
+ "size": "20x20",
+ "shape": "portrait",
+ "frame": "none",
+ "variant": "hills",
+ "hide": {},
+ "date": "",
+ "subtitle": "Squam Lake, New Hampshire",
+ "inscription": "June and Walt, since 1974",
+ "comp": "ripple",
+ "palette": "sepia",
+ "type": "survey",
+ "lakeId": "lake:43.74460,-71.55070,2000",
+ "lview": {
+  "cx": -1700,
+  "cy": -900,
+  "span": 6500
+ },
+ "spot": {
+  "lat": 43.7446,
+  "lon": -71.5507
+ },
+ "markers": [
+  {
+   "lat": 43.7446,
+   "lon": -71.5507,
+   "style": "dock",
+   "label": ""
+  }
+ ],
+ "title": "Our end of the lake",
+ "unit": "mi"
+}

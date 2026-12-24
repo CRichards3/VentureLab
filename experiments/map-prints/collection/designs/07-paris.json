@@ -1,0 +1,33 @@
+{
+ "size": "18x24",
+ "shape": "portrait",
+ "frame": "none",
+ "variant": "",
+ "hide": {},
+ "date": "2022-10-08",
+ "subtitle": "Pont Saint-Michel, Paris",
+ "inscription": "",
+ "comp": "nightflight",
+ "palette": "loganberry",
+ "type": "marquee",
+ "placeId": "paris",
+ "spot": {
+  "lat": 48.8554,
+  "lon": 2.345
+ },
+ "markers": [
+  {
+   "lat": 48.8554,
+   "lon": 2.345,
+   "style": "dot",
+   "label": ""
+  }
+ ],
+ "view": {
+  "cx": 0,
+  "cy": 0,
+  "span": 5200
+ },
+ "heading": 62,
+ "title": "We missed the last train home"
+}

@@ -1,0 +1,26 @@
+{
+ "size": "18x24",
+ "shape": "landscape",
+ "frame": "none",
+ "variant": "",
+ "hide": {},
+ "date": "",
+ "subtitle": "Great Smoky Mountains",
+ "inscription": "",
+ "comp": "outlook",
+ "palette": "fjord",
+ "type": "marquee",
+ "spot": {
+  "lat": 35.5628,
+  "lon": -83.4985
+ },
+ "heading": 200,
+ "tview": {
+  "cx": 0,
+  "cy": 0,
+  "span": 42000
+ },
+ "markers": [],
+ "title": "Ridge after ridge after ridge",
+ "unit": "mi"
+}

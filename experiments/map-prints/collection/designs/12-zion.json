@@ -1,0 +1,26 @@
+{
+ "size": "18x24",
+ "shape": "portrait",
+ "frame": "none",
+ "variant": "",
+ "hide": {},
+ "date": "2025-10-02",
+ "subtitle": "Zion Canyon, Utah",
+ "inscription": "",
+ "comp": "strata",
+ "palette": "redrock",
+ "type": "poster",
+ "terrainId": "terrain:37.26000,-112.95000,9000",
+ "tview": {
+  "cx": 0,
+  "cy": 0,
+  "span": 8000
+ },
+ "spot": {
+  "lat": 37.26,
+  "lon": -112.95
+ },
+ "markers": [],
+ "title": "Red walls, cold river",
+ "unit": "mi"
+}

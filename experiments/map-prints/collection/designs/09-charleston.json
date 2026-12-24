@@ -1,0 +1,26 @@
+{
+ "size": "18x24",
+ "shape": "portrait",
+ "frame": "none",
+ "variant": "",
+ "hide": {},
+ "date": "2025-10-11",
+ "subtitle": "Charleston, South Carolina",
+ "inscription": "Ada & Winslow",
+ "comp": "surveyor",
+ "palette": "sepia",
+ "type": "almanac",
+ "placeId": "place:32.78500,-79.93500,5000",
+ "spot": {
+  "lat": 32.7765,
+  "lon": -79.9311
+ },
+ "markers": [],
+ "view": {
+  "cx": 300,
+  "cy": -300,
+  "span": 5600
+ },
+ "title": "Between two rivers",
+ "unit": "mi"
+}

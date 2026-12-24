@@ -1,6 +1,6 @@
-import { loadPlace, PLACE_TOLERANCE_M } from '../data/places';
-import { localFrame, formatLatLon } from '../engine/geo';
-import { readable, mix } from '../engine/color';
+import { loadPlace } from '../data/places';
+import { localFrame } from '../engine/geo';
+import { best, readable, mix } from '../engine/color';
 import type { Design } from './design';
 import { clampView, featureBox, flat, fmtDate, group, hits, Kit, Path, fill, stroke, polygons, polylines, STREET_M, type Box } from './kit';
 import type { SceneNode } from '../engine/scene';
@@ -22,44 +22,42 @@ export function blockTiles(k: Kit, place: Place, d: Design, F: ReturnType<typeof
     t = (t + d.colourShift) % n;
     for (const r of b) { const p = bins[t]; for (let j = 0; j < r.length; j += 2) { const [x, y] = F.f(r[j], r[j + 1]); if (j) p.lineTo(x, y); else p.moveTo(x, y); } p.close(); }
   });
-  const out: SceneNode[] = [fill(polygons(place.water, F.f, within), o.water ?? k.p.water, { evenodd: true }), fill(polygons(place.parks, F.f, within), o.park ?? k.p.park, { evenodd: true })];
-  bins.forEach((p, i) => { if (!p.empty) out.push(fill(p, tiles[i], { evenodd: true })); });
+  const wet: SceneNode[] = [fill(polygons(place.water, F.f, within), o.water ?? k.p.water, { evenodd: true }), fill(polygons(place.parks, F.f, within), o.park ?? k.p.park, { evenodd: true })];
+  const out: SceneNode[] = []; bins.forEach((p, i) => { if (!p.empty) out.push(fill(p, tiles[i], { evenodd: true })); }); out.push(...wet);
   const gap = o.gap ?? 1;
   for (let c = 5; c >= 0; c--) { const p = polylines(place.streets[c], F.f, within); if (!p.empty) out.push(stroke(p, o.streets ?? ground, Math.max(k.lw(0.28, 0.16), STREET_M[c] * F.s * gap))); }
   return out;
 }
 
 export function blockwork(d: Design) {
-  const k = new Kit(d), { W, H, p, m } = k, place = loadPlace(d.placeId), ground = p.paper; k.background = ground;
+  const k = new Kit(d), { W, H, S, p, m } = k, place = loadPlace(d.placeId), ground = p.paper; k.background = ground;
   const bleedBox: Box = { x0: -6, y0: -6, x1: W + 6, y1: H + 6 };
-  const coords = formatLatLon(d.spot), when = fmtDate(d.date);
-  const mark = (F: ReturnType<typeof flat>, into: SceneNode[]) => {
-    if (!d.marker) return; const [x, y] = F.f(...localFrame(place).fwd(d.spot)), r = W * 0.018;
-    into.push(fill(new Path().ellipse(x, y, r * 1.75), ground), fill(new Path().ellipse(x, y, r * 1.4), p.ink), fill(new Path().ellipse(x, y, r * 0.62), ground));
-  };
+  const coords = k.coords(d.spot), side = H < W * 1.15, when = fmtDate(d.date);
+  const mark = (F: ReturnType<typeof flat>, into: SceneNode[], area: Box) => k.markers(q => F.f(...localFrame(place).fwd(q)), { halo: ground, ink: p.ink, accent: best(ground, p.accent, p.ink), core: ground, area, into });
   let F: ReturnType<typeof flat>;
   if (d.crop === 'bleed') {
-    F = flat(clampView(d.view, place, W, H, 0.42), W, W / 2, H * 0.42); const art = blockTiles(k, place, d, F, bleedBox, ground); mark(F, art); k.push(...art);
+    F = flat(clampView(d.view, place, W, H, 0.42), S, W / 2, H * 0.42); const art = blockTiles(k, place, d, F, bleedBox, ground); k.push(...art);
     // a sign plate that grows out of the corner like one more block
-    const maxW = W * 0.78, probe = k.titleBlock(d.title, p.ink, m, 0, maxW - m * 1.9, H * 0.2, { max: W * 0.2, maxLines: 2 }, []), cap = probe.bottom, rows = [d.subtitle, [when, coords].filter(Boolean).join('   ')].filter(Boolean);
-    const em = k.bs(4.4), hPlate = m * 0.9 + cap + rows.length * em * 1.45 + em * 0.35 + m * 0.35 + k.bs(2.2) * 2.6 + m * 0.35, y0 = H - hPlate;
+    const maxW = S * (side ? 0.72 : 0.78), probe = k.titleBlock(d.title, p.ink, m, 0, maxW - m * 1.9, H * 0.2, { max: S * 0.2, maxLines: 2 }, []), cap = probe.bottom, rows = [d.subtitle, [when, coords].filter(Boolean).join('   ')].filter(Boolean);
+    const em = k.bs(4.4), hPlate = m * 0.9 + cap + rows.length * em * 1.45 + em * 0.35 + m * 0.35 + k.bs(2.2) * 2.6 + m * 0.35, y0 = H - hPlate; const marks: SceneNode[] = []; mark(F, marks, { x0: 0, y0: 0, x1: W, y1: y0 }); k.push(...marks);
     k.push(fill(new Path().rect(-8, y0, maxW + 8, hPlate + 8), ground));
-    let y = k.titleBlock(d.title, p.ink, m, y0 + m * 0.9, maxW - m * 1.9, H * 0.2, { max: W * 0.2, maxLines: 2 }).bottom;
+    let y = k.titleBlock(d.title, p.ink, m, y0 + m * 0.9, maxW - m * 1.9, H * 0.2, { max: S * 0.2, maxLines: 2 }).bottom;
     rows.forEach((r, i) => { y += em * (i ? 1.4 : 1.5); k.body(r, i ? mix(p.ink, ground, 0.12) : p.ink, m, y, 4.4, { width: maxW - m * 1.9, font: i ? k.t.figures : k.t.body }); });
     k.credit(['osm'], readable(ground, mix(p.ink, ground, 0.25), p.ink), m, H - m * 0.55, { width: maxW - m * 1.7 });
   } else {
     const shape = new Path(); let area: Box, cy: number;
-    if (d.crop === 'roundel') { const R = W * 0.6, cx = W * 0.58; cy = H * 0.365; shape.ellipse(cx, cy, R); area = { x0: cx - R, x1: cx + R, y0: cy - R, y1: cy + R }; F = flat(clampView(d.view, place, W, H, 0.365), W, W / 2, cy); }
+    if (d.crop === 'roundel') { const R = side ? (k.wide ? H * 0.6 : W * 0.46) : W * 0.6, cx = side ? (k.wide ? W - R * 0.78 : W * 0.62) : W * 0.58; cy = side ? (k.wide ? H * 0.47 : W * 0.375) : H * 0.365; shape.ellipse(cx, cy, R); area = { x0: cx - R, x1: cx + R, y0: cy - R, y1: cy + R }; F = flat(clampView(d.view, place, W, H, cy / H, cx / W), S, cx, cy); }
     else {
-      const x0 = m, x1 = W - m, top = m, bot = H * 0.76, R = (x1 - x0) / 2, q = 0.5522847498 * R, cx = W / 2; cy = (top + bot) / 2;
+      const x0 = side ? W * (k.wide ? 0.44 : 0.4) : m, x1 = W - m, top = m, bot = side ? H - m : H * 0.76, R = (x1 - x0) / 2, q = 0.5522847498 * R, cx = W / 2; cy = (top + bot) / 2;
       shape.moveTo(x0, bot).lineTo(x0, top + R).curveTo(x0, top + R - q, cx - q, top, cx, top).curveTo(cx + q, top, x1, top + R - q, x1, top + R).lineTo(x1, bot).close();
-      area = { x0, x1, y0: top, y1: bot }; F = flat(clampView(d.view, place, W, H, cy / H), W, cx, cy);
+      area = { x0, x1, y0: top, y1: bot }; F = flat(clampView(d.view, place, W, H, cy / H, cx / W), S, cx, cy);
     }
-    const art = blockTiles(k, place, d, F, area, ground); mark(F, art); k.push(group(art, shape));
-    const y = H - m * 1.35 - k.bs(4.6) * 1.75, tb = k.titleBlock(d.title, p.ink, m, y, W - 2 * m, d.crop === 'roundel' ? H * 0.15 : H * 0.125, { anchor: 'bottom', max: W * 0.24, maxLines: 2 });
-    if (d.crop === 'roundel' && d.inscription) k.wrapBody(d.inscription, 4.6, W * 0.4).slice(0, 3).forEach((l, i, a) => k.body(l, p.ink, m, tb.top - m * 0.55 - (a.length - 1 - i) * k.bs(4.6) * 1.25, 4.6));
+    const art = blockTiles(k, place, d, F, area, ground); mark(F, art, area); k.push(group(art, shape));
+    if (side && (k.wide || d.crop === 'arch')) { const w = (d.crop === 'arch' ? area.x0 : area.x0 + (area.x1 - area.x0) * 0.1) - m * 1.8; k.foot({ x: m, w, y: H - m * 0.7, rows: [d.subtitle, d.inscription, when, coords], ink: p.ink, soft: readable(ground, mix(p.ink, ground, 0.25), p.ink), credits: ['osm'], h: H * 0.5, max: S * 0.17, maxLines: 4 }); return k.scene('Blockwork', { view: F.view, origin: place, metresPerMm: 1 / F.s, sourceToleranceM: place.tolerance }); }
+    const y = H - m * 1.35 - k.bs(4.6) * 1.75, tb = k.titleBlock(d.title, p.ink, m, y, W - 2 * m, side ? H * 0.11 : d.crop === 'roundel' ? H * 0.15 : H * 0.125, { anchor: 'bottom', max: S * 0.24, maxLines: side ? 1 : 2 });
+    if (d.crop === 'roundel' && !side && d.inscription) k.wrapBody(d.inscription, 4.6, W * 0.4).slice(0, 3).forEach((l, i, a) => k.body(l, p.ink, m, tb.top - m * 0.55 - (a.length - 1 - i) * k.bs(4.6) * 1.25, 4.6));
     const y2 = y + k.bs(4.6) * 1.75; k.body(d.subtitle, p.ink, m, y2, 4.6, { width: W * 0.5 }); k.body([when, coords].filter(Boolean).join('   '), p.ink, W - m, y2, 4.2, { align: 'right', font: k.t.figures, width: W * 0.42 });
     k.credit(['osm'], readable(ground, mix(p.ink, ground, 0.25), p.ink), m, H - m * 0.6);
   }
-  return k.scene('Blockwork', { view: F.view, metresPerMm: 1 / F.s, sourceToleranceM: PLACE_TOLERANCE_M });
+  return k.scene('Blockwork', { view: F.view, origin: place, metresPerMm: 1 / F.s, sourceToleranceM: place.tolerance });
 }

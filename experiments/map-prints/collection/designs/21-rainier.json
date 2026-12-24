@@ -1,0 +1,23 @@
+{
+ "size": "24x36",
+ "shape": "portrait",
+ "frame": "mat",
+ "variant": "",
+ "hide": {},
+ "date": "",
+ "subtitle": "Mount Rainier, Washington",
+ "inscription": "",
+ "comp": "hachure",
+ "palette": "cyanotype",
+ "type": "survey",
+ "terrainId": "rainier",
+ "tview": {
+  "cx": 300,
+  "cy": -900,
+  "span": 12200
+ },
+ "markers": [],
+ "title": "Fourteen thousand feet of weather",
+ "unit": "mi",
+ "showRoute": false
+}

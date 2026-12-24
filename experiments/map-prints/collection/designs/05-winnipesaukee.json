@@ -1,0 +1,28 @@
+{
+ "size": "18x24",
+ "shape": "portrait",
+ "frame": "none",
+ "variant": "flat",
+ "hide": {},
+ "date": "",
+ "subtitle": "Lake Winnipesaukee, New Hampshire",
+ "inscription": "The Alder family, since 1987",
+ "comp": "ripple",
+ "palette": "slate",
+ "type": "letter",
+ "lakeId": "lake:43.60000,-71.34000,2000",
+ "spot": {
+  "lat": 43.6655,
+  "lon": -71.4085
+ },
+ "markers": [
+  {
+   "lat": 43.6655,
+   "lon": -71.4085,
+   "style": "house",
+   "label": ""
+  }
+ ],
+ "title": "Everyone knows the way",
+ "unit": "mi"
+}

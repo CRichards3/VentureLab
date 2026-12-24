@@ -1,0 +1,32 @@
+{
+ "size": "18x24",
+ "shape": "portrait",
+ "frame": "none",
+ "variant": "",
+ "hide": {},
+ "date": "2026-03-14",
+ "subtitle": "East Jones Street, Savannah",
+ "inscription": "",
+ "comp": "doorstep",
+ "palette": "oat",
+ "type": "atelier",
+ "placeId": "place:32.07400,-81.09100,2500",
+ "spot": {
+  "lat": 32.0726,
+  "lon": -81.0925
+ },
+ "markers": [
+  {
+   "lat": 32.0726,
+   "lon": -81.0925,
+   "style": "house",
+   "label": ""
+  }
+ ],
+ "view": {
+  "cx": 0,
+  "cy": 0,
+  "span": 1500
+ },
+ "title": "The front door is here"
+}

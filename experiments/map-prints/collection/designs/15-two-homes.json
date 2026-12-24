@@ -1,0 +1,42 @@
+{
+ "size": "18x24",
+ "shape": "portrait",
+ "frame": "none",
+ "variant": "",
+ "hide": {},
+ "date": "2025-05-24",
+ "subtitle": "",
+ "inscription": "",
+ "comp": "overlap",
+ "palette": "pine",
+ "type": "atelier",
+ "view": {
+  "cx": 0,
+  "cy": 0,
+  "span": 4300
+ },
+ "markers": [
+  {
+   "lat": 0,
+   "lon": 0,
+   "style": "dot",
+   "label": ""
+  }
+ ],
+ "title": "Yours, mine, ours",
+ "unit": "mi",
+ "trio": [
+  {
+   "placeId": "savannah",
+   "label": "Imogen, Savannah"
+  },
+  {
+   "placeId": "new-york",
+   "label": "Teo, New York"
+  },
+  {
+   "placeId": "san-francisco",
+   "label": "Married in San Francisco"
+  }
+ ]
+}

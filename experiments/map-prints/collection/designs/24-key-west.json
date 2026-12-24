@@ -1,0 +1,32 @@
+{
+ "size": "18x24",
+ "shape": "landscape",
+ "frame": "none",
+ "variant": "",
+ "hide": {},
+ "date": "",
+ "subtitle": "Key West, Florida",
+ "inscription": "",
+ "comp": "tideline",
+ "palette": "apricot",
+ "type": "marquee",
+ "placeId": "place:24.56000,-81.78500,9000",
+ "spot": {
+  "lat": 24.5467,
+  "lon": -81.7975
+ },
+ "markers": [
+  {
+   "lat": 24.5467,
+   "lon": -81.7975,
+   "style": "dot",
+   "label": ""
+  }
+ ],
+ "view": {
+  "cx": 0,
+  "cy": -1200,
+  "span": 7200
+ },
+ "title": "End of the road, start of the evening"
+}

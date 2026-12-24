@@ -1,0 +1,44 @@
+{
+ "size": "18x24",
+ "shape": "portrait",
+ "frame": "none",
+ "variant": "",
+ "hide": {},
+ "date": "",
+ "subtitle": "",
+ "inscription": "",
+ "comp": "throughline",
+ "palette": "heather",
+ "type": "gazette",
+ "view": {
+  "cx": 0,
+  "cy": 0,
+  "span": 2400
+ },
+ "markers": [
+  {
+   "lat": 0,
+   "lon": 0,
+   "style": "dot",
+   "label": ""
+  }
+ ],
+ "title": "Three addresses in, still counting",
+ "trio": [
+  {
+   "placeId": "san-francisco",
+   "label": "Met, San Francisco",
+   "date": "2019-06-08"
+  },
+  {
+   "placeId": "paris",
+   "label": "Engaged, Paris",
+   "date": "2023-04-21"
+  },
+  {
+   "placeId": "barcelona",
+   "label": "Married, Barcelona",
+   "date": "2025-09-13"
+  }
+ ]
+}

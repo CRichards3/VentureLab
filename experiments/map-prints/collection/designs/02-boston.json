@@ -1,0 +1,32 @@
+{
+ "size": "20x20",
+ "shape": "portrait",
+ "frame": "none",
+ "variant": "streets",
+ "hide": {},
+ "date": "2026-05-16",
+ "subtitle": "Boston, Massachusetts",
+ "inscription": "",
+ "comp": "fineline",
+ "palette": "proof",
+ "type": "gazette",
+ "placeId": "place:42.35800,-71.06300,5000",
+ "spot": {
+  "lat": 42.3588,
+  "lon": -71.066
+ },
+ "markers": [
+  {
+   "lat": 42.3588,
+   "lon": -71.066,
+   "style": "dot",
+   "label": ""
+  }
+ ],
+ "view": {
+  "cx": 0,
+  "cy": 0,
+  "span": 4200
+ },
+ "title": "Crooked, and ours"
+}

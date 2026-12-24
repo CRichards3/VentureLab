@@ -3,7 +3,8 @@ import { Path, type PathNode } from './scene';
 
 type Font = any;
 const parseFont: (b: ArrayBuffer) => any = (opentype as any).parse ?? (opentype as any).default?.parse;
-export type FontKey = 'league' | 'barlow' | 'barlowBold' | 'oldstandard' | 'oldstandardItalic' | 'oldstandardBold' | 'syne' | 'martian' | 'archivo' | 'familjen' | 'familjenBold' | 'slab';
+export type FontKey = 'league' | 'barlow' | 'barlowBold' | 'oldstandard' | 'oldstandardItalic' | 'oldstandardBold' | 'syne' | 'martian' | 'archivo' | 'familjen' | 'familjenBold' | 'slab'
+  | 'jostLight' | 'jost' | 'jostBold' | 'cormorant' | 'cormorantItalic' | 'cormorantBold' | 'pinyon' | 'bodoni' | 'bodoniItalic' | 'fell' | 'fellItalic' | 'fellSC' | 'instrument' | 'instrumentItalic' | 'instrumentSans' | 'instrumentSansBold' | 'shoulders';
 const store = new Map<FontKey, Font[]>();
 export function registerFont(key: FontKey, files: ArrayBuffer[]) { store.set(key, files.map(b => parseFont(b))); }
 export const fontReady = (k: FontKey) => store.has(k);
@@ -49,6 +50,12 @@ export function outline(s: string, o: TextOpts): Outlined {
   return { path, width: pen, missing };
 }
 export const measure = (s: string, font: FontKey, size = 1, track = 0) => outline(s, { font, size, x: 0, y: 0, track }).width;
+const inkCache = new Map<string, { up: number; down: number; left: number; right: number }>();
+/** How far the ink of a line really reaches from its baseline and its advance box, per em. Used to align by eye rather than by metrics. */
+export function inkBox(s: string, font: FontKey, track = 0) {
+  const k = `${font}|${track}|${s}`, hit = inkCache.get(k); if (hit) return hit; const o = outline(s, { font, size: 1, x: 0, y: 0, track }), b = o.path.empty ? { x0: 0, y0: 0, x1: 0, y1: 0 } : o.path.bounds(), r = { up: -b.y0, down: b.y1, left: b.x0, right: o.width - b.x1 };
+  if (inkCache.size > 4000) inkCache.clear(); inkCache.set(k, r); return r;
+}
 export function capRatio(key: FontKey) { const f = store.get(key)![0]; return (f.tables.os2?.sCapHeight || f.unitsPerEm * 0.7) / f.unitsPerEm; }
 /** largest em size (≤ max) at which s fits width */
 export const fitSize = (s: string, font: FontKey, width: number, max: number, track = 0) => Math.min(max, width / Math.max(1e-6, measure(s || ' ', font, 1, track)));

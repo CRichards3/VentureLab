@@ -1,0 +1,33 @@
+{
+ "size": "18x24",
+ "shape": "portrait",
+ "frame": "none",
+ "variant": "",
+ "hide": {},
+ "date": "2024-09-21",
+ "subtitle": "Barcelona, Catalonia",
+ "inscription": "",
+ "comp": "blockwork",
+ "crop": "bleed",
+ "palette": "lido",
+ "type": "depot",
+ "placeId": "barcelona",
+ "spot": {
+  "lat": 41.3839,
+  "lon": 2.1762
+ },
+ "markers": [
+  {
+   "lat": 41.3839,
+   "lon": 2.1762,
+   "style": "dot",
+   "label": ""
+  }
+ ],
+ "view": {
+  "cx": 300,
+  "cy": -700,
+  "span": 4300
+ },
+ "title": "Nora & Theo"
+}

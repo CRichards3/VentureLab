@@ -1,0 +1,32 @@
+{
+ "size": "18x24",
+ "shape": "portrait",
+ "frame": "none",
+ "variant": "",
+ "hide": {},
+ "date": "2022-11-04",
+ "subtitle": "Lower Manhattan",
+ "inscription": "",
+ "comp": "lamplight",
+ "palette": "lamplight",
+ "type": "signal",
+ "placeId": "place:40.71500,-74.00500,3000",
+ "spot": {
+  "lat": 40.7203,
+  "lon": -74.0046
+ },
+ "markers": [
+  {
+   "lat": 40.7203,
+   "lon": -74.0046,
+   "style": "dot",
+   "label": ""
+  }
+ ],
+ "view": {
+  "cx": 0,
+  "cy": 0,
+  "span": 1500
+ },
+ "title": "You said one drink"
+}

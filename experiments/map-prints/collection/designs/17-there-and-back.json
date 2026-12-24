@@ -1,0 +1,42 @@
+{
+ "size": "18x24",
+ "shape": "landscape",
+ "frame": "none",
+ "variant": "",
+ "hide": {},
+ "date": "2025-11-08",
+ "subtitle": "Priya & Sam",
+ "inscription": "",
+ "comp": "oneline",
+ "palette": "allotment",
+ "type": "fairground",
+ "title": "There and back, married",
+ "unit": "mi",
+ "markers": [],
+ "stops": [
+  {
+   "name": "Austin",
+   "country": "United States",
+   "lat": 30.267,
+   "lon": -97.743
+  },
+  {
+   "name": "Lisbon",
+   "country": "Portugal",
+   "lat": 38.723,
+   "lon": -9.139
+  },
+  {
+   "name": "Kyoto",
+   "country": "Japan",
+   "lat": 35.012,
+   "lon": 135.768
+  },
+  {
+   "name": "Austin",
+   "country": "United States",
+   "lat": 30.267,
+   "lon": -97.743
+  }
+ ]
+}

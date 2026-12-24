@@ -1,0 +1,34 @@
+{
+ "size": "18x24",
+ "shape": "portrait",
+ "frame": "none",
+ "variant": "",
+ "hide": {},
+ "date": "2026-06-06",
+ "subtitle": "Washington Park, Denver",
+ "inscription": "",
+ "comp": "blockwork",
+ "crop": "arch",
+ "colourBy": "distance",
+ "palette": "oat",
+ "type": "letter",
+ "placeId": "place:39.70000,-104.97000,3000",
+ "spot": {
+  "lat": 39.6985,
+  "lon": -104.979
+ },
+ "markers": [
+  {
+   "lat": 39.6985,
+   "lon": -104.979,
+   "style": "house",
+   "label": ""
+  }
+ ],
+ "view": {
+  "cx": -450,
+  "cy": 0,
+  "span": 2300
+ },
+ "title": "Home, since Saturday"
+}
