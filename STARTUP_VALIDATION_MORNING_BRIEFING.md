@@ -10,7 +10,7 @@
 - **Postline** could become a real small business: $149 a month per yard, and seven yards make $1,000 a month. The danger is that Simpson Strong-Tie and Fence Cloud already offer suppliers something close, and we found no yard complaining.
 - **Hachure** is the faster way to a first $100. Five sales at $29 leave about $129. It is a crowded market, and a family buys its lake once, so it is more likely a side income than a company.
 - **Before either, spend one hour on Plainwater.** Of all six experiments it still has the best evidence: a legal deadline and a published $325 fee. The open question is whether EPA's free iWriter tool covers the 2027 rule. You need a browser for that: https://sdwis.epa.gov/ccriwriter
-- **Both products run on your Mac** and were tested end to end here. Neither takes payments, sends email or is online.
+- **Both products work, tested end to end on a Linux machine.** They should run on your Mac, which I could not try. Neither takes payments, sends email or is online.
 
 The biggest weakness of this work: web pages were mostly closed to the research tools, so most facts come from search results, not from reading the page. Each source is marked. Open a page before you quote it to anyone.
 
