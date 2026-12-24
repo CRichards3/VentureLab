@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { compose, emptyBrief, length, measure, spans } from '../src/engine/compose';
+import { compose, emptyBrief, length, measure, spans, stillAt } from '../src/engine/compose';
 import { claimSheet, review, risks } from '../src/engine/claims';
 import { DIRS, ORDER } from '../src/engine/directions/meta';
 import type { Brief, Look, Photo, Project } from '../src/engine/types';
@@ -20,6 +20,7 @@ describe('storyboard', () => {
   it('works from one photo and a name', () => { const s = compose({ ...emptyBrief(), name: 'Lamp' }, [ph('0', 'hero')], look); expect(s.map((x) => x.type)).toEqual(['hero', 'offer']); });
   it('returns nothing without a photo', () => expect(compose(brief, [], look)).toEqual([]));
   it('gives different versions for different seeds, and the same one twice', () => { const f = (seed: number) => JSON.stringify(compose(brief, photos, { ...look, seed })); expect(f(3)).toBe(f(3)); expect(new Set([1, 2, 3, 4, 5].map(f)).size).toBeGreaterThan(2); });
+  it('stills wait for the last feature to finish appearing', () => { for (const s of spans(project().scenes, 84)) { const t = stillAt(s) - s.start; expect(t).toBeLessThan(s.dur); if (s.scene.type === 'feature') expect(t).toBeGreaterThanOrEqual(s.dur - 0.21); } });
   it('scenes follow each other without gaps', () => { const s = spans(project().scenes, 84); s.forEach((x, i) => i && expect(x.start).toBeCloseTo(s[i - 1].start + s[i - 1].dur, 6)); });
 });
 describe('claim check', () => {

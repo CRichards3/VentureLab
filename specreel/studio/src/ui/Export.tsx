@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Ad } from '../engine/ad';
 import { open as openFlags } from '../engine/claims';
+import { stillAt } from '../engine/compose';
 import { wav } from '../engine/music';
 import type { Format } from '../engine/types';
 import { Dialog, Seg, save } from './bits';
@@ -14,7 +15,7 @@ export function ExportDialog({ onClose, checks }: { onClose: () => void; checks:
   useEffect(() => { support().then(setSup); return () => { ab.current?.abort(); urls.current.forEach((u) => URL.revokeObjectURL(u)); }; }, []);
   useEffect(() => { if (!run) return; const f = (e: BeforeUnloadEvent) => e.preventDefault(); addEventListener('beforeunload', f); return () => removeEventListener('beforeunload', f); }, [!!run]);
   const go = async () => { setErr(''); setSay(''); setDone([]); const a = (ab.current = new AbortController()); try { for (const [i, f] of pick.entries()) { setRun({ f, i, of: pick.length }); const r = await exportMp4({ ...p, look: { ...p.look, format: f } }, { scale, signal: a.signal, on: (g) => setRun({ f, i, of: pick.length, g }) }), url = URL.createObjectURL(r.blob); urls.current.push(url); setDone((d) => [...d, { ...r, f, url }]); } } catch (e) { if ((e as Error).name === 'AbortError') setSay('Export stopped. No file was saved for the unfinished shape.'); else setErr((e as Error).message); } finally { setRun(null); } };
-  const stills = async () => { setErr(''); setSay('Drawing stills'); try { for (const f of pick) { const q = { ...p, look: { ...p.look, format: f } }, ad = await Ad.load(q); try { for (const [i, s] of ad.spans.entries()) { const c = document.createElement('canvas'); c.width = ad.f.W; c.height = ad.f.H; ad.draw(c.getContext('2d', { alpha: false })!, s.start + s.dur * 0.78); const b = await new Promise<Blob | null>((r) => c.toBlob(r, 'image/png')); if (!b) throw new Error('A still could not be written.'); save(b, fileName(q, 'png').replace('.png', `-still-${i + 1}.png`)); await new Promise((r) => setTimeout(r, 250)); } } finally { ad.dispose(); } } setSay('Stills saved, one for each scene.'); } catch (e) { setSay(''); setErr((e as Error).message); } };
+  const stills = async () => { setErr(''); setSay('Drawing stills'); try { for (const f of pick) { const q = { ...p, look: { ...p.look, format: f } }, ad = await Ad.load(q); try { for (const [i, s] of ad.spans.entries()) { const c = document.createElement('canvas'); c.width = ad.f.W; c.height = ad.f.H; ad.draw(c.getContext('2d', { alpha: false })!, stillAt(s)); const b = await new Promise<Blob | null>((r) => c.toBlob(r, 'image/png')); if (!b) throw new Error('A still could not be written.'); save(b, fileName(q, 'png').replace('.png', `-still-${i + 1}.png`)); await new Promise((r) => setTimeout(r, 250)); } } finally { ad.dispose(); } } setSay('Stills saved, one for each scene.'); } catch (e) { setSay(''); setErr((e as Error).message); } };
   const sound = async () => { setErr(''); try { const ad = await Ad.load(p); save(new Blob([wav(track(ad)) as BlobPart], { type: 'audio/wav' }), fileName(p, 'wav')); ad.dispose(); } catch (e) { setErr((e as Error).message); } };
   const g = run?.g, pct = g ? (g.done / g.total) * 100 : 0;
   return <Dialog title="Export" onClose={onClose} locked={!!run}>

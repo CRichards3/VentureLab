@@ -53,4 +53,6 @@ export const emptyBrief = (): Brief => ({ brand: '', name: '', tagline: '', desc
 export const recompose = (p: Project): Project => ({ ...p, scenes: compose(p.brief, p.photos, p.look) });
 export interface Span { scene: Scene; start: number; dur: number }
 export function spans(scenes: Scene[], bpm: number): Span[] { let t = 0; return scenes.map((scene) => { const dur = secs(scene, bpm), s = { scene, start: t, dur }; t += dur; return s; }); }
+/** When a scene looks finished, for stills. Features and views come one after another, so the last is only complete just before the cut. */
+export const stillAt = (s: Span) => s.start + (s.scene.type === 'feature' || s.scene.type === 'views' ? Math.max(s.dur * 0.78, s.dur - 0.2) : s.dur * 0.78);
 export const length = (scenes: Scene[], bpm: number) => scenes.reduce((t, s) => t + secs(s, bpm), 0);
