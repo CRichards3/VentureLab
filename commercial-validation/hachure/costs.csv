@@ -1,0 +1,45 @@
+supplier,product,size_in,unit_cost_usd,us_ship_first_usd,us_ship_additional_usd,evidence_status,speaker,how_read,source_url,note
+Printful,Enhanced matte poster,8x10,7.03,4.99,0.40,found,third-party,search,https://apparelhub.ai/blog/best-print-on-demand-supplier-for-posters-wall-art,Another blog says 6.95. Gelato's comparison page showed 5.50 on 2026-12-11
+Printful,Enhanced matte poster,11x14,9.64,4.99,0.40,found,third-party,search,https://podvector.ai/articles/suppliers-and-fulfillment/supplier-costs-plans-and-price-changes/printful-poster-cost-vs-printify,printondemanddirectory.com index says 9.83. The search did not make clear which page gave 9.64
+Printful,Enhanced matte poster,12x16,not found,4.99,0.40,not found,,search,https://www.printful.com/custom/wall-art/posters/enhanced-matte-paper-poster-in,Size is sold; no price seen
+Printful,Enhanced matte poster,12x18,11.62,4.99,0.40,found,third-party,search,https://podvector.ai/articles/products-and-print-methods/wall-art-and-prints/print-on-demand-posters-for-pod-sellers,Same site also says 10.95
+Printful,Enhanced matte poster,16x20,12.13,4.99,0.40,found,third-party,search,https://podvector.ai/articles/products-and-print-methods/wall-art-and-prints/print-on-demand-posters-for-pod-sellers,Second site agrees
+Printful,Enhanced matte poster,18x24,13.15,4.99,0.40,found,third-party,search,https://podvector.ai/articles/products-and-print-methods/wall-art-and-prints/print-on-demand-posters-for-pod-sellers,Several sites agree. Printify's page for its own Printful route shows 5.99 economy shipping
+Printful,Enhanced matte poster,24x36,18.25,4.99 to 10.89,0.40 to 4.50,conflict,third-party,search,https://podvector.ai/articles/products-and-print-methods/wall-art-and-prints/print-on-demand-posters-for-pod-sellers,Another blog says 18.50. Shipping: blog says 4.99; Printful's own table shows 10.89 beside a Large heading that may mean framed
+Printful,Premium luster poster,18x24,16.65,4.99,0.40,found,third-party,search,https://podvector.ai/articles/suppliers-and-fulfillment/supplier-costs-plans-and-price-changes/printful-poster-cost-vs-printify,
+Printful,Framed matte poster,8x10,20.76,10.89,4.50,found,vendor,search,https://www.printful.com/custom/wall-art/framed-posters,Printful also says framed posters start at 20.25
+Printful,Framed matte poster,11x14,30.69,10.89,4.50,found,competitor,search,https://www.gelato.com/gelato-vs-printful,Printful price as reported by Gelato on 2026-12-11. Shipping rate is for frames up to 16x16
+Printful,Framed matte poster,12x16,not found,not found,not found,not found,,search,https://www.printful.com/custom/wall-art/framed-posters/enhanced-matte-paper-framed-poster-in,Framed with mat starts at 36.41 for 12x16 and up
+Printful,Framed matte poster,16x20,not found,not found,not found,not found,,search,https://www.printful.com/custom/wall-art/framed-posters/enhanced-matte-paper-framed-poster-in,An expired 2024 reseller listing showed 57.50 retail
+Printful,Framed matte poster,18x24,46.30,not found,not found,partial,third-party,search,https://podvector.ai/articles/suppliers-and-fulfillment/supplier-costs-plans-and-price-changes/printful-poster-cost-vs-printify,One site only
+Printful,Framed matte poster,24x36,not found,not found,not found,not found,,search,https://www.printful.com/custom/wall-art/framed-posters/enhanced-matte-paper-framed-poster-in,
+Printful,Holiday surcharge per US order,any,0.40,,,found,third-party,search,https://bestprintondemand.co/suppliers/printful/shipping,2026-10-15 to 2027-01-17. Not included in the margin tables
+Gelato,Poster (170 gsm coated silk),8x10,4.49,not found,not found,partial,third-party,search,https://apparelhub.ai/blog/best-print-on-demand-supplier-for-posters-wall-art,Different paper from matte
+Gelato,Premium matte poster (200 gsm),8x10,6.45,4.90,not found,found,vendor,search,https://www.gelato.com/gelato-vs-printful,Checked by Gelato 2026-12-16; plus 0.40 holiday surcharge
+Gelato,Poster (170 gsm coated silk),11x14,not found,not found,not found,not found,,search,https://apparelhub.ai/blog/best-print-on-demand-supplier-for-posters-wall-art,
+Gelato,Poster (170 gsm coated silk),12x16,not found,not found,not found,not found,,search,https://apparelhub.ai/blog/best-print-on-demand-supplier-for-posters-wall-art,
+Gelato,Poster (170 gsm coated silk),16x20,6.89,not found,not found,partial,third-party,search,https://apparelhub.ai/blog/best-print-on-demand-supplier-for-posters-wall-art,
+Gelato,Poster (170 gsm coated silk),18x24,8.69,not found,not found,partial,third-party,search,https://apparelhub.ai/blog/best-print-on-demand-supplier-for-posters-wall-art,
+Gelato,Poster (170 gsm coated silk),24x36,11.89,not found,not found,partial,third-party,search,https://apparelhub.ai/blog/best-print-on-demand-supplier-for-posters-wall-art,
+Gelato,Wooden framed poster,smallest,12.85,not found,not found,partial,vendor,search,https://www.gelato.com/products/posters-frames,"Starting price for Gelato+ members, semi-glossy paper, before shipping"
+Printify,Matte vertical poster (Printify Choice),8x10,4.96,6.99,not found,partial,vendor,search,https://printify.com/app/products/282/generic-brand/matte-vertical-posters,"Starting price, taken to be the smallest size. 3.61 on the paid plan"
+Printify,Matte vertical poster (Printify Choice),11x14,not found,5.19,0.39,partial,vendor,search,https://printify.com/shipping-rates/printify-choice/,Economy rate. Standard is 6.99 and 0.99
+Printify,Matte vertical poster (Printify Choice),12x16,not found,not found,not found,not found,,search,https://printify.com/shipping-rates/printify-choice/,
+Printify,Matte vertical poster (Printify Choice),16x20,not found,not found,not found,not found,,search,https://printify.com/shipping-rates/printify-choice/,
+Printify,Matte vertical poster (Printify Choice),18x24,not found,not found,not found,not found,,search,https://printify.com/shipping-rates/printify-choice/,Another of its printers lists 7.39 shipping
+Printify,Matte vertical poster (Printify Choice),24x36,not found,9.99,0.39,partial,vendor,search,https://printify.com/shipping-rates/printify-choice/,Economy rate. Standard is 10.89 and 0.99
+Printify,Framed vertical poster (Roma Imaging),smallest,35.89,not found,not found,partial,vendor,search,https://printify.com/app/products/540/roma-imaging/framed-vertical-poster,Starting price; size not stated. 26.01 on the paid plan
+Printify,Colored frame poster (Printify Choice),12x18,not found,12.49,7.39,partial,vendor,search,https://printify.com/shipping-rates/printify-choice/,
+Printify,Colored frame poster (Printify Choice),18x24,not found,20.99,11.59,partial,vendor,search,https://printify.com/shipping-rates/printify-choice/,Best evidence found for shipping a large frame
+Prodigi,Enhanced matte art print,smallest,3.35,not found,not found,partial,third-party,search,https://www.prodigi.com/products/prints-and-posters/art-prints/enhanced-matte-art/,"Starting price 2.50 GBP on Prodigi's page. USD is a third party's conversion. Prices by size are behind a login"
+Prodigi,Classic framed print,smallest,not found in USD,not found,not found,partial,vendor,search,https://www.prodigi.com/products/wall-art/framed-prints/classic-frames/,From 16.00 GBP
+Teelaunch,Paper poster,11x14,4.01,not found,not found,partial,third-party,search,https://printondemanddirectory.com/models/paper-poster/,Cheapest found; quality unknown
+Teelaunch,Paper poster,18x24,7.02,not found,not found,partial,third-party,search,https://printondemanddirectory.com/models/paper-poster/,
+CustomCat,Paper poster,24x36,8.00,not found,not found,partial,third-party,search,https://printondemanddirectory.com/models/paper-poster/,
+Sharp Prints (online lab),Photo print,16x20,8.99,not found,not found,partial,vendor,search,https://sharpprints.com/,
+Sharp Prints (online lab),Photo print,24x36,27.99,not found,not found,partial,vendor,search,https://sharpprints.com/,
+1Stop Poster Shop,Poster,8x10,5.40,not found,not found,partial,vendor,search,https://1stoppostershop.com/sizes/,Single copy
+1Stop Poster Shop,Poster,24x36,14.50,not found,not found,partial,vendor,search,https://1stoppostershop.com/sizes/,Single copy
+Staples (in store),Poster,18x24,18 to 35,0,0,partial,third-party,search,https://pricetagbook.com/staples/printing/,Same-day samples. Varies by shop
+FedEx Office (in store),Matte poster,24x36,34.50,0,0,partial,third-party,search,https://www.architeg-prints.com/blog/fedex-poster-printing-fast-turnaround-or-overpriced,The search did not make clear which blog gave this price
+FedEx Office (in store),"Mounted, laminated poster",18x24,39.99,0,0,found,vendor,search,https://printonline.fedex.com/ngproduct/prints-poster.html,Same package is 89.99 at 24x36
