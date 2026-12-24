@@ -11,22 +11,22 @@ export interface CostEntry extends Range {
 
 /** Installed prices, US, before local adjustment. Every one is editable. "Likely" is our pick inside the published range. */
 export const COST_BOOK: CostEntry[] = [
-  { key: 'surface.pavers', label: 'Concrete pavers, installed with base', unit: 'sq ft', low: 10, likely: 17, high: 25, basis: 'searched', source: 'Published guides cluster at $10-$25 per sq ft for concrete pavers. Likely figure is our pick.' },
-  { key: 'surface.flagstone', label: 'Flagstone, installed', unit: 'sq ft', low: 15, likely: 21, high: 27, basis: 'searched', source: 'Published guides: $15-$27 per sq ft, premium stone reported up to $50. Likely figure is our pick.' },
-  { key: 'surface.concrete', label: 'Poured concrete, plain broom finish', unit: 'sq ft', low: 4, likely: 8, high: 12, basis: 'searched', source: 'Published guides disagree: $4-$10 and $6-$12 per sq ft. Likely figure is our pick.' },
-  { key: 'surface.gravel', label: 'Compacted gravel, installed', unit: 'sq ft', low: 6, likely: 10, high: 16, basis: 'searched', source: 'One guide averages $6-$16 per sq ft installed. Likely figure is our pick.' },
-  { key: 'fire.gas', label: 'Built-in gas fire pit with gas line', unit: 'each', low: 1800, likely: 4000, high: 8000, basis: 'searched', source: 'One 2026 guide: $1,800 / $4,000 / $8,000. Another gives $1,500-$5,000.' },
-  { key: 'fire.wood', label: 'Built-in wood-burning fire pit', unit: 'each', low: 800, likely: 2000, high: 4500, basis: 'searched', source: 'One 2026 guide: $800 / $2,000 / $4,500. Another gives $1,500-$5,000.' },
-  { key: 'fire.portable', label: 'Portable fire pit (purchase)', unit: 'each', low: 150, likely: 400, high: 1200, basis: 'assumption', source: 'Placeholder. Replace with the price of the one you want.' },
-  { key: 'bed', label: 'Planting bed: soil, plants, mulch', unit: 'sq ft', low: 8, likely: 15, high: 28, basis: 'assumption', source: 'Placeholder. Plant size moves this a lot.' },
-  { key: 'bed.edging', label: 'Bed edging', unit: 'lin ft', low: 3, likely: 7, high: 14, basis: 'assumption', source: 'Placeholder.' },
-  { key: 'lawn', label: 'New sod with soil prep', unit: 'sq ft', low: 1, likely: 2, high: 3.5, basis: 'assumption', source: 'Placeholder.' },
-  { key: 'tree', label: 'New tree, planted', unit: 'each', low: 250, likely: 600, high: 1500, basis: 'assumption', source: 'Placeholder. Depends on container size.' },
-  { key: 'pergola', label: 'Pergola, installed', unit: 'sq ft', low: 30, likely: 50, high: 85, basis: 'assumption', source: 'Placeholder.' },
-  { key: 'dining', label: 'Dining set (you buy it)', unit: 'per seat', low: 120, likely: 275, high: 700, basis: 'assumption', source: 'Placeholder. Table and chairs, divided by seats.' },
-  { key: 'seat.chair', label: 'Lounge chair (you buy it)', unit: 'each', low: 120, likely: 300, high: 900, basis: 'assumption', source: 'Placeholder.' },
-  { key: 'seat.sofa', label: 'Outdoor sofa (you buy it)', unit: 'each', low: 500, likely: 1300, high: 3500, basis: 'assumption', source: 'Placeholder.' },
-  { key: 'seat.bench', label: 'Garden bench (you buy it)', unit: 'each', low: 150, likely: 400, high: 1100, basis: 'assumption', source: 'Placeholder.' },
+  { key: 'surface.pavers', label: 'Concrete pavers, installed with base', unit: 'sq ft', low: 10, likely: 17, high: 25, basis: 'searched', source: 'Most say $10 to $25. The likely figure is our pick.' },
+  { key: 'surface.flagstone', label: 'Flagstone, installed', unit: 'sq ft', low: 15, likely: 21, high: 27, basis: 'searched', source: '$15 to $27, with premium stone reported up to $50. The likely figure is our pick.' },
+  { key: 'surface.concrete', label: 'Poured concrete, plain broom finish', unit: 'sq ft', low: 4, likely: 8, high: 12, basis: 'searched', source: 'They disagree: $4 to $10 and $6 to $12. The likely figure is our pick.' },
+  { key: 'surface.gravel', label: 'Compacted gravel, installed', unit: 'sq ft', low: 6, likely: 10, high: 16, basis: 'searched', source: 'One gives $6 to $16 installed. The likely figure is our pick.' },
+  { key: 'fire.gas', label: 'Built-in gas fire pit with gas line', unit: 'each', low: 1800, likely: 4000, high: 8000, basis: 'searched', source: 'One 2026 guide gives exactly these. Another says $1,500 to $5,000.' },
+  { key: 'fire.wood', label: 'Built-in wood-burning fire pit', unit: 'each', low: 800, likely: 2000, high: 4500, basis: 'searched', source: 'One 2026 guide gives exactly these. Another says $1,500 to $5,000.' },
+  { key: 'fire.portable', label: 'Portable fire pit (purchase)', unit: 'each', low: 150, likely: 400, high: 1200, basis: 'assumption', source: 'Replace with the price of the one you want.' },
+  { key: 'bed', label: 'Planting bed: soil, plants, mulch', unit: 'sq ft', low: 8, likely: 15, high: 28, basis: 'assumption', source: 'Plant size moves this a lot.' },
+  { key: 'bed.edging', label: 'Bed edging', unit: 'lin ft', low: 3, likely: 7, high: 14, basis: 'assumption', source: 'Our placeholder, no source.' },
+  { key: 'lawn', label: 'New sod with soil prep', unit: 'sq ft', low: 1, likely: 2, high: 3.5, basis: 'assumption', source: 'Our placeholder, no source.' },
+  { key: 'tree', label: 'New tree, planted', unit: 'each', low: 250, likely: 600, high: 1500, basis: 'assumption', source: 'Depends on container size.' },
+  { key: 'pergola', label: 'Pergola, installed', unit: 'sq ft', low: 30, likely: 50, high: 85, basis: 'assumption', source: 'Our placeholder, no source.' },
+  { key: 'dining', label: 'Dining set (you buy it)', unit: 'per seat', low: 120, likely: 275, high: 700, basis: 'assumption', source: 'Table and chairs, divided by seats.' },
+  { key: 'seat.chair', label: 'Lounge chair (you buy it)', unit: 'each', low: 120, likely: 300, high: 900, basis: 'assumption', source: 'Our placeholder, no source.' },
+  { key: 'seat.sofa', label: 'Outdoor sofa (you buy it)', unit: 'each', low: 500, likely: 1300, high: 3500, basis: 'assumption', source: 'Our placeholder, no source.' },
+  { key: 'seat.bench', label: 'Garden bench (you buy it)', unit: 'each', low: 150, likely: 400, high: 1100, basis: 'assumption', source: 'Our placeholder, no source.' },
 ];
 
 export const DEFAULT_GUIDANCE: Guidance = {

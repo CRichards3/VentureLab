@@ -152,7 +152,7 @@ export function buildPacket(p: Project, o: PacketOpts): Page[] {
   S.heading('What goes where');
   const q = itemQuantities(items, p.site);
   const row = (e: (typeof q)[number]) => { const l = location(e.item, p.site); return [e.tag, workName(e.item), itemSize(e.item), e.area ? `${num(e.area, 0)} sq ft` : '', ftIn(l.fromWall), ftIn(l.along)]; };
-  S.table([{ h: 'Tag', w: 34, font: 'mono' }, { h: 'Work', w: 158 }, { h: 'Size', w: 124, font: 'mono' }, { h: 'Net area', w: 66, font: 'mono', right: true }, { h: 'Centre, out from house wall', w: 70, font: 'mono', right: true }, { h: `Centre, along from ${wallWord} end of house`, w: 72, font: 'mono', right: true }],
+  S.table([{ h: 'Tag', w: 34, font: 'mono' }, { h: 'Work', w: 158 }, { h: 'Size', w: 124, font: 'mono' }, { h: 'Net area', w: 66, font: 'mono', right: true }, { h: 'Center, out from house wall', w: 70, font: 'mono', right: true }, { h: `Center, along from ${wallWord} end of house`, w: 72, font: 'mono', right: true }],
     q.filter((e) => e.item.kind !== 'seating').map(row));
   S.para('Net area leaves out anything covered by another surface, so nothing is counted twice. Seating and dining furniture are supplied by the owner unless listed on the bid form.', 8.5, INK2);
   const take = takeoff(items, p.site, p.specs);
@@ -177,7 +177,7 @@ export function buildPacket(p: Project, o: PacketOpts): Page[] {
   if (items.some((i) => isHard(i) && !i.existing)) rules.push(`Compacted gravel base ${sp.baseIn} in. deep under all paving. If your soil or climate calls for more, price ${sp.baseIn} in. and state the extra.`);
   if (has('pavers') || has('flagstone')) rules.push(`Bedding sand ${sp.sandIn} in. Edge restraint on every exposed edge.`);
   if (has('concrete')) rules.push(`Concrete slab ${sp.concreteIn} in. thick, broom finish, with control joints.`);
-  rules.push('Paving falls away from the house. Say how surface water leaves the site.', 'Clearing, soil haul-away and permits are separate lines on the bid form. Write 0 if included elsewhere, not a blank.');
+  rules.push('Paving falls away from the house. Say how surface water leaves the site.', 'Clearing, soil haul-away and permits are separate lines on the bid form. Write zero if included elsewhere, not a blank.');
   if (items.some((i) => i.kind === 'firepit' && i.fire === 'gas')) rules.push('Gas work by a licensed trade, with any permit and pressure test in the price.');
   rules.forEach((r, i) => { const y0 = S.y; S.text(S.left + 2, y0 + 8, String(i + 1), 9.5, 'mono'); S.para(r, 9.5, INK, S.right - S.left - 20, S.left + 18); S.y += 3; });
   if (open.length) {
@@ -187,8 +187,8 @@ export function buildPacket(p: Project, o: PacketOpts): Page[] {
   S.para('Clearances are planning guidance entered by the homeowner, not a code review. Local code, permits and manufacturer instructions decide.', 8.5, INK2);
 
   /* ---- bid form ---- */
-  S.page('Bid form', 'One form per contractor. Fill every line. Write 0 for "included" and N/A for "not offered".');
-  for (const [i, l] of ['Company', 'Contact', 'Licence / insurance'].entries()) { const y = S.y + i * 22; S.text(S.left, y + 11, l, 9.5); S.rule(y + 15, 0.5, S.left + 110, S.right); S.field(S.cur, `bid.${i}`, S.left + 110, y, S.right - S.left - 110, 14); }
+  S.page('Bid form', 'One form per contractor. Fill every line. Write zero for "included" and N/A for "not offered".');
+  for (const [i, l] of ['Company', 'Contact', 'License / insurance'].entries()) { const y = S.y + i * 22; S.text(S.left, y + 11, l, 9.5); S.rule(y + 15, 0.5, S.left + 110, S.right); S.field(S.cur, `bid.${i}`, S.left + 110, y, S.right - S.left - 110, 14); }
   S.y += 74;
   const bt = S.table([{ h: 'Line', w: 38, font: 'mono' }, { h: 'Work', w: 206 }, { h: 'Quantity', w: 84, font: 'mono', right: true }, { h: 'Unit price', w: 92, right: true }, { h: 'Line total', w: 104, right: true }],
     scope.map((l) => [l.tag, l.label, l.qty === null ? 'lump sum' : `${num(l.qty, 0)} ${l.unit}`, '', '']), { pad: 5.5 });
@@ -218,7 +218,7 @@ export function buildPacket(p: Project, o: PacketOpts): Page[] {
     const ct = S.table([{ h: 'Line', w: 36, font: 'mono' }, { h: 'Work', w: 180 }, { h: 'Your likely (low - high)', w: 140, font: 'mono', right: true }, ...Array.from({ length: n }, (_, i) => ({ h: p.bids[i]?.name || `Contractor ${i + 1}`, w: cw, right: true, font: 'mono' as FontKey }))],
       scope.map((l) => [l.tag, l.label, l.likely === null ? 'ask' : `${moneyRound(l.likely)} (${moneyRound(l.low!)} - ${moneyRound(l.high!)})`, ...Array(n).fill('')]), { size: 8.5, pad: 2.6 });
     const verticals = (pg: Page, y0: number, y1: number) => { for (let i = 0; i < n; i++) pg.prims.push({ t: 'path', d: line(ct.xs[3 + i] + 2, y0, ct.xs[3 + i] + 2, y1), stroke: HAIR, w: 0.35 }); };
-    scope.forEach((l, i) => { const r = ct.rows[i]; verticals(r.page, r.y, r.y + r.h); for (let k = 0; k < n; k++) { const v = p.bids[k]?.prices[l.key]; S.field(r.page, `cmp.${k}.${l.key}`, ct.xs[3 + k] + 5, r.y + 2, cw - 10, r.h - 4, v == null ? '' : money(v), true); } });
+    scope.forEach((l, i) => { const r = ct.rows[i]; verticals(r.page, r.y, r.y + r.h); for (let k = 0; k < n; k++) { const v = p.bids[k]?.prices[l.key]; S.field(r.page, `cmp.${k}.${l.key}`, ct.xs[3 + k] + 5, r.y + 1, cw - 10, r.h - 4, v == null ? '' : money(v), true); } });
     const lev = p.bids.map((x) => levelBid(x, scope));
     const foot: [string, (k: number) => string][] = [['Extras not in the scope', (k) => (p.bids[k]?.extras ? money(p.bids[k].extras) : '')], ['Total as quoted', (k) => (lev[k]?.started ? money(lev[k].quoted) : '')], ['Add your likely figure for blank lines', (k) => (lev[k]?.started ? money(lev[k].filled) : '')], ['Like-for-like total', (k) => (lev[k]?.started ? money(lev[k].levelled) : '')]];
     for (const [i, [label, fn]] of foot.entries()) { S.need(16, 'Bid comparison'); const last = i === foot.length - 1; S.text(S.left + 38, S.y + 11, label, 9.5, last ? 'bold' : 'sans'); verticals(S.cur, S.y - (i ? 0 : 8), S.y + 15); for (let k = 0; k < n; k++) S.field(S.cur, `cmpsum.${i}.${k}`, ct.xs[3 + k] + 5, S.y + 1, cw - 10, 13, fn(k), true); S.rule(S.y + 15, last ? 1.2 : 0.35); S.y += 15.5; }

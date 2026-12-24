@@ -9,19 +9,19 @@ html { -webkit-text-size-adjust: 100%; scroll-padding-top: 72px; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.45 'Atkinson Hyperlegible Next', system-ui, sans-serif; overflow-wrap: break-word; }
 h1, h2, h3, p, ul, dl, dd, figure, fieldset { margin: 0; padding: 0; }
 ul { list-style: none; } fieldset { border: 0; min-width: 0; }
-h1, h2, h3 { line-height: 1.15; text-wrap: balance; } h1:focus, main:focus, .item:focus { outline: none; }
+h1, h2, h3 { line-height: 1.15; text-wrap: balance; } :is(h1, main, .item):focus, :is(h1, main, .item):focus-visible { outline: none; box-shadow: none; }
 a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
 img { max-width: 100%; height: auto; display: block; }
-:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; box-shadow: 0 0 0 2px var(--yellow); }
+/* order matters: the rule above must win for containers that only receive focus from scripts */
+:where(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px; box-shadow: 0 0 0 2px var(--yellow); }
 .skip { position: absolute; left: -999px; } .skip:focus { left: 12px; top: 12px; z-index: 20; background: var(--yellow); padding: 12px; }
 .dim, .help { color: var(--grey); } .dim { font-size: .9375rem; } .help { font-size: .9375rem; }
 .err { color: var(--bad); font-weight: 700; }
 
 /* controls */
 button, .btn { font: inherit; font-weight: 700; color: var(--ink); background: var(--white); border: 2px solid var(--ink); border-radius: var(--r); min-height: 48px; padding: 9px 16px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; text-decoration: none; cursor: pointer; text-align: center; touch-action: manipulation; }
-button:hover, .btn:hover { background: var(--wash); }
-.primary, .primary:hover { background: var(--yellow); } .primary:hover { box-shadow: inset 0 -3px 0 var(--ink); }
-.strong, .strong:hover { background: var(--ink); color: var(--white); }
+.primary { background: var(--yellow); } .strong { background: var(--ink); color: var(--white); }
+@media (hover: hover) { button:hover, .btn:hover { background: var(--wash); } .primary:hover { background: var(--yellow); box-shadow: inset 0 -3px 0 var(--ink); } .strong:hover { background: var(--ink); } .conds [aria-pressed=true]:hover { background: var(--ink); } button:disabled:hover { background: var(--wash); } }
 button:disabled { opacity: 1; color: var(--grey); background: var(--wash); border-color: var(--line); cursor: not-allowed; }
 button.linkish { border: 0; background: none; padding: 9px 0; min-height: 44px; font-weight: 400; text-decoration: underline; text-underline-offset: 3px; }
 label { font-weight: 700; display: block; }
@@ -39,7 +39,7 @@ form, .dlg, .panel { display: grid; gap: 18px; } .panel { gap: 12px; }
 .back { display: inline-flex; gap: 10px; align-items: center; min-height: 48px; font-weight: 700; text-decoration: none; min-width: 0; } .back svg { flex: none; } .brand { font-weight: 700; font-size: 1.1875rem; text-decoration: none; min-height: 48px; display: inline-flex; align-items: center; }
 .save { font-size: .875rem; color: #d5dce6; flex: none; }
 .alert { background: var(--bad); color: #fff; padding: 12px 16px; }
-.app main { max-width: 760px; margin: auto; padding: 22px 16px 32px; display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); } .app main.wide { max-width: 1040px; }
+.app main { max-width: 760px; margin: auto; padding: 22px 16px 32px; display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); } .app.is-wide :is(main, .top-in, .bar-in) { max-width: 1040px; }
 .app h1 { font-size: 1.75rem; } .app h2 { font-size: 1.1875rem; } .app section { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); } .app main > section { margin-top: 8px; }
 .app main > button, .app section > button { justify-self: start; }
 .lead { color: var(--grey); margin-top: -12px; }
@@ -68,10 +68,11 @@ input[type=radio], input[type=checkbox] { accent-color: var(--ink); width: 22px;
 /* item cards */
 .items { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); } .item { background: var(--white); border: 1px solid var(--line); border-top: 3px solid var(--ink); padding: 10px 14px 16px; scroll-margin-top: 66px; }
 .item-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px; }
-.conds { display: grid; grid-template-columns: repeat(4, 1fr); border: 2px solid var(--ink); border-radius: var(--r); overflow: hidden; } .conds button { border: 0; border-radius: 0; flex-direction: column; gap: 5px; min-height: 64px; padding: 6px 2px; font-size: .9375rem; } .conds button + button { border-left: 2px solid var(--ink); } .conds [aria-pressed=true] { background: var(--ink); color: var(--white); } .conds :focus-visible { outline: 3px solid var(--yellow); outline-offset: -5px; box-shadow: none; }
+.conds { display: grid; grid-template-columns: repeat(4, 1fr); border: 2px solid var(--ink); border-radius: var(--r); overflow: hidden; } .conds button { border: 0; border-radius: 0; flex-direction: column; gap: 5px; min-height: 64px; padding: 6px 2px; font-size: .9375rem; } .conds button + button { border-left: 2px solid var(--ink); } .conds [aria-pressed=true] { background: var(--ink); color: var(--white); } .conds /* order matters: the rule above must win for containers that only receive focus from scripts */
+:where(:focus-visible) { outline: 3px solid var(--yellow); outline-offset: -5px; box-shadow: none; }
 .earlier { display: flex; gap: 12px; align-items: flex-start; background: var(--wash); padding: 10px; } .earlier > div { display: grid; gap: 2px; min-width: 0; }
 .thumb { padding: 0; min-height: 0; width: 88px; height: 66px; flex: none; overflow: hidden; background: var(--wash); border-width: 1.5px; } .thumb .ph { width: 100%; height: 100%; object-fit: cover; } .thumb.on { outline: 3px solid var(--yellow); } .thumbs { display: flex; flex-wrap: wrap; gap: 8px; }
-.shots { display: flex; flex-wrap: wrap; gap: 8px; } .shots .cam { flex: 1 1 150px; } .shots button { padding-inline: 12px; }
+.shots { display: flex; gap: 8px; } .shots .cam { flex: 1; } .shots button { padding-inline: 14px; white-space: nowrap; }
 .notebox { font-size: .9375rem; } .notebox textarea { font-size: 1.0625rem; } .nudge { border-left: 6px solid var(--yellow); padding-left: 10px; font-size: .9375rem; }
 .ph.gone, .ph.wait, .nophoto { display: grid; place-items: center; text-align: center; background: var(--wash); color: var(--grey); font-size: .875rem; aspect-ratio: 4/3; width: 100%; padding: 6px; } .nophoto { border: 2px dashed var(--line); }
 
@@ -82,12 +83,12 @@ dialog { border: 0; padding: 0; width: min(520px, calc(100vw - 24px)); max-heigh
 
 /* comparison */
 .summary { background: var(--white); border: 1px solid var(--line); padding: 14px 16px; font-size: 1.125rem; }
-.cmp { background: var(--white); border: 1px solid var(--line); border-top: 3px solid var(--ink); padding: 14px; display: grid; gap: 8px; } .cmp h3 { font-size: 1.1875rem; } .cmp.changed h3 span { background: var(--yellow); padding: 1px 6px; margin-left: -6px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.cmp { background: var(--white); border: 1px solid var(--line); border-top: 3px solid var(--ink); padding: 14px; display: grid; gap: 8px; } .cmp h3 { font-size: 1.1875rem; line-height: 1.4; } .cmp.changed h3 span { background: var(--yellow); padding: 1px 6px; margin-left: -6px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; } .pair figure { min-width: 0; display: grid; gap: 4px; align-content: start; } .pair figcaption { font-weight: 700; } .pair button { padding: 0; border: 0; border-radius: 0; min-height: 0; width: 100%; } .pair .ph { width: 100%; } .stamp { font-size: .8125rem; color: var(--grey); }
 @media (min-width: 700px) { .two { grid-template-columns: 1fr 1fr; } .pair { gap: 16px; } .app h1 { font-size: 2.125rem; } .cmp { padding: 18px 20px; } .pick { grid-template-columns: repeat(3, 1fr); } }
 
 /* landing */
-.land { --pad: clamp(16px, 4vw, 56px); } .land > header { display: flex; justify-content: space-between; align-items: center; padding: 12px var(--pad); } .land > header .brand { font-size: 1.375rem; }
+.land { --pad: clamp(16px, 4vw, 56px); } .land > header { padding: 12px var(--pad); } .land > header .in { display: flex; justify-content: space-between; align-items: center; } .land > header .brand { font-size: 1.375rem; }
 .land section, .land > footer { padding: clamp(36px, 6vw, 84px) var(--pad); } .land .in { max-width: 1240px; margin: auto; }
 .land h1 { font-size: clamp(2.125rem, 5.2vw, 4rem); letter-spacing: -.018em; line-height: 1.04; max-width: 17ch; } .land h2 { font-size: clamp(1.5rem, 2.8vw, 2.25rem); letter-spacing: -.01em; margin-bottom: 14px; }
 .land p { max-width: 62ch; } .land .big { font-size: clamp(1.0625rem, 1.5vw, 1.25rem); }
@@ -98,7 +99,7 @@ dialog { border: 0; padding: 0; width: min(520px, calc(100vw - 24px)); max-heigh
 .report { display: grid; gap: 28px; } .report img { width: 100%; background: #fff; } .report-pages { display: grid; gap: 16px; align-items: start; } .notes { display: grid; gap: 16px; } .notes b { display: block; }
 .walk { display: grid; gap: 28px; } .walk ol { margin: 0; padding: 0; list-style: none; display: grid; } .walk li { border-top: 1px solid var(--line); padding: 14px 0; display: grid; gap: 2px; } .walk .phone { width: min(100%, 340px); border: 2px solid var(--ink); justify-self: center; }
 .says { display: grid; gap: 24px; } .says ul { display: grid; } .says li { border-top: 1px solid var(--line); padding: 12px 0; } .says .never li { color: var(--grey); }
-.limits { background: var(--wash); } .limits dl { display: grid; gap: 22px; } .limits dt { font-weight: 700; } .land > footer { display: grid; gap: 12px; border-top: 2px solid var(--ink); padding-block: 28px; }
+.limits { background: var(--wash); } .limits dl { display: grid; gap: 22px; } .limits dt { font-weight: 700; } .after { margin-top: 26px; } .land > footer .in { display: grid; gap: 12px; } .land > footer { border-top: 2px solid var(--ink); padding-block: 28px; }
 @media (min-width: 860px) {
   .hero-top { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 48px; } .report { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 64px; } .report-pages { grid-template-columns: 1fr 1fr; } .walk { grid-template-columns: minmax(0, 1fr) 340px; gap: 80px; align-items: center; } .says { grid-template-columns: 1fr 1fr; gap: 64px; } .limits dl { grid-template-columns: 1fr 1fr; gap: 30px 64px; } .hero-pair figcaption { padding: 14px 18px; } .verdict { padding: 16px 18px; }
 }

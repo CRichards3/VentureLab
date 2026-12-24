@@ -1,5 +1,5 @@
 import type { FenceOption, Issue, Job, PriceBook, Site, TearOut } from './types';
-import { layoutSite, type Layout, type Post } from './layout';
+import { layoutSite, stepGap, type Layout, type Post } from './layout';
 import { segLength } from './geometry';
 import { ceilE, fmtFt, num, plural, round } from './units';
 
@@ -147,6 +147,8 @@ export function takeoff(site: Site, option: FenceOption, book: PriceBook, rates:
   push('Gates', 'gate-latch', layout.gates.length, ['One latch per gate.']);
   push('Gates', 'gate-drop', doubles, ['One drop rod per double gate, to hold the fixed leaf.']);
 
+  const gap = stepGap(layout);
+  if (gap > 0.5) issues.push({ level: 'warn', code: 'step-gap', message: `Stepped sections leave up to ${fmtFt(gap)} open under the low end. Closer posts make smaller steps. The proposal tells the customer.` });
   // ---------- tear-out ----------
   const tear = new Map<TearOut, number>(); let tearPosts = 0;
   for (const run of site.runs) run.segments.forEach((s, i) => { if (s.tearOut === 'none') return; const L = segLength(run, i); if (L < 0.05) return; tear.set(s.tearOut, (tear.get(s.tearOut) ?? 0) + L); tearPosts += ceilE(L / 8) + 1; });

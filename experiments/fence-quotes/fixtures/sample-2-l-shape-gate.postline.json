@@ -6,8 +6,8 @@
     "id": "sample-2",
     "name": "L-shaped yard with a gate",
     "sample": true,
-    "createdAt": "2026-12-24T07:53:36.477Z",
-    "updatedAt": "2026-12-24T07:53:36.477Z",
+    "createdAt": "2026-12-24T08:07:18.918Z",
+    "updatedAt": "2026-12-24T08:07:18.918Z",
     "customer": {
       "name": "Lee Sample",
       "phone": "(555) 010-0127",
@@ -18,7 +18,7 @@
     "site": {
       "runs": [
         {
-          "id": "rmy19lyak2gx",
+          "id": "rmy1a3kw526g",
           "points": [
             {
               "x": 0,
@@ -35,13 +35,13 @@
           ],
           "segments": [
             {
-              "id": "smy19lyak3c8",
+              "id": "smy1a3kw5344",
               "slopePct": 0,
               "grade": "rack",
               "tearOut": "none"
             },
             {
-              "id": "smy19lyak4vj",
+              "id": "smy1a3kw54b7",
               "slopePct": 0,
               "grade": "rack",
               "tearOut": "none"
@@ -53,7 +53,7 @@
       "gates": [
         {
           "id": "g-walk",
-          "segmentId": "smy19lyak4vj",
+          "segmentId": "smy1a3kw54b7",
           "offset": 6,
           "opening": 4,
           "kind": "walk"
@@ -73,7 +73,7 @@
       "lengthBasis": "ground",
       "frostDepthIn": 0
     },
-    "crewOptionId": "omy19lyakgfo",
+    "crewOptionId": "omy1a3kw5gws",
     "extras": [],
     "book": {
       "post-4x4-8": {
@@ -271,7 +271,7 @@
       "nails": {
         "id": "nails",
         "group": "Fasteners",
-        "label": "Galvanised ring-shank picket nails, box of 1,000",
+        "label": "Galvanized ring-shank picket nails, box of 1,000",
         "unit": "box",
         "cents": 3200,
         "sample": true
@@ -463,7 +463,7 @@
       "cl-fabric-galv-4": {
         "id": "cl-fabric-galv-4",
         "group": "Chain link",
-        "label": "Galvanised fabric 4 ft high, 50 ft roll",
+        "label": "Galvanized fabric 4 ft high, 50 ft roll",
         "unit": "roll",
         "cents": 11000,
         "sample": true
@@ -471,7 +471,7 @@
       "cl-fabric-galv-5": {
         "id": "cl-fabric-galv-5",
         "group": "Chain link",
-        "label": "Galvanised fabric 5 ft high, 50 ft roll",
+        "label": "Galvanized fabric 5 ft high, 50 ft roll",
         "unit": "roll",
         "cents": 13800,
         "sample": true
@@ -479,7 +479,7 @@
       "cl-fabric-galv-6": {
         "id": "cl-fabric-galv-6",
         "group": "Chain link",
-        "label": "Galvanised fabric 6 ft high, 50 ft roll",
+        "label": "Galvanized fabric 6 ft high, 50 ft roll",
         "unit": "roll",
         "cents": 16500,
         "sample": true
@@ -487,7 +487,7 @@
       "cl-fabric-galv-8": {
         "id": "cl-fabric-galv-8",
         "group": "Chain link",
-        "label": "Galvanised fabric 8 ft high, 50 ft roll",
+        "label": "Galvanized fabric 8 ft high, 50 ft roll",
         "unit": "roll",
         "cents": 23500,
         "sample": true
@@ -655,7 +655,7 @@
       "vy-insert": {
         "id": "vy-insert",
         "group": "Vinyl",
-        "label": "Aluminium gate post stiffener",
+        "label": "Aluminum gate post stiffener",
         "unit": "each",
         "cents": 4200,
         "sample": true
@@ -718,10 +718,10 @@
       }
     },
     "rates": {
-      "labourCentsPerHour": 4800,
+      "laborCentsPerHour": 4800,
       "crewSize": 3,
       "hoursPerDay": 8,
-      "labour": {
+      "labor": {
         "perPost": 0.6,
         "perGatePost": 0.9,
         "woodPerFt": 0.11,
@@ -750,7 +750,7 @@
       "phone": "(555) 010-0142",
       "email": "office@example.com",
       "address": "12 Yard Road, Sampletown",
-      "licence": ""
+      "license": ""
     },
     "locateTicket": "",
     "proposal": {
@@ -761,7 +761,7 @@
       "permitBy": "customer",
       "startWindow": "Agreed with you after signing and utility marking",
       "inclusions": [
-        "All materials and labour for the option you choose",
+        "All materials and labor for the option you choose",
         "Posts set in concrete",
         "Site left clean when the work is done"
       ],
@@ -773,17 +773,17 @@
       ],
       "deposit": [
         {
-          "id": "dmy19lyalk9d",
+          "id": "dmy1a3kw6k27",
           "label": "On signing",
           "pct": 10
         },
         {
-          "id": "dmy19lyallvg",
+          "id": "dmy1a3kw6lna",
           "label": "When posts are set",
           "pct": 40
         },
         {
-          "id": "dmy19lyalmm4",
+          "id": "dmy1a3kw6mog",
           "label": "When the job is done",
           "pct": 50
         }
@@ -791,10 +791,10 @@
     },
     "options": [
       {
-        "id": "omy19lyakgfo",
+        "id": "omy1a3kw5gws",
         "tier": "Good",
-        "title": "4 ft galvanised chain link",
-        "blurb": "Galvanised steel mesh with a top rail and a bottom tension wire.",
+        "title": "4 ft galvanized chain link",
+        "blurb": "Galvanized steel mesh with a top rail and a bottom tension wire.",
         "enabled": true,
         "spec": {
           "systemId": "cl-galv",
@@ -825,7 +825,7 @@
         "qtyOverrides": {}
       },
       {
-        "id": "omy19lyalhc0",
+        "id": "omy1a3kw6hou",
         "tier": "Better",
         "title": "4 ft black chain link",
         "blurb": "Black coated mesh, posts and rail. It disappears against planting.",
@@ -859,7 +859,7 @@
         "qtyOverrides": {}
       },
       {
-        "id": "omy19lyalide",
+        "id": "omy1a3kw6itr",
         "tier": "Best",
         "title": "6 ft white vinyl privacy",
         "blurb": "Tongue-and-groove vinyl panels between routed 5x5 posts. No painting.",

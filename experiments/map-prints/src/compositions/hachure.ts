@@ -1,16 +1,16 @@
 import { loadTerrain } from '../data/terrain';
-import { mix, readable } from '../engine/color';
+import { contrast, mix, readable } from '../engine/color';
 import type { Source } from '../engine/credits';
 import { resampleLocal } from '../engine/track';
 import type { Design, RouteInput } from './design';
-import { fill, flat, fmtDate, fmtInt, group, Kit, Path, polygons, polylines, stroke } from './kit';
+import { clampView, fill, flat, fmtDate, fmtInt, group, Kit, Path, polygons, polylines, stroke } from './kit';
 import { bands, blur, pageGrid, routeLine, routeOnTerrain } from './terrainkit';
 import { formatLatLon } from '../engine/geo';
 
 /** Nineteenth-century relief: short strokes running straight downhill, fatter where it is steeper, thinner where the light falls. */
 export function hachure(d: Design, route: RouteInput | null) {
   const k = new Kit(d), { W, H, p, m } = k, t = loadTerrain(d.terrainId), R = route && d.showRoute && routeOnTerrain(t, route) ? route : null;
-  const F = flat(d.tview, W, W / 2, H * 0.46), area = { x0: -6, y0: -6, x1: W + 6, y1: H + 6 }, cell = Math.max(0.8 * k.k, 0.62), g = blur(pageGrid(t, F, area, cell), 2);
+  const F = flat(clampView(d.tview, t, W, H, 0.46), W, W / 2, H * 0.46), area = { x0: -6, y0: -6, x1: W + 6, y1: H + 6 }, cell = Math.max(0.8 * k.k, 0.62), g = blur(pageGrid(t, F, area, cell), 2);
   let lo = Infinity, hi = -Infinity; for (const v of g.z) { lo = Math.min(lo, v); hi = Math.max(hi, v); }
   const zAt = (x: number, y: number) => { const a = Math.max(0, Math.min(g.nx - 1.001, (x - g.x0) / cell)), b = Math.max(0, Math.min(g.ny - 1.001, (y - g.y0) / cell)), i = a | 0, j = b | 0, u = a - i, v = b - j, q = j * g.nx + i; return (g.z[q] * (1 - u) + g.z[q + 1] * u) * (1 - v) + (g.z[q + g.nx] * (1 - u) + g.z[q + g.nx + 1] * u) * v; };
   const mPerMm = 1 / F.s, grad = (x: number, y: number): [number, number] => { const e = cell; return [(zAt(x + e, y) - zAt(x - e, y)) / (2 * e * mPerMm), (zAt(x, y + e) - zAt(x, y - e)) / (2 * e * mPerMm)]; };
@@ -37,11 +37,12 @@ export function hachure(d: Design, route: RouteInput | null) {
   }
   const world = F.world(area), art = [fill(ink, p.ink)] as any[]; const st = polylines(t.streams, F.f, world); if (!st.empty) art.push(stroke(st, p.paper, k.lw(0.9)), stroke(st, mix(p.ink, p.water, 0.45), k.lw(0.26)));
   const lake = polygons(t.water, F.f, world); if (!lake.empty) art.push(fill(lake, p.water, { evenodd: true }), stroke(lake, p.ink, k.lw(0.3)));
-  if (R) art.push(...routeLine(k, R, t, F, p.paper, p.accent === p.ink ? p.pop : p.accent, 1.3)); k.push(...art);
+  const score = (c: string) => Math.min(contrast(c, p.paper), contrast(c, p.ink)), routeC = score(p.accent) >= 2 ? p.accent : score(p.pop) >= score(p.accent) ? p.pop : p.accent;
+  if (R) art.push(...routeLine(k, R, t, F, p.paper, routeC, 1.8)); k.push(...art);
   // cartouche: a bite out of the sheet, bottom left
-  const tw = W * 0.6, rows = [[d.subtitle, fmtDate(d.date)].filter(Boolean).join('   '), d.inscription || formatLatLon(t)].filter(Boolean), em = k.bs(4.4), probe = k.titleBlock(d.title, p.ink, m, 0, tw - m * 1.6, W * 0.2, { max: W * 0.13, maxLines: 2 }, []), ph = m * 0.8 + probe.bottom + rows.length * em * 1.45 + m * 0.4 + k.bs(2.1) * 2.6 + m * 0.35, y0 = H - ph;
-  k.push(fill(new Path().rect(-8, y0, tw + 8, ph + 8), p.paper), stroke(new Path().moveTo(-8, y0).lineTo(tw, y0).lineTo(tw, H + 8), p.ink, k.lw(0.5), { cap: 'butt' }), stroke(new Path().moveTo(-8, y0 + k.lw(1.3)).lineTo(tw - k.lw(1.3), y0 + k.lw(1.3)).lineTo(tw - k.lw(1.3), H + 8), p.ink, k.lw(0.18), { cap: 'butt' })); let y = k.titleBlock(d.title, p.ink, m, y0 + m * 0.8, tw - m * 1.6, W * 0.2, { max: W * 0.13, maxLines: 2 }).bottom;
-  rows.forEach(r => { y += em * 1.4; k.body(r, p.ink, m, y, 4.4, { width: tw - m * 1.6 }); });
+  const tw = W * 0.6, rows = [[d.subtitle, fmtDate(d.date)].filter(Boolean).join('   '), d.inscription || formatLatLon(t)].filter(Boolean), em = k.bs(4.4), probe = k.titleBlock(d.title, p.ink, m, 0, tw - m * 1.6, W * 0.2, { max: W * 0.13, maxLines: 2, bias: 1.7 }, []), ph = m * 0.8 + probe.bottom + rows.length * em * 1.45 + em * 0.35 + m * 0.4 + k.bs(2.1) * 2.6 + m * 0.35, y0 = H - ph;
+  k.push(fill(new Path().rect(-8, y0, tw + 8, ph + 8), p.paper), stroke(new Path().moveTo(-8, y0).lineTo(tw, y0).lineTo(tw, H + 8), p.ink, k.lw(0.5), { cap: 'butt' }), stroke(new Path().moveTo(-8, y0 + k.lw(1.3)).lineTo(tw - k.lw(1.3), y0 + k.lw(1.3)).lineTo(tw - k.lw(1.3), H + 8), p.ink, k.lw(0.18), { cap: 'butt' })); let y = k.titleBlock(d.title, p.ink, m, y0 + m * 0.8, tw - m * 1.6, W * 0.2, { max: W * 0.13, maxLines: 2, bias: 1.7 }).bottom;
+  rows.forEach((r, i) => { y += em * (i ? 1.4 : 1.75); k.body(r, p.ink, m, y, 4.4, { width: tw - m * 1.6 }); });
   const src: Source[] = ['terrain', 'osm']; if (R) src.push(R.sample ? 'sample' : 'gpx'); k.credit(src, readable(p.paper, mix(p.ink, p.paper, 0.2), p.ink), m, H - m * 0.42, { width: tw - m * 1.6 });
-  void group; k.notes.push(`${fmtInt(count)} strokes drawn downhill, ${step} m apart`); return k.scene('Hachure', { metresPerMm: mPerMm, sourceToleranceM: 16 });
+  void group; k.notes.push(`${fmtInt(count)} strokes drawn downhill, ${step} m apart`); return k.scene('Hachure', { view: F.view, metresPerMm: mPerMm, sourceToleranceM: 16 });
 }

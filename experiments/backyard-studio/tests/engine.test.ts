@@ -232,6 +232,9 @@ describe('starting layouts', () => {
     expect(made).toBe(720);
     expect(bad).toEqual([]);
   }, 120_000);
+  it('stands every chair on paving when there is no fire', () => {
+    for (const l of run(site(), { fire: 'none', loungeSeats: 6 })) expect(runChecks(l.items, site(), DEFAULT_GUIDANCE).checks.filter((c) => c.id.startsWith('edge-'))).toEqual([]);
+  });
   it('leaves the fire out, and says why, when no legal-looking spot exists', () => {
     for (const l of run(site(), { fire: 'wood' })) {
       expect(l.items.some((i) => i.kind === 'firepit')).toBe(false);

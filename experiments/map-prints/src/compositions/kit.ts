@@ -24,10 +24,10 @@ export class Kit {
     this.text(c, color, this.t.display, { size: em, x, y, align, track: this.t.displayTrack }, into, 'title'); return em * capRatio(this.t.display);
   }
   /** Breaks a title over 1–3 lines and sets it as large as the box allows. Returns ink top and bottom (descenders included). */
-  titleBlock(s: string, color: string, x: number, y: number, w: number, h: number, o: { anchor?: 'top' | 'bottom'; align?: 'left' | 'right' | 'center'; max?: number; maxLines?: number } = {}, into = this.nodes) {
+  titleBlock(s: string, color: string, x: number, y: number, w: number, h: number, o: { anchor?: 'top' | 'bottom'; align?: 'left' | 'right' | 'center'; max?: number; maxLines?: number; /** an extra line must win by this factor */ bias?: number } = {}, into = this.nodes) {
     const c = this.cased(s.trim()); if (!c) return { top: y, bottom: y, em: 0 }; const f = this.t.display, tr = this.t.displayTrack, cr = capRatio(f), words = c.split(/\s+/); let bestL = [c], bestEm = 0;
     const desc = (l: string) => (/[gjpqyçş,;Q]/.test(l) ? 0.24 : 0.02), pitch = (this.t.caps ? 1.16 : 1.36) * cr;
-    const tryL = (ls: string[]) => { const em = Math.min(o.max ?? 1e9, ...ls.map(l => w / measure(l, f, 1, tr)), h / (cr + pitch * (ls.length - 1) + desc(ls[ls.length - 1]))); if (em > bestEm * 1.04) { bestEm = em; bestL = ls; } };
+    const tryL = (ls: string[]) => { const em = Math.min(o.max ?? 1e9, ...ls.map(l => w / measure(l, f, 1, tr)), h / (cr + pitch * (ls.length - 1) + desc(ls[ls.length - 1]))); if (em > bestEm * (bestEm ? o.bias ?? 1.04 : 1)) { bestEm = em; bestL = ls; } };
     const rec = (i: number, ls: string[], left: number) => { if (left === 1) return tryL([...ls, words.slice(i).join(' ')]); for (let j = i + 1; j <= words.length - left + 1; j++) rec(j, [...ls, words.slice(i, j).join(' ')], left - 1); };
     for (let n = 1; n <= Math.min(o.maxLines ?? 3, words.length); n++) rec(0, [], n);
     const n = bestL.length, bottomD = desc(bestL[n - 1]) * bestEm, first = o.anchor === 'bottom' ? y - bottomD - pitch * bestEm * (n - 1) : y + cr * bestEm;
@@ -36,7 +36,7 @@ export class Kit {
   }
   titleCap(s: string, width: number, maxEm: number) { return fitSize(this.cased(s), this.t.display, width, maxEm, this.t.displayTrack) * capRatio(this.t.display); }
   /** body size in mm at 12×16, floor of 5.5 pt */
-  bs(mm: number) { return Math.max(mm * this.k, 1.95) * this.t.bodyScale; }
+  bs(mm: number) { return Math.max(mm * this.k * this.t.bodyScale, 1.95); }
   body(s: string, color: string, x: number, y: number, mm = 4, o: Partial<TextOpts> & { font?: FontKey; width?: number } = {}, into = this.nodes) {
     const font = o.font ?? this.t.body, tr = this.t.bodyTrack; let size = this.bs(mm); if (o.width) size = fitSize(s, font, o.width, size, tr);
     this.text(s, color, font, { size, x, y, track: tr, align: o.align, rotate: o.rotate }, into); return size;
@@ -66,7 +66,12 @@ export const hits = (a: Box, b: Box) => a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y
 export function flat(view: { cx: number; cy: number; span: number }, W: number, px: number, py: number) {
   const s = W / view.span; const f: Proj = (x, y) => [px + (x - view.cx) * s, py - (y - view.cy) * s];
   const world = (b: Box): Box => ({ x0: view.cx + (b.x0 - px) / s, x1: view.cx + (b.x1 - px) / s, y0: view.cy - (b.y1 - py) / s, y1: view.cy - (b.y0 - py) / s });
-  return { f, s, world, inv: (x: number, y: number): [number, number] => [view.cx + (x - px) / s, view.cy - (y - py) / s] };
+  return { f, s, world, view: { cx: view.cx, cy: view.cy, span: view.span, px, py }, inv: (x: number, y: number): [number, number] => [view.cx + (x - px) / s, view.cy - (y - py) / s] };
+}
+/** Keeps the whole sheet (bleed included) inside the baked data: limits the span first, then slides the centre. py = where the view centre sits, as a fraction of H. */
+export function clampView(v: { cx: number; cy: number; span: number }, data: { hx: number; hy: number }, W: number, H: number, py = 0.5) {
+  const pad = 6.5, up = H * py + pad, down = H * (1 - py) + pad, span = Math.min(v.span, (2 * data.hx * W) / (W + 2 * pad), (2 * data.hy * W) / (H + 2 * pad)), mpp = span / W, hw = (W / 2 + pad) * mpp;
+  return { span, cx: Math.max(-data.hx + hw, Math.min(data.hx - hw, v.cx)), cy: Math.max(-data.hy + down * mpp, Math.min(data.hy - up * mpp, v.cy)) };
 }
 export function addRing(p: Path, r: ArrayLike<number>, f: Proj, closed: boolean) {
   for (let i = 0; i < r.length; i += 2) { const [x, y] = f(r[i], r[i + 1]); if (i) p.lineTo(x, y); else p.moveTo(x, y); } if (closed) p.close();

@@ -133,11 +133,11 @@ export function CompareView({ project: p }: { project: Project }) {
   return <div className="doc wide">
     <h1>Compare options</h1>
     <p className="lede">Same yard, same prices, same rules. Only the layout changes.</p>
-    <div className="scroll"><table className="compare" style={{ minWidth: 140 + rows.length * 215 }}><thead><tr><td />{rows.map((r) => <th key={r.a.id} scope="col"><Thumb site={p.site} items={r.a.items} label={`Plan of ${r.a.name}`} /><Text hideLabel label="Option name" value={r.a.name} onChange={(name) => alts((as) => as.map((a) => (a.id === r.a.id ? { ...a, name } : a)))} /></th>)}</tr></thead><tbody>
+    <div className="scroll"><table className="compare" style={{ minWidth: 100 + rows.length * 205 }}><thead><tr><td />{rows.map((r) => <th key={r.a.id} scope="col"><Thumb site={p.site} items={r.a.items} label={`Plan of ${r.a.name}`} /><Text hideLabel label="Option name" value={r.a.name} onChange={(name) => alts((as) => as.map((a) => (a.id === r.a.id ? { ...a, name } : a)))} /></th>)}</tr></thead><tbody>
       {line('Likely cost', (r) => <><b className="mono big2">{moneyRound(r.c.total.likely)}</b>{rows.length > 1 && <small>{r.c.total.likely === cheapest ? 'lowest' : `+${moneyRound(r.c.total.likely - cheapest)}`}</small>}</>)}
       {line('Low to high', (r) => <span className="mono">{moneyRound(r.c.total.low)} to {moneyRound(r.c.total.high)}</span>)}
       {line(`Against ${money(p.prefs.budget)}`, (r) => { const d = p.prefs.budget - r.c.total.likely; return d >= 0 ? <span>{moneyRound(d)} to spare</span> : <b className="flag">{moneyRound(-d)} over</b>; })}
-      {line('Fit', (r) => (r.k.stops ? <b className="flag">{r.k.stops} not fitting</b> : r.k.warns ? <b className="flag">{r.k.warns} to look at</b> : r.a.items.length ? 'All clear' : 'Empty'))}
+      {line('Fit', (r) => (r.k.stops ? <b className="flag">{r.k.stops} not fitting</b> : r.k.warns ? <><b className="flag">{r.k.warns} to look at</b><small>{r.k.checks[0].title}{r.k.warns > 1 ? ' and more' : ''}</small></> : r.a.items.length ? 'All clear' : 'Empty'))}
       {line('Paving', (r) => <span className="mono">{num(r.hard, 0)} sq ft</span>)}
       {line('Planting', (r) => <span className="mono">{num(r.bed, 0)} sq ft</span>)}
       {line('Seats', (r) => <span className="mono">{r.seats}</span>)}
@@ -162,7 +162,7 @@ export function PacketView({ project: p }: { project: Project }) {
       <Select label="Option to send out" value={p.activeId} onChange={(activeId) => update((q) => ({ ...q, activeId }))} options={p.alternatives.map((a) => [a.id, a.name])} />
       <h2>What bidders ask first</h2>
       <p className="muted">Skip what you do not know. The packet will say "confirm on the site visit".</p>
-      {fact('existingSurface', 'On the ground now', 'Lawn, old concrete slab, roots')}{fact('slope', 'Slope', 'Falls about 6 in. toward the fence')}{fact('drainage', 'Water', 'Puddles by the steps after rain')}{fact('utilities', 'Buried pipes and cables', 'Sprinkler line along the left fence')}{fact('hoa', 'HOA or permit limits', 'HOA must approve paving colour')}{fact('notes', 'Anything else', 'Dog in the yard, work after May', true)}
+      {fact('existingSurface', 'On the ground now', 'Lawn, old concrete slab, roots')}{fact('slope', 'Slope', 'Falls about 6 in. toward the fence')}{fact('drainage', 'Water', 'Puddles by the steps after rain')}{fact('utilities', 'Buried pipes and cables', 'Sprinkler line along the left fence')}{fact('hoa', 'HOA or permit limits', 'HOA must approve paving color')}{fact('notes', 'Anything else', 'Dog in the yard, work after May', true)}
     </section>
     <section className="packet-out">
       <div className="save">
@@ -190,15 +190,15 @@ export function BidsView({ project: p }: { project: Project }) {
   return <div className="doc wide">
     <h1>Compare bids</h1>
     {p.bids.some((b) => b.name.startsWith('Sample')) && <p className="note flagged">These are made-up bids for trying the sheet. <button type="button" className="link" onClick={() => update((q) => ({ ...q, bids: [] }))}>Clear them</button></p>}
-    {v && <p className="lede verdict-line">{v.flips ? <><b>{v.cheapestQuoted.bid.name}</b> has the lowest price on paper, {money(v.cheapestQuoted.quoted)}. Once missing lines are filled in, <b>{v.cheapestLevelled.bid.name}</b> is lowest at about {moneyRound(v.cheapestLevelled.levelled)}.</> : <><b>{v.cheapestQuoted.bid.name}</b> is lowest on paper and still lowest once missing lines are filled in, at about {moneyRound(v.cheapestLevelled.levelled)}.</>}</p>}
-    <div className="scroll"><table className="bids" style={{ minWidth: 330 + rs.length * 150 }}><thead><tr><th>Line</th><th>Your likely</th>{rs.map((r) => <th key={r.bid.id}><Text hideLabel label="Contractor name" value={r.bid.name} onChange={(name) => bid(r.bid.id, (b) => ({ ...b, name }), 'bn' + r.bid.id)} /></th>)}</tr></thead><tbody>
+    {v && <p className="lede verdict-line">{v.flips ? <><b>{v.cheapestQuoted.bid.name}</b> has the lowest price on paper, {money(v.cheapestQuoted.quoted)}. Once missing lines are filled in, <b>{v.cheapestLevelled.bid.name}</b> is lowest at about {money(v.cheapestLevelled.levelled)}.</> : <><b>{v.cheapestQuoted.bid.name}</b> is lowest on paper and still lowest once missing lines are filled in, at about {money(v.cheapestLevelled.levelled)}.</>}</p>}
+    <div className="scroll"><table className="bids" style={{ minWidth: 200 + rs.length * 136 }}><thead><tr><th>Line</th><th>Your likely</th>{rs.map((r) => <th key={r.bid.id}><Text hideLabel label="Contractor name" value={r.bid.name} onChange={(name) => bid(r.bid.id, (b) => ({ ...b, name }), 'bn' + r.bid.id)} /></th>)}</tr></thead><tbody>
       {scope.map((l) => <tr key={l.key}><th scope="row"><span className="mono">{l.tag}</span> {l.label}{l.qty !== null && <small>{num(l.qty, 0)} {l.unit}</small>}</th><td className="mono">{l.likely === null ? <small>ask</small> : moneyRound(l.likely)}</td>
         {rs.map((r) => { const o = r.outliers.find((x) => x.line.key === l.key); return <td key={r.bid.id}><Num hideLabel blank placeholder="blank" prefix="$" label={`${r.bid.name}, ${l.tag} ${l.label}`} value={r.bid.prices[l.key] ?? null} onChange={(x) => bid(r.bid.id, (b) => ({ ...b, prices: { ...b.prices, [l.key]: x } }))} />{o && <small className="flag">{o.dir === 'above' ? 'above your high figure' : 'below your low figure'}</small>}</td>; })}</tr>)}
       <tr><th scope="row">Extras not in the scope</th><td />{rs.map((r) => <td key={r.bid.id}><Num hideLabel prefix="$" label={`${r.bid.name}, extras`} value={r.bid.extras} onChange={(x) => bid(r.bid.id, (b) => ({ ...b, extras: x! }))} /></td>)}</tr>
     </tbody><tfoot>
       <tr><th scope="row">Total as quoted</th><td />{rs.map((r) => <td key={r.bid.id} className="mono">{r.started ? money(r.quoted) : ''}</td>)}</tr>
-      <tr><th scope="row">Blank lines</th><td />{rs.map((r) => <td key={r.bid.id}>{r.started && (r.missing.length ? <><b className="flag">{r.missing.length} blank</b><small>{r.missing.map((m) => m.tag).join(', ')}, adds about {moneyRound(r.filled)}{r.missing.some((m) => m.likely === null) ? ' and more to ask about' : ''}</small></> : 'none')}</td>)}</tr>
-      <tr className="total"><th scope="row">Like for like</th><td />{rs.map((r) => <td key={r.bid.id} className="mono">{r.started ? moneyRound(r.levelled) : ''}</td>)}</tr>
+      <tr><th scope="row">Blank lines</th><td />{rs.map((r) => <td key={r.bid.id}>{r.started && (r.missing.length ? <><b className="flag">{r.missing.length} blank</b><small>{r.missing.map((m) => m.tag).join(', ')}, adds about {money(r.filled)}{r.missing.some((m) => m.likely === null) ? ' and more to ask about' : ''}</small></> : 'none')}</td>)}</tr>
+      <tr className="total"><th scope="row">Like for like</th><td />{rs.map((r) => <td key={r.bid.id} className="mono">{r.started ? money(r.levelled) : ''}</td>)}</tr>
       {BID_QUESTIONS.map((b) => <tr key={b.key} className="q"><th scope="row">{b.q}</th><td />{rs.map((r) => <td key={r.bid.id}><Text hideLabel label={`${r.bid.name}: ${b.q}`} value={r.bid.answers[b.key] ?? ''} onChange={(x) => bid(r.bid.id, (y) => ({ ...y, answers: { ...y.answers, [b.key]: x } }), b.key + r.bid.id)} /></td>)}</tr>)}
       <tr className="q"><td /><td />{rs.map((r) => <td key={r.bid.id}><button type="button" className="link" onClick={() => update((q) => ({ ...q, bids: q.bids.filter((b) => b.id !== r.bid.id) }))}>Remove</button></td>)}</tr>
     </tfoot></table></div>

@@ -1,6 +1,7 @@
 import type { FenceSpec, Job, Site } from './types';
 import { priceOption, splitDeposit, type Priced } from './pricing';
 import { segLength } from './geometry';
+import { stepGap } from './layout';
 import { fmtFt, money, num, plural, round } from './units';
 
 /** Everything the customer document is allowed to know. Built field by field: nothing internal is ever copied in. */
@@ -44,6 +45,7 @@ export function features(sp: FenceSpec, p: Priced): string[] {
     if (sp.capTrim) out.push('Cap and trim boards along the top');
   } else if (sp.kind === 'chainlink') { out.push(`${sp.coating === 'black' ? 'Black coated' : 'Galvanized'} steel mesh`); out.push('Steel top rail and bottom tension wire'); }
   else { out.push('White vinyl privacy panels'); out.push('Capped posts, stiffened at gates'); }
+  const gap = stepGap(t.layout); if (gap > 1 / 12) out.push(`Stepped sections leave up to ${fmtFt(gap)} open under the low end`);
   return out;
 }
 export function buildProposal(job: Job): ProposalView {
@@ -51,7 +53,7 @@ export function buildProposal(job: Job): ProposalView {
   const c = job.company, u = job.customer, p = job.proposal;
   const splits = priced.map(x => splitDeposit(x.total, p.deposit.map(d => d.pct)));
   const before = [LOCATE, PRIVATE];
-  if (p.permitBy === 'contractor') before.push('We apply for the fence permit. The permit fee is included only if it is listed above.');
+  if (p.permitBy === 'contractor') before.push('We apply for the fence permit. The fee is in the price unless it is listed under Not included.');
   if (p.permitBy === 'customer') before.push('Please confirm with your town or county whether a fence permit is needed, and get it before the start date.');
   before.push('Please confirm the property line and any HOA rules on height, style and setback before you sign.');
   return {
@@ -59,7 +61,7 @@ export function buildProposal(job: Job): ProposalView {
     customer: { name: u.name, address: u.address, phone: u.phone, email: u.email },
     number: p.number, date: p.date, validUntil: addDays(p.date, p.validDays), sample: job.sample,
     scope: p.scope.trim() ? p.scope.split('\n').map(s => s.trim()).filter(Boolean) : autoScope(job.site),
-    options: priced.map(x => ({ id: x.option.id, tier: x.option.tier, title: x.option.title, blurb: x.option.blurb, features: features(x.option.spec, x), priceCents: x.price, taxCents: x.tax, totalCents: x.total })),
+    options: priced.map(x => ({ id: x.option.id, tier: priced.length > 1 ? x.option.tier : 'Price', title: x.option.title, blurb: x.option.blurb, features: features(x.option.spec, x), priceCents: x.price, taxCents: x.tax, totalCents: x.total })),
     taxPct: job.rates.customerTaxPct,
     inclusions: p.inclusions.filter(s => s.trim()), exclusions: p.exclusions.filter(s => s.trim()), beforeWeDig: before,
     deposit: p.deposit.map((d, i) => ({ label: d.label, pct: d.pct, amounts: splits.map(s => s[i]!) })),

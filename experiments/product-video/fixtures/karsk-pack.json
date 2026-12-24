@@ -1,0 +1,452 @@
+{
+ "version": 1,
+ "id": "karsk-pack",
+ "fictional": true,
+ "product": {
+  "brand": "Karsk",
+  "name": "Roll 22",
+  "description": "Roll-top day pack."
+ },
+ "facts": [
+  {
+   "id": "roll",
+   "kind": "feature",
+   "label": "Closure",
+   "value": "Roll it down when you pack light",
+   "source": "Sample spec sheet (fictional product)"
+  },
+  {
+   "id": "vol",
+   "kind": "measure",
+   "label": "Volume",
+   "value": "22 litres",
+   "source": "Sample fill test, fictional",
+   "condition": "Measured rolled three times"
+  },
+  {
+   "id": "mass",
+   "kind": "measure",
+   "label": "Weight",
+   "value": "780 g",
+   "source": "Sample spec sheet (fictional product)"
+  },
+  {
+   "id": "shell",
+   "kind": "material",
+   "label": "Shell",
+   "value": "420D ripstop nylon",
+   "source": "Sample spec sheet (fictional product)"
+  },
+  {
+   "id": "pocket",
+   "kind": "feature",
+   "label": "Front pocket",
+   "value": "Stretches over a wet jacket",
+   "source": "Sample spec sheet (fictional product)"
+  },
+  {
+   "id": "side",
+   "kind": "feature",
+   "label": "Side buckles",
+   "value": "Cinch the load flat",
+   "source": "Sample spec sheet (fictional product)"
+  },
+  {
+   "id": "dims",
+   "kind": "dimension",
+   "label": "Size",
+   "value": "450 × 290 × 170 mm",
+   "source": "Sample spec sheet (fictional product)"
+  },
+  {
+   "id": "cols",
+   "kind": "variants",
+   "label": "Colours",
+   "value": "Ochre, Moss, Ink",
+   "source": "Sample spec sheet (fictional product)"
+  },
+  {
+   "id": "price",
+   "kind": "price",
+   "label": "Price",
+   "value": "$145",
+   "source": "Sample price"
+  },
+  {
+   "id": "rep",
+   "kind": "offer",
+   "label": "Repairs",
+   "value": "Free repairs for 5 years",
+   "source": "Sample policy"
+  }
+ ],
+ "photos": [
+  {
+   "id": "ochre",
+   "name": "Ochre",
+   "src": "../src/assets/karsk-ochre.webp",
+   "role": "hero",
+   "cutout": true,
+   "focal": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "pins": {
+    "roll": {
+     "x": 0.5,
+     "y": 0.075
+    },
+    "shell": {
+     "x": 0.36,
+     "y": 0.3
+    },
+    "pocket": {
+     "x": 0.62,
+     "y": 0.68
+    },
+    "side": {
+     "x": 0.06,
+     "y": 0.21
+    },
+    "mass": {
+     "x": 0.1,
+     "y": 0.6
+    }
+   }
+  },
+  {
+   "id": "moss",
+   "name": "Moss",
+   "src": "../src/assets/karsk-moss.webp",
+   "role": "variant",
+   "cutout": true,
+   "focal": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  {
+   "id": "ink",
+   "name": "Ink",
+   "src": "../src/assets/karsk-ink.webp",
+   "role": "variant",
+   "cutout": true,
+   "focal": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  {
+   "id": "weave",
+   "name": "Pocket close-up",
+   "src": "../src/assets/karsk-macro.webp",
+   "role": "detail",
+   "cutout": false,
+   "focal": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "factId": "shell"
+  },
+  {
+   "id": "rollp",
+   "name": "Roll close-up",
+   "src": "../src/assets/karsk-roll.webp",
+   "role": "detail",
+   "cutout": false,
+   "focal": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "factId": "roll"
+  }
+ ],
+ "brand": {
+  "ground": "#e6e8e6",
+  "ink": "#14181b",
+  "accent": "#d9480f",
+  "font": "familjen"
+ },
+ "style": "datum",
+ "scenes": [
+  {
+   "id": "reveal-1",
+   "type": "reveal",
+   "layout": "a",
+   "duration": 2.2,
+   "transition": "cut",
+   "photoIds": [
+    "ochre"
+   ],
+   "crop": {
+    "x": 0.5,
+    "y": 0.5,
+    "zoom": 1.1
+   },
+   "lines": [
+    {
+     "id": "reveal-1-title",
+     "slot": "title",
+     "text": "Karsk",
+     "factIds": [
+      "name"
+     ]
+    },
+    {
+     "id": "reveal-1-sub",
+     "slot": "sub",
+     "text": "Roll it down when you pack light",
+     "factIds": [
+      "roll"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "callouts-2",
+   "type": "callouts",
+   "layout": "a",
+   "duration": 3.2,
+   "transition": "slats",
+   "photoIds": [
+    "ochre"
+   ],
+   "crop": {
+    "x": 0.5,
+    "y": 0.5,
+    "zoom": 1.1
+   },
+   "lines": [
+    {
+     "id": "callouts-2-c1",
+     "slot": "c1",
+     "text": "420D ripstop nylon",
+     "sub": "Shell",
+     "factIds": [
+      "shell"
+     ]
+    },
+    {
+     "id": "callouts-2-c2",
+     "slot": "c2",
+     "text": "780 g",
+     "sub": "Weight",
+     "factIds": [
+      "mass"
+     ]
+    },
+    {
+     "id": "callouts-2-c3",
+     "slot": "c3",
+     "text": "Stretches over a wet jacket",
+     "sub": "Front pocket",
+     "factIds": [
+      "pocket"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "number-3",
+   "type": "number",
+   "layout": "a",
+   "duration": 2,
+   "transition": "slats",
+   "photoIds": [
+    "ochre"
+   ],
+   "crop": {
+    "x": 0.5,
+    "y": 0.5,
+    "zoom": 1.1
+   },
+   "lines": [
+    {
+     "id": "number-3-figure",
+     "slot": "figure",
+     "text": "22 litres",
+     "sub": "Volume",
+     "factIds": [
+      "vol"
+     ]
+    },
+    {
+     "id": "number-3-note",
+     "slot": "note",
+     "text": "Measured rolled three times",
+     "factIds": [
+      "vol"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "macro-4",
+   "type": "macro",
+   "layout": "a",
+   "duration": 2,
+   "transition": "wipe",
+   "photoIds": [
+    "weave"
+   ],
+   "crop": {
+    "x": 0.5,
+    "y": 0.5,
+    "zoom": 1.1
+   },
+   "lines": [
+    {
+     "id": "macro-4-head",
+     "slot": "head",
+     "text": "420D ripstop nylon",
+     "sub": "Shell",
+     "factIds": [
+      "shell"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "scale-5",
+   "type": "scale",
+   "layout": "a",
+   "duration": 2.2,
+   "transition": "slats",
+   "photoIds": [
+    "ochre"
+   ],
+   "crop": {
+    "x": 0.5,
+    "y": 0.5,
+    "zoom": 1.1
+   },
+   "lines": [
+    {
+     "id": "scale-5-height",
+     "slot": "height",
+     "text": "450 mm",
+     "sub": "Height",
+     "factIds": [
+      "dims"
+     ]
+    },
+    {
+     "id": "scale-5-width",
+     "slot": "width",
+     "text": "290 mm",
+     "sub": "Width",
+     "factIds": [
+      "dims"
+     ]
+    },
+    {
+     "id": "scale-5-ref",
+     "slot": "ref",
+     "text": "330 ml can, to scale",
+     "factIds": [
+      "ref:can"
+     ]
+    }
+   ],
+   "ref": "can"
+  },
+  {
+   "id": "variants-6",
+   "type": "variants",
+   "layout": "a",
+   "duration": 2.3,
+   "transition": "slats",
+   "photoIds": [
+    "ochre",
+    "moss",
+    "ink"
+   ],
+   "crop": {
+    "x": 0.5,
+    "y": 0.5,
+    "zoom": 1.1
+   },
+   "lines": [
+    {
+     "id": "variants-6-title",
+     "slot": "title",
+     "text": "Three colours",
+     "factIds": [
+      "cols"
+     ]
+    },
+    {
+     "id": "variants-6-v1",
+     "slot": "v1",
+     "text": "Ochre",
+     "factIds": [
+      "cols"
+     ]
+    },
+    {
+     "id": "variants-6-v2",
+     "slot": "v2",
+     "text": "Moss",
+     "factIds": [
+      "cols"
+     ]
+    },
+    {
+     "id": "variants-6-v3",
+     "slot": "v3",
+     "text": "Ink",
+     "factIds": [
+      "cols"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "offer-7",
+   "type": "offer",
+   "layout": "a",
+   "duration": 2.8,
+   "transition": "slats",
+   "photoIds": [
+    "ochre"
+   ],
+   "crop": {
+    "x": 0.5,
+    "y": 0.5,
+    "zoom": 1.1
+   },
+   "lines": [
+    {
+     "id": "offer-7-name",
+     "slot": "name",
+     "text": "Karsk Roll 22",
+     "factIds": [
+      "name"
+     ]
+    },
+    {
+     "id": "offer-7-price",
+     "slot": "price",
+     "text": "$145",
+     "factIds": [
+      "price"
+     ]
+    },
+    {
+     "id": "offer-7-extra",
+     "slot": "extra",
+     "text": "Free repairs for 5 years",
+     "factIds": [
+      "rep"
+     ]
+    },
+    {
+     "id": "offer-7-cta",
+     "slot": "cta",
+     "text": "Shop now",
+     "factIds": []
+    }
+   ]
+  }
+ ]
+}

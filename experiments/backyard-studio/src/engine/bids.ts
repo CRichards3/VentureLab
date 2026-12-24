@@ -1,5 +1,6 @@
 import type { Bid } from './types';
 import type { CostLine } from './costs';
+import { roundMoney } from './format';
 
 export interface ScopeLine { key: string; tag: string; label: string; qty: number | null; unit: string; likely: number | null; low: number | null; high: number | null }
 
@@ -15,7 +16,7 @@ export const BID_QUESTIONS: { key: string; q: string }[] = [
   { key: 'edge', q: 'Edge restraint included? Type' },
   { key: 'drain', q: 'How surface water leaves the paving' },
   { key: 'access', q: 'Machinery or hand carry through the gate' },
-  { key: 'subs', q: 'Gas and electrical: who does it, licence no.' },
+  { key: 'subs', q: 'Gas and electrical: who does it, license no.' },
   { key: 'warranty', q: 'Workmanship warranty, in years' },
   { key: 'start', q: 'Start date and working days on site' },
   { key: 'pay', q: 'Deposit and payment stages' },
@@ -47,7 +48,7 @@ export function levelBid(bid: Bid, scope: ScopeLine[]): BidResult {
   const missing: ScopeLine[] = [], outliers: BidResult['outliers'] = [];
   for (const line of scope) {
     const p = bid.prices[line.key];
-    if (p === null || p === undefined) { missing.push(line); filled += line.likely ?? 0; continue; }
+    if (p === null || p === undefined) { missing.push(line); filled += roundMoney(line.likely ?? 0); /* the figure shown on the sheet, so the column adds up */ continue; }
     quoted += p;
     if (line.high !== null && p > line.high * 1.02) outliers.push({ line, price: p, dir: 'above' });
     if (line.low !== null && p > 0 && p < line.low * 0.98) outliers.push({ line, price: p, dir: 'below' });

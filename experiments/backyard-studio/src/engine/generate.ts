@@ -116,7 +116,7 @@ function build(style: Style, ctx: Ctx, prefs: Preferences, o: Opts, existing: It
       } else notes.push('No room left for a separate seating area.');
     } else {
       const mat = o.fire;
-      const pad = lean ? pr + (fire ? 2 : 3) : R; // lean: chairs stand on the grass
+      const pad = lean && fire ? pr + 2 : R; // lean: paving only around the fire, chairs stand on the grass
       ring = makeItem('patio', spot.x, spot.y, { id: id(), shape: 'ellipse', w: pad * 2, h: pad * 2, material: mat, group: 'fire' });
       items.push(ring);
       if (fire) { pit = makeItem('firepit', spot.x, spot.y, { id: id(), w: pr * 2, h: pr * 2, fire, group: 'fire' }); items.push(pit); }

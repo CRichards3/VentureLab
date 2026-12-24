@@ -59,6 +59,8 @@ export interface Result {
   /** user or importer decided not to use this row */
   excluded?: string;
   computedFrom?: string[];
+  /** came from the built-in sample paste */
+  demo?: boolean;
 }
 
 export type ViolationKind = 'mcl' | 'monitoring' | 'treatment' | 'reporting' | 'other';
@@ -102,10 +104,13 @@ export interface Project {
   questions: Record<string, QuestionAnswer>;
   official: Record<string, OfficialText>;
   valueChecks: Record<string, { by: string; on: string }>;
+  /** check id -> the exact text that was acknowledged, so a changed result has to be looked at again */
   acknowledged: Record<string, string>;
   turbidityLowestPct: number | null;
   attestation: { by: string; on: string; tableCompared: boolean; stateRules: boolean };
   final: boolean;
+  /** fingerprint of everything in the project when it was marked final */
+  finalStamp?: string;
 }
 
 export interface Finding {

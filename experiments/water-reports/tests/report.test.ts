@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { LIBRARY, byId, limitFor } from '../src/engine/library';
 import { convert } from '../src/engine/units';
-import { emptyProject, importInto, loadProject, sampleClean, sampleMessy, saveProject } from '../src/engine/project';
-import { checkPwsid, evaluate, isFinal } from '../src/engine/checks';
+import { MESSY, emptyProject, importInto, loadProject, sampleClean, nextYear, sampleMessy, saveProject } from '../src/engine/project';
+import { ackText, checkPwsid, evaluate, isFinal, markFinal } from '../src/engine/checks';
 import { checklist, headline, render, standalone } from '../src/engine/report';
 import { isResolved } from '../src/engine/blocks';
 import type { Project } from '../src/engine/types';
@@ -12,11 +12,11 @@ const sev = (p: Project, id: string) => evaluate(p).checks.find(c => c.id === id
 const withRows = (rows: string, base = emptyProject()) => importInto(base, 'Site,Analyte,Result,Units,Date\n' + rows).project;
 /** do everything a person would have to do, to prove the gate opens only then */
 function complete(p: Project): Project {
-  const q = structuredClone(p); q.sample = false; q.system.pwsid = 'WY1234567';
+  const q = structuredClone(p); q.sample = false; q.results.forEach(r => { delete r.demo; }); q.system.pwsid = 'WY1234567';
   const e = evaluate(q);
   for (const b of e.wording) q.official[b.key] = { text: `Official text for ${b.key}`, checkedBy: 'LE', checkedOn: '2027-05-01' };
   for (const id of e.valuesToCheck) q.valueChecks[id] = { by: 'LE', on: '2027-05-01' };
-  for (const c of e.checks) if (c.severity === 'review') q.acknowledged[c.id] = 'LE';
+  for (const c of e.checks) if (c.severity === 'review') q.acknowledged[c.id] = ackText(c);
   q.attestation = { by: 'Lee Example', on: '2027-05-01', tableCompared: true, stateRules: true };
   return q;
 }
@@ -58,8 +58,8 @@ describe('checks', () => {
 });
 
 describe('final status', () => {
-  it('sample data can never be final', () => { const p = complete(sampleClean()); p.sample = true; p.final = true; expect(isFinal(p)).toBe(false); });
-  it('opens when everything is done, and only then', () => { const p = complete(sampleClean()); p.final = true; expect(evaluate(p).openBlocks).toEqual([]); expect(isFinal(p)).toBe(true); const h = standalone(p); expect(h).not.toMatch(/To do:|Draft\. Not checked|DRAFT/); });
+  it('sample data can never be final', () => { const p = complete(sampleClean()); p.sample = true; markFinal(p); expect(isFinal(p)).toBe(false); });
+  it('opens when everything is done, and only then', () => { const p = complete(sampleClean()); markFinal(p); expect(evaluate(p).openBlocks).toEqual([]); expect(isFinal(p)).toBe(true); const h = standalone(p); expect(h).not.toMatch(/To do:|Draft\. Not checked|DRAFT/); });
   it.each<[string, (p: Project) => void]>([
     ['one official text missing', p => { delete p.official.lead; }],
     ['our paraphrase pasted back as official', p => { const b = evaluate(p).wording.find(w => w.key === 'lead')!; p.official.lead = { text: ` ${b.paraphrase} `, checkedBy: 'LE', checkedOn: '' }; }],
@@ -71,9 +71,16 @@ describe('final status', () => {
     ['a new over-limit result', p => { p.results = withRows('W,Arsenic,14,ug/L,3/1/26', p).results; }],
     ['an unusable lab row', p => { p.results = withRows('W,Arsenic,14,,3/1/26', p).results; }],
     ['a fictional water system number', p => { p.system.pwsid = 'ZZ0000009'; }],
-  ])('goes back to draft: %s', (_n, brk) => { const p = complete(sampleClean()); p.final = true; expect(isFinal(p)).toBe(true); brk(p); expect(isFinal(p)).toBe(false); expect(standalone(p)).toContain('Draft. Not checked or approved'); });
-  it('the harder sample can also be completed', () => { const p = complete(sampleMessy()); p.final = true; expect(evaluate(p).openBlocks).toEqual([]); expect(isFinal(p)).toBe(true); });
-  it('unresolved review items hold it back', () => { const p = complete(sampleMessy()); p.final = true; delete p.acknowledged.lead2027; expect(isFinal(p)).toBe(false); });
+  ])('goes back to draft: %s', (_n, brk) => { const p = complete(sampleClean()); markFinal(p); expect(isFinal(p)).toBe(true); brk(p); expect(isFinal(p)).toBe(false); expect(standalone(p)).toContain('Draft. Not checked or approved'); });
+  it('the harder sample can also be completed', () => { const p = complete(sampleMessy()); markFinal(p); expect(evaluate(p).openBlocks).toEqual([]); expect(isFinal(p)).toBe(true); });
+  it('unresolved review items hold it back', () => { const p = complete(sampleMessy()); markFinal(p); delete p.acknowledged.lead2027; expect(isFinal(p)).toBe(false); });
+});
+
+describe('staleness', () => {
+  it('any change after sign-off, even a harmless one, goes back to draft', () => { const p = complete(sampleClean()); markFinal(p); p.results.find(r => r.contaminantId === 'barium')!.site = 'Well 2'; expect(evaluate(p).canFinalise).toBe(true); expect(isFinal(p)).toBe(false); });
+  it('a final project is still final after save and load', () => { const p = complete(sampleMessy()); markFinal(p); expect(isFinal(loadProject(saveProject(p)))).toBe(true); });
+  it('an acknowledgement does not cover a different number', () => { const p = withRows('W,Nitrate,10.4,mg/L,3/1/26'); const c = evaluate(p).checks.find(c => c.id === 'round:nitrate')!; p.acknowledged[c.id] = ackText(c); expect(evaluate(p).openReviews.some(c => c.id === 'round:nitrate')).toBe(false); const q = withRows('W,Nitrate,10.3,mg/L,3/1/26'); q.acknowledged = p.acknowledged; expect(evaluate(q).openReviews.some(c => c.id === 'round:nitrate')).toBe(true); });
+  it('next year keeps results and wording but asks everything again', () => { const p = complete(sampleMessy()); markFinal(p); const n = nextYear(p); expect(n.year).toBe(2027); expect(n.results).toHaveLength(p.results.length); expect(n.violations).toEqual([]); expect(isFinal(n)).toBe(false); expect(evaluate(n).checks.some(c => c.id === 'word:lead')).toBe(true); expect(n.official.lead.text).toBe(p.official.lead.text); expect(n.attestation.by).toBe(''); });
 });
 
 describe('the report', () => {
@@ -98,4 +105,7 @@ describe('save and load', () => {
   it('rejects other files with a plain message', () => { for (const s of ['', 'x', '{}', '[]', 'null', '{"format":"plainwater-project","version":9}', '{"format":"plainwater-project","version":1}']) expect(() => loadProject(s)).toThrow(/project/); });
   it('fills in fields missing from a partial file', () => expect(() => render(loadProject('{"format":"plainwater-project","version":1,"year":2026,"results":[],"violations":[]}'))).not.toThrow());
   it('lead limit helper is used by findings', () => expect(limitFor(byId('lead')!, '2026-07-15')).toBe(15));
+});
+describe('sample rows in a real project', () => {
+  it('hold it at draft until they are removed', () => { const p = importInto(emptyProject(), MESSY).project; expect(evaluate(p).checks.some(c => c.id === 'sample')).toBe(true); expect(standalone(p)).toContain('These results are invented'); p.results = []; expect(evaluate(p).checks.some(c => c.id === 'sample')).toBe(false); });
 });

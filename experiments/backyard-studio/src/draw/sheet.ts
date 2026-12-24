@@ -20,7 +20,7 @@ export function basePrims(site: Site): Prim[] {
   // turf ticks thin out toward the middle of the yard, the way a drafter would shade it
   const r = rng(`g${W}x${D}`), t: Cmd[] = [];
   for (let i = 0, n = Math.min(1500, Math.round(W * D * 0.75)); i < n; i++) {
-    const x = r() * W, y = r() * D, edge = Math.min(x, y, W - x, D - y) / (Math.min(W, D) / 2);
+    const x = 0.2 + r() * (W - 0.4), y = 0.5 + r() * (D - 0.6), edge = Math.min(x, y, W - x, D - y) / (Math.min(W, D) / 2);
     if (r() < edge * 0.85) continue;
     const s = 0.16 + r() * 0.16;
     t.push(['M', x, y], ['L', x - s * 0.4, y - s], ['M', x, y], ['L', x + s * 0.45, y - s * 0.9]);
@@ -77,7 +77,7 @@ export function dim(a: Pt, b: Pt, label: string, size: number, color = INK, off 
   const tick = (p: Pt) => line(p.x - (ux + nx) * k, p.y - (uy + ny) * k, p.x + (ux + nx) * k, p.y + (uy + ny) * k);
   return [
     P([...line(A.x, A.y, B.x, B.y), ...tick(A), ...tick(B), ...(off ? [...line(a.x + nx * off * 0.3, a.y + ny * off * 0.3, a.x + nx * off * 1.25, a.y + ny * off * 1.25), ...line(b.x + nx * off * 0.3, b.y + ny * off * 0.3, b.x + nx * off * 1.25, b.y + ny * off * 1.25)] : [])], { stroke: color, w: size * 0.07 }),
-    { t: 'text', x: (A.x + B.x) / 2 + up.x * size * 0.35, y: (A.y + B.y) / 2 + up.y * size * 0.35, s: label, size, font: 'mono', fill: INK, anchor: 'middle', rot: ang, halo },
+    { t: 'text', x: (A.x + B.x) / 2 + up.x * size * 0.42, y: (A.y + B.y) / 2 + up.y * size * 0.42, s: label, size, font: 'mono', fill: INK, anchor: 'middle', rot: ang, halo },
   ];
 }
 
@@ -126,7 +126,7 @@ function tagSpots(it: Item, r: number): Pt[] {
   if (it.kind === 'firepit') return [45, 135, -45, -135, 0, 180].map((a) => { const t = (a * Math.PI) / 180, d = it.w / 2 + r + 0.15; return { x: it.x + Math.cos(t) * d, y: it.y - Math.sin(t) * d }; });
   if (it.kind === 'tree') return [at(0.45, 0.5), at(-0.45, 0.5), at(0.45, -0.5)];
   if (it.kind === 'patio' && it.shape === 'ellipse') return [[-0.62, -0.5], [0.62, -0.5], [0.62, 0.55], [-0.62, 0.55], [0, 0.75], [0, 0]].map(([a, b]) => at(a, b));
-  if (it.kind === 'patio') return [at(-1, -1), at(1, -1), at(1, 1), at(-1, 1), at(0, 1), at(0, 0)];
+  if (it.kind === 'patio') return [at(1, 1), at(-1, 1), at(1, -1), at(-1, -1), at(0, 1), at(0, 0)];
   if (it.kind === 'path' || it.kind === 'bed' || it.kind === 'lawn' || it.kind === 'pergola') return [at(0, 0), at(it.w > it.h ? 0.5 : 0, it.w > it.h ? 0 : 0.5), at(it.w > it.h ? -0.5 : 0, it.w > it.h ? 0 : -0.5)];
   return [{ x: it.x, y: it.y }];
 }
@@ -135,9 +135,10 @@ function tagSpots(it: Item, r: number): Pt[] {
 export function checkPrims(checks: Check[], size = 1): Prim[] {
   const out: Prim[] = [];
   for (const c of checks) {
-    if (c.level === 'ok' || !c.line || c.measured === undefined) continue;
+    if (!c.line || c.measured === undefined) continue;
+    if (c.level === 'ok') { out.push(...dim(c.line[0], c.line[1], clear(c.measured), size * 1.15, INK, 0, SHEET)); continue; }
     out.push(P(line(c.line[0].x, c.line[0].y, c.line[1].x, c.line[1].y), { stroke: MARIGOLD, w: size * 0.34, cap: 'round' }));
-    out.push(...dim(c.line[0], c.line[1], clear(c.measured), size, INK, 0, '#ffd98a'));
+    out.push(...dim(c.line[0], c.line[1], clear(c.measured), size * 1.15, INK, 0, '#ffd98a'));
   }
   return out;
 }
@@ -158,9 +159,9 @@ export function planPrims(site: Site, items: Item[], o: SheetOpts = {}): Prim[] 
 }
 
 /** Sheet extents in feet, including house band, dimension strings and the title strip below. */
-export function sheetBox(site: Site, foot = 5) { return { x: -MARGIN, y: -MARGIN, w: site.width + 2 * MARGIN, h: site.depth + 2 * MARGIN + foot }; }
+export function sheetBox(site: Site, foot = 5.5) { return { x: -MARGIN, y: -MARGIN, w: site.width + 2 * MARGIN, h: site.depth + 2 * MARGIN + foot }; }
 export const sheetFoot = (site: Site): Prim[] => {
   const b = sheetBox(site), y = b.y + b.h - 1.2;
-  return [...scaleBar(0, y, 1.1), ...northArrow(site.width - 2, y - 1.4, 1.6, site.northDeg)];
+  return [...scaleBar(0, y, 1.1), ...northArrow(Math.min(site.width - 2, 25.5), y - 2.3, 1.4, site.northDeg)];
 };
 export { GROUND, HAIR, sideLength };

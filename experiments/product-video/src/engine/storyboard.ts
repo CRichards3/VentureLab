@@ -26,10 +26,10 @@ export function makeScene(type: SceneType, p: Project): Scene | null {
     case 'reveal': { const f = by(p, 'feature')[0] ?? by(p, 'material')[0]; return base('reveal', [h], [ln('title', p.product.brand || name, ['name']), ...(f ? [ln('sub', f.value, [f.id])] : [])]); }
     case 'number': { const f = headline(p); if (!f) return null; return base('number', [h], [ln('figure', f.value, [f.id], f.label), ...(f.condition ? [ln('note', f.condition, [f.id])] : [])]); }
     case 'callouts': {
-      const used = headline(p)?.id; const pool = [...by(p, 'measure'), ...by(p, 'material'), ...by(p, 'feature').slice(1)].filter((f) => short(f.value, 6)); const pinned = pool.filter((f) => hero?.pins?.[f.id]); const rest = pool.filter((f) => !pinned.includes(f) && f.id !== used); const pick = [...pinned, ...rest].slice(0, 3); if (pick.length < 2) return null; return base('callouts', [h], pick.map((f, i) => ln(`c${i + 1}`, f.value, [f.id], f.label)));
+      const used = headline(p)?.id; const pool = [...by(p, 'measure'), ...by(p, 'material'), ...by(p, 'feature').slice(1)].filter((f) => short(f.value, 6)); const pinned = pool.filter((f) => hero?.pins?.[f.id]); const rest = pool.filter((f) => !pinned.includes(f) && f.id !== used); const pick = [...pinned, ...rest].slice(0, 3).sort((a, b) => (hero?.pins?.[a.id]?.y ?? 0.5) - (hero?.pins?.[b.id]?.y ?? 0.5)); if (pick.length < 2) return null; return base('callouts', [h], pick.map((f, i) => ln(`c${i + 1}`, f.value, [f.id], f.label)));
     }
     case 'scale': {
-      const f = by(p, 'dimension').find((x) => dimensions(x.value).length > 0); if (!f) return null; const q = quantities(f.value).filter((x) => x.dim === 'length'); const mm = q[0]!.value; const u = q[0]!.unit || 'mm'; const num = (x: (typeof q)[0]) => `${x.raw.replace(/[^0-9.,]/g, '')} ${u}`; const ref: RefId = mm > 420 ? 'a4' : mm > 150 ? 'card' : 'tennis'; const rn = { card: 'Bank card, to scale', a4: 'A4 sheet, to scale', can: '330 ml can, to scale', tennis: 'Tennis ball, to scale' }[ref];
+      const f = by(p, 'dimension').find((x) => dimensions(x.value).length > 0); if (!f) return null; const q = quantities(f.value).filter((x) => x.dim === 'length'); const mm = q[0]!.value; const u = q[0]!.unit || 'mm'; const num = (x: (typeof q)[0]) => `${x.raw.replace(/[^0-9.,]/g, '')} ${u}`; const ref: RefId = mm > 1200 ? 'a4' : mm > 330 ? 'can' : mm > 120 ? 'card' : 'tennis'; const rn = { card: 'Bank card, to scale', a4: 'A4 sheet, to scale', can: '330 ml can, to scale', tennis: 'Tennis ball, to scale' }[ref];
       return base('scale', [h], [ln('height', num(q[0]!), [f.id], 'Height'), ...(q[1] ? [ln('width', num(q[1]), [f.id], 'Width')] : []), ln('ref', rn, [`ref:${ref}`])], { ref });
     }
     case 'macro': { const ph = p.photos.find((x) => x.role === 'detail'); if (!ph) return null; const f = p.facts.find((x) => x.id === ph.factId) ?? by(p, 'material')[0]; return base('macro', [ph.id], f ? [ln('head', f.value, [f.id], f.label)] : [], { crop: { x: ph.focal.x, y: ph.focal.y, zoom: 1.1 } }); }
@@ -43,9 +43,9 @@ const ORDER: SceneType[] = ['reveal', 'number', 'callouts', 'macro', 'scale', 'v
 const DROP: SceneType[] = ['macro', 'box', 'scale', 'variants', 'callouts', 'number'];
 
 export function buildStoryboard(p: Project, target = 15): Scene[] {
-  let sc = ORDER.map((t) => makeScene(t, p)).filter((s): s is Scene => !!s); const need = (l: Scene[]) => l.reduce((n, s) => n + Math.max(1.5, readingTime(s) * 0.85), 0);
+  let sc = ORDER.map((t) => makeScene(t, p)).filter((s): s is Scene => !!s); const need = (l: Scene[]) => l.reduce((n, s) => n + Math.max(1.6, readingTime(s) * 0.85), 0);
   for (const d of DROP) { if (need(sc) <= target || sc.length <= 3) break; sc = sc.filter((s) => s.type !== d); }
-  sc = sc.map((s, i) => ({ ...s, duration: Math.max(1.6, readingTime(s)), transition: i ? STYLES[p.style].transition : 'cut' })); return number(fitDurations(sc, target));
+  sc = sc.map((s, i) => ({ ...s, duration: Math.max(s.type === 'variants' ? 2 : 1.6, readingTime(s) * 0.85), transition: i ? STYLES[p.style].transition : 'cut' })); return number(fitDurations(sc, target));
 }
 export function number(sc: Scene[]): Scene[] { return sc.map((s, i) => { const id = s.id || `${s.type}-${i + 1}`; return { ...s, id, lines: s.lines.map((l) => ({ ...l, id: l.id || `${id}-${l.slot}` })) }; }); }
 

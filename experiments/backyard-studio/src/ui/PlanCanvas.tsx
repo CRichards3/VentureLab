@@ -40,6 +40,12 @@ const Sym = memo(function Sym({ it }: { it: Item }) {
   return <g transform={`translate(${it.x} ${it.y}) rotate(${it.rot})`} pointerEvents="none" dangerouslySetInnerHTML={{ __html: html }} />;
 }, (a, b) => a.it === b.it);
 
+/** where the dragged corner is now, keeping whatever offset the pointer had when it grabbed the handle */
+function grab(it: Item, d: Drag, q: { x: number; y: number }) {
+  const a = toLocal(it, d.start), b = toLocal(it, q);
+  return { x: (d.sx * it.w) / 2 + b.x - a.x, y: (d.sy * it.h) / 2 + b.y - a.y };
+}
+
 export function PlanCanvas(p: CanvasProps) {
   const svg = useRef<SVGSVGElement>(null);
   const [zoom, setZoom] = useState({ k: 1, x: 0, y: 0 });
@@ -47,7 +53,7 @@ export function PlanCanvas(p: CanvasProps) {
   const [kbd, setKbd] = useState<string | null>(null);
   const drag = useRef<Drag | null>(null), pan = useRef<{ x: number; y: number; zx: number; zy: number } | null>(null);
   const { site, items } = p;
-  const full = sheetBox(site, p.foot === false ? -2 : 4);
+  const full = sheetBox(site, p.foot === false ? -2 : undefined);
   const vb = { w: full.w / zoom.k, h: full.h / zoom.k, x: full.x + zoom.x, y: full.y + zoom.y };
   const tag = useMemo(() => tagMap(items), [items]);
   const base = useMemo(() => primsSvg(basePrims(site)), [site]);
@@ -85,7 +91,7 @@ export function PlanCanvas(p: CanvasProps) {
       a = p.snap ? toGrid(a, 15) : Math.round(a);
       return d.orig.map((i) => (i.id === it.id ? { ...i, rot: ((a % 360) + 360) % 360 } : i));
     }
-    return d.orig.map((i) => (i.id === it.id ? resizeFrom(it, d.sx, d.sy, toLocal(it, q), 1, p.snap ? 0.5 : 1 / 12, it.kind === 'tree' || (it.kind === 'firepit' && it.shape === 'ellipse')) : i));
+    return d.orig.map((i) => (i.id === it.id ? resizeFrom(it, d.sx, d.sy, grab(it, d, q), 1, p.snap ? 0.5 : 1 / 12, it.kind === 'tree' || (it.kind === 'firepit' && it.shape === 'ellipse')) : i));
   };
   const move = (e: RPE) => {
     if (pan.current) { const r = svg.current!.getBoundingClientRect(), k = vb.w / r.width; setZoom((z) => ({ ...z, x: pan.current!.zx - (e.clientX - pan.current!.x) * k, y: pan.current!.zy - (e.clientY - pan.current!.y) * k })); return; }
@@ -118,7 +124,7 @@ export function PlanCanvas(p: CanvasProps) {
 
   const layer = (it: Item) => <Sym key={it.id} it={it} />;
   const px = pxPerFt(), coarse = typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches;
-  const hs = (coarse ? 15 : 7) / px;
+  const hv = 7 / px, hh = (coarse ? 21 : 12) / px;
   const hit = (it: Item) => {
     const live = !p.only || p.only.has(it.id);
     if (!live) return null;
@@ -133,7 +139,7 @@ export function PlanCanvas(p: CanvasProps) {
     </g>;
   };
   const failing = p.result.checks.filter((c) => c.level !== 'ok');
-  const redline = [...failing.filter((c) => c !== p.focusCheck), ...(p.focusCheck ? [{ ...p.focusCheck, level: 'warn' as const }] : [])];
+  const redline = [...failing, ...(p.focusCheck?.level === 'ok' ? [p.focusCheck] : [])];
   const badIds = new Set(p.result.checks.filter((c) => c.level === 'stop').flatMap((c) => c.itemIds));
   const ts = Math.max(0.8, Math.min(1.7, 11.5 / px));
   const selBox = sel && !p.only ? sel : null;
@@ -157,17 +163,18 @@ export function PlanCanvas(p: CanvasProps) {
       {order.map(hit)}
       {(kbd || (sel && p.only)) && items.filter((i) => i.id === (kbd ?? sel!.id)).map((i) => <path key="k" d={outline(i, 0.3)} fill="none" stroke={MARIGOLD} strokeWidth={0.28} pointerEvents="none" />)}
       {selBox && (() => {
-        const it = selBox, b = bbox(footprint(it)), a = it.w / 2, c = it.h / 2, top = rotate({ x: 0, y: -c - 26 / px }, it.rot), mid = rotate({ x: 0, y: -c }, it.rot);
+        const it = selBox, b = bbox(footprint(it)), a = it.w / 2, c = it.h / 2, top = rotate({ x: 0, y: -c - (coarse ? 44 : 26) / px }, it.rot), mid = rotate({ x: 0, y: -c }, it.rot);
         const canRotate = it.kind !== 'tree' && !(it.shape === 'ellipse' && it.w === it.h && it.kind !== 'dining');
         const canSize = it.kind !== 'seating' || it.seat !== 'chair';
+        const out = Math.min(it.w, it.h) * px < (coarse ? 84 : 40) ? (coarse ? 20 : 9) / px : 0; // small on screen: move the handles off the piece
         return <g>
           <path d={outline(it, 0.06)} fill="none" stroke={MARIGOLD} strokeWidth={2.4 / px} pointerEvents="none" />
           {drag.current && <g pointerEvents="none" dangerouslySetInnerHTML={{ __html: primsSvg([
             ...(b.x0 > 0.2 ? dim({ x: 0, y: it.y }, { x: b.x0, y: it.y }, clear(b.x0), ts, INK, 0, '#f1f5f0') : []), ...(site.width - b.x1 > 0.2 ? dim({ x: b.x1, y: it.y }, { x: site.width, y: it.y }, clear(site.width - b.x1), ts, INK, 0, '#f1f5f0') : []),
             ...(b.y0 > 0.2 ? dim({ x: it.x, y: 0 }, { x: it.x, y: b.y0 }, clear(b.y0), ts, INK, 0, '#f1f5f0') : []), ...(site.depth - b.y1 > 0.2 ? dim({ x: it.x, y: b.y1 }, { x: it.x, y: site.depth }, clear(site.depth - b.y1), ts, INK, 0, '#f1f5f0') : []),
           ]) }} />}
-          {canRotate && <g onPointerDown={(e) => begin(e, it, 'rotate')} style={{ cursor: 'grab', touchAction: 'none' }} data-handle="rotate"><line x1={it.x + mid.x} y1={it.y + mid.y} x2={it.x + top.x} y2={it.y + top.y} stroke={MARIGOLD} strokeWidth={2 / px} /><circle cx={it.x + top.x} cy={it.y + top.y} r={hs * 1.9} fill="transparent" /><circle cx={it.x + top.x} cy={it.y + top.y} r={hs * 0.9} fill={MARIGOLD} stroke={INK} strokeWidth={1.4 / px} /></g>}
-          {canSize && ([[-1, -1], [1, -1], [1, 1], [-1, 1]] as [-1 | 1, -1 | 1][]).map(([sx, sy]) => { const q = rotate({ x: sx * a, y: sy * c }, it.rot); return <g key={`${sx}${sy}`} data-handle={`${sx},${sy}`} onPointerDown={(e) => begin(e, it, 'resize', sx, sy)} style={{ cursor: (sx === sy) === (it.rot % 180 < 90) ? 'nwse-resize' : 'nesw-resize', touchAction: 'none' }}><circle cx={it.x + q.x} cy={it.y + q.y} r={hs * 1.7} fill="transparent" /><rect x={it.x + q.x - hs * 0.75} y={it.y + q.y - hs * 0.75} width={hs * 1.5} height={hs * 1.5} fill="#fff" stroke={INK} strokeWidth={1.6 / px} /></g>; })}
+          {canRotate && <g onPointerDown={(e) => begin(e, it, 'rotate')} style={{ cursor: 'grab', touchAction: 'none' }} data-handle="rotate"><line x1={it.x + mid.x} y1={it.y + mid.y} x2={it.x + top.x} y2={it.y + top.y} stroke={MARIGOLD} strokeWidth={2 / px} /><circle cx={it.x + top.x} cy={it.y + top.y} r={hh} fill="transparent" /><circle cx={it.x + top.x} cy={it.y + top.y} r={hv} fill={MARIGOLD} stroke={INK} strokeWidth={1.4 / px} /></g>}
+          {canSize && ([[-1, -1], [1, -1], [1, 1], [-1, 1]] as [-1 | 1, -1 | 1][]).map(([sx, sy]) => { const q = rotate({ x: sx * (a + out), y: sy * (c + out) }, it.rot); return <g key={`${sx}${sy}`} data-handle={`${sx},${sy}`} onPointerDown={(e) => begin(e, it, 'resize', sx, sy)} style={{ cursor: (sx === sy) === (it.rot % 180 < 90) ? 'nwse-resize' : 'nesw-resize', touchAction: 'none' }}><circle cx={it.x + q.x} cy={it.y + q.y} r={hh} fill="transparent" /><rect x={it.x + q.x - hv * 0.8} y={it.y + q.y - hv * 0.8} width={hv * 1.6} height={hv * 1.6} fill="#fff" stroke={INK} strokeWidth={1.6 / px} /></g>; })}
         </g>;
       })()}
     </svg>

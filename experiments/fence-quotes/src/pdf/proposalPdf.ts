@@ -20,12 +20,11 @@ export function proposalPdf(v: ProposalView, site: Site, layout: Layout, planNot
   s.y = 180;
   const rows = (xs: string[], size: number, lead: number) => { s.font('body', size); return xs.reduce((a, t) => a + s.wrap(t, W - 2 * M - 12).length * lead + 1.5, 0); };
   // The drawing takes whatever the scope and the digging notes leave free on page one.
-  const PH = planHeight(site, W - 2 * M, Math.max(290, H - 50 - s.y - rows(v.scope, 10.5, 13.8) - rows(v.beforeWeDig, 10, 13.2) - 78 - 35 - (v.startWindow ? 14 : 0)));
+  const PH = planHeight(site, W - 2 * M, Math.max(290, H - 50 - s.y - rows(v.scope, 10.5, 13.8) - rows(v.beforeWeDig, 10, 13.2) - 78 - 35));
   drawPlan(s, site, layout, M, s.y, W - 2 * M, PH, { numbers: false }); s.y += PH + 12;
   s.font('body', 8.5, STEEL); s.wrap(planNote, W - 2 * M).forEach(l => { s.text(l, M, s.y); s.y += 11; });
   s.heading('The work', 12); s.bullets(v.scope, M, W - 2 * M, 10.5, 13.8);
   s.heading('Before we dig', 12); s.bullets(v.beforeWeDig, M, W - 2 * M);
-  if (v.startWindow) { s.need(16); s.y += 2; s.font('bold', 10).text('Start date', M, s.y); s.font('body', 10).text(v.startWindow, M + 58, s.y); s.y += 10; }
 
   // options
   s.page(); s.heading(v.options.length > 1 ? 'Pick one option' : 'Your fence', 10);
@@ -33,7 +32,7 @@ export function proposalPdf(v: ProposalView, site: Site, layout: Layout, planNot
   // measure first, so all columns share one height
   const cols = v.options.map(o => { s.font('head', 17); const title = s.wrap(o.title, cw - 24); s.font('body', 9.5); const blurb = s.wrap(o.blurb, cw - 24), feats = o.features.map(f => s.wrap(f, cw - 36)); return { o, title, blurb, feats }; });
   const tl = Math.max(...cols.map(c => c.title.length)), bl = Math.max(...cols.map(c => c.blurb.length)), fl = Math.max(...cols.map(c => c.feats.reduce((a, f) => a + f.length * 12 + 3, 0)));
-  const hgt = 30 + tl * 17 + 44 + (v.taxPct ? 12 : 0) + bl * 12 + 8 + fl + 28;
+  const hgt = 30 + tl * 17 + 44 + (v.taxPct ? 12 : 0) + bl * 12 + 8 + fl + (n > 1 ? 28 : 4);
   cols.forEach((c, i) => {
     const x = M + i * (cw + gap); s.box(x, top, cw, hgt, null, INK, 1); s.box(x, top, cw, 22, INK); s.font('head', 13, [255, 255, 255]).text(c.o.tier, x + 12, top + 15.5);
     let y = top + 40; s.font('head', 17); c.title.forEach((t, k) => s.text(t, x + 12, y + k * 17)); y += tl * 17 + 16;
@@ -55,10 +54,12 @@ export function proposalPdf(v: ProposalView, site: Site, layout: Layout, planNot
   s.y = yMax;
 
   // payment schedule
-  s.need(44 + v.deposit.length * 18 + 30); s.heading('Payments');
+  // payments, start date and signature stay together: a lone signature page is easy to lose
+  s.need(44 + v.deposit.length * 18 + 30 + 18 + 118); s.heading('Payments');
   const cx = (i: number) => W - M - (n - 1 - i) * 92; s.font('bold', 9.5, STEEL); v.options.forEach((o, i) => s.text(o.tier, cx(i), s.y, { align: 'right' })); s.y += 15;
   v.deposit.forEach(p => { s.font('body', 10.5).text(`${p.label} (${p.pct}%)`, M, s.y); p.amounts.forEach((a, i) => s.text(money(a), cx(i), s.y, { align: 'right' })); s.line(M, s.y + 5, W - M, s.y + 5, 0.4); s.y += 18; });
   s.font('bold', 10.5).text('Total', M, s.y); v.options.forEach((o, i) => s.text(money(o.totalCents), cx(i), s.y, { align: 'right' })); s.y += 6;
+  if (v.startWindow) { s.y += 14; s.font('bold', 10.5).text('Start date', M, s.y); s.font('body', 10.5).text(v.startWindow, M + 62, s.y); s.y += 2; }
 
   // signature
   if (s.y + 118 > H - 44) s.page();

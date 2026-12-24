@@ -1,0 +1,19 @@
+1
+00:00:00,100 --> 00:00:02,300
+Ten thousand marbles. One way out.
+
+2
+00:00:02,600 --> 00:00:05,600
+Four walls, one gap in each. The drum turns, gravity does the rest.
+
+3
+00:00:09,000 --> 00:00:12,000
+They can only leave when a gap swings underneath them.
+
+4
+00:00:12,500 --> 00:00:14,700
+First ones out.
+
+5
+00:00:26,600 --> 00:00:30,200
+4,875 got out. 5,125 didn’t.

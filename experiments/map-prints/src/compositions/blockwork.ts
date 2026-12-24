@@ -1,15 +1,16 @@
 import { loadPlace, PLACE_TOLERANCE_M } from '../data/places';
 import { localFrame, formatLatLon } from '../engine/geo';
-import { readable, contrast, mix } from '../engine/color';
+import { readable, mix } from '../engine/color';
 import type { Design } from './design';
-import { featureBox, flat, fmtDate, group, hits, Kit, Path, fill, stroke, polygons, polylines, STREET_M, type Box } from './kit';
+import { clampView, featureBox, flat, fmtDate, group, hits, Kit, Path, fill, stroke, polygons, polylines, STREET_M, type Box } from './kit';
 import type { SceneNode } from '../engine/scene';
 import type { Place } from '../data/places';
 
+const W0 = (b: Box) => b.x1 - b.x0;
 /** Every city block as a solid tile. Colour comes from the bearing the block is built on, its distance from the spot, or its size. */
 export function blockTiles(k: Kit, place: Place, d: Design, F: ReturnType<typeof flat>, page: Box, ground: string, o: { water?: string; park?: string; tiles?: string[]; gap?: number; streets?: string } = {}): SceneNode[] {
   const within = F.world(page), tiles = o.tiles ?? k.p.tiles, n = tiles.length, bins = tiles.map(() => new Path());
-  const [sx, sy] = localFrame(place).fwd(d.spot), reach = d.view.span * 0.62;
+  const [sx, sy] = localFrame(place).fwd(d.spot), reach = (W0(page) / F.s) * 0.62;
   // the bearing that covers most ground in this view takes the first colour; colourShift lets you turn the wheel
   const area = new Float64Array(n * 3); place.blocks.forEach((b, i) => { const q = featureBox(b); if (hits(q, within)) area[Math.floor((place.bearing[i] / 90) * n * 3) % (n * 3)] += (q.x1 - q.x0) * (q.y1 - q.y0); });
   let top = 0, topV = -1; for (let i = 0; i < n * 3; i++) { const v = area[i] + area[(i + 1) % (n * 3)] + area[(i + n * 3 - 1) % (n * 3)]; if (v > topV) { topV = v; top = i; } } const zero = ((top + 0.5) / (n * 3)) * 90 - 45 / n;
@@ -34,32 +35,31 @@ export function blockwork(d: Design) {
   const coords = formatLatLon(d.spot), when = fmtDate(d.date);
   const mark = (F: ReturnType<typeof flat>, into: SceneNode[]) => {
     if (!d.marker) return; const [x, y] = F.f(...localFrame(place).fwd(d.spot)), r = W * 0.018;
-    const c = contrast(p.accent, p.ink) > 2.5 ? p.accent : p.pop;
-    into.push(fill(new Path().ellipse(x, y, r * 1.75), ground), fill(new Path().ellipse(x, y, r * 1.4), p.ink), fill(new Path().ellipse(x, y, r * 0.72), c));
+    into.push(fill(new Path().ellipse(x, y, r * 1.75), ground), fill(new Path().ellipse(x, y, r * 1.4), p.ink), fill(new Path().ellipse(x, y, r * 0.62), ground));
   };
   let F: ReturnType<typeof flat>;
   if (d.crop === 'bleed') {
-    F = flat(d.view, W, W / 2, H * 0.42); const art = blockTiles(k, place, d, F, bleedBox, ground); mark(F, art); k.push(...art);
+    F = flat(clampView(d.view, place, W, H, 0.42), W, W / 2, H * 0.42); const art = blockTiles(k, place, d, F, bleedBox, ground); mark(F, art); k.push(...art);
     // a sign plate that grows out of the corner like one more block
     const maxW = W * 0.78, probe = k.titleBlock(d.title, p.ink, m, 0, maxW - m * 1.9, H * 0.2, { max: W * 0.2, maxLines: 2 }, []), cap = probe.bottom, rows = [d.subtitle, [when, coords].filter(Boolean).join('   ')].filter(Boolean);
-    const em = k.bs(4.4), hPlate = m * 0.9 + cap + rows.length * em * 1.45 + m * 0.35 + k.bs(2.2) * 2.6 + m * 0.35, y0 = H - hPlate;
+    const em = k.bs(4.4), hPlate = m * 0.9 + cap + rows.length * em * 1.45 + em * 0.35 + m * 0.35 + k.bs(2.2) * 2.6 + m * 0.35, y0 = H - hPlate;
     k.push(fill(new Path().rect(-8, y0, maxW + 8, hPlate + 8), ground));
     let y = k.titleBlock(d.title, p.ink, m, y0 + m * 0.9, maxW - m * 1.9, H * 0.2, { max: W * 0.2, maxLines: 2 }).bottom;
-    y += em * 0.55; rows.forEach((r, i) => { y += em * (i ? 1.4 : 1.15); k.body(r, i ? mix(p.ink, ground, 0.12) : p.ink, m, y, 4.4, { width: maxW - m * 1.9, font: i ? k.t.figures : k.t.body }); });
+    rows.forEach((r, i) => { y += em * (i ? 1.4 : 1.5); k.body(r, i ? mix(p.ink, ground, 0.12) : p.ink, m, y, 4.4, { width: maxW - m * 1.9, font: i ? k.t.figures : k.t.body }); });
     k.credit(['osm'], readable(ground, mix(p.ink, ground, 0.25), p.ink), m, H - m * 0.55, { width: maxW - m * 1.7 });
   } else {
     const shape = new Path(); let area: Box, cy: number;
-    if (d.crop === 'roundel') { const R = W * 0.6, cx = W * 0.58; cy = H * 0.365; shape.ellipse(cx, cy, R); area = { x0: cx - R, x1: cx + R, y0: cy - R, y1: cy + R }; F = flat({ ...d.view, span: d.view.span * 0.95 }, W, cx - W * 0.04, cy); }
+    if (d.crop === 'roundel') { const R = W * 0.6, cx = W * 0.58; cy = H * 0.365; shape.ellipse(cx, cy, R); area = { x0: cx - R, x1: cx + R, y0: cy - R, y1: cy + R }; F = flat(clampView(d.view, place, W, H, 0.365), W, W / 2, cy); }
     else {
       const x0 = m, x1 = W - m, top = m, bot = H * 0.76, R = (x1 - x0) / 2, q = 0.5522847498 * R, cx = W / 2; cy = (top + bot) / 2;
       shape.moveTo(x0, bot).lineTo(x0, top + R).curveTo(x0, top + R - q, cx - q, top, cx, top).curveTo(cx + q, top, x1, top + R - q, x1, top + R).lineTo(x1, bot).close();
-      area = { x0, x1, y0: top, y1: bot }; F = flat(d.view, W, cx, cy);
+      area = { x0, x1, y0: top, y1: bot }; F = flat(clampView(d.view, place, W, H, cy / H), W, cx, cy);
     }
     const art = blockTiles(k, place, d, F, area, ground); mark(F, art); k.push(group(art, shape));
-    const y = H - m * 1.5 - k.bs(4.6) * 1.6, tb = k.titleBlock(d.title, p.ink, m, y, W - 2 * m, d.crop === 'roundel' ? H * 0.15 : H * 0.125, { anchor: 'bottom', max: W * 0.24, maxLines: 2 });
+    const y = H - m * 1.35 - k.bs(4.6) * 1.75, tb = k.titleBlock(d.title, p.ink, m, y, W - 2 * m, d.crop === 'roundel' ? H * 0.15 : H * 0.125, { anchor: 'bottom', max: W * 0.24, maxLines: 2 });
     if (d.crop === 'roundel' && d.inscription) k.wrapBody(d.inscription, 4.6, W * 0.4).slice(0, 3).forEach((l, i, a) => k.body(l, p.ink, m, tb.top - m * 0.55 - (a.length - 1 - i) * k.bs(4.6) * 1.25, 4.6));
-    const y2 = y + k.bs(4.6) * 1.45; k.body(d.subtitle, p.ink, m, y2, 4.6, { width: W * 0.5 }); k.body([when, coords].filter(Boolean).join('   '), p.ink, W - m, y2, 4.2, { align: 'right', font: k.t.figures, width: W * 0.42 });
+    const y2 = y + k.bs(4.6) * 1.75; k.body(d.subtitle, p.ink, m, y2, 4.6, { width: W * 0.5 }); k.body([when, coords].filter(Boolean).join('   '), p.ink, W - m, y2, 4.2, { align: 'right', font: k.t.figures, width: W * 0.42 });
     k.credit(['osm'], readable(ground, mix(p.ink, ground, 0.25), p.ink), m, H - m * 0.6);
   }
-  return k.scene('Blockwork', { metresPerMm: 1 / F.s, sourceToleranceM: PLACE_TOLERANCE_M });
+  return k.scene('Blockwork', { view: F.view, metresPerMm: 1 / F.s, sourceToleranceM: PLACE_TOLERANCE_M });
 }

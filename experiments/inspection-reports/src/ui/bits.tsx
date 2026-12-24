@@ -24,14 +24,14 @@ export function Shell({ title, back, backLabel, children, bar, wide }: { title: 
   const s = useStore(), h = useRef<HTMLHeadingElement>(null);
   useEffect(() => { document.title = `${title} | Asfound`; window.scrollTo(0, 0); h.current?.focus({ preventScroll: true }); }, [title]);
   return (
-    <div className={`app${bar ? ' has-bar' : ''}`}>
+    <div className={`app${bar ? ' has-bar' : ''}${wide ? ' is-wide' : ''}`}>
       <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus(); }}>Skip to content</a>
       <header className="top"><div className="top-in">
         {back ? <a className="back" href={`#${back}`}><svg width="12" height="18" viewBox="0 0 12 18" aria-hidden="true"><path d="M10 2L3 9l7 7" fill="none" stroke="currentColor" strokeWidth="2.4" /></svg>{backLabel}</a> : <a className="brand" href="#/">Asfound</a>}
         <SaveStatus />
       </div></header>
       {s.save === 'error' && <div className="alert" role="alert"><b>The last change was not saved.</b> {s.saveError}</div>}
-      <main id="main" tabIndex={-1} className={wide ? 'wide' : ''}><h1 ref={h} tabIndex={-1}>{title}</h1>{children}</main>
+      <main id="main" tabIndex={-1}><h1 ref={h} tabIndex={-1}>{title}</h1>{children}</main>
       {bar && <div className="bar"><div className="bar-in">{bar}</div></div>}
     </div>
   );

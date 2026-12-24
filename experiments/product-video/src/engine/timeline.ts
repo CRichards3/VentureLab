@@ -36,11 +36,12 @@ export function reorder<T>(list: T[], from: number, to: number): T[] {
   const out = list.slice(); const [x] = out.splice(from, 1); out.splice(to, 0, x!); return out;
 }
 
+/** "750 ml" and "4 °C" are read as one word each. */
 export function words(scene: Scene) {
-  return scene.lines.reduce((n, l) => n + `${l.text} ${l.sub ?? ''}`.trim().split(/\s+/).filter(Boolean).length, 0);
+  return scene.lines.reduce((n, l) => n + `${l.text} ${l.sub ?? ''}`.replace(/(\d) (?=(°|[a-z]{1,2}\b))/gi, '$1').trim().split(/\s+/).filter(Boolean).length, 0);
 }
-/** Comfortable reading time: ~3.2 words a second plus time for the entrance. */
-export const readingTime = (scene: Scene) => Math.round((0.7 + words(scene) / 3.6) * 10) / 10;
+/** Comfortable reading time: about four words a second plus time for the entrance. */
+export const readingTime = (scene: Scene) => Math.round((0.6 + words(scene) / 4) * 10) / 10;
 export const tooFast = (scene: Scene) => scene.duration + 0.05 < readingTime(scene) * 0.8;
 
 /** Scale durations so the whole cut lands on `target`, respecting per-scene limits, on whole frames. */

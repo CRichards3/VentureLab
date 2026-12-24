@@ -6,7 +6,7 @@ import type { FontBytes } from '../src/pdf/layout';
 
 export const root = fileURLToPath(new URL('..', import.meta.url));
 export const jpg = (n: string) => new Uint8Array(readFileSync(`${root}/fixtures/photos/${n}.jpg`));
-export const sample = () => buildSample(jpg, { width: 960, height: 720 });
+export const sample = () => buildSample(jpg, { width: 800, height: 600 });
 const f = (p: string) => new Uint8Array(readFileSync(`${root}/node_modules/@fontsource/${p}.woff`));
 const N = 'atkinson-hyperlegible-next/files/atkinson-hyperlegible-next', MO = 'atkinson-hyperlegible-mono/files/atkinson-hyperlegible-mono';
 export const fonts = (): FontBytes => ({ regular: [f(`${N}-latin-400-normal`), f(`${N}-latin-ext-400-normal`)], bold: [f(`${N}-latin-700-normal`), f(`${N}-latin-ext-700-normal`)], mono: [f(`${MO}-latin-400-normal`)] });

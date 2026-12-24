@@ -24,8 +24,12 @@ export function checkPwsid(id: string): 'ok' | 'sample' | 'bad' {
   return 'bad';
 }
 
+/** Sample systems, and real ones that still hold rows from the built-in sample paste. */
+export const isSample = (p: Project) => p.sample || p.results.some(r => r.demo && !r.excluded);
+
 const nm = (id: string | null) => byId(id)?.name ?? id ?? 'This item';
 
+export const ackText = (c: Check) => `${c.title} ${c.detail}`;
 export interface Evaluation { findings: Finding[]; wording: WordingBlock[]; checks: Check[]; openBlocks: Check[]; openReviews: Check[]; canFinalise: boolean; valuesToCheck: string[] }
 
 /** Contaminants whose limit or goal in this report came from general knowledge only. */
@@ -42,13 +46,14 @@ export function evaluate(p: Project): Evaluation {
   const pw = checkPwsid(s.pwsid);
   if (pw === 'bad') add({ id: 'pwsid', severity: 'block', step: 'system', title: s.pwsid ? `“${s.pwsid}” is not a valid water system number` : 'Add your water system number (PWSID)', detail: 'It is two letters for the state followed by seven digits, such as the number on your state letters. Tribal systems use a two-digit EPA region in place of the letters.' });
   if (pw === 'sample' || p.sample) add({ id: 'sample', severity: 'block', step: 'system', title: 'This is sample data', detail: 'Numbers starting ZZ are invented. A sample report can be printed as a draft but never marked final.' });
+  else if (isSample(p)) add({ id: 'sample', severity: 'block', step: 'results', title: 'The sample results are still in this report', detail: 'They are invented. Remove them before you add your own.' });
   const need: [keyof typeof s, string][] = [['name', 'the system name'], ['contactName', 'a contact name'], ['phone', 'a phone number'], ['meetings', 'how the public can take part, such as meeting dates'], ['paperCopy', 'how to ask for a paper copy'], ['translation', 'how to get help in another language'], ['assessment', 'where to see the source water assessment'], ['serviceLines', 'how to see the service line inventory'], ['leadEfforts', 'what you do to keep lead out of the water']];
   const missing = need.filter(([k]) => !String(s[k] ?? '').trim());
   for (const [k, label] of missing) add({ id: `missing:${k}`, severity: 'block', step: 'system', title: `Add ${label}`, detail: ['paperCopy', 'translation', 'contactName', 'phone'].includes(k) ? 'The summary at the front of the report needs it.' : 'The full report needs it.', cite: ['paperCopy', 'translation', 'contactName', 'phone'].includes(k) ? CITES.summary : k === 'assessment' ? CITES.source : CITES.general });
   if (!s.sources.some(x => x.name.trim())) add({ id: 'missing:sources', severity: 'block', step: 'system', title: 'Add at least one water source', detail: 'The report has to say where the water comes from.', cite: CITES.source });
   if (!s.population) add({ id: 'missing:population', severity: 'block', step: 'system', title: 'Add the number of people served', detail: 'It decides how the report may be delivered.', cite: CITES.delivery });
   else if (s.population >= 10000) add({ id: 'population', severity: 'review', step: 'system', title: 'This system serves 10,000 people or more', detail: 'From 2027 systems this size must deliver twice a year, and the second delivery has its own rules. Plainwater only drafts the first.', cite: CITES.delivery });
-  if (p.year < 2026) add({ id: 'year', severity: 'info', step: 'system', title: `The ${p.year} report falls under the older rule`, detail: 'The revised rule applies to reports due from 1 July 2027, which cover 2026. The front summary is good practice for earlier years, not a federal requirement.', cite: CITES.summary });
+  if (p.year < 2026) add({ id: 'year', severity: 'info', step: 'system', title: `The ${p.year} report falls under the older rule`, detail: 'The revised rule applies to reports due from July 1, 2027, which cover 2026. The front summary is good practice for earlier years, not a federal requirement.', cite: CITES.summary });
 
   // --- results: rows that need a person
   if (!live.length) add({ id: 'no-results', severity: 'block', step: 'results', title: 'Add your lab results', detail: 'Paste them from the lab spreadsheet, or type them in.' });
@@ -72,7 +77,7 @@ export function evaluate(p: Project): Evaluation {
     add({ id: `tooold:${id}`, severity: 'review', step: 'results', title: `${nm(id)}: results from ${listText([...new Set(old.filter(r => r.contaminantId === id).map(r => r.date!.slice(0, 4)))].sort())} were left out`, detail: `They are more than five years old for a ${p.year} report.${only ? ' There is no newer result, so check whether a test is overdue.' : ''}`, cite: CITES.older });
   }
   const conv = live.filter(r => r.asNO3 && r.value !== null);
-  if (conv.length) add({ id: 'no3', severity: 'info', step: 'results', title: 'Nitrate was reported as NO3 and converted', detail: `The limit of 10 is for nitrate measured as nitrogen. ${conv[0].rawValue} as NO3 is ${conv[0].value!.toFixed(1)} as nitrogen.`, cite: CITES.table });
+  if (conv.length) add({ id: 'no3', severity: 'info', step: 'results', title: 'Nitrate was reported as NO3 and converted', detail: `The limit of 10 is for nitrate measured as nitrogen. ${conv[0].rawValue} as NO3 is ${Number(conv[0].value!.toPrecision(3))} as nitrogen.`, cite: CITES.table });
   // same place and day, different numbers
   const seen = new Map<string, Result[]>();
   for (const r of live) if (r.contaminantId && r.date && !r.contaminantId.startsWith('part:') && r.contaminantId !== 'coliform') { const k = `${r.contaminantId}|${r.site.toLowerCase()}|${r.date}`; seen.set(k, [...(seen.get(k) ?? []), r]); }
@@ -106,7 +111,7 @@ export function evaluate(p: Project): Evaluation {
     if (c.id === 'turbidity' && f.status === 'judge' && p.turbidityLowestPct === null) add({ id: 'turbidity', severity: 'block', step: 'events', title: 'Add the lowest monthly percentage for turbidity', detail: 'Filtered systems report the highest single reading and the lowest monthly percentage of samples that met the limit.', cite: CITES.table });
     if (c.basis === 'p90' && f.smallN) add({ id: `p90n:${c.id}`, severity: 'review', step: 'results', title: `Only ${f.nSamples} ${c.name.toLowerCase()} sample${f.nSamples > 1 ? 's' : ''}`, detail: 'With fewer than five, the highest result stands as the 90th percentile. That is only allowed if the state let you take fewer.', cite: CITES.leadTable });
     if (f.interpolated) add({ id: `p90i:${c.id}`, severity: 'review', step: 'results', title: `${c.name}: the 90th percentile falls between two samples`, detail: `We used ${f.levelText} ${u}, part-way between ${fmtAvg(f.interpolated.lower)} and ${fmtAvg(f.interpolated.upper)}. Some states round to a sample instead. ${compare(f.interpolated.upper, f.limit!, c.limitDecimals) === 'above' && f.status !== 'above' ? 'Rounding up would put you above the action level. ' : ''}Use the figure in your state letter.`, cite: CITES.leadTable });
-    if (c.id === 'lead' && f.level! > 10 && f.limit === 15) add({ id: 'lead2027', severity: f.status === 'above' ? 'info' : 'review', step: 'results', title: `Lead at ${f.levelText} ppb ${f.status === 'above' ? 'is also' : 'meets today’s action level but is'} above the one coming`, detail: 'The action level drops from 15 to 10 ppb on 1 November 2027. Talk to your state before the next round of sampling.', cite: { ref: 'Lead and Copper Rule Improvements, 89 FR 86418', url: URLS.frLcri, status: 'search-confirmed' } });
+    if (c.id === 'lead' && f.level! > 10 && f.limit === 15) add({ id: 'lead2027', severity: f.status === 'above' ? 'info' : 'review', step: 'results', title: `Lead at ${f.levelText} ppb ${f.status === 'above' ? 'is also' : 'meets today’s action level but is'} above the one coming`, detail: 'The action level drops from 15 to 10 ppb on November 1, 2027. Talk to your state before the next round of sampling.', cite: { ref: 'Lead and Copper Rule Improvements, 89 FR 86418', url: URLS.frLcri, status: 'search-confirmed' } });
     if (f.windowsIncomplete) add({ id: `win:${c.id}`, severity: 'review', step: 'results', title: `${c.name}: some yearly averages have fewer than four quarters`, detail: `Averages early in ${f.fromYear} need results from late ${f.fromYear - 1}. ${f.basisUsed === 'Yearly average' ? 'Add the missing quarters if you have them.' : 'Paste those too, or a higher average could be missed.'}`, cite: CITES.table });
     if (f.olderThanYear) add({ id: `older:${c.id}`, severity: 'info', step: 'results', title: `${c.name} was last tested in ${f.fromYear}`, detail: 'The date is printed in the table, with a note that not everything is tested every year.', cite: CITES.older });
     if (c.id === 'fluoride' && f.level! > 2 && f.level! <= 4) add({ id: 'fluoride', severity: 'review', step: 'events', title: `Fluoride at ${f.levelText} ppm is above 2 ppm`, detail: 'That is below the limit of 4 but above the level where children’s teeth can be marked. A separate notice to customers is usually required.', cite: CITES.fluoride });
@@ -136,9 +141,17 @@ export function evaluate(p: Project): Evaluation {
   if (!p.attestation.tableCompared || !p.attestation.stateRules || !p.attestation.by.trim()) add({ id: 'attest', severity: 'block', step: 'checks', title: 'Sign off the final read-through', detail: 'Someone at the system has to compare the table with the rule and check for state requirements.' });
 
   const openBlocks = checks.filter(c => c.severity === 'block');
-  const openReviews = checks.filter(c => c.severity === 'review' && !p.acknowledged[c.id]?.trim());
+  const openReviews = checks.filter(c => c.severity === 'review' && p.acknowledged[c.id] !== ackText(c));
   return { findings, wording, checks, openBlocks, openReviews, canFinalise: !openBlocks.length && !openReviews.length, valuesToCheck };
 }
-/** A report is only ever final if it still passes; editing it later puts it back to draft. */
-export const isFinal = (p: Project, e = evaluate(p)) => p.final && e.canFinalise;
+/** Same content gives the same stamp, whatever order the keys are in. */
+export function stamp(p: Project): string {
+  const sorted = (v: unknown): unknown => Array.isArray(v) ? v.map(sorted) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).filter(([k, x]) => x !== undefined && k !== 'final' && k !== 'finalStamp').sort(([a], [b]) => (a < b ? -1 : 1)).map(([k, x]) => [k, sorted(x)])) : v;
+  const s = JSON.stringify(sorted(p)); let a = 0x811c9dc5, b = 0x1000193;
+  for (let i = 0; i < s.length; i++) { a = Math.imul(a ^ s.charCodeAt(i), 0x01000193); b = Math.imul(b + s.charCodeAt(i), 0x5bd1e995) ^ (b >>> 13); }
+  return (a >>> 0).toString(16) + (b >>> 0).toString(16);
+}
+export function markFinal(p: Project) { p.final = true; p.finalStamp = stamp(p); }
+/** Final only while every check still passes and nothing has changed since sign-off. */
+export const isFinal = (p: Project, e = evaluate(p)) => p.final && p.finalStamp === stamp(p) && e.canFinalise;
 export { LIBRARY };

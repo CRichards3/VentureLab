@@ -12,10 +12,11 @@ export function money(n: number): string {
   return (n < 0 ? '-$' : '$') + Math.abs(Math.round(n)).toLocaleString('en-US');
 }
 /** Planning figures are rounded so they do not look more exact than they are. */
-export function moneyRound(n: number): string {
+export function roundMoney(n: number): number {
   const a = Math.abs(n), step = a >= 1000 ? 50 : a >= 100 ? 10 : 1;
-  return money(Math.round(n / step) * step);
+  return Math.round(n / step) * step;
 }
+export const moneyRound = (n: number) => money(roundMoney(n));
 export const num = (n: number, d = 1) => n.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: d });
 
 /** Accepts 14, 14.5, 14'6", 14' 6, 14-6, 6" . Returns feet or null. */

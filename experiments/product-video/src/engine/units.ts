@@ -39,11 +39,11 @@ export function quantities(text: string): Qty[] {
     if (a.unit === null && b.unit !== null && b.dim !== 'money' && /^\s*(x|×|–|-|to|by|\/)\s*$/i.test(text.slice(a.end, b.index))) { a.unit = b.unit; a.dim = b.dim; a.f = b.f; }
   }
   const res: Qty[] = out.map((r) => ({ raw: r.raw, value: convert(r.n, r.unit ?? '', r.f), dim: r.dim, unit: r.unit ?? '', index: r.index, bound: r.bound }));
-  for (const m of text.matchAll(/\b([a-z]+)\b(?:[\s-]+([a-z]+))?/gi)) {
+  for (const m of text.matchAll(/\b([a-z]+)\b(?=(?:[\s-]+([a-z]+))?)/gi)) {
     const v = WORDS[m[1]!.toLowerCase()]; if (v === undefined) continue;
     if (/^(one)$/i.test(m[1]!) && !m[2]) continue;
     const nx = m[2]?.toLowerCase().replace(/e?s$/, '') ?? ''; const u = nx.length > 2 ? U[nx] ?? U[m[2]!.toLowerCase()] : undefined;
-    res.push({ raw: u ? m[0] : m[1]!, value: u ? v * u[1] : v, dim: u ? u[0] : 'count', unit: u ? nx : '', index: m.index! });
+    res.push({ raw: u ? `${m[1]} ${m[2]}` : m[1]!, value: u ? v * u[1] : v, dim: u ? u[0] : 'count', unit: u ? nx : '', index: m.index! });
   }
   return res.sort((a, b) => a.index - b.index);
 }

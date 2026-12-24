@@ -46,7 +46,7 @@ def bulb(hc, power, warm=(1,.72,.42)):
 CAM = dict(loc=(-1.0,-17.5,4.0), target=(-.62,0,2.24), lens=112, w=1400, h=1700)
 if __name__ == '__main__':
     for n,c in {'chalk':'#d3d0c6','graphite':'#2c3234','ochre':'#c08a1e'}.items():
-        if want('pellam-'+n): reset(); build(c); studio((-.5,0,2.2), 1.5, 1.35); camera(**CAM); render('pellam-'+n)
+        if want('pellam-'+n): reset(); build(c); studio((-.5,0,2.2), .8 if n=='chalk' else 1.4, 1.35); camera(**CAM); render('pellam-'+n)
     if want('pellam-on'):
         reset(); hc = build(on=True, emit=7); studio((-.5,0,2.2), .42, 1.35); bpy.context.scene.world.node_tree.nodes['Background'].inputs[1].default_value=.06; bulb(hc, 62); camera(**CAM); render('pellam-on')
     if want('pellam-desk'):

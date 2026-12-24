@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bays, layoutSite } from '../../src/engine/layout';
+import { bays, layoutSite, stakeOut, stepGap } from '../../src/engine/layout';
 import { setSegmentLength, setTurn, segLength, turnAt } from '../../src/engine/geometry';
 import { gate, runFrom, site, wood } from './helpers';
 const count = (l: ReturnType<typeof layoutSite>) => { const c = { end: 0, corner: 0, line: 0, gate: 0 }; l.posts.forEach(p => c[p.type]++); return c; };
@@ -37,6 +37,10 @@ describe('slope', () => {
     expect(mk('rack', 'level').bays.reduce((a, b) => a + b, 0)).toBeCloseTo(125); expect(mk('step', 'level').bays.reduce((a, b) => a + b, 0)).toBeCloseTo(100);
   });
   it('stepped posts are taller by the drop in one bay', () => { const l = layoutSite(site([runFrom([{ len: 80, slopePct: 12.5, grade: 'step' }])], [], { lengthBasis: 'level' }), wood()); expect(l.posts.every(p => Math.abs(p.stepUp - 1) < 1e-9)).toBe(true); });
+});
+describe('stake-out', () => {
+  it('lists every post on a side in tape order, gate posts included', () => { const r = runFrom([{ len: 40 }, { len: 24, turn: 90 }]), l = layoutSite(site([r], [gate(r.segments[0]!.id, 16, 4)]), wood()); const m = stakeOut(l, r.segments[0]!.id); expect(m.map(x => x.post.type)).toEqual(['end', 'line', 'gate', 'gate', 'line', 'line', 'corner']); expect(m[0]!.at).toBe(0); expect(m.at(-1)!.at).toBeCloseTo(40); expect(m.map(x => x.at)).toEqual([...m.map(x => x.at)].sort((a, b) => a - b)); expect(stakeOut(l, r.segments[1]!.id)[0]!.post.type).toBe('corner'); });
+  it('step gap is one bay of drop', () => { expect(stepGap(layoutSite(site([runFrom([{ len: 80, slopePct: 12.5, grade: 'step' }])], [], { lengthBasis: 'level' }), wood()))).toBeCloseTo(1); expect(stepGap(layoutSite(site([runFrom([{ len: 80, slopePct: 12.5 }])]), wood()))).toBe(0); });
 });
 describe('editing by numbers', () => {
   const r = runFrom([{ len: 40 }, { len: 24, turn: 90 }, { len: 30, turn: -45 }]);

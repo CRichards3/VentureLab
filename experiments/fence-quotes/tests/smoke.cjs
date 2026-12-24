@@ -10,7 +10,7 @@ const pdfText = f => { try { return execFileSync('pdftotext', ['-layout', f, '-'
   try {
     const p = await open(1440, 900);
     console.log('Landing'); await p.goto(url); await p.waitForSelector('.board .big'); const price0 = await p.textContent('.board .big');
-    await p.screenshot({ path: path.join(shots, 'landing-desktop.png') }); await p.screenshot({ path: path.join(shots, 'landing-desktop-full.png'), fullPage: true });
+    await p.screenshot({ path: path.join(shots, 'landing-desktop-1440.png') }); await p.screenshot({ path: path.join(shots, 'landing-desktop-full.png'), fullPage: true });
     const g = await p.locator('.yard .grip').nth(3).boundingBox(); await p.mouse.move(g.x + g.width / 2, g.y + g.height / 2); await p.mouse.down(); await p.mouse.move(g.x + 10, g.y - 60, { steps: 6 }); await p.mouse.move(g.x + 13, g.y - 110, { steps: 6 }); await p.mouse.up();
     const price1 = await p.textContent('.board .big'); ok(price1 !== price0, `dragging a corner re-prices the fence (${price0} to ${price1})`);
     await p.getByRole('button', { name: 'Undo' }).click(); ok((await p.textContent('.board .big')) === price0, 'undo puts the price back');
@@ -53,11 +53,11 @@ const pdfText = f => { try { return execFileSync('pdftotext', ['-layout', f, '-'
     await p.goto(url + '#/app/nope'); ok((await p.locator('h1').textContent()).includes('not in this browser'), 'unknown job link is handled');
     for (const [s, name] of [['line', 'app-line-desktop'], ['fence', 'app-options-desktop'], ['price', 'app-price-desktop'], ['proposal', 'app-proposal-desktop']]) { await p.goto(url + '#/app/sample-3/' + s); await p.waitForTimeout(350); await p.screenshot({ path: path.join(shots, name + '.png') }); }
 
-    console.log('Phone, 390 px, touch'); const m = await open(390, 844, true); await m.goto(url); await m.waitForSelector('.yard .grip'); await m.screenshot({ path: path.join(shots, 'landing-mobile.png') }); await m.screenshot({ path: path.join(shots, 'landing-mobile-full.png'), fullPage: true });
+    console.log('Phone, 390 px, touch'); const m = await open(390, 844, true); await m.goto(url); await m.waitForSelector('.yard .grip'); await m.screenshot({ path: path.join(shots, 'landing-mobile-390.png') }); await m.screenshot({ path: path.join(shots, 'landing-mobile-full.png'), fullPage: true });
     const wide = []; for (const h of ['#/', '#/app', ...['customer', 'line', 'fence', 'price', 'proposal'].map(s => '#/app/sample-3/' + s)]) { await m.goto(url + h); await m.waitForTimeout(250); await m.evaluate(() => document.querySelectorAll('details').forEach(d => (d.open = true))); if (await m.evaluate(() => document.documentElement.scrollWidth > innerWidth)) wide.push(h); } ok(!wide.length, 'no sideways scroll on any screen, details open ' + wide.join(' '));
     await m.goto(url + '#/app/sample-3/line'); await m.waitForTimeout(250); await m.screenshot({ path: path.join(shots, 'app-line-mobile.png') }); await m.goto(url + '#/app/sample-3/price'); await m.waitForTimeout(250); await m.screenshot({ path: path.join(shots, 'app-price-mobile.png') });
     await m.goto(url + '#/app'); await m.getByRole('button', { name: 'New job' }).tap(); await m.getByRole('link', { name: 'Line', exact: true }).tap(); const mp = await m.locator('.draw .plan').boundingBox(); for (const [x, y] of [[0.2, 0.25], [0.75, 0.25], [0.75, 0.7]]) { await m.touchscreen.tap(mp.x + mp.width * x, mp.y + mp.height * y); await m.waitForTimeout(80); } ok((await m.locator('.side').count()) === 2, 'three finger taps draw two sides');
-    const small = await m.evaluate(() => [...document.querySelectorAll('button, select, .btn, .seg label, .steps a, input:not([type=radio],[type=checkbox],[type=file])')].filter(e => e.offsetParent && e.getBoundingClientRect().height < 40).map(e => e.outerHTML.slice(0, 90))); ok(!small.length, 'touch targets are at least 40 px tall ' + small.join('\n'));
+    const small = await m.evaluate(() => [...document.querySelectorAll('button, select, .btn, .seg label, .steps a, input:not([type=radio],[type=checkbox],[type=file])')].filter(e => e.offsetParent && e.getBoundingClientRect().height < 43.5).map(e => e.outerHTML.slice(0, 90))); ok(!small.length, 'touch targets are 44 px tall ' + small.join('\n'));
     ok(!problems.length, 'no console errors and no network requests ' + problems.join('\n')); console.log(`\nSmoke passed: ${n} checks`);
   } catch (e) { console.error('\n' + e.stack, problems); process.exitCode = 1; } finally { await b.close(); fs.rmSync(tmp, { recursive: true, force: true }); }
 })();

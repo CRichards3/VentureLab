@@ -1,11 +1,11 @@
 import type { Finding, Project } from './types';
 import { byId, unregById } from './library';
 import { CITES, isResolved, openQuestions, paras, wordingText, type Cite, type WordingBlock } from './blocks';
-import { evaluate, isFinal, type Evaluation } from './checks';
+import { evaluate, isFinal, isSample, type Evaluation } from './checks';
 import { problemWith } from './parse';
 import { yearOf } from './calc';
 import { esc, listText, longDate, monthYear, numWord } from './html';
-import { fmtAvg, unitWords } from './units';
+import { fmtAvg } from './units';
 import { REPORT_CSS } from './reportCss';
 
 export interface Why { title: string; why: string; cite: Cite; provNote?: string; todo?: string }
@@ -101,7 +101,7 @@ export function render(p: Project, ev: Evaluation = evaluate(p), preview = false
 ${main.filter(f => f.contaminantId === 'ecoli').map(() => '<p class="fine">E. coli: the limit is broken when a routine sample and its repeat both test positive for coliform bacteria and one has E. coli, or when required repeat samples are not taken.</p>').join('')}
 ${main.filter(f => f.contaminantId === 'turbidity' && p.turbidityLowestPct !== null).map(() => `<p class="fine">Turbidity: the lowest monthly percentage of samples that met the limit was ${p.turbidityLowestPct}%.</p>`).join('')}
 ${main.filter(f => (f.lraaAbove?.length ?? 0) > 1).map(f => `<p class="fine">${esc(byId(f.contaminantId)!.name)}: places above the limit were ${listText(f.lraaAbove!.map(x => `${esc(x.site)} (${fmtAvg(x.value)} ${f.unit})`))}.</p>`).join('')}` : '';
-  const lcTable = lc.length ? `<div class="keep"><h2>Lead and copper at household taps</h2><p>Nine out of ten homes sampled were at or below the 90th percentile level. If that level is above the action level, we must take further steps.</p>
+  const lcTable = lc.length ? `<div class="keep"><h2>Lead and copper at household taps</h2><p>The 90th percentile is the level that about nine out of ten sampled homes were at or below. If it is above the action level, we must take further steps.</p>
 <table role="table" class="t"><caption class="vh">Lead and copper tap results</caption>${headRow([['Substance', 'and where it usually comes from'], ['90th percentile', ''], ['Lowest to highest', ''], ['Action level', 'AL'], ['Goal', 'MCLG'], ['Sampled', ''], ['Homes above', 'the action level']])}
 <tbody role="rowgroup">${lc.map(f => `<tr role="row"${isOver(f) ? ' class="over"' : ''}>${nameCell(f)}${cell('90th percentile', `<b>${esc(f.levelText)}</b>`, 'n')}${cell('Lowest to highest', esc(f.rangeText), 'n')}${cell('Action level', esc(f.limitText), 'n')}${cell('Goal', esc(f.goalText), 'n')}${cell('Sampled', monthYear(f.lastDate))}${cell('Homes above', `${f.sitesAboveAL} of ${f.nSamples}`)}</tr>`).join('')}</tbody></table></div>` : '';
   const nd = fs.filter(f => f.status === 'nd' && byId(f.contaminantId)!.basis !== 'p90');
@@ -133,14 +133,14 @@ ${main.filter(f => (f.lraaAbove?.length ?? 0) > 1).map(f => `<p class="fine">${e
       `<p><b>What we do about lead.</b> ${val(s.leadEfforts, 'What you do')}</p><p><b>Service line inventory.</b> ${val(s.serviceLines, 'How to see it')}</p>`),
     wb('vulnerable', t => `<div class="vul"><h2>People who may be more at risk</h2>${t}</div>`),
     blk('sources', 'Where the water comes from', 'The report has to name each source, say what type it is, and tell people how to see the source water assessment.', CITES.source,
-      `<h2>Where your water comes from</h2>${srcs.length ? `<ul class="srcs">${srcs.map(x => `<li><b>${esc(x.name)}</b>, ${esc(x.kind === 'purchased' ? 'bought from another system' : x.kind)}${x.where ? `, ${esc(x.where)}` : ''}</li>`).join('')}</ul>` : '<p><span class="gap">Sources still to be added</span></p>'}${s.treatment ? `<p>${esc(s.treatment)}</p>` : ''}<p><b>Source water assessment.</b> ${val(s.assessment, 'Where to see it')}</p>`),
+      `<div class="keep"><h2>Where your water comes from</h2>${srcs.length ? `<ul class="srcs">${srcs.map(x => `<li><b>${esc(x.name)}</b>, ${esc(x.kind === 'purchased' ? 'bought from another system' : x.kind)}${x.where ? `, ${esc(x.where)}` : ''}</li>`).join('')}</ul>` : '<p><span class="gap">Sources still to be added</span></p>'}${s.treatment ? `<p>${esc(s.treatment)}</p>` : ''}<p><b>Source water assessment.</b> ${val(s.assessment, 'Where to see it')}</p></div>`),
     wb('general', t => `<h2>What can be in drinking water</h2>${t}`),
     blk('meetings', 'How to take part', 'People must be told about chances to take part in decisions that affect their water.', CITES.general, `<h2>How to take part</h2><p>${val(s.meetings, 'Meeting details')}</p>`),
     wb('definitions', t => `<h2>What the words mean</h2><div class="defs">${t}</div>`),
-    blk('units', 'Units', 'Not regulatory text. Plain help with the units used in the table.', CITES.table, `<div class="defs units"><p>ppm: ${unitWords['mg/L']}, the same as one second in about 12 days.</p><p>ppb: ${unitWords['µg/L']}, one second in about 32 years.</p>${found.some(f => f.unit === 'ppt') ? `<p>ppt: ${unitWords['ng/L']}, one second in about 32,000 years.</p>` : ''}${found.some(f => f.unit === 'pCi/L') ? '<p>pCi/L: picocuries per liter, a measure of radioactivity.</p>' : ''}<p>ND: not detected, meaning below what the lab can measure.</p></div>`),
+    blk('units', 'Units', 'Not regulatory text. Plain help with the units used in the table.', CITES.table, `<div class="defs units"><p>ppm: parts per million, the same as one second in about 12 days.</p><p>ppb: parts per billion, one second in about 32 years.</p>${found.some(f => f.unit === 'ppt') ? `<p>ppt: parts per trillion, one second in about 32,000 years.</p>` : ''}${found.some(f => f.unit === 'pCi/L') ? '<p>pCi/L: picocuries per liter, a measure of radioactivity.</p>' : ''}<p>ND: not detected, meaning below what the lab can measure.</p></div>`),
   ].join('');
 
-  const flag = p.sample ? 'Sample data. This water system is fictional.' : final ? '' : 'Draft. Not checked or approved. Do not hand out.';
+  const flag = isSample(p) ? `Sample data.${p.sample ? ' This water system is fictional.' : ' These results are invented.'}` : final ? '' : 'Draft. Not checked or approved. Do not hand out.';
   const body = `<article class="ccr" lang="en">${flag ? `<p class="flag">${flag}</p>` : ''}
 <header class="mast"><div><h1>${s.name.trim() ? esc(name) : `<span class="gap">${name}</span>`}</h1><p>Drinking water quality report, ${p.year}</p></div><p class="pws">Water system number<br><b>${esc(s.pwsid || '–')}</b></p></header>
 <section class="summary" aria-label="Summary">${summary}</section><section class="full" aria-label="Full report">${rest}</section>
@@ -151,7 +151,7 @@ ${main.filter(f => (f.lraaAbove?.length ?? 0) > 1).map(f => `<p class="fine">${e
 const cssStr = (s: string) => s.replace(/["\\\n<]/g, ' ');
 export function pageCss(p: Project, final: boolean) {
   const left = `${cssStr(p.system.name || 'Water system')} ${cssStr(p.system.pwsid)}, ${p.year} report`;
-  const tag = p.sample ? 'SAMPLE DATA' : final ? '' : 'DRAFT';
+  const tag = isSample(p) ? 'SAMPLE DATA' : final ? '' : 'DRAFT';
   const box = 'font: 600 8pt Overpass, sans-serif; color: #4d5350;';
   return `@page{size:Letter;margin:.6in .65in .7in;@bottom-left{content:"${left}";${box}}@bottom-right{content:"${tag ? `${tag}, page ` : 'Page '}" counter(page) " of " counter(pages);${box}}}`;
 }
@@ -161,8 +161,8 @@ export function standalone(p: Project, fontUri = '', ev: Evaluation = evaluate(p
   const final = isFinal(p, ev); const r = render(p, ev, false);
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(p.system.name || 'Water system')}: drinking water quality report ${p.year}${p.sample ? ' (sample data)' : final ? '' : ' (draft)'}</title>
-${final && !p.sample ? '' : '<meta name="robots" content="noindex">'}
+<title>${esc(p.system.name || 'Water system')}: drinking water quality report ${p.year}${isSample(p) ? ' (sample data)' : final ? '' : ' (draft)'}</title>
+${final && !isSample(p) ? '' : '<meta name="robots" content="noindex">'}
 <style>${fontUri ? `@font-face{font-family:Overpass;src:url(${fontUri}) format("woff2");font-weight:100 900;font-display:swap}` : ''}
 html{background:#fff}body{margin:0}${REPORT_CSS}${pageCss(p, final)}</style></head><body>${r.body}</body></html>`;
 }
@@ -171,7 +171,7 @@ html{background:#fff}body{margin:0}${REPORT_CSS}${pageCss(p, final)}</style></he
 export function checklist(p: Project, fontUri = '', ev: Evaluation = evaluate(p)): string {
   const y = p.year + 1, pop = p.system.population ?? 0; const c = (s: string, src: string, st: 'c' | 'u') => `<li><span class="box" aria-hidden="true"></span><div>${s}<small>${src}${st === 'u' ? '. Not confirmed, check it' : ''}</small></div></li>`;
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Delivery and certification checklist (draft)</title><style>${fontUri ? `@font-face{font-family:Overpass;src:url(${fontUri}) format("woff2");font-weight:100 900}` : ''}body{margin:0}${REPORT_CSS}
-.ck{list-style:none;padding:0}.ck li{display:flex;gap:12px;padding:9px 0;border-top:1px solid #c9cdc9;break-inside:avoid}.box{flex:none;width:18px;height:18px;border:2px solid #17191b;margin-top:2px}.ck small{display:block;color:#4d5350;font-size:.86em}.sig{display:grid;grid-template-columns:1fr 1fr;gap:34px 28px;margin-top:44px}.sig p{border-top:1.5px solid #17191b;margin:0;padding-top:5px}${pageCss(p, false).replace(/DRAFT|SAMPLE DATA/, p.sample ? 'SAMPLE DATA' : 'DRAFT')}</style></head><body><article class="ccr" lang="en"><p class="flag">Draft checklist. Not an official form. Use your state’s certification form.</p>
+.mast{margin-bottom:22px}.ccr h2{margin:22px 0 6px}@media print{.ccr h2{margin:16px 0 4px}.ck li{padding:6px 0!important}.sig{margin-top:30px!important;break-inside:avoid}}.ck{list-style:none;padding:0;margin:0}.ck li{display:flex;gap:12px;padding:9px 0;border-top:1px solid #c9cdc9;break-inside:avoid}.box{flex:none;width:18px;height:18px;border:2px solid #17191b;margin-top:2px}.ck small{display:block;color:#4d5350;font-size:.86em}.sig{display:grid;grid-template-columns:1fr 1fr;gap:34px 28px;margin-top:44px}.sig p{border-top:1.5px solid #17191b;margin:0;padding-top:5px}${pageCss(p, false).replace(/DRAFT|SAMPLE DATA/, isSample(p) ? 'SAMPLE DATA' : 'DRAFT')}</style></head><body><article class="ccr" lang="en"><p class="flag">Draft checklist. Not an official form. Use your state’s certification form.</p>
 <header class="mast"><div><h1>${esc(p.system.name || 'Water system')}</h1><p>Delivery and certification checklist, ${p.year} report</p></div><p class="pws">Water system number<br><b>${esc(p.system.pwsid || '–')}</b></p></header>
 <h2>Before it goes out</h2><ul class="ck">
 ${c(`The report has no open items in Plainwater (now: ${ev.openBlocks.length} to fix, ${ev.openReviews.length} to look at).`, 'Plainwater check', 'c')}

@@ -25,7 +25,9 @@ export function nightflight(d: Design) {
   // water and parks, clipped at the near and far planes
   const clipD = (pts: number[], lim: number, keepAbove: boolean) => { const out: number[] = []; const n = pts.length / 2; for (let i = 0; i < n; i++) { const j = (i + 1) % n, ax = pts[i * 2], ay = pts[i * 2 + 1], bx = pts[j * 2], by = pts[j * 2 + 1], A = keepAbove ? ay >= lim : ay <= lim, B = keepAbove ? by >= lim : by <= lim; if (A) out.push(ax, ay); if (A !== B) { const t = (lim - ay) / (by - ay); out.push(ax + (bx - ax) * t, lim); } } return out; };
   const area = (fs: Float64Array[][]) => { const q = new Path(); for (const poly of fs) for (const r of poly) { const a: number[] = []; for (let i = 0; i < r.length; i += 2) a.push(...cam(r[i], r[i + 1])); const b = clipD(clipD(a, near * 0.98, true), far, false); if (b.length < 6) continue; const z: number[] = []; for (let i = 0; i < b.length; i += 2) z.push(...proj(b[i], b[i + 1])); q.poly(z); } return q; };
-  k.push(fill(area(place.waterRing), N.water, { evenodd: true }));
+  // coarse water everywhere, then the core box again with the detailed outlines
+  const core = [Float64Array.from([-place.hx, -place.hy, place.hx, -place.hy, place.hx, place.hy, -place.hx, place.hy])];
+  k.push(fill(area(place.waterRing), N.water, { evenodd: true }), fill(area([core]), N.ground), fill(area(place.water), N.water, { evenodd: true }));
   const widths = [0.2, 0.27, 0.36, 0.48, 0.64, 0.85, 1.12, 1.5, 2, 2.6].map(w => w * k.k), dots = [0, 1, 2].map(() => widths.map(() => new Path())), trails = [0, 1].map(() => widths.map(() => new Path()));
   const bin = (w: number) => { let i = 0; while (i < widths.length - 1 && widths[i + 1] <= w) i++; return i; };
   const step = [13, 15, 18, 20, 23, 18], rad = [1.3, 1.35, 1.15, 1.0, 0.74, 0.72], tone = [0, 0, 0, 1, 1, 2]; let count = 0;

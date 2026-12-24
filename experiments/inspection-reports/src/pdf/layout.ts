@@ -37,24 +37,24 @@ export class Doc {
   need(h: number) { if (!this.room(h)) { this.newPage(); return true; } return false; }
 
   // ---- text ----
-  private runs(t: string, f: FaceSet): { font: PDFFont; text: string }[] | null {
-    const out: { font: PDFFont; text: string }[] = [];
-    for (const ch of t) {
-      const cp = ch.codePointAt(0)!, i = f.sets.findIndex((s) => s.has(cp));
-      if (i < 0) return null;
+  /** Splits text by the font that covers it. `null` marks characters no embedded font has. */
+  private runs(t: string, f: FaceSet): { font: PDFFont | null; text: string }[] {
+    const out: { font: PDFFont | null; text: string }[] = [], chars = [...t], pick = (c?: string) => (c === undefined ? undefined : f.fonts[f.sets.findIndex((s) => s.has(c.codePointAt(0)!))] ?? null);
+    chars.forEach((ch, i) => {
       const last = out[out.length - 1];
-      if (last && last.font === f.fonts[i]) last.text += ch; else out.push({ font: f.fonts[i], text: ch });
-    }
+      // a space or joiner between two uncovered characters stays with them, so words in other scripts are not broken up
+      const font = last && last.font === null && /[\s\u200c\u200d\ufe0f]/.test(ch) && pick(chars[i + 1]) === null ? null : pick(ch)!;
+      if (last && last.font === font) last.text += ch; else out.push({ font, text: ch });
+    });
     return out;
   }
-  /** Scripts the embedded fonts do not cover are drawn by the browser and placed as a picture, so no character is lost. */
-  private canvasFont(face: Face, size: number) { return `${face === 'bold' ? '700 ' : ''}${size}px "Atkinson Hyperlegible Next", system-ui, sans-serif`; }
-  width(t: string, size = 9.5, face: Face = 'regular'): number {
-    const r = this.runs(t, this.faces[face]);
-    if (r) return r.reduce((n, x) => n + x.font.widthOfTextAtSize(x.text, size), 0);
-    if (typeof document === 'undefined') return t.length * size * 0.9;
-    const g = document.createElement('canvas').getContext('2d')!; g.font = this.canvasFont(face, size); return g.measureText(t).width;
+  private canvasFont(face: Face, size: number) { return `${face === 'bold' ? '700 ' : ''}${size}px system-ui, sans-serif`; }
+  private runWidth(r: { font: PDFFont | null; text: string }, size: number, face: Face) {
+    if (r.font) return r.font.widthOfTextAtSize(r.text, size);
+    if (typeof document === 'undefined') return [...r.text].length * size;
+    const g = document.createElement('canvas').getContext('2d')!; g.font = this.canvasFont(face, size); return g.measureText(r.text).width + 1;
   }
+  width(t: string, size = 9.5, face: Face = 'regular'): number { return this.runs(t, this.faces[face]).reduce((n, r) => n + this.runWidth(r, size, face), 0); }
   wrap(t: string, width: number, size = 9.5, face: Face = 'regular'): string[] {
     const lines: string[] = [];
     for (const para of t.replace(/\r/g, '').replace(/\t/g, ' ').split('\n')) {
@@ -73,19 +73,26 @@ export class Doc {
     }
     return lines;
   }
-  /** One line; `y` is the top of the line box. */
+  /**
+   * One line; `y` is the top of the line box. Characters the embedded fonts lack (other scripts, symbols)
+   * are drawn by the browser and placed as a picture, so nothing a person wrote is dropped.
+   */
   put(t: string, x: number, y: number, s: Style = {}, page = this.page) {
-    const { size = 9.5, face = 'regular', color = INK } = s, r = this.runs(t, this.faces[face]), base = this.h - y - size * 0.98;
-    if (r) { for (const k of r) { page.drawText(k.text, { x, y: base, size, font: k.font, color }); x += k.font.widthOfTextAtSize(k.text, size); } return; }
-    if (typeof document === 'undefined') return;
-    const w = Math.ceil(this.width(t, size, face)) + 2, key = `${face}|${size}|${color.red}|${t}`;
-    if (!this.rasters.has(key)) {
-      const c = document.createElement('canvas'), k = 4; c.width = w * k; c.height = Math.ceil(size * 1.5) * k;
-      const g = c.getContext('2d')!; g.scale(k, k); g.font = this.canvasFont(face, size); g.fillStyle = `rgb(${[color.red, color.green, color.blue].map((v) => Math.round(v * 255)).join(',')})`; g.fillText(t, 0, size * 1.08);
-      this.rasters.set(key, this.pdf.embedPng(c.toDataURL('image/png')));
+    const { size = 9.5, face = 'regular', color = INK } = s, base = this.h - y - size * 0.98;
+    for (const r of this.runs(t, this.faces[face])) {
+      const w = this.runWidth(r, size, face);
+      if (r.font) page.drawText(r.text, { x, y: base, size, font: r.font, color });
+      else if (typeof document !== 'undefined') {
+        const px = x, hh = size * 1.5, key = `${face}|${size}|${color.red}|${r.text}`;
+        if (!this.rasters.has(key)) {
+          const c = document.createElement('canvas'), k = 5; c.width = Math.ceil((w + 2) * k); c.height = Math.ceil(hh * k);
+          const g = c.getContext('2d')!; g.scale(k, k); g.font = this.canvasFont(face, size); g.fillStyle = `rgb(${[color.red, color.green, color.blue].map((v) => Math.round(v * 255)).join(',')})`; g.fillText(r.text, 0, size * 1.08);
+          this.rasters.set(key, this.pdf.embedPng(c.toDataURL('image/png')));
+        }
+        this.queue.push(this.rasters.get(key)!.then((img) => page.drawImage(img, { x: px, y: base + size * 1.08 - hh, width: w + 2, height: hh })));
+      }
+      x += w;
     }
-    const hh = Math.ceil(size * 1.5);
-    this.queue.push(this.rasters.get(key)!.then((img) => page.drawImage(img, { x, y: base + size * 1.08 - hh, width: w, height: hh })));
   }
   /** Wrapped paragraph at the cursor, flowing over pages. */
   text(t: string, s: Style & { x?: number; width?: number; gap?: number } = {}) {

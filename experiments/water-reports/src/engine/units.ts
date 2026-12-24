@@ -41,10 +41,6 @@ export function convert(value: number, from: Unit, to: Unit): number | null {
 /** Nitrate reported as NO3 -> as N. 14.007 / 62.004. */
 export const NO3_TO_N = 14.007 / 62.004;
 
-export const unitWords: Record<string, string> = {
-  'mg/L': 'parts per million (ppm)', 'µg/L': 'parts per billion (ppb)', 'ng/L': 'parts per trillion (ppt)',
-  'pCi/L': 'picocuries per liter', NTU: 'turbidity units',
-};
 export const unitShort: Record<string, string> = { 'mg/L': 'ppm', 'µg/L': 'ppb', 'ng/L': 'ppt', 'pCi/L': 'pCi/L', NTU: 'NTU', 'P/A': '' };
 
 export function sigfigsOf(raw: string): number {

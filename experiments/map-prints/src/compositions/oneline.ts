@@ -36,7 +36,7 @@ export function oneline(d: Design) {
   stops.forEach((s, i) => { if (i === 0) tag(s.name, sw / 2, bot - turn * 0.42, sw * 0.94); else if (i === N) tag(s.name, W - sw / 2, (N - 1) % 2 === 0 ? top + turn * 0.62 : bot - turn * 0.42, sw * 0.94); else { const upL = (i - 1) % 2 === 0; tag(s.name, i * sw, upL ? y0 - tY : y1 + tY, sw * 1.3); } });
   // foot
   const on = p.ink, total = legs.reduce((a, l) => a + l.d, 0), U = d.unit === 'km' ? 1000 : 1609.344, em = k.bs(4.5), yb = H - m * 1.35 - em * 0.2;
-  k.titleBlock(d.title, on, m, yb - em * 1.45, W - 2 * m, yb - em * 1.45 - bot - m * 0.55, { anchor: 'bottom', max: W * 0.2, maxLines: 2 });
+  k.titleBlock(d.title, on, m, yb - em * 1.7, W - 2 * m, yb - em * 1.7 - bot - m * 0.55, { anchor: 'bottom', max: W * 0.2, maxLines: 2 });
   k.body([d.subtitle, d.inscription, fmtDate(d.date)].filter(Boolean).join('   '), on, m, yb, 4.5, { width: W * 0.58 }); k.body(`${fmtInt(total / U)} ${d.unit} in ${N} ${N === 1 ? 'leg' : 'legs'}`, on, W - m, yb, 4.5, { align: 'right', font: k.t.strong, width: W * 0.3 });
   k.credit(['world'], readable(p.paper, mix(p.ink, p.paper, 0.25), p.ink), m, H - m * 0.45);
   k.notes.push('Each strip has its own scale; distances are great-circle, city to city'); return k.scene('One line', {});

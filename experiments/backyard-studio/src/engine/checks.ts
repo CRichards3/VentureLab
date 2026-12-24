@@ -30,8 +30,9 @@ export function runChecks(items: Item[], site: Site, g: Guidance): CheckResult {
   const checks: Check[] = [];
   const routes: CheckResult['routes'] = [];
   const t = tags(items);
-  const nm = (it: Item) => `${describe(it)} ${t.get(it.id)}`;
-  const low = (it: Item) => `${describe(it).toLowerCase()} ${t.get(it.id)}`;
+  const short = (it: Item) => (it.kind === 'dining' ? 'Dining set' : describe(it));
+  const nm = (it: Item) => `${short(it)} ${t.get(it.id)}`;
+  const low = (it: Item) => `${short(it).toLowerCase()} ${t.get(it.id)}`;
   const house = housePoly(site);
 
   /* inside the yard, outside the house */
@@ -84,13 +85,13 @@ export function runChecks(items: Item[], site: Site, g: Guidance): CheckResult {
       }
     }
     const w = worst as { d: number; from: Pt; to: Pt; what: string; id?: string } | null;
-    if (w && w.d < g.chairPull - EPS) checks.push({ id: `chairs-${d.id}`, level: 'warn', rule: 'chairs', title: `Chairs at ${nm(d)} cannot pull out`, detail: `${clear(w.d)} from the table edge to ${w.what}. Allow ${clear(g.chairPull)}.`, itemIds: w.id ? [d.id, w.id] : [d.id], line: [w.from, w.to], measured: w.d, required: g.chairPull, source: GUIDANCE_NOTES.chairPull });
-    else checks.push({ id: `chairs-${d.id}`, level: 'ok', rule: 'chairs', title: `Chairs at ${nm(d)} pull out freely`, detail: `At least ${clear(g.chairPull)} clear from the table edge on every seated side.`, itemIds: [d.id], required: g.chairPull, source: GUIDANCE_NOTES.chairPull });
+    if (w && w.d < g.chairPull - EPS) checks.push({ id: `chairs-${d.id}`, level: 'warn', rule: 'chairs', title: `Chairs at ${low(d)} cannot pull out`, detail: `${clear(w.d)} from the table edge to ${w.what}. Allow ${clear(g.chairPull)}.`, itemIds: w.id ? [d.id, w.id] : [d.id], line: [w.from, w.to], measured: w.d, required: g.chairPull, source: GUIDANCE_NOTES.chairPull });
+    else checks.push({ id: `chairs-${d.id}`, level: 'ok', rule: 'chairs', title: `Chairs at ${low(d)} pull out freely`, detail: `At least ${clear(g.chairPull)} clear from the table edge on every seated side.`, itemIds: [d.id], required: g.chairPull, source: GUIDANCE_NOTES.chairPull });
 
     if (hardPolys.length) {
       const onAny = hardPolys.some((h) => overlapDepth(footprint(d), h) > 0);
       const off = maxOff(zone, hardPolys);
-      if (onAny && off > 0.15) checks.push({ id: `edge-${d.id}`, level: 'warn', rule: 'surface', title: `Chairs at ${nm(d)} roll off the paving`, detail: `A pulled-out chair would sit up to ${clear(off)} past the paved edge. Widen the surface or move the table.`, itemIds: [d.id], measured: off });
+      if (onAny && off > 0.15) checks.push({ id: `edge-${d.id}`, level: 'warn', rule: 'surface', title: `Chairs at ${low(d)} roll off the paving`, detail: `A pulled-out chair would sit up to ${clear(off)} past the paved edge. Widen the surface or move the table.`, itemIds: [d.id], measured: off });
     }
   }
 

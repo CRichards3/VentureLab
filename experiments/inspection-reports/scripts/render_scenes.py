@@ -1,7 +1,7 @@
 """Procedurally models and renders the sample "photos" (original artwork, no external assets).
 
   uv venv -p 3.13 && uv pip install bpy
-  python scripts/render_scenes.py OUT_DIR [view ...] [--spp 64] [--w 1000]
+  python scripts/render_scenes.py OUT_DIR [view ...] [--spp 12] [--w 800]
 
 Every view is rendered twice: <view>-a.png (move-in) and <view>-b.png (move-out).
 """
@@ -9,7 +9,7 @@ import bpy, sys, math, random, os
 from mathutils import Vector
 
 args = sys.argv[1:]
-OUT = os.path.abspath(args[0]); SPP = 64; W = 1000; only = []
+OUT = os.path.abspath(args[0]); SPP = 12; W = 800; only = []
 i = 1
 while i < len(args):
     if args[i] == '--spp': SPP = int(args[i+1]); i += 2
@@ -21,7 +21,7 @@ def reset():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     s = bpy.context.scene
     s.render.engine = 'CYCLES'; s.cycles.samples = SPP; s.cycles.use_denoising = True
-    s.cycles.use_adaptive_sampling = True; s.cycles.max_bounces = 7; s.render.use_persistent_data = True
+    s.cycles.use_adaptive_sampling = True; s.cycles.adaptive_threshold = .03; s.cycles.max_bounces = 7; s.render.use_persistent_data = True
     s.render.resolution_x = W; s.render.resolution_y = W * 3 // 4
     s.view_settings.view_transform = 'AgX'; s.view_settings.look = 'AgX - Medium High Contrast'
     s.view_settings.exposure = 0.30

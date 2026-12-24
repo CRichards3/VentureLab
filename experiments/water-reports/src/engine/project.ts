@@ -17,6 +17,7 @@ export const emptyProject = (year = 2026): Project => ({
 /** Import plus the bookkeeping for repeats, so nothing disappears without a trace. */
 export function importInto(p: Project, text: string, map?: Parameters<typeof importText>[1]) {
   const o = importText(text, map, p.results.filter(r => !r.excluded));
+  if (text.includes('SAMPLE DATA - invented')) for (const r of o.results) r.demo = true;
   const dropped: Result[] = o.duplicates.map(d => ({ ...d.dropped, excluded: 'duplicate' }));
   return { outcome: o, project: { ...p, results: [...p.results, ...o.results, ...dropped], final: false } };
 }
@@ -47,6 +48,12 @@ export function sampleMessy(fixed = true): Project {
   const q = importInto(p, MESSY).project;
   if (fixed) q.results = q.results.map(r => (r.contaminantId === 'copper' && r.rawValue === '310' ? revalue({ ...r, unit: 'µg/L', rawUnit: 'ug/L (corrected)' }) : r));
   return q;
+}
+
+/** Next year's report: keep the system, the older results and the pasted wording; ask everything else again. */
+export function nextYear(p: Project): Project {
+  const e = emptyProject(p.year + 1);
+  return { ...e, sample: p.sample, system: structuredClone(p.system), results: structuredClone(p.results), official: Object.fromEntries(Object.entries(p.official).map(([k, o]) => [k, { ...o, checkedBy: '' }])) };
 }
 
 export function saveProject(p: Project): string { return JSON.stringify(p, null, 1); }

@@ -142,7 +142,7 @@ export function computeFinding(c: Contaminant, all: Result[], year: number): Fin
   else if (allNd) status = 'nd';
   else if (limit === null) status = 'no-limit';
   else status = compare(level!, limit, c.limitDecimals);
-  if (c.id === 'lead') w.push(`Action level used: ${limit} ppb, because sampling ended ${lastDate}. It drops to 10 ppb on 1 November 2027.`);
+  if (c.id === 'lead') w.push(`Action level used: ${limit} ppb, because sampling ended ${lastDate}. It drops to 10 ppb on November 1, 2027.`);
   return {
     contaminantId: c.id, basisUsed, level, levelText: allNd && c.basis !== 'ecoli' ? 'ND' : levelText,
     low, high, rangeText: c.basis === 'ecoli' ? '' : rangeRows.length === 1 ? 'One sample' : low === high ? t(low) : `${t(low)} to ${t(high)}`,

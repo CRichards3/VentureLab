@@ -6,8 +6,8 @@
     "id": "sample-3",
     "name": "Sloped yard, double gate, tear-out",
     "sample": true,
-    "createdAt": "2026-12-24T07:53:36.477Z",
-    "updatedAt": "2026-12-24T07:53:36.477Z",
+    "createdAt": "2026-12-24T08:07:18.918Z",
+    "updatedAt": "2026-12-24T08:07:18.918Z",
     "customer": {
       "name": "Ray Sample",
       "phone": "(555) 010-0163",
@@ -18,7 +18,7 @@
     "site": {
       "runs": [
         {
-          "id": "rmy19lyak54",
+          "id": "rmy1a3kw55ew",
           "points": [
             {
               "x": 0,
@@ -39,19 +39,19 @@
           ],
           "segments": [
             {
-              "id": "smy19lyak64o",
+              "id": "smy1a3kw56jq",
               "slopePct": 0,
               "grade": "rack",
               "tearOut": "none"
             },
             {
-              "id": "smy19lyak7bp",
+              "id": "smy1a3kw57si",
               "slopePct": 12,
               "grade": "step",
               "tearOut": "wood"
             },
             {
-              "id": "smy19lyak8d3",
+              "id": "smy1a3kw584b",
               "slopePct": 0,
               "grade": "rack",
               "tearOut": "none"
@@ -63,14 +63,14 @@
       "gates": [
         {
           "id": "g-dbl",
-          "segmentId": "smy19lyak64o",
+          "segmentId": "smy1a3kw56jq",
           "offset": 14,
           "opening": 10,
           "kind": "double"
         },
         {
           "id": "g-side",
-          "segmentId": "smy19lyak8d3",
+          "segmentId": "smy1a3kw584b",
           "offset": 20,
           "opening": 4,
           "kind": "walk"
@@ -98,7 +98,7 @@
       "lengthBasis": "ground",
       "frostDepthIn": 30
     },
-    "crewOptionId": "omy19lyalnyu",
+    "crewOptionId": "omy1a3kw6nm7",
     "extras": [
       {
         "id": "x-1",
@@ -303,7 +303,7 @@
       "nails": {
         "id": "nails",
         "group": "Fasteners",
-        "label": "Galvanised ring-shank picket nails, box of 1,000",
+        "label": "Galvanized ring-shank picket nails, box of 1,000",
         "unit": "box",
         "cents": 3200,
         "sample": true
@@ -495,7 +495,7 @@
       "cl-fabric-galv-4": {
         "id": "cl-fabric-galv-4",
         "group": "Chain link",
-        "label": "Galvanised fabric 4 ft high, 50 ft roll",
+        "label": "Galvanized fabric 4 ft high, 50 ft roll",
         "unit": "roll",
         "cents": 11000,
         "sample": true
@@ -503,7 +503,7 @@
       "cl-fabric-galv-5": {
         "id": "cl-fabric-galv-5",
         "group": "Chain link",
-        "label": "Galvanised fabric 5 ft high, 50 ft roll",
+        "label": "Galvanized fabric 5 ft high, 50 ft roll",
         "unit": "roll",
         "cents": 13800,
         "sample": true
@@ -511,7 +511,7 @@
       "cl-fabric-galv-6": {
         "id": "cl-fabric-galv-6",
         "group": "Chain link",
-        "label": "Galvanised fabric 6 ft high, 50 ft roll",
+        "label": "Galvanized fabric 6 ft high, 50 ft roll",
         "unit": "roll",
         "cents": 16500,
         "sample": true
@@ -519,7 +519,7 @@
       "cl-fabric-galv-8": {
         "id": "cl-fabric-galv-8",
         "group": "Chain link",
-        "label": "Galvanised fabric 8 ft high, 50 ft roll",
+        "label": "Galvanized fabric 8 ft high, 50 ft roll",
         "unit": "roll",
         "cents": 23500,
         "sample": true
@@ -687,7 +687,7 @@
       "vy-insert": {
         "id": "vy-insert",
         "group": "Vinyl",
-        "label": "Aluminium gate post stiffener",
+        "label": "Aluminum gate post stiffener",
         "unit": "each",
         "cents": 4200,
         "sample": true
@@ -750,10 +750,10 @@
       }
     },
     "rates": {
-      "labourCentsPerHour": 4800,
+      "laborCentsPerHour": 4800,
       "crewSize": 3,
       "hoursPerDay": 8,
-      "labour": {
+      "labor": {
         "perPost": 0.6,
         "perGatePost": 0.9,
         "woodPerFt": 0.11,
@@ -782,7 +782,7 @@
       "phone": "(555) 010-0142",
       "email": "office@example.com",
       "address": "12 Yard Road, Sampletown",
-      "licence": ""
+      "license": ""
     },
     "locateTicket": "",
     "proposal": {
@@ -793,7 +793,7 @@
       "permitBy": "customer",
       "startWindow": "Agreed with you after signing and utility marking",
       "inclusions": [
-        "All materials and labour for the option you choose",
+        "All materials and labor for the option you choose",
         "Posts set in concrete",
         "Site left clean when the work is done"
       ],
@@ -804,17 +804,17 @@
       ],
       "deposit": [
         {
-          "id": "dmy19lyalrzj",
+          "id": "dmy1a3kw6r8g",
           "label": "On signing",
           "pct": 10
         },
         {
-          "id": "dmy19lyals9k",
+          "id": "dmy1a3kw6si5",
           "label": "When posts are set",
           "pct": 40
         },
         {
-          "id": "dmy19lyaltiq",
+          "id": "dmy1a3kw6typ",
           "label": "When the job is done",
           "pct": 50
         }
@@ -822,7 +822,7 @@
     },
     "options": [
       {
-        "id": "omy19lyalnyu",
+        "id": "omy1a3kw6nm7",
         "tier": "Good",
         "title": "6 ft treated pine privacy",
         "blurb": "Boards butted side by side on treated 4x4 posts set in concrete.",
@@ -856,7 +856,7 @@
         "qtyOverrides": {}
       },
       {
-        "id": "omy19lyalobh",
+        "id": "omy1a3kw6o82",
         "tier": "Better",
         "title": "6 ft cedar privacy",
         "blurb": "Cedar boards side by side on treated 4x4 posts set in concrete.",
@@ -890,7 +890,7 @@
         "qtyOverrides": {}
       },
       {
-        "id": "omy19lyalpgy",
+        "id": "omy1a3kw6prr",
         "tier": "Best",
         "title": "6 ft cedar board-on-board",
         "blurb": "Overlapping cedar boards, so no gaps open up as the wood dries.",

@@ -16,7 +16,7 @@ export function overlap(d: Design) {
   };
   const [cA, cB, lensC] = p.trio, lineOn = (c: string) => (contrast(c, p.paper) > 1.45 ? p.paper : p.ink), wat = (c: string) => mix(c, p.ink, lineOn(c) === p.ink ? 0.1 : 0.22);
   // the two outer spots are pushed away from the lens so the third place never hides them
-  const L = Math.hypot(B.x - A.x, B.y - A.y), ux = (B.x - A.x) / L, uy = (B.y - A.y) / L, off = R * 0.3, sA = { x: A.x - ux * off, y: A.y - uy * off }, sB = { x: B.x + ux * off, y: B.y + uy * off };
+  const L = Math.hypot(B.x - A.x, B.y - A.y), ux = (B.x - A.x) / L, uy = (B.y - A.y) / L, off = R * 0.42, sA = { x: A.x - ux * off, y: A.y - uy * off }, sB = { x: B.x + ux * off, y: B.y + uy * off };
   const dA = new Path().ellipse(A.x, A.y, R), dB = new Path().ellipse(B.x, B.y, R), mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2;
   k.push(group(layer(d.trio[0], A.x, A.y, R, sA, cA, lineOn(cA), wat(cA)), dA), group(layer(d.trio[1], B.x, B.y, R, sB, cB, lineOn(cB), wat(cB)), dB), group([group(layer(d.trio[2], mx, my, R, { x: mx, y: my }, lensC, lineOn(lensC), wat(lensC)), dB)], dA));
   // spots, joined by one line through all three
@@ -25,7 +25,7 @@ export function overlap(d: Design) {
   const la = d.trio[0].label, lb = d.trio[1].label, lc = d.trio[2].label; const pa = PLACES.find(q => q.id === d.trio[0].placeId)!, pb = PLACES.find(q => q.id === d.trio[1].placeId)!, dist = haversine(spotOf(d.trio[0]), spotOf(d.trio[1])), U = d.unit === 'km' ? 1000 : 1609.344;
   const cw = W * 0.24; const lab = (s: string, x: number, y: number, al: 'left' | 'right') => { const ls = k.wrapBody(s, 5.2, cw, k.t.strong).slice(0, 3); ls.forEach((l, i) => k.body(l, ink, x, y + i * k.bs(5.2) * 1.2, 5.2, { font: k.t.strong, align: al, width: cw })); return ls.length; };
   lab(la, W - m, m * 0.75 + k.bs(5.2) * 0.8, 'right'); const nb = k.wrapBody(lb, 5.2, cw, k.t.strong).slice(0, 3).length; lab(lb, m, zoneB - (nb - 1) * k.bs(5.2) * 1.2, 'left');
-  const em = k.bs(4.6), yL = H - m * 1.35 - em * 0.3; k.titleBlock(d.title, ink, m, yL - em * 1.45, W - 2 * m, yL - em * 1.45 - zoneB - m * 0.7, { anchor: 'bottom', max: W * 0.24, maxLines: 2 });
+  const em = k.bs(4.6), yL = H - m * 1.35 - em * 0.3; k.titleBlock(d.title, ink, m, yL - em * 1.85, W - 2 * m, yL - em * 1.85 - zoneB - m * 0.7, { anchor: 'bottom', max: W * 0.24, maxLines: 2 });
   k.body([lc, fmtDate(d.date)].filter(Boolean).join(', '), ink, m, yL, 4.6, { width: W * 0.52 }); k.body(pa.id === pb.id ? d.subtitle : [d.subtitle, `${fmtInt(dist / U)} ${d.unit} apart`].filter(Boolean).join('   '), ink, W - m, yL, 4.6, { align: 'right', font: k.t.figures, width: W * 0.38 });
   k.credit(['osm'], readable(p.paper, mix(p.ink, p.paper, 0.25), p.ink), m, H - m * 0.5); k.notes.push('All three maps share one scale'); return k.scene('Overlap', { metresPerMm: span / W, sourceToleranceM: PLACE_TOLERANCE_M });
 }

@@ -29,7 +29,7 @@ export function sampleBids(keys: { key: string; likely: number | null }[]): Bid[
   };
   return [
     mk('s1', 'Sample bidder A', 1.05, ['F'], [null, null, null], { base: '3', warranty: '1' }),
-    mk('s2', 'Sample bidder B', 1.02, [], [900, 650, 0], { base: '6', edge: 'Yes, aluminium', warranty: '5' }),
+    mk('s2', 'Sample bidder B', 1.02, [], [900, 650, 0], { base: '6', edge: 'Yes, aluminum', warranty: '5' }),
     mk('s3', 'Sample bidder C', 0.95, [], [0, 0, 450], { base: '4', edge: 'Yes, plastic', warranty: '2' }),
   ];
 }

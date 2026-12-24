@@ -64,7 +64,7 @@ function signatures(d: Doc, redact: boolean) {
 function checkSection(d: Doc, recs: { label: string; i: Inspection }[], redact: boolean) {
   d.heading('Checking this copy', 110);
   d.text('Every photo in this file is the exact copy stored in the record. The code under each photo is the first 12 characters of its SHA-256 hash: change one pixel and the code no longer matches. The record code below covers every condition, note, name and photo hash at the moment of locking.', { gap: 5 });
-  d.text('These codes show whether a copy has changed since it was locked. They do not show when or where a picture was taken. Times are from the clock of the device used.', { gap: 6 });
+  d.text('These codes show whether a copy has changed since it was locked. They do not show when or where a picture was taken. Times are from the clock of the device used. A code is only useful when someone else already holds a copy that shows it, so share this file on the day.', { gap: 6 });
   if (redact) d.text('Names have been left off this copy. The record code was made from the full record, names included.', { gap: 6 });
   for (const r of recs) { d.need(28); d.put(r.label, d.m, d.y, { size: 9, color: GREY }); d.y += 12; d.put(r.i.locked ? groupHash(r.i.locked.fingerprint) : 'No code: this record is still a draft.', d.m, d.y, { size: 8.5, face: 'mono' }); d.y += 17; }
 }
@@ -225,7 +225,7 @@ export async function comparisonPdf(prop: Property, x: Inspection, y: Inspection
   if (changed.length) { d.newPage(); changed.forEach(detail); }
   const noted = diff.items.filter((i) => i.kind === 'note_differs'); if (noted.length) { d.heading('Same condition, different note', gh + CAP + 90); noted.forEach(detail); }
   const one = diff.items.filter((i) => i.kind === 'one_side');
-  if (one.length) { d.heading('Cannot be compared', one[0].pairs.length ? gh + CAP + 90 : 50); for (const i of one) { if (i.pairs.length) detail(i); else { const t = itemStatements(i, la, lb).map(clean).join(' '); d.need(d.textHeight(t, d.cw) + 24); d.text(`${clean(i.roomName)}: ${clean(i.itemName)}`, { face: 'bold' }); d.text(t, { gap: 5 }); } } }
+  if (one.length) { d.heading('Cannot be compared', one[0].pairs.length ? gh + CAP + 90 : 50); const nc = (q?: Item) => q?.condition === 'not_checked', neither = one.filter((i) => nc(i.before) && nc(i.after) && !i.pairs.length && !i.before!.note && !i.after!.note); if (neither.length) { d.text(`Not checked on ${la} or ${lb}:`, { face: 'bold' }); d.text(neither.map((i) => `${clean(i.roomName)}: ${clean(i.itemName)}`).join('; ') + '.', { gap: 6 }); } for (const i of one.filter((q) => !neither.includes(q))) { if (i.pairs.length) detail(i); else { const t = itemStatements(i, la, lb).map(clean).join(' '); d.need(d.textHeight(t, d.cw) + 24); d.text(`${clean(i.roomName)}: ${clean(i.itemName)}`, { face: 'bold' }); d.text(t, { gap: 5 }); } } }
   const views = diff.items.filter((i) => i.kind === 'view' && i.pairs.length); if (views.length) { d.heading('Whole room views', gh + CAP + 60); views.forEach(detail); }
   const same = diff.items.filter((i) => i.kind === 'same');
   if (same.length) {

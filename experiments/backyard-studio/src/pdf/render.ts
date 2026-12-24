@@ -24,7 +24,7 @@ export async function renderPdf(pages: Page[], fonts: FontBytes, meta: { title: 
     for (const f of pg.fields) {
       const t = form.createTextField(f.name);
       if (f.right) t.setAlignment(2);
-      t.addToPage(page, { x: f.x, y: pg.h - f.y - f.h, width: f.w, height: f.h, borderWidth: 0, font: formFont!, textColor: rgb(0.07, 0.2, 0.17) });
+      t.addToPage(page, { x: f.x, y: pg.h - f.y - f.h, width: f.w, height: f.h, borderWidth: 0, backgroundColor: undefined, borderColor: undefined, font: formFont!, textColor: rgb(0.07, 0.2, 0.17) });
       t.setFontSize(9);
       if (f.value) t.setText(f.value);
       t.updateAppearances(formFont!);

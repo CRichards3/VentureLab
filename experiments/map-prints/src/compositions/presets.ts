@@ -9,7 +9,7 @@ export const DEFAULT_STOPS: City[] = [
   { name: 'Lisbon', country: 'Portugal', lat: 38.723, lon: -9.145 }, { name: 'Marrakesh', country: 'Morocco', lat: 31.63, lon: -8 }, { name: 'Athens', country: 'Greece', lat: 37.983, lon: 23.733 },
   { name: 'Istanbul', country: 'Turkey', lat: 41.105, lon: 29.01 }, { name: 'Tbilisi', country: 'Georgia', lat: 41.725, lon: 44.791 },
 ];
-export const TERRAIN_VIEW: Record<string, { cx: number; cy: number; span: number }> = { rainier: { cx: 300, cy: -1500, span: 13000 }, 'grand-canyon': { cx: 0, cy: 300, span: 12600 }, 'crater-lake': { cx: 0, cy: 0, span: 13800 } };
+export const TERRAIN_VIEW: Record<string, { cx: number; cy: number; span: number }> = { rainier: { cx: 300, cy: -1550, span: 12200 }, 'grand-canyon': { cx: 0, cy: 300, span: 12600 }, 'crater-lake': { cx: 0, cy: 0, span: 13800 } };
 export const BASE: Design = {
   comp: 'blockwork', palette: 'lido', type: 'poster', size: '12x16', title: 'Barcelona', subtitle: 'Catalonia', date: '', inscription: '',
   placeId: 'barcelona', view: spotView('barcelona', 5200), spot: pl('barcelona').spot, marker: true, crop: 'bleed', colourBy: 'bearing', heading: 0, colourShift: 0,

@@ -4,14 +4,14 @@ import { elevationAt } from '../data/terrain';
 import { best, contrast, mix, ramp, readable, shade } from '../engine/color';
 import type { Source } from '../engine/credits';
 import type { Design, RouteInput } from './design';
-import { fill, flat, fmtDate, fmtInt, group, Kit, Path, polygons, polylines, stroke } from './kit';
+import { clampView, fill, flat, fmtDate, fmtInt, group, Kit, Path, polygons, polylines, stroke } from './kit';
 import { bands, blur, pageGrid, routeLine, routeOnTerrain } from './terrainkit';
 import { clock } from '../engine/track';
 
 /** The mountain as a stack of cut paper: one sheet per height band, each casting a hard shadow on the one below. */
 export function strata(d: Design, route: RouteInput | null) {
   const k = new Kit(d), { W, H, p, m } = k, t = loadTerrain(d.terrainId); const R = route && d.showRoute && routeOnTerrain(t, route) ? route : null;
-  const fh = H * 0.185, area = { x0: -6, y0: -6, x1: W + 6, y1: H - fh + 4 }, F = flat(d.tview, W, W / 2, (H - fh) / 2);
+  const fh = H * 0.185, area = { x0: -6, y0: -6, x1: W + 6, y1: H - fh + 4 }, F = flat(clampView(d.tview, t, W, H - fh), W, W / 2, (H - fh) / 2);
   const g = blur(pageGrid(t, F, area, Math.max(0.9 * k.k, 0.7)), 2); let lo = Infinity, hi = -Infinity; for (const v of g.z) { if (v < lo) lo = v; if (v > hi) hi = v; }
   const raw = (hi - lo) / 20, step = [10, 20, 25, 30, 40, 50, 60, 75, 80, 100, 150, 200, 250, 300, 400].find(v => v >= raw) ?? 500, first = Math.ceil(lo / step) * step, levels: number[] = []; for (let v = first; v < hi; v += step) levels.push(v);
   const n = levels.length, col = (i: number) => ramp(p.ramp, (i + 1) / n), rings = bands(g, levels); const dx = k.lw(0.75), dy = k.lw(1.05);
@@ -29,5 +29,5 @@ export function strata(d: Design, route: RouteInput | null) {
   const l2 = R ? [`${(R.track.length / (d.unit === 'km' ? 1000 : 1609.344)).toFixed(1)} ${d.unit}`, R.track.seconds ? clock(R.track.seconds, true) : '', `${d.unit === 'km' ? fmtInt(R.track.gain) + ' m' : fmtInt(R.track.gain * 3.28084) + ' ft'} climbed`].filter(Boolean).join('   ') : `${fmtInt(step)} m between sheets`;
   y += em * 1.35; k.body([d.subtitle, fmtDate(d.date)].filter(Boolean).join('   '), p.ink, m, y, 4.6, { width: tw }); y += k.bs(4) * 1.45; k.body([l2, d.inscription].filter(Boolean).join('   '), p.ink, m, y, 4, { width: tw, font: k.t.figures });
   const src: Source[] = ['terrain']; if (t.water.length) src.push('osm'); if (R) src.push(R.sample ? 'sample' : 'gpx'); k.credit(src, readable(p.paper, mix(p.ink, p.paper, 0.25), p.ink), m, H - m * 0.42);
-  k.notes.push(`${n + 1} sheets, ${step} m apart`); return k.scene('Strata', { metresPerMm: 1 / F.s, sourceToleranceM: 16 });
+  k.notes.push(`${n + 1} sheets, ${step} m apart`); return k.scene('Strata', { view: F.view, metresPerMm: 1 / F.s, sourceToleranceM: 16 });
 }

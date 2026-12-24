@@ -33,7 +33,7 @@ export interface ProductOpts { cx: number; base: number; h: number; maxW?: numbe
 export interface Placement { box: Box; map: (p: Pt) => Pt; scale: number; asset: Asset | null }
 
 export class Stage {
-  ctx: Ctx; t = 0; d = 1; p: Project; scene!: Scene; pal: Pal; font: FontKit; assets: Assets; measure: Measure; rec: Rec[] | null;
+  ctx: Ctx; t = 0; d = 1; p: Project; scene!: Scene; pal: Pal; font: FontKit; assets: Assets; measure: Measure; rec: Rec[] | null; /** fades words out ahead of the picture during a dissolve */ textAlpha = 1;
   constructor(ctx: Ctx, p: Project, assets: Assets, rec: Rec[] | null = null) {
     this.ctx = ctx; this.p = p; this.assets = assets; this.pal = palette(p); this.font = FONTS[p.brand.font]; this.rec = rec;
     this.measure = (s, f) => { ctx.font = fontCss(f); return ctx.measureText(s).width + s.length * (f.tracking ?? 0) * f.size; };
@@ -77,7 +77,7 @@ export class Stage {
     const how = o.how ?? 'mask'; const shown = how === 'none' ? 1 : clamp((this.t - at) / dur) * (1 - gone);
     if (this.rec && shown > 0) this.rec.push({ lineId: o.line.id, part: o.part ?? 'text', text: str, box, size: f.size, color: o.color, on: o.on, contrast: contrast(o.color, o.on), shown, fits: f.fits });
     if (shown <= 0) return box;
-    const x = this.ctx; x.save(); x.fillStyle = o.color; x.textBaseline = 'alphabetic'; x.textAlign = 'left'; x.font = fontCss({ ...spec, size: f.size }); x.globalAlpha *= 1 - gone;
+    const x = this.ctx; x.save(); x.fillStyle = o.color; x.textBaseline = 'alphabetic'; x.textAlign = 'left'; x.font = fontCss({ ...spec, size: f.size }); x.globalAlpha *= (1 - gone) * this.textAlpha;
     if (gone > 0) x.translate(0, -26 * gone);
     let n = 0;
     f.lines.forEach((ln, i) => {

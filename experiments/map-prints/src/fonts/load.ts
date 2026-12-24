@@ -24,7 +24,7 @@ import familjenB from '@fontsource/familjen-grotesk/files/familjen-grotesk-latin
 import familjenBX from '@fontsource/familjen-grotesk/files/familjen-grotesk-latin-ext-700-normal.woff?inline';
 import slab from '@fontsource/alfa-slab-one/files/alfa-slab-one-latin-400-normal.woff?inline';
 import slabX from '@fontsource/alfa-slab-one/files/alfa-slab-one-latin-ext-400-normal.woff?inline';
-const FILES: Record<FontKey, string[]> = {
+export const FILES: Record<FontKey, string[]> = {
   league: [league, leagueX], barlow: [barlow, barlowX], barlowBold: [barlowB, barlowBX], oldstandard: [os, osX], oldstandardItalic: [osI, osIX], oldstandardBold: [osB, osBX],
   syne: [syne, syneX], martian: [martian, martianX], archivo: [archivo, archivoX], familjen: [familjen, familjenX], familjenBold: [familjenB, familjenBX], slab: [slab, slabX],
 };

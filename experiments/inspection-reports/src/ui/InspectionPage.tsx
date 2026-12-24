@@ -25,7 +25,7 @@ export function InspectionPage({ inspection: i, property, baseline }: { inspecti
   return (
     <Shell title={title} back={`/app/p/${property.id}`} backLabel={property.unit || property.address} bar={bar}>
       <p className="lead">{[place.unit, place.address].filter(Boolean).join(', ')}</p>
-      {i.locked ? <section className="panel" aria-label="Lock status"><p><b>Locked {fmtStamp(i.locked.at)}</b></p><p className="help">Conditions, notes and photos can no longer be changed here. Record code:</p><code className="code">{groupHash(i.locked.fingerprint)}</code>
+      {i.locked ? <section className="panel" aria-label="Lock status"><p><b>Locked {fmtStamp(i.locked.at)}</b></p><p className="help">Conditions, notes and photos can no longer be changed here. Send the PDF to the other side now: the code below only means something if they hold a copy that shows it.</p><code className="code">{groupHash(i.locked.fingerprint)}</code>
         <div className="row"><button type="button" onClick={verify} disabled={chk === 'busy'}>{chk === 'busy' ? 'Checking…' : 'Check this record'}</button></div>
         {chk && chk !== 'busy' && <p role="status" className={chk.ok ? 'help' : 'err'}>{chk.ok ? `Matches. The record code and all ${plural(chk.checked, 'photo hash', 'photo hashes')} are the same as when it was locked.` : `Does not match. ${chk.recordOk ? '' : 'The record differs from its code. '}${chk.badPhotos.length ? `${plural(chk.badPhotos.length, 'photo')} changed. ` : ''}${chk.missingPhotos.length ? `${plural(chk.missingPhotos.length, 'photo file')} missing.` : ''}`}</p>}</section>
         : <Bar value={g.checked} total={g.total} label={`${g.checked} of ${g.total} items checked, ${plural(g.photos, 'photo')}`} />}

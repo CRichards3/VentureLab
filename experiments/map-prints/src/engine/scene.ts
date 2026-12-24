@@ -60,6 +60,8 @@ export interface Scene {
   /** tolerance of the baked source geometry, metres */
   sourceToleranceM?: number;
   notes: string[];
+  /** the map view actually used after clamping to the data; px,py = where its centre sits on the sheet, mm */
+  view?: { cx: number; cy: number; span: number; px: number; py: number };
 }
 
 /** Art is always drawn this far past the trim edge, whatever bleed is exported. */

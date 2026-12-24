@@ -1,12 +1,12 @@
 import { useDeferredValue, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { Fire, Item, Kind, Material, Project, Seat, Shape } from '../engine/types';
-import { DEFAULT_GUIDANCE, describe, makeItem, newId } from '../engine/defaults';
+import { describe, makeItem, newId } from '../engine/defaults';
 import { runChecks, type Check } from '../engine/checks';
 import { budgetState, costOf, savings, type CostResult } from '../engine/costs';
 import { MATERIAL_LABEL } from '../engine/surfaces';
-import { itemQuantities, tags } from '../engine/quantities';
+import { tags } from '../engine/quantities';
 import { houseToYard, yardToHouse, sideLength, sideDepth } from '../engine/geometry';
-import { clear, money, moneyRound, num } from '../engine/format';
+import { money, moneyRound, num } from '../engine/format';
 import { symbol } from '../draw/symbols';
 import { primsSvg } from '../draw/svg';
 import { MARIGOLD } from '../draw/palette';
@@ -100,12 +100,12 @@ function Inspector({ it, p, tag, patch, remove, duplicate, close }: { it: Item; 
       {it.kind === 'dining' && <Num label="Seats" value={it.seats ?? 4} min={2} max={12} onChange={(v) => set({ seats: Math.round(v!) })} />}
       {it.kind === 'seating' && <Select<Seat> label="Type" value={it.seat ?? 'chair'} onChange={(seat) => set({ seat, ...{ chair: { w: 2.6, h: 2.8 }, sofa: { w: 6.5, h: 3 }, bench: { w: 5, h: 1.7 } }[seat] })} options={[['chair', 'Lounge chair'], ['sofa', 'Sofa'], ['bench', 'Bench']]} />}
       {(it.kind === 'patio' || it.kind === 'bed' || it.kind === 'lawn' || it.kind === 'dining') && <Select<Shape> label="Shape" value={it.shape} onChange={(shape) => set({ shape })} options={[['rect', 'Rectangle'], ['ellipse', 'Round or oval']]} />}
-      <Feet label="Centre, out from house" value={h.v - v0} min={-v0} max={sideDepth(p.site, p.site.house.side)} onChange={(v) => set(houseToYard(p.site, h.u, v + v0))} />
-      <Feet label={p.site.house.side === 'top' || p.site.house.side === 'bottom' ? 'Centre, from left' : 'Centre, from top'} value={h.u} max={sideLength(p.site, p.site.house.side)} onChange={(u) => set(houseToYard(p.site, u, h.v))} />
+      <Feet label="Center, out from house" value={h.v - v0} min={-v0} max={sideDepth(p.site, p.site.house.side)} onChange={(v) => set(houseToYard(p.site, h.u, v + v0))} />
+      <Feet label={p.site.house.side === 'top' || p.site.house.side === 'bottom' ? 'Center, from left' : 'Center, from top'} value={h.u} max={sideLength(p.site, p.site.house.side)} onChange={(u) => set(houseToYard(p.site, u, h.v))} />
       {it.kind !== 'tree' && <Num label="Turned" suffix="deg" value={Math.round(it.rot * 10) / 10} min={-360} max={360} onChange={(v) => set({ rot: ((v! % 360) + 360) % 360 })} />}
     </div>
     <Tick label="Already there (draw it, do not price it)" checked={!!it.existing} onChange={(v) => set({ existing: v || undefined })} />
-    {it.group && <Tick label="Moves with its group" checked onChange={() => set({ group: undefined })} />}
+    {it.group && <p className="muted fine">Moves together with the pieces around it. <button type="button" className="link" onClick={() => set({ group: undefined })}>Move it on its own</button></p>}
     <div className="row"><button type="button" className="btn small ghost" onClick={() => patch(it.id, { rot: (it.rot + 90) % 360 })}>Turn 90°</button><button type="button" className="btn small ghost" onClick={() => duplicate(it.id)}>Duplicate</button><button type="button" className="btn small ghost" onClick={() => remove(it.id)}>Delete</button></div>
   </section>;
 }
@@ -165,4 +165,3 @@ function PhotoPanel(): ReactNode {
     <p className="muted fine">Stays in this browser. It is never uploaded, and it is not in the packet or the saved file.</p>
   </div>;
 }
-export { clear, DEFAULT_GUIDANCE };

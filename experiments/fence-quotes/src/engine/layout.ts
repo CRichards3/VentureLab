@@ -140,3 +140,6 @@ export function stakeOut(l: Layout, segmentId: string): { at: number; post: Post
   for (const g of l.gates.filter(g => g.segmentId === segmentId)) { m.set(g.startPost, g.from); m.set(g.endPost, g.to); }
   return [...m].map(([i, at]) => ({ at, post: l.posts[i]! })).sort((a, b) => a.at - b.at);
 }
+
+/** A stepped section hangs level, so the ground falls away under it: the biggest gap is one bay's drop. */
+export const stepGap = (l: Layout) => Math.max(0, ...l.stretches.filter(s => s.grade === 'step' && s.slope > 0).flatMap(s => s.bays.map(b => b * s.slope)));

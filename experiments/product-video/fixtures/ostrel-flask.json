@@ -1,0 +1,486 @@
+{
+ "version": 1,
+ "id": "ostrel-flask",
+ "fictional": true,
+ "product": {
+  "brand": "Ostrel",
+  "name": "Flask 750",
+  "description": "Double-wall steel flask with a loop lid."
+ },
+ "facts": [
+  {
+   "id": "loop",
+   "kind": "feature",
+   "label": "Carry loop",
+   "value": "Hook a finger through it and go",
+   "source": "Sample spec sheet (fictional product)"
+  },
+  {
+   "id": "cold",
+   "kind": "measure",
+   "label": "Keeps drinks cold",
+   "value": "24 hours",
+   "source": "Sample test note, fictional",
+   "condition": "Filled at 4 °C, room at 21 °C"
+  },
+  {
+   "id": "vol",
+   "kind": "measure",
+   "label": "Holds",
+   "value": "750 ml",
+   "source": "Sample spec sheet (fictional product)"
+  },
+  {
+   "id": "mass",
+   "kind": "measure",
+   "label": "Weighs, empty",
+   "value": "365 g",
+   "source": "Sample spec sheet (fictional product)"
+  },
+  {
+   "id": "steel",
+   "kind": "material",
+   "label": "Wall",
+   "value": "Two layers of steel",
+   "source": "Sample spec sheet (fictional product)"
+  },
+  {
+   "id": "coat",
+   "kind": "material",
+   "label": "Finish",
+   "value": "Powder coat with grip",
+   "source": "Sample spec sheet (fictional product)"
+  },
+  {
+   "id": "dims",
+   "kind": "dimension",
+   "label": "Size",
+   "value": "275 × 78 mm",
+   "source": "Sample spec sheet (fictional product)"
+  },
+  {
+   "id": "cols",
+   "kind": "variants",
+   "label": "Colours",
+   "value": "Rust, Pine, Chalk",
+   "source": "Sample spec sheet (fictional product)"
+  },
+  {
+   "id": "b1",
+   "kind": "inbox",
+   "label": "In the box",
+   "value": "Loop-lid flask",
+   "source": "Sample spec sheet (fictional product)"
+  },
+  {
+   "id": "b2",
+   "kind": "inbox",
+   "label": "In the box",
+   "value": "Cleaning brush",
+   "source": "Sample spec sheet (fictional product)"
+  },
+  {
+   "id": "b3",
+   "kind": "inbox",
+   "label": "In the box",
+   "value": "Two spare gaskets",
+   "source": "Sample spec sheet (fictional product)"
+  },
+  {
+   "id": "price",
+   "kind": "price",
+   "label": "Price",
+   "value": "$38",
+   "source": "Sample price"
+  },
+  {
+   "id": "ret",
+   "kind": "offer",
+   "label": "Returns",
+   "value": "Free returns for 60 days",
+   "source": "Sample policy"
+  }
+ ],
+ "photos": [
+  {
+   "id": "rust",
+   "name": "Rust",
+   "src": "../src/assets/ostrel-rust.webp",
+   "role": "hero",
+   "cutout": true,
+   "focal": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "factId": "b1",
+   "pins": {
+    "loop": {
+     "x": 0.5,
+     "y": 0.045
+    },
+    "vol": {
+     "x": 0.42,
+     "y": 0.42
+    },
+    "mass": {
+     "x": 0.5,
+     "y": 0.93
+    },
+    "coat": {
+     "x": 0.5,
+     "y": 0.72
+    },
+    "steel": {
+     "x": 0.5,
+     "y": 0.2
+    }
+   }
+  },
+  {
+   "id": "pine",
+   "name": "Pine",
+   "src": "../src/assets/ostrel-pine.webp",
+   "role": "variant",
+   "cutout": true,
+   "focal": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  {
+   "id": "chalk",
+   "name": "Chalk",
+   "src": "../src/assets/ostrel-chalk.webp",
+   "role": "variant",
+   "cutout": true,
+   "focal": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  {
+   "id": "grain",
+   "name": "Coating close-up",
+   "src": "../src/assets/ostrel-grain.webp",
+   "role": "detail",
+   "cutout": false,
+   "focal": {
+    "x": 0.45,
+    "y": 0.6
+   },
+   "factId": "coat"
+  },
+  {
+   "id": "neck",
+   "name": "Lid close-up",
+   "src": "../src/assets/ostrel-macro.webp",
+   "role": "detail",
+   "cutout": false,
+   "focal": {
+    "x": 0.5,
+    "y": 0.45
+   },
+   "factId": "loop"
+  },
+  {
+   "id": "brush",
+   "name": "Brush",
+   "src": "../src/assets/ostrel-brush.webp",
+   "role": "inbox",
+   "cutout": true,
+   "focal": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "factId": "b2"
+  },
+  {
+   "id": "gaskets",
+   "name": "Gaskets",
+   "src": "../src/assets/ostrel-gaskets.webp",
+   "role": "inbox",
+   "cutout": true,
+   "focal": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "factId": "b3"
+  },
+  {
+   "id": "open",
+   "name": "Lid off",
+   "src": "../src/assets/ostrel-open.webp",
+   "role": "inbox",
+   "cutout": true,
+   "focal": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  }
+ ],
+ "brand": {
+  "ground": "#123a30",
+  "ink": "#fff6e9",
+  "accent": "#ffc02e",
+  "font": "sofia"
+ },
+ "style": "poster",
+ "scenes": [
+  {
+   "id": "reveal-1",
+   "type": "reveal",
+   "layout": "a",
+   "duration": 2.2,
+   "transition": "cut",
+   "photoIds": [
+    "rust"
+   ],
+   "crop": {
+    "x": 0.5,
+    "y": 0.5,
+    "zoom": 1.1
+   },
+   "lines": [
+    {
+     "id": "reveal-1-title",
+     "slot": "title",
+     "text": "Ostrel",
+     "factIds": [
+      "name"
+     ]
+    },
+    {
+     "id": "reveal-1-sub",
+     "slot": "sub",
+     "text": "Hook a finger through it and go",
+     "factIds": [
+      "loop"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "number-2",
+   "type": "number",
+   "layout": "a",
+   "duration": 2.9,
+   "transition": "shove",
+   "photoIds": [
+    "rust"
+   ],
+   "crop": {
+    "x": 0.5,
+    "y": 0.5,
+    "zoom": 1.1
+   },
+   "lines": [
+    {
+     "id": "number-2-figure",
+     "slot": "figure",
+     "text": "24 hours",
+     "sub": "Keeps drinks cold",
+     "factIds": [
+      "cold"
+     ]
+    },
+    {
+     "id": "number-2-note",
+     "slot": "note",
+     "text": "Filled at 4 °C, room at 21 °C",
+     "factIds": [
+      "cold"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "callouts-3",
+   "type": "callouts",
+   "layout": "a",
+   "duration": 2.7,
+   "transition": "blades",
+   "photoIds": [
+    "rust"
+   ],
+   "crop": {
+    "x": 0.5,
+    "y": 0.5,
+    "zoom": 1.1
+   },
+   "lines": [
+    {
+     "id": "callouts-3-c1",
+     "slot": "c1",
+     "text": "Two layers of steel",
+     "sub": "Wall",
+     "factIds": [
+      "steel"
+     ]
+    },
+    {
+     "id": "callouts-3-c2",
+     "slot": "c2",
+     "text": "750 ml",
+     "sub": "Holds",
+     "factIds": [
+      "vol"
+     ]
+    },
+    {
+     "id": "callouts-3-c3",
+     "slot": "c3",
+     "text": "365 g",
+     "sub": "Weighs, empty",
+     "factIds": [
+      "mass"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "variants-4",
+   "type": "variants",
+   "layout": "a",
+   "duration": 2.3,
+   "transition": "shove",
+   "photoIds": [
+    "rust",
+    "pine",
+    "chalk"
+   ],
+   "crop": {
+    "x": 0.5,
+    "y": 0.5,
+    "zoom": 1.1
+   },
+   "lines": [
+    {
+     "id": "variants-4-title",
+     "slot": "title",
+     "text": "Three colours",
+     "factIds": [
+      "cols"
+     ]
+    },
+    {
+     "id": "variants-4-v1",
+     "slot": "v1",
+     "text": "Rust",
+     "factIds": [
+      "cols"
+     ]
+    },
+    {
+     "id": "variants-4-v2",
+     "slot": "v2",
+     "text": "Pine",
+     "factIds": [
+      "cols"
+     ]
+    },
+    {
+     "id": "variants-4-v3",
+     "slot": "v3",
+     "text": "Chalk",
+     "factIds": [
+      "cols"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "box-5",
+   "type": "box",
+   "layout": "a",
+   "duration": 2.7,
+   "transition": "shove",
+   "photoIds": [
+    "rust"
+   ],
+   "crop": {
+    "x": 0.5,
+    "y": 0.5,
+    "zoom": 1.1
+   },
+   "lines": [
+    {
+     "id": "box-5-title",
+     "slot": "title",
+     "text": "In the box",
+     "factIds": []
+    },
+    {
+     "id": "box-5-i1",
+     "slot": "i1",
+     "text": "Loop-lid flask",
+     "factIds": [
+      "b1"
+     ]
+    },
+    {
+     "id": "box-5-i2",
+     "slot": "i2",
+     "text": "Cleaning brush",
+     "factIds": [
+      "b2"
+     ]
+    },
+    {
+     "id": "box-5-i3",
+     "slot": "i3",
+     "text": "Two spare gaskets",
+     "factIds": [
+      "b3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "offer-6",
+   "type": "offer",
+   "layout": "a",
+   "duration": 2.9,
+   "transition": "blades",
+   "photoIds": [
+    "rust"
+   ],
+   "crop": {
+    "x": 0.5,
+    "y": 0.5,
+    "zoom": 1.1
+   },
+   "lines": [
+    {
+     "id": "offer-6-name",
+     "slot": "name",
+     "text": "Ostrel Flask 750",
+     "factIds": [
+      "name"
+     ]
+    },
+    {
+     "id": "offer-6-price",
+     "slot": "price",
+     "text": "$38",
+     "factIds": [
+      "price"
+     ]
+    },
+    {
+     "id": "offer-6-extra",
+     "slot": "extra",
+     "text": "Free returns for 60 days",
+     "factIds": [
+      "ret"
+     ]
+    },
+    {
+     "id": "offer-6-cta",
+     "slot": "cta",
+     "text": "Shop now",
+     "factIds": []
+    }
+   ]
+  }
+ ]
+}

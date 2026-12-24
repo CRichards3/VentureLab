@@ -1,5 +1,5 @@
 import { clamp, ease, lerp } from '../easing';
-import { inkOn, mix, rgba } from '../color';
+import { inkOn, mix, readable, rgba } from '../color';
 import { REFS } from '../refs';
 import { SAFE, SAFE_B, SAFE_R } from '../safe';
 import { dimensions } from '../units';
@@ -23,22 +23,22 @@ function slats(s: Stage, n: number, at: number, dist: number, fn: () => void, du
 const cardOn = (s: Stage) => (s.pal.isDark ? mix(s.pal.g, '#ffffff', 0.08) : '#ffffff');
 
 function reveal(s: Stage) {
-  const { pal } = s, a = s.hero(), name = s.line('title'), sub = s.line('sub'), low = s.scene.layout === 'b'; sheet(s); const z = 1 + 0.028 * s.t; const h = 1080;
+  const { pal } = s, a = s.hero(), name = s.line('title'), sub = s.line('sub'), low = s.scene.layout === 'b'; sheet(s); const z = 1 + 0.028 * s.t; const nf = name ? s.fit(name.text, 'display', SAFE.w, 250, 255, 80, 2) : null, sf = sub ? s.fit(sub.text, 'body', SAFE.w, 190, 72, 44, 2) : null; const textEnd = 276 + (nf ? nf.height + 14 : 0) + 24 + (sf?.height ?? 0); const h = Math.min(1120, 1770 - textEnd - 110);
   let b: { x: number; y: number; w: number; h: number } | null = null as { x: number; y: number; w: number; h: number } | null;
   slats(s, 9, 0.02, 760, () => { const P = s.product(a, { cx: W / 2 + (low ? -60 : 70) - s.t * 9, base: 1770, h: h * z, maxW: 850 * z, shadow: 'floor' }); b = P.box; });
-  const bb = b as { x: number; y: number; w: number; h: number } | null; if (bb) corners(s, { x: bb.x - 34, y: bb.y - 34, w: bb.w + 68, h: bb.h + 60 }, s.s(0.75, 0.6), pal.accInk);
-  let y = 276; if (name) { const f = s.fit(name.text, 'display', SAFE.w, 230, 230, 80, 2); s.text({ line: name, x: SAFE.x, y, maxW: SAFE.w, maxH: 230, max: f.size, min: 80, lines: 2, color: pal.ink, on: pal.g, how: 'mask', at: 0.25, dur: 0.75 }); y += f.height + 14; }
-  s.rect(SAFE.x, y, SAFE.w * s.s(0.45, 0.7, ease.panel), 6, pal.ink); if (sub) s.text({ line: sub, x: SAFE.x, y: y + 24, maxW: SAFE.w, maxH: 190, max: 72, min: 44, lines: 2, color: pal.ink, on: pal.g, face: 'body', how: 'mask', at: 0.65, leading: 1.08 });
+  const bb = b as { x: number; y: number; w: number; h: number } | null; if (bb) corners(s, { x: bb.x - 34, y: bb.y - 40, w: bb.w + 68, h: bb.h + 74 }, s.s(0.75, 0.6), pal.accInk);
+  let y = 276; if (name) { const f = s.fit(name.text, 'display', SAFE.w, 250, 255, 80, 2); s.text({ line: name, x: SAFE.x, y, maxW: SAFE.w, maxH: 250, max: f.size, min: 80, lines: 2, color: pal.ink, on: pal.g, how: 'mask', at: 0.25, dur: 0.75 }); y += f.height + 14; }
+  s.rect(SAFE.x, y, SAFE.w * s.s(0.45, 0.7, ease.panel), 6, pal.ink); if (sub) s.text({ line: sub, x: SAFE.x, y: y + 24, maxW: SAFE.w, maxH: 190, max: 72, min: 44, lines: 2, color: pal.ink, on: pal.g, face: 'body', how: 'mask', at: 0.65 });
 }
 
 function callouts(s: Stage) {
-  const { pal } = s, a = s.hero(), ls = s.linesOf('c').slice(0, 4), N = Math.max(1, ls.length), t0 = 0.25, step = Math.max(0.45, (s.d - 0.85) / N); sheet(s); const flip = s.scene.layout === 'b'; const rh = 132, y0 = 270; const cur = clamp((s.t - t0) / step, 0, N - 1); const y1 = y0 + rh * N + 50; const h = Math.min(1120, 1800 - y1);
+  const { pal } = s, a = s.hero(), ls = s.linesOf('c').slice(0, 4), N = Math.max(1, ls.length), t0 = 0.25, step = Math.max(0.45, (s.d - 0.85) / N); sheet(s); const flip = s.scene.layout === 'b'; const rh = N > 3 ? 128 : 152, y0 = 270; const cur = clamp((s.t - t0) / step, 0, N - 1); const y1 = y0 + rh * N + 50; const h = Math.min(1120, 1800 - y1);
   const nudge = ls.reduce((q, _, i) => q + s.s(t0 + i * step, 0.7) * (i % 2 ? 16 : -16), 0); const P = s.product(a, { cx: W / 2 + (flip ? 50 : -50) + nudge, base: 1800, h: h * (1.0 + s.t * 0.012), maxW: 800, shadow: 'floor' });
   s.rect(SAFE.x, y0, SAFE.w * s.s(0.05, 0.6, ease.panel), 5, pal.ink);
   ls.forEach((l, i) => {
     const at = t0 + i * step, y = y0 + i * rh; if (s.t < at) return; const k = s.s(at, 0.5, ease.panel); const act = clamp(1 - Math.abs(cur - i) * 1.2, 0, 1); const lane = SAFE_R - 14 - (N - 1 - i) * 40, tw = SAFE.w - 40 * N - 8;
-    s.rect(SAFE.x, y + rh - 3, (lane - SAFE.x) * k, 3, pal.ink); if (l.sub) s.text({ line: l, part: 'sub', x: SAFE.x, y: y + 8, maxW: 290, maxH: rh - 14, max: 44, min: 38, lines: 2, color: pal.ink, on: pal.g, face: 'body', how: 'mask', at, valign: 'middle', leading: 1.04 });
-    const vx = l.sub ? 310 : 0; s.text({ line: l, x: SAFE.x + vx, y: y + 6, maxW: tw - vx, maxH: rh - 12, max: 84, min: 44, lines: 2, color: pal.ink, on: pal.g, how: 'mask', at: at + 0.08, valign: 'middle', leading: 0.96 });
+    s.rect(SAFE.x, y + rh - 3, (lane - SAFE.x) * k, 3, pal.ink); const lh = l.sub ? 48 : 0; if (l.sub) s.text({ line: l, part: 'sub', x: SAFE.x, y: y + 10, maxW: tw, maxH: lh, max: 40, min: 38, lines: 1, color: pal.ink, on: pal.g, face: 'body', how: 'mask', at });
+    s.text({ line: l, x: SAFE.x, y: y + lh + 6, maxW: tw, maxH: rh - lh - 14, max: 82, min: 44, lines: 1, color: pal.ink, on: pal.g, how: 'mask', at: at + 0.08, valign: 'middle' });
     const pin = a?.pins[l.factIds[0] ?? '']; if (!pin) return; const p = P.map(pin); const path = [{ x: lane, y: y + rh - 3 }, { x: lane, y: p.y }, { x: p.x, y: p.y }]; const q = s.s(at + 0.12, 0.6, ease.inOut); s.stroke(path, cardOn(s), 13, q); s.stroke(path, pal.accInk, 5, q);
     const pop = s.s(at + 0.62, 0.35); s.dot(p, 21 * pop, cardOn(s)); s.dot(p, 13 * pop, pal.accInk); s.ring(p, 21 + 70 * ((s.t * 0.8) % 1), pal.accInk, 4, pop * (0.25 + 0.75 * act) * (1 - ((s.t * 0.8) % 1)));
   });
@@ -46,7 +46,7 @@ function callouts(s: Stage) {
 
 function scale(s: Stage) {
   const { pal } = s, a = s.hero(), hl = s.line('height'), wl = s.line('width'), rl = s.line('ref'); sheet(s); const mm = heightOf(s), f = s.p.facts.find((x) => hl?.factIds.includes(x.id)), wmm = dimensions(f?.value ?? '')[1]; const ref = REFS[s.scene.ref ?? 'a4']; const flip = s.scene.layout === 'b';
-  const asp = a?.cutout ? s.aspect(a) : wmm ? wmm / mm : 0.6; const px = Math.min(1080 / Math.max(mm, ref.h), 640 / (mm * asp + ref.w * 1.05)); const h = mm * px, w = h * asp, floor = 1760; const total = w + ref.w * px + 90; const L = Math.max(160, (W - total) / 2 + 40); const pcx = flip ? L + ref.w * px + 90 + w / 2 : L + w / 2, rcx = flip ? L + (ref.w * px) / 2 : L + w + 90 + (ref.w * px) / 2;
+  const asp = a?.cutout ? s.aspect(a) : wmm ? wmm / mm : 0.6; const px = Math.min(1080 / Math.max(mm, ref.h), (W - 270) / (mm * asp + ref.w)); const h = mm * px, w = h * asp, floor = 1760; const total = w + ref.w * px + 90; const L = Math.max(150, (W - total) / 2 + 40); const pcx = flip ? L + ref.w * px + 90 + w / 2 : L + w / 2, rcx = flip ? L + (ref.w * px) / 2 : L + w + 90 + (ref.w * px) / 2;
   s.rect(0, floor, W * s.s(0, 0.6, ease.panel), 6, pal.ink); const up = s.s(0.1, 0.8, ease.swift); s.clip({ x: 0, y: 0, w: W, h: floor + 60 }, () => { s.product(a, { cx: pcx, base: floor + (1 - up) * (h + 60), h, shadow: up > 0.99 ? 'floor' : 'none' }); });
   const ru = s.s(0.55, 0.8, ease.swift); s.clip({ x: 0, y: 0, w: W, h: floor + 3 }, () => drawRef(s, s.scene.ref ?? 'a4', rcx, floor + (1 - ru) * (ref.h * px + 20), px, pal.ink, cardOn(s)));
   const acc = pal.accInk, dx = (flip ? pcx + w / 2 + 44 : pcx - w / 2 - 44), k = s.s(0.55, 0.8, ease.inOut), breathe = Math.sin(s.t * 2.4) * 5;
@@ -64,25 +64,31 @@ function macro(s: Stage) {
   if (l) { const y = low ? 910 : 276; const F = s.fit(l.text, 'display', SAFE.w, 200, 150, 60, 2); s.text({ line: l, x: SAFE.x, y, maxW: SAFE.w, maxH: 200, max: F.size, min: 60, lines: 2, color: pal.ink, on: pal.g, how: 'mask', at: 0.25 }); s.rect(SAFE.x, y + F.height + 14, SAFE.w * s.s(0.4, 0.6, ease.panel), 5, pal.ink); if (l.sub) s.text({ line: l, part: 'sub', x: SAFE.x, y: y + F.height + 32, maxW: SAFE.w, maxH: 110, max: 48, min: 40, lines: 2, color: pal.ink, on: pal.g, face: 'body', how: 'mask', at: 0.55, leading: 1.08 }); }
 }
 
+/** One inverted scene per cut: the sheet goes ink-black for the big figure, which breaks up the run of light frames. */
 function figure(s: Stage) {
+  const keep = s.pal; const g = keep.isDark ? '#eceeec' : mix(keep.ink, '#000000', 0.1), i = inkOn(g, keep.g); s.pal = { ...keep, g, ink: i, accInk: readable(keep.a, g, 4.5), isDark: !keep.isDark, rule: mix(g, i, 0.24), soft: mix(g, i, 0.09) }; figureOn(s); s.pal = keep;
+}
+function figureOn(s: Stage) {
   const { pal } = s, a = s.hero(), l = s.line('figure'), c = s.line('note'); sheet(s); if (!l) return; const [num, unit] = splitFigure(l.text); let y = 270;
   if (l.sub) { s.text({ line: l, part: 'sub', x: SAFE.x, y, maxW: SAFE.w, maxH: 70, max: 56, min: 42, lines: 1, color: pal.ink, on: pal.g, face: 'body', how: 'mask', at: 0.1 }); y += 80; }
-  const f = s.fit(num, 'display', unit ? 610 : SAFE.w, 330, 420, 120, 1); s.text({ line: l, str: num, x: SAFE.x - 6, y, maxW: unit ? 610 : SAFE.w, maxH: 330, max: f.size, min: 120, lines: 1, color: pal.ink, on: pal.g, how: 'chars', at: 0.15, stagger: 0.1, dur: 0.7 });
-  if (unit) { const f2 = s.fit(unit, 'display', SAFE.w - f.width - 40, 160, 130, 44, 2); s.text({ line: l, str: unit, x: SAFE.x + f.width + 30, y: y + f.height / 2 + f.size * 0.35 - f2.height + f2.size * 0.15, maxW: SAFE.w - f.width - 30, maxH: 200, max: f2.size, min: 44, lines: 2, color: pal.accInk, on: pal.g, how: 'mask', at: 0.5 }); }
-  y += f.height + 26; // unlabelled gauge: it moves, but never shows a number the seller did not give
+  const mw = unit ? 560 : SAFE.w; const f = s.text({ line: l, str: num, x: SAFE.x, y, maxW: mw, maxH: 340, max: 520, min: 120, lines: 1, leading: 0.82, color: pal.ink, on: pal.g, how: 'chars', at: 0.15, stagger: 0.1, dur: 0.7 });
+  if (unit) { const uw = SAFE.w - f.w - 30; s.text({ line: l, str: unit, x: SAFE.x + f.w + 24, y, maxW: uw, maxH: f.h * 0.945, valign: 'bottom', max: 150, min: 44, lines: 2, color: pal.accInk, on: pal.g, how: 'mask', at: 0.5 }); }
+  y += f.h + 30; // unlabelled gauge: it moves, but never shows a number the seller did not give
   const run = 2400 * (1 - s.s(0.2, 1.5, ease.outQuint)) + s.t * 14; s.clip({ x: 0, y, w: W, h: 96 }, () => { for (let i = -2; i < 80; i++) { const gx = ((i * 27 - run) % 2160 + 2160) % 2160 - 540; s.rect(gx, y, 4, i % 5 === 0 ? 84 : 44, mix(pal.g, pal.ink, i % 5 === 0 ? 0.85 : 0.45)); } }); s.poly([[SAFE.x + 420 - 20, y + 118], [SAFE.x + 420 + 20, y + 118], [SAFE.x + 420, y + 84]], pal.accInk); s.rect(SAFE.x + 418, y - 8, 5, 100, pal.accInk); y += 140;
   if (c) s.text({ line: c, x: SAFE.x, y, maxW: SAFE.w, maxH: 100, max: 46, min: 38, lines: 2, color: pal.ink, on: pal.g, face: 'body', how: 'mask', at: 0.8 }); if (c) y += 96;
-  const top = Math.max(y + 20, 900); slats(s, 9, 0.1, 620, () => s.product(a, { cx: W / 2 + 40 - s.t * 12, base: 1800, h: 1800 - top + s.t * 10, maxW: 860, shadow: 'floor' }));
+  const top = Math.max(y + 20, 900); const up = s.s(0.15, 0.9, ease.swift); s.product(a, { cx: W / 2 + 40 - s.t * 12, base: 1800 + (1 - up) * 1100, h: 1800 - top + s.t * 10, maxW: 860, shadow: 'floor' });
 }
 
 function variants(s: Stage) {
   const { pal } = s, ids = s.scene.photoIds.slice(0, 4), N = Math.max(1, ids.length), t = s.line('title'), vs = s.linesOf('v'); sheet(s); if (t) s.text({ line: t, x: SAFE.x, y: 270, maxW: SAFE.w, maxH: 160, max: 150, min: 60, lines: 1, color: pal.ink, on: pal.g, how: 'mask', at: 0.1 });
   // focus passes from one to the next; the focused column widens
-  const per = Math.max(0.62, (s.d - 0.9) / N); const pos = clamp((s.t - 0.75) / per, 0, N - 0.001); const foc = ids.map((_, i) => { const c = pos - i; return s.t < 0.75 ? 0.5 : clamp(1.15 - Math.abs(c - 0.5) * 1.5, 0, 1) ; }); const wts = foc.map((f) => 1 + 0.75 * ease.inOutSine(f)); const sum = wts.reduce((q, v) => q + v, 0); let x0 = 0; const y0 = 600, y1 = 1920;
+  const per = Math.max(0.62, (s.d - 0.9) / N); const pos = clamp((s.t - 0.75) / per, 0, N - 0.001); const foc = ids.map((_, i) => { const c = pos - i; return s.t < 0.75 ? 0.5 : clamp(1.15 - Math.abs(c - 0.5) * 1.5, 0, 1) ; }); const wts = foc.map((f) => 1 + 1.35 * ease.inOutSine(f)); const sum = wts.reduce((q, v) => q + v, 0); let x0 = 0; const y0 = 600, y1 = 1920;
   ids.forEach((id, i) => {
     const a = s.asset(id), w = (W * wts[i]!) / sum, at = 0.12 + i * 0.12, q = s.s(at, 0.75, ease.panel), v = vs[i], f = ease.inOutSine(foc[i]!); const on = mix(pal.g, a?.avg ?? pal.a, 0.0 + 0.22 * f); s.rect(x0, y0 + (1 - q) * 1400, w, y1 - y0, on); s.rect(x0, y0 + (1 - q) * 1400, 3, y1 - y0, mix(pal.g, pal.ink, 0.5));
-    const asp = s.aspect(a), h = Math.min(980, ((w * 0.86) / asp) * 1.0); s.clip({ x: x0, y: y0, w, h: y1 - y0 }, () => s.product(a, { cx: clamp(x0 + w / 2, 0, W), base: 1500 + h * 0.18 + (1 - q) * 1400, h, shadow: 'floor' }));
-    if (v) { const l = Math.max(SAFE.x, x0 + 14), r = Math.min(SAFE_R, x0 + w - 12); s.text({ line: v, x: l, y: 470, maxW: Math.max(120, r - l), maxH: 100, max: 62, min: 40, lines: 1, color: pal.ink, on: pal.g, how: 'mask', at: at + 0.3, valign: 'middle' }); if (f > 0.02) s.rect(l, 572, (r - l) * f, 8, pal.accInk); } x0 += w;
+    const asp = s.aspect(a), h = Math.min(1040, Math.max((w * 0.9) / asp, ((W / N) * 1.25) / asp) * (1 + 0.01 * s.t)); s.clip({ x: x0, y: y0, w, h: y1 - y0 }, () => s.product(a, { cx: clamp(x0 + w / 2, 0, W), base: 1330 + h * 0.46 + (1 - q) * 1400, h, shadow: 'floor' }));
+    // one name at a time, over the column that is open; it gets the full width so long names stay large
+    if (v) { const F = s.fit(v.text, 'display', SAFE.w, 104, 96, 44, 1), nx = clamp(x0 + 14, SAFE.x, SAFE_R - F.width), from = i ? 0.75 + i * per : 0.4, out = i < N - 1 ? 0.75 + (i + 1) * per - 0.16 : undefined; if (s.t >= from) { s.text({ line: v, x: nx, y: 462, maxW: F.width + 2, maxH: 104, max: F.size, min: 44, lines: 1, color: pal.ink, on: pal.g, how: 'mask', at: from, dur: 0.45, valign: 'middle', out, outDur: 0.14 }); if (out === undefined || s.t < out) s.rect(nx, 572, F.width * s.s(from, 0.4, ease.panel), 8, pal.accInk); } }
+    x0 += w;
   });
   s.rect(0, 596, W * s.s(0.05, 0.6, ease.panel), 5, pal.ink);
 }
@@ -99,8 +105,8 @@ function boxScene(s: Stage) {
 
 function offer(s: Stage) {
   const { pal } = s, a = s.hero(), name = s.line('name'), price = s.line('price'), extra = s.line('extra'), cta = s.line('cta'), low = s.scene.layout === 'b'; sheet(s); let y = 270; const rule = (at: number) => s.rect(SAFE.x, y, SAFE.w * s.s(at, 0.55, ease.panel), 5, pal.ink);
-  if (name) { s.text({ line: name, x: SAFE.x, y, maxW: SAFE.w, maxH: 100, max: 84, min: 48, lines: 1, color: pal.ink, on: pal.g, how: 'mask', at: 0.1, valign: 'middle' }); y += 108; rule(0.15); y += 14; }
-  if (price) { const f = s.fit(price.text, 'display', SAFE.w, 300, 380, 90, 1); s.text({ line: price, x: SAFE.x - 8, y, maxW: SAFE.w, maxH: 300, max: f.size, min: 90, lines: 1, color: pal.accInk, on: pal.g, how: 'chars', at: 0.25, stagger: 0.07, dur: 0.7 }); y += f.height + 14; rule(0.4); y += 16; }
+  if (name) { s.text({ line: name, x: SAFE.x, y, maxW: SAFE.w, maxH: 100, max: 84, min: 42, lines: 2, color: pal.ink, on: pal.g, how: 'mask', at: 0.1, valign: 'middle' }); y += 108; rule(0.15); y += 14; }
+  if (price) { const f = s.fit(price.text, 'display', SAFE.w, 300, 380, 90, 1); s.text({ line: price, x: SAFE.x, y, maxW: SAFE.w, maxH: 300, max: f.size, min: 90, lines: 1, color: pal.accInk, on: pal.g, how: 'chars', at: 0.25, stagger: 0.07, dur: 0.7 }); y += f.height + 14; rule(0.4); y += 16; }
   if (extra) { const f = s.fit(extra.text, 'body', SAFE.w, 130, 56, 42, 2); s.text({ line: extra, x: SAFE.x, y, maxW: SAFE.w, maxH: 130, max: f.size, min: 42, lines: 2, color: pal.ink, on: pal.g, face: 'body', how: 'mask', at: 0.55 }); y += f.height + 26; }
   if (cta) { const q = s.s(0.7, 0.6, ease.panel); s.rect(SAFE.x, y, SAFE.w * q, 132, pal.ink); const on = pal.ink, c = inkOn(on, pal.g); s.text({ line: cta, x: SAFE.x + 34, y, maxW: SAFE.w - 190, maxH: 132, max: 74, min: 46, lines: 1, color: c, on, how: 'mask', at: 0.95, valign: 'middle' }); if (q > 0.95) { const ax = SAFE_R - 70 + ((s.t * 60) % 40) - 20, ay = y + 66; s.stroke([{ x: ax - 60, y: ay }, { x: ax + 14, y: ay }], c, 7); s.stroke([{ x: ax - 12, y: ay - 26 }, { x: ax + 14, y: ay }, { x: ax - 12, y: ay + 26 }], c, 7); } y += 150; }
   const top = y + 30, up = s.s(0.1, 1, ease.swift); s.product(a, { cx: W / 2 + (low ? -1 : 1) * (60 - s.t * 12), base: 1850 + (1 - up) * 1100, h: Math.max(500, 1850 - top) + s.t * 6, maxW: 880, shadow: 'floor' });
