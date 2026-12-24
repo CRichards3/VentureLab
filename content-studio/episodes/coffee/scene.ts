@@ -61,6 +61,7 @@ export default async function make(stage: Stage): Promise<Shoot> {
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e3 = new THREE.Euler(), p3 = new THREE.Vector3(), s3 = new THREE.Vector3();
   const put = (i: number, x: number, y: number, z: number, rx = 0, rz = 0, sq = 1, ry = 0) => { p3.set(x, y, z); q.setFromEuler(e3.set(rx, ry, rz)); s3.set(1 + (1 - sq) * .5, sq, 1 + (1 - sq) * .5); m4.compose(p3, q, s3); body.setMatrixAt(i, m4); sleeve.setMatrixAt(i, m4); lid.setMatrixAt(i, m4); };
   const HIDE = new THREE.Matrix4().makeScale(0, 0, 0);
+  let fall200 = -1;
   function cups(t: number, at: (i: number) => number, flight: (i: number) => number) {
     for (let i = 0; i < N; i++) {
       const l = at(i), f = flight(i), [x, y, z] = slot(i), ry = hash(i) * 6;
@@ -69,6 +70,7 @@ export default async function make(stage: Stage): Promise<Shoot> {
         const y1 = lerp(1.2, top, Math.sin(Math.min(1, k * 2.6) * 1.57)), yy = k < .34 ? y1 : lerp(top, y, Math.pow((k - .34) / .66, 1.75)); put(i, lerp(sx, x, h), yy, lerp(-4.6, z, h), a * (hash(i + 5) - .5) * 7, a * (hash(i + 6) - .5) * 7, 1, ry); }
       else { const b = prog(t, l, l + .22), hop = b < 1 ? .10 * Math.sin(b * Math.PI) * (1 - b) : 0, sq = 1 - .13 * Math.sin(Math.min(1, (t - l) / .1) * Math.PI); put(i, x, y + hop, z, 0, 0, sq, ry); }
     }
+    if (fall200 >= 0 && fall200 < HOOK_LAND(199)) { const k = 1 - fall200 / HOOK_LAND(199); put(199, C200[0] - .25 * k, C200[1] + drop200(fall200), C200[2], .55 * k, -.5 * k, 1, hash(199) * 6 + k * 2.5); }
     for (const m of [body, sleeve, lid]) m.instanceMatrix.needsUpdate = true;
   }
 
@@ -95,9 +97,12 @@ export default async function make(stage: Stage): Promise<Shoot> {
 
   /** A street view `h` units tall, framed so the roof sits just under the numbers. */
   const full = (h: number, az: number, el: number, o: object = {}) => ({ x: .3, y: 6.7 - .185 * h, z: 0, d: h * 2.166, az, el, ...o });
+  const C200 = slot(199), drop200 = (t: number) => 9 * (1 - Math.pow(prog(t, -.25, HOOK_LAND(199)), 1.7));
   const moves: Move[] = [
-    { t: 0, shot: full(29, .30, .10, { x: .5 }), drift: { d: -.9, az: -.018 } },
-    { t: T.hero, shot: { x: HX, y: .60, z: 0, d: 7.6, az: .28, el: .10 }, drift: { az: -.035, d: -.03 } },
+    { t: 0, shot: { x: C200[0] + .1, y: C200[1] + .9, z: C200[2], d: 11, az: .42, el: .20 }, drift: { d: -1.0, az: -.05 } },
+    { t: 1.12, in: 1.45, shot: full(29, .26, .10, { x: .5 }), drift: { d: -.5, az: -.02 } },
+    { t: 2.75, in: 1.7, shot: full(44, .10, .06), drift: { d: .4 } },
+    { t: T.hero, shot: { x: HX, y: .60, z: 0, d: 6.4, az: .42, el: .14 }, drift: { az: -.09, d: .50 } },
     { t: T.goods - .25, in: 1.0, shot: { x: HX, y: .66, z: 0, d: 12.2, az: .16, el: .08 }, drift: { az: -.03 } },
     { t: T.goods + 1.4, in: 1.0, shot: { x: HX, y: .58, z: 0, d: 7.9, az: .06, el: .10 }, drift: { az: -.03 } },
     { t: T.dawn, shot: full(25, .34, .13) },
@@ -115,6 +120,7 @@ export default async function make(stage: Stage): Promise<Shoot> {
 
   function pose(t: number, v: string) {
     const opening = t < T.hero, hook = v === 'main' && opening, inHero = t >= T.hero && t < T.dawn; let s = follow(moves, t);
+    if (hook) { moves[0].shot.y = C200[1] + .9 + .93 * drop200(t); s = follow(moves, t); }
     if (opening && v === 'guess') s = follow([{ t: 0, shot: full(24, .3, .1) }, { t: .9, in: 2.2, shot: full(42, .12, .06), drift: { d: -.5 } }], t);
     if (opening && v === 'nothing') s = follow([{ t: 0, shot: { x: .1, y: -7, z: -.62, d: 21, az: .02, el: 1.22 }, drift: { d: -.5 } }, { t: 1.1, in: 2.2, shot: full(42, .14, .07), drift: { d: -.5 } }], t);
     if (v === 'thumb') s = full(41, .14, .07);
@@ -124,15 +130,15 @@ export default async function make(stage: Stage): Promise<Shoot> {
     if (inHero) return poseHero(t);
     stage.look.exposure = 1; const day = opening ? .97 : t < T.fill[0] ? .02 : t < T.owner ? lerp(.04, 1, go(t, T.fill[0], T.fillEnd[4] + 1)) : 1; daylight(day);
     const r = Math.min(26, s.d * .30 + 3); stage.focusArea = { x: s.x, y: s.y + (s.d > 50 ? 0 : 0), z: -2, r };
-    if (opening) cups(t, i => (v === 'main' ? HOOK_LAND(i) : v === 'thumb' ? -9 : i === 0 ? (v === 'guess' ? 2.3 : 1.9) : i === 1 && v === 'nothing' ? 4.1 : 99), i => (v === 'main' ? .6 : 1.5));
+    fall200 = hook ? Math.max(0, t) : -1; if (opening) cups(t, i => (v === 'main' ? HOOK_LAND(i) : v === 'thumb' ? -9 : i === 0 ? (v === 'guess' ? 2.3 : 1.9) : i === 1 && v === 'nothing' ? 4.1 : 99), i => (v === 'main' ? (i === 199 ? 1.5 : .7) : 1.5));
     else cups(t, i => (v === 'thumb' ? (i < BREAK_EVEN - 1 ? -9 : 99) : LAND[i]), i => (i === BREAK_EVEN - 1 ? .85 : i >= BREAK_EVEN ? .5 : i >= 57 && i < 221 ? .5 : .55));
     // The owner waits in the doorway, comes out at the end and looks up as the pile grows.
     const w = go(t, T.owner - .2, T.owner + 1.2) * (opening ? 0 : 1); owner.position.set(lerp(0, 7.9, w), Math.abs(Math.sin(w * 15)) * .12 * (w < 1 ? 1 : 0), lerp(-6.4, -1.4, go(w, 0, .6))); owner.rotation.y = lerp(0, -.5, w); owner.visible = !opening;
     shop.cheer(opening ? 0 : prog(t, T.last, T.last + .3));
   }
   function poseHero(t: number) {
-    const burst = go(t, T.goods - .3, T.goods + .55) * (1 - go(t, T.goods + 1.5, T.goods + 2.3)), out = go(t, T.dawn - .55, T.dawn), a = t * .5 + 2.7;
-    hero.rotation.y = 0; hero.position.y = -Math.pow(out, 2) * 6 + .02 * Math.sin(t * 1.4);
+    const burst = go(t, T.goods - .3, T.goods + .55) * (1 - go(t, T.goods + 1.5, T.goods + 2.3)), out = go(t, T.dawn - .55, T.dawn), a = t * .5 + 2.7 - 2.6 * Math.pow(1 - prog(t, T.hero, T.hero + 1.5), 3);
+    hero.rotation.y = 0; { const k = prog(t, T.hero - .02, T.hero + .30), b = prog(t, T.hero + .30, T.hero + .62); hero.position.y = 3.4 * (1 - k * k) + .22 * Math.sin(b * Math.PI) * (1 - b * .5); const q = .10 * Math.sin(prog(t, T.hero + .29, T.hero + .45) * Math.PI); hero.scale.set(1 + q * .6, 1 - q, 1 + q * .6); } hero.position.y += -Math.pow(out, 2) * 6 + .02 * Math.sin(t * 1.4);
     hBody.position.y = -burst * .95; hBody.rotation.y = hLid.rotation.y = a; hSleeve.position.y = -burst * .32; hSleeve.rotation.y = a + burst * .7; liquid.position.y = burst * .28; hLid.position.y = burst * 1.0; hLid.rotation.z = burst * .20; hLid.rotation.x = burst * .16;
     for (let i = 0; i < 34; i++) { const h1 = hash(i), h2 = hash(i + 40), h3 = hash(i + 80), an = h1 * 6.28 + t * .35, r = (.45 + .45 * h2) * (.3 + .7 * burst), y = 1.42 + (h3 - .5) * .55 + .03 * Math.sin(t * 2 + i); m4.compose(p3.set(Math.cos(an) * r, lerp(.8, y, burst), Math.sin(an) * r * .7), q.setFromEuler(e3.set(h1 * 6 + t, h2 * 6 + t * .7, h3 * 6)), s3.setScalar(burst > .02 ? Math.min(1, burst * 1.4) : 0)); beans.setMatrixAt(i, m4); } beans.instanceMatrix.needsUpdate = true;
     const c = go(t, T.fee - .15, T.fee + .4), c2 = go(t, T.fee + .95, T.fee + 1.6); card.visible = c > 0 && c2 < 1; card.position.set(lerp(-3.4, -.62, c) - c2 * 3.4, .80 + .02 * Math.sin(t * 3), .75); card.rotation.set(-.10, .34, -.10); card.scale.setScalar(.66);
@@ -142,7 +148,7 @@ export default async function make(stage: Stage): Promise<Shoot> {
   /* ---- flat graphics ---- */
   const num = { font: B.font, weight: 800, stretch: 'condensed', shadow: .4 };
   function ledger(h: Hud, t: number, n: number, bal: number, a: number, label = 'TODAY') {
-    if (a <= 0) return; const up = bal >= 0; h.scrim(0, 700, '10,16,22', (t > T.tense && t < T.last + .8 ? .9 : .66) * a); h.text(label, 84, 322, { ...num, size: label === 'BREAK-EVEN' ? 84 : 46, weight: label === 'BREAK-EVEN' ? 800 : 700, color: label === 'BREAK-EVEN' ? B.gain : '#fdf6e6', alpha: a * .92, track: .04 });
+    if (a <= 0) return; const up = bal >= 0; h.scrim(0, 700, '10,16,22', .40 * a); { const c = h.c, big = label === 'BREAK-EVEN'; c.save(); c.globalAlpha = a * .86; c.fillStyle = '#0f1d18'; c.shadowColor = 'rgba(0,0,0,.45)'; c.shadowBlur = 30; c.beginPath(); c.roundRect(54, big ? 236 : 262, 916, big ? 278 : 252, 22); c.fill(); c.restore(); } h.text(label, 84, 322, { ...num, size: label === 'BREAK-EVEN' ? 84 : 46, weight: label === 'BREAK-EVEN' ? 800 : 700, color: label === 'BREAK-EVEN' ? B.gain : '#fdf6e6', alpha: a * .92, track: .04 });
     h.text(money(bal), 78, 474, { ...num, size: 178, fit: 610, color: up ? B.gain : B.loss, alpha: a }); const cx = 936; h.text(String(n), cx, 440, { ...num, size: 118, align: 'right', color: '#fdf6e6', alpha: a }); h.text(n === 1 ? 'cup' : 'cups', cx, 492, { ...num, size: 46, weight: 700, align: 'right', color: '#fdf6e6', alpha: a * .92 });
   }
   /** A paper ticket pinned to the pit at the level where its bill is paid. */
@@ -153,15 +159,15 @@ export default async function make(stage: Stage): Promise<Shoot> {
   }
   function overlay(h: Hud, t: number, v: string) {
     if (t < T.hero) {
-      if (v === 'main') { const n = Array.from({ length: 6 }, (_, i) => 198 + i).filter(i => HOOK_LAND(i) <= t).length + 198, k = spring(t, .62, .45); h.c.save(); const z = 1 + .05 * (t > .62 ? 1 - k : 0); h.c.translate(540, 420); h.c.scale(z, z); h.c.translate(-540, -420); ledger(h, t, n, balance(n), 1, t < 0 ? '' : 'TODAY SO FAR'); h.c.restore(); }
+      if (v === 'main') { const n = Array.from({ length: 6 }, (_, i) => 198 + i).filter(i => HOOK_LAND(i) <= t).length + 198, hit = t > 2.9 ? 2.9 : HOOK_LAND(199), k = spring(t, hit, .5); h.c.save(); const z = 1 + (hit > 2 ? .09 : .05) * (t > hit ? 1 - k : 0); h.c.translate(540, 420); h.c.scale(z, z); h.c.translate(-540, -420); ledger(h, t, n, balance(n), 1, t < 0 ? '' : 'TODAY SO FAR'); h.c.restore(); }
       if (v === 'guess') { ledger(h, t, t > 2.3 ? 1 : 0, balance(t > 2.3 ? 1 : 0), 1, 'TODAY SO FAR'); const a = inOut(t, 2.7, 9, .2); if (a > 0) h.text('?', 540, 1120, { ...num, size: 520, align: 'center', alpha: a, color: '#fdf6e6', free: true }); }
       if (v === 'nothing') { h.scrim(0, 640, '10,16,22', .55); h.text('259 cups', 80, 440, { ...num, size: 170, fit: 850, color: '#fdf6e6' }); const a = prog(t, 2.5, 2.7); h.text('$0.00 for the shop', 84, 540, { ...num, size: 78, color: B.loss, alpha: a }); }
       if (v === 'thumb') { h.scrim(0, 700, '10,16,22', .7); }
       return;
     }
     if (t < T.dawn) {
-      const cut1 = go(t, T.goods + .7, T.goods + 1.3), cut2 = go(t, T.fee + .4, T.fee + .9), val = 3.79 - .9 * cut1 - .25 * cut2, fin = t > T.left, k = fin ? spring(t, T.left, .5) : 1, z = fin ? .85 + .15 * k : 1; h.c.save(); h.c.translate(540, 380); h.c.scale(z, z); h.c.translate(-540, -380);
-      h.text('$' + val.toFixed(2), 540, 440, { ...num, size: 236, align: 'center', color: fin ? B.accent : '#fdf6e6', alpha: prog(t, T.hero, T.hero + .12) }); h.c.restore(); const a1 = inOut(t, T.goods - .1, T.fee - .15, .2, .15), a2 = inOut(t, T.fee, T.left - .05, .2, .1), sub = { ...num, size: 56, weight: 700, align: 'center' as const };
+      const cut1 = go(t, T.goods + .7, T.goods + 1.3), cut2 = go(t, T.fee + .4, T.fee + .9), val = 3.79 - .9 * cut1 - .25 * cut2, fin = t > T.left, k = fin ? spring(t, T.left, .5) : spring(t, T.hero + .30, .45), z = .85 + .15 * k; h.c.save(); h.c.translate(540, 380); h.c.scale(z, z); h.c.translate(-540, -380);
+      h.text('$' + val.toFixed(2), 540, 440, { ...num, size: 236, align: 'center', color: fin ? B.accent : '#fdf6e6', alpha: prog(t, T.hero + .30, T.hero + .40) }); h.c.restore(); const a1 = inOut(t, T.goods - .1, T.fee - .15, .2, .15), a2 = inOut(t, T.fee, T.left - .05, .2, .1), sub = { ...num, size: 56, weight: 700, align: 'center' as const };
       h.text(fin ? 'left from each cup' : 'one regular coffee', 540, 512, { ...sub, color: '#fdf6e6', alpha: fin ? prog(t, T.left, T.left + .15) : inOut(t, T.hero + .1, T.goods - .1, .2, .1) });
       h.text('−90¢  beans, milk, cup', 540, 512, { ...sub, color: '#ff8f76', alpha: a1 }); h.text('−25¢  card fee (2.6% + 15¢)', 540, 512, { ...sub, color: '#ff8f76', alpha: a2 });
       return;
@@ -173,7 +179,7 @@ export default async function make(stage: Stage): Promise<Shoot> {
     ledger(h, t, n, bal, 1, n === 0 ? '6 AM. NOT ONE SOLD.' : t > T.even - .5 && t < T.owner ? 'BREAK-EVEN' : t < T.stack ? 'TODAY SO FAR' : 'WHAT THE OWNER KEEPS TODAY');
     const ta = 1 - go(t, T.tense - .1, T.tense + .5) + go(t, T.stackEnd + 1.6, T.stackEnd + 2.4); { const ys = BILLS.map((_, b) => stage.toScreen(-PW / 2, ((b ? CUM[b - 1] : 0) + CUM[b]) / 2 / COLS * PY - PH, 0)[1]); for (let b = BILLS.length - 1; b > 0; b--) if (t > T.fill[b]) ys[b - 1] = lerp(ys[b - 1], Math.max(ys[b - 1], ys[b] + 88), land(t, T.fill[b], T.fill[b] + .4)); BILLS.forEach((_, b) => ticket(h, t, b, T.fill[b], Math.min(1, ta), ys[b])); }
     const gap = inOut(t, T.tense + 1.3, T.last - .05, .3, .1); if (gap > 0) { const [gx, gy] = stage.toScreen(...slot(BREAK_EVEN - 1)), [, g2] = stage.toScreen(slot(259)[0], slot(259)[1] + PY, ZC), r = (gy - g2) * (.62 + .05 * Math.sin(t * 6)), c = h.c; c.save(); c.globalAlpha = gap; c.strokeStyle = B.accent; c.lineWidth = 8; c.shadowColor = 'rgba(0,0,0,.5)'; c.shadowBlur = 12; c.setLineDash([26, 18]); c.lineDashOffset = -t * 40; c.beginPath(); c.arc(gx, (gy + g2) / 2, r, 0, 7); c.stroke(); c.restore(); }
-    const note = Math.max(inOut(t, T.fill[0] + .3, T.fillEnd[0] + .6), inOut(t, T.ask + .1, T.end + 9, .4)); h.text(t > T.ask ? 'Example shop, open 30 days a month. Price and card' : 'Example shop. Bills shown per day.', 84, 546, { ...num, size: 32, weight: 600, color: '#fdf6e6', alpha: note }); if (t > T.ask) h.text('rate are published; the other costs are assumptions.', 84, 584, { ...num, size: 32, weight: 600, color: '#fdf6e6', alpha: note });
+    const note = Math.max(inOut(t, T.fill[0] + .3, T.fillEnd[0] + .6), inOut(t, T.ask + .1, T.end + 9, .4)); h.text(t > T.ask ? 'Example shop, open 30 days a month. Price and card' : 'Example shop. Bills shown per day.', 84, 560, { ...num, size: 32, weight: 600, color: '#fdf6e6', alpha: note }); if (t > T.ask) h.text('rate are published; the other costs are assumptions.', 84, 598, { ...num, size: 32, weight: 600, color: '#fdf6e6', alpha: note });
   }
   void LEFT; return { pose, overlay, samples: 8 };
 }

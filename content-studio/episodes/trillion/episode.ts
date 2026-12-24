@@ -48,6 +48,10 @@ export const episode: Episode = {
   },
   music: { root: 41, mood: 'vast', bpm: 72, swell: [[0, .8], [7.7, .6], [21, .7], [26, 1], [28.2, .5], [33, .8], [38, 1], [45.6, .7], [46, 1.2], [50, 1], [55.6, .6], [58.2, 1.1], [64, .9]] },
   stills: [.8, 3, 6.5, 8.6, 11, 14, 16.8, 19.5, 23.6, 26.6, 29.6, 31.5, 34.5, 36.3, 38.3, 41, 43.4, 44.9, 46.6, 49, 51.5, 53.5, 56.5, 58.8, 62],
-  thumbs: [{ id: 'space', t: 48.6 }, { id: 'tower', t: 5.6 }, { id: 'chin', t: 36.4 }],
+  thumbs: [
+    { id: 'space', t: 49.4, text: ['$1 trillion', 'stacked up'], why: 'Nothing else in a feed looks like a gold line leaving Earth. Use this one first.' },
+    { id: 'tower', t: 6.4, text: ['80 years', '97% left'], why: 'States the paradox in four words.' },
+    { id: 'chin', t: 36.2, text: ['$1 trillion', 'this deep'], why: 'A person for scale, so the size is felt at once.' },
+  ],
   sources: ['docs/facts/THOUSANDFOLD_FACTS.md', '../channels/PILOT_FACTS.md'],
 };

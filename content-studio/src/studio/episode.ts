@@ -10,7 +10,8 @@ export interface Episode {
   cues(v: string): Cue[];
   music?: { root: number; mood: 'warm' | 'vast' | 'play'; bpm: number; swell?: [number, number][] };
   stills: number[];      // times for the storyboard and the review sheet
-  thumbs: { id: string; t: number; v?: string }[];
+  /** Thumbnails: a frame of the film without its graphics, plus one or two big lines. The last line takes the channel colour. */
+  thumbs: { id: string; t: number; v?: string; text: string[]; why: string }[];
   sources: string[];
 }
 export const SAFE = { left: 80, right: 940, top: 270, bottom: 1480 };

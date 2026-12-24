@@ -23,6 +23,11 @@ async function boot() {
     meta: { id: e.id, title: e.title, duration: e.duration, fps: e.fps, W, H },
     shot: (t: number, o: any) => { frame(t, o); return { img: c.toDataURL(o?.png ? 'image/png' : 'image/jpeg', .97).split(',')[1], boxes: hud.boxes }; },
     strip: (t: number, v: string) => { chud.reset(); cx.clearRect(0, 0, W, 460); drawCaption(chud, caps(v), t, { ...B.caption, y: B.caption.y - 1160 }); return cv.toDataURL('image/png').split(',')[1]; },
+    thumb: (t: number, v: string, text: string[]) => {
+      const im = stage.render(t, e.fps, x => shoot.pose(x, v), 24), shop = e.channel === 'shop-math'; hud.reset(); ctx.drawImage(im, 0, 0); hud.scrim(0, 1000, '6,12,18', .78); let y = 250;
+      text.forEach((s, i) => { const st = { font: B.font, weight: shop ? 800 : 900, stretch: shop ? 'condensed' : 'semi-condensed', size: 330, color: i && i === text.length - 1 ? B.accent : '#fff', shadow: .5 }, size = Math.min(330, 330 * 900 / hud.width(s, st)); y += size * .82; hud.text(s, 90, y, { ...st, size }); y += 34; });
+      return { img: c.toDataURL('image/png').split(',')[1], boxes: hud.boxes };
+    },
     setLines: (l: Line[]) => { voice = l; }, info: () => stage.gl.info.render, gpu: () => { const g = stage.gl.getContext(), x = g.getExtension('WEBGL_debug_renderer_info'); return x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : '?'; },
   } });
   if (q.has('capture')) return;

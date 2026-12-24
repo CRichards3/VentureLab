@@ -12,7 +12,7 @@ export function landing(i: number): number {
 }
 export const LAND = Array.from({ length: WITH_OWNER }, (_, i) => landing(i));
 /** Openings show the shop later in the same day, before the story rewinds to dawn. */
-export const HOOK_LAND = (i: number) => (i < 199 ? -9 : i === 199 ? .62 : i < 204 ? 2.0 + (i - 199) * .55 : 99);
+export const HOOK_LAND = (i: number) => (i < 199 ? -9 : i === 199 ? 1.02 : i < 204 ? 1.9 + (i - 199) * .55 : 99);
 
 export const episode: Episode = {
   id: 'coffee', channel: 'shop-math', title: 'Coffee number 200, and still losing money', duration: T.end, fps: 30,
@@ -50,14 +50,14 @@ export const episode: Episode = {
   ],
   openings: [
     { id: 'guess', name: 'The guess', hook: 'Guess how many coffees this shop has to sell before it makes one dollar.', until: 4.4, why: 'Starts a private bet. Best where comments matter most.', lines: [{ at: .1, to: 4.1, say: 'Guess how many coffees this shop has to sell before it makes one dollar.', show: 'Guess how many coffees this shop has to sell before it makes $1.' }] },
-    { id: 'nothing', name: 'Not a cent', hook: 'The first 259 coffees this shop sells today won’t make it a cent.', until: 4.4, why: 'The payoff number comes first, seen from the lip of the pit. The most surprising picture.', lines: [{ at: .1, to: 4.2, say: 'The first two hundred and fifty-nine coffees this shop sells today won’t make it a cent.', show: 'The first 259 coffees this shop sells today won’t make it a cent.' }] },
+    { id: 'nothing', name: 'Not a cent', hook: 'Today’s first 259 coffees won’t make this shop a cent.', until: 4.4, why: 'The payoff number comes first, seen from the lip of the pit. The most surprising picture.', lines: [{ at: .1, to: 4.2, say: 'Today’s first two hundred and fifty-nine coffees won’t make this shop a cent.', show: 'Today’s first 259 coffees won’t make this shop a cent.' }] },
   ],
   cues(v) {
     const c: Cue[] = [];
-    if (v === 'main') { c.push({ t: 0, kind: 'boom', gain: .5 }); for (let i = 199; i < 204; i++) c.push({ t: HOOK_LAND(i), kind: 'cup', gain: i === 199 ? 1 : .55, pitch: 1 + (i - 199) * .02 }); c.push({ t: .66, kind: 'ding', gain: .5 }, { t: 2.85, kind: 'drop', gain: .7 }); }
+    if (v === 'main') { c.push({ t: 0, kind: 'boom', gain: .5 }); for (let i = 199; i < 204; i++) c.push({ t: HOOK_LAND(i), kind: 'cup', gain: i === 199 ? 1 : .55, pitch: 1 + (i - 199) * .02 }); c.push({ t: .1, kind: 'fall', len: .9, gain: .35 }, { t: 1.06, kind: 'ding', gain: .5 }, { t: 2.9, kind: 'drop', gain: .8 }); }
     if (v === 'guess') c.push({ t: 0, kind: 'boom', gain: .5 }, { t: 1.0, kind: 'fall', len: 1.3, gain: .5 }, { t: 2.3, kind: 'cup', gain: 1, pitch: .8 }, { t: 2.35, kind: 'echo', gain: .5 });
     if (v === 'nothing') c.push({ t: .2, kind: 'fall', len: 1.7, gain: .6 }, { t: 1.9, kind: 'cup', gain: .8, pitch: .7 }, { t: 1.95, kind: 'echo', gain: .6 }, { t: 2.6, kind: 'fall', len: 1.5, gain: .4 });
-    c.push({ t: T.hero - .25, kind: 'whoosh', gain: .6 }, { t: T.goods - .1, kind: 'pop', gain: .6 }, { t: T.goods + .15, kind: 'pop', gain: .5, pitch: 1.1 }, { t: T.goods + 1.2, kind: 'whoosh', gain: .5 }, { t: T.fee + .35, kind: 'beep', gain: .5 }, { t: T.left, kind: 'ding', gain: .7 }, { t: T.dawn - .3, kind: 'whoosh', gain: .6 }, { t: T.dawn + .9, kind: 'fall', len: 2.4, gain: .35 }, { t: T.deep + .9, kind: 'boom', gain: .8 });
+    c.push({ t: T.hero - .25, kind: 'whoosh', gain: .6 }, { t: T.hero + .30, kind: 'cup', gain: 1, pitch: .7 }, { t: T.goods - .1, kind: 'pop', gain: .6 }, { t: T.goods + .15, kind: 'pop', gain: .5, pitch: 1.1 }, { t: T.goods + 1.2, kind: 'whoosh', gain: .5 }, { t: T.fee + .35, kind: 'beep', gain: .5 }, { t: T.left, kind: 'ding', gain: .7 }, { t: T.dawn - .3, kind: 'whoosh', gain: .6 }, { t: T.dawn + .9, kind: 'fall', len: 2.4, gain: .35 }, { t: T.deep + .9, kind: 'boom', gain: .8 });
     LAND.forEach((t, i) => c.push({ t, kind: 'cup', gain: i === BREAK_EVEN - 1 ? 1.2 : i >= 57 && i < 221 ? .24 : .46, pitch: .85 + .5 * i / WITH_OWNER + (rnd(i) - .5) * .05, pan: ((i % 13) - 6) / 9 }));
     T.fill.forEach((t, i) => c.push({ t, kind: 'print', gain: .5, len: .35 }, { t: T.fillEnd[i], kind: 'ding', gain: .35, pitch: 1 + i * .06 }));
     c.push({ t: T.tense + .1, kind: 'suck', len: .5, gain: .5 }, { t: T.tense + .8, kind: 'heart', len: 4.4, gain: .5 }, { t: T.last - .8, kind: 'fall', len: .8, gain: .4 }, { t: T.last + .03, kind: 'boom', gain: 1 }, { t: T.last + .25, kind: 'till', gain: 1 }, { t: T.owner, kind: 'drop', gain: .6 }, { t: T.stackEnd + .1, kind: 'till', gain: .5, pitch: 1.1 }, { t: T.ask - .2, kind: 'whoosh', gain: .5 });
@@ -65,6 +65,10 @@ export const episode: Episode = {
   },
   music: { root: 45, mood: 'warm', bpm: 96, swell: [[0, .7], [4, .55], [13.5, .4], [18.5, .7], [31, 1], [32.3, .15], [37.2, .1], [38.6, 1], [50, .8], [55, .7]] },
   stills: [.7, 2.4, 4, 5.6, 7.8, 10.2, 12.4, 14.4, 17.2, 19.8, 22.6, 25.4, 28.4, 31.2, 34.5, 36.9, 37.6, 40, 43, 46.5, 49.5, 53],
-  thumbs: [{ id: 'gap', t: 36.75 }, { id: 'hole', t: 3.2, v: 'nothing' }, { id: 'pit', t: 34, v: 'thumb' }],
+  thumbs: [
+    { id: 'gap', t: 36.6, text: ['1 cup', 'short'], why: 'One empty space in a full wall. The eye wants to fill it. Use this one first.' },
+    { id: 'hole', t: 1.0, v: 'nothing', text: ['259 sold', '$0 made'], why: 'Looks straight down the pit. The strongest contradiction in two short lines.' },
+    { id: 'pit', t: 34, v: 'thumb', text: ['How many', 'to get out?'], why: 'The whole cross-section, asked as a question.' },
+  ],
   sources: ['docs/facts/SHOP_MATH_FACTS.md'],
 };
