@@ -1,3 +1,4 @@
+import { seeThrough } from './holes';
 import { boxBlur } from './matte';
 import { extract, type Palette } from './palette';
 import type { Photo, Pt, Rect } from './types';
@@ -29,8 +30,10 @@ export async function loadShot(p: Photo, max = 1700): Promise<Shot> {
 /** Depth, cast shadow and contact shadow, all worked out from the silhouette. */
 function shade(d: Uint8ClampedArray, w: number, h: number) {
   const a = new Float32Array(w * h); for (let i = 0; i < a.length; i++) a[i] = d[i * 4 + 3] / 255;
+  // open frames (wire stands, headbands) stay flat, because swelling would bend their straight parts: count see-through area shut in by the product
+  const stiff = 1 - Math.min(1, Math.max(0, (seeThrough(a, w, h) - 0.1) / 0.15));
   // depth: blurs of several sizes multiplied by the silhouette swell towards the middle
-  const R = Math.min(w, h), b1 = boxBlur(a.slice(), w, h, Math.max(1, Math.round(R * 0.05)), 2), b2 = boxBlur(a.slice(), w, h, Math.max(1, Math.round(R * 0.14)), 2), dep = new Float32Array(a.length); for (let i = 0; i < a.length; i++) dep[i] = a[i] * Math.min(1, Math.max(0, (b1[i] * 0.45 + b2[i] * 0.55 - 0.42) / 0.56)); const ds = boxBlur(dep, w, h, 2, 2);
+  const R = Math.min(w, h), b1 = boxBlur(a.slice(), w, h, Math.max(1, Math.round(R * 0.05)), 2), b2 = boxBlur(a.slice(), w, h, Math.max(1, Math.round(R * 0.14)), 2), dep = new Float32Array(a.length); for (let i = 0; i < a.length; i++) dep[i] = a[i] * Math.min(1, Math.max(0, (b1[i] * 0.45 + b2[i] * 0.55 - 0.42) / 0.56)) * stiff; const ds = boxBlur(dep, w, h, 2, 2);
   const dc = canvas(w, h), dx = c2d(dc), id = dx.createImageData(w, h); for (let i = 0; i < ds.length; i++) { id.data[i * 4] = id.data[i * 4 + 1] = id.data[i * 4 + 2] = ds[i] * 255; id.data[i * 4 + 3] = 255; } dx.putImageData(id, 0, 0);
   // cast shadow: sharp where the product meets the floor, softer further away
   const px = Math.round(w * PAD), py = Math.round(h * PAD), W = w + 2 * px, H = h + 2 * py, big = new Float32Array(W * H); for (let j = 0; j < h; j++) big.set(a.subarray(j * w, j * w + w), (j + py) * W + px); const L = [2, 7, 16].map((r) => boxBlur(big.slice(), W, H, r, 2)), sh = new Float32Array(W * H);
