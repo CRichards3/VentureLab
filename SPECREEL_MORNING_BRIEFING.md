@@ -86,7 +86,7 @@ Full guide: `specreel/studio/README.md`.
 
 ## 7. Portfolio
 
-Films are in the ZIP **`specreel-ads.zip`**. Small copies are in `specreel/site/www/media/`.
+The fifteen upright films are in **`specreel-ads.zip`**. Six in other shapes are in **`specreel-ads-other-shapes.zip`**. Small copies are in `specreel/site/www/media/`.
 
 | Product | Direction | Made from |
 |---|---|---|
@@ -104,7 +104,7 @@ Films are in the ZIP **`specreel-ads.zip`**. Small copies are in `specreel/site/
 | Lofta backpack | Datum | Shop photos |
 | Karsk pack, Ostrel flask, Pellam lamp | Datum, Bulletin, Circuit | Our own 3D pictures, remade from your first three |
 
-**Before-and-after pictures** for the twelve photo-based products are in the same ZIP. Photo credits are in `specreel/portfolio/CREDITS.md`. My critique of the first three ads is in `specreel/docs/CREATIVE_REVIEW.md`.
+**Before-and-after pictures** for the twelve photo-based products are in `specreel-ads.zip`. Photo credits are in `specreel/portfolio/CREDITS.md`. My critique of the first three ads is in `specreel/docs/CREATIVE_REVIEW.md`.
 
 ## 8. The website
 

@@ -24,6 +24,6 @@
 | Sell a service, not software | One app gives 30 videos for $19 and the ad platforms give theirs away |
 | $149 | Matches the lowest finished-service prices found |
 | No generated imagery of the product | It is the thing buyers complain about in the free tools |
-| Rebuilt the engine beside the old one | `experiments/product-video` is untouched, so nothing was lost |
+| Rebuilt the engine beside the old one | `experiments/product-video` keeps its code and films. Only a pointer was added to its README |
 | Photos from Amazon Berkeley Objects | Real shop photos with a licence that allows commercial use with credit |
 | Order form makes a file instead of posting to a server | It works without hosting, accounts or storing anyone's data |
