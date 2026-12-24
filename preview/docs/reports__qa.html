@@ -1,0 +1,92 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>What was tested</title><style>:root{--ink:#17201c;--line:#c9d2cd;--bg:#f3f6f4;--link:#0b5d43}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:820px;margin:0 auto;padding:28px 20px 80px;overflow-wrap:anywhere}h1{font-size:clamp(30px,5vw,42px);line-height:1.1;letter-spacing:-.02em}h2{font-size:26px;line-height:1.2;margin:44px 0 10px}h3{font-size:20px;margin:28px 0 6px}a{color:var(--link);text-underline-offset:3px}a:focus-visible{outline:3px solid #e0a100;outline-offset:3px}.t{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;font-size:16px;overflow-wrap:normal}th,td{text-align:left;vertical-align:top;padding:8px 14px 8px 0;border-bottom:1px solid var(--line)}pre{background:#fff;border:1px solid var(--line);padding:12px 14px;overflow-x:auto}code{font:15px/1.5 ui-monospace,Menlo,Consolas,monospace}li{margin:5px 0}nav a{display:inline-block;padding:10px 0}</style></head><body><main><nav><a href="../index.html">Venture Lab home</a></nav><h1>What was tested</h1>
+<p>Each prototype was built by one agent and then checked again separately by the lead: tests re-run, the built file compared with the preview copy, and the main screens and output files looked at. All of it ran in Chromium on Linux with made-up data on 24 December 2026.</p>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Project</th>
+<th>Unit tests</th>
+<th>Browser checks on the built file</th>
+<th>Output looked at</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plainwater</td>
+<td>171 of 171</td>
+<td>47 of 47</td>
+<td>Report PDFs</td>
+</tr>
+<tr>
+<td>Postline</td>
+<td>102 of 102</td>
+<td>38 of 38</td>
+<td>Customer proposal and crew sheets</td>
+</tr>
+<tr>
+<td>Asfound</td>
+<td>56 of 56</td>
+<td>41 of 41</td>
+<td>All 11 pages of the comparison PDF</td>
+</tr>
+<tr>
+<td>Backyard Studio</td>
+<td>61 of 61</td>
+<td>39 of 39</td>
+<td>All 6 pages of the owner packet</td>
+</tr>
+<tr>
+<td>Specreel</td>
+<td>170 of 170</td>
+<td>41 of 41</td>
+<td>Contact sheets of all three videos, plus the claim check</td>
+</tr>
+<tr>
+<td>Hachure</td>
+<td>118 of 118</td>
+<td>22 of 22</td>
+<td>Seven print PDFs, one 300 dpi PNG, printed map credits</td>
+</tr>
+<tr>
+<td>Content studio</td>
+<td>17 of 17</td>
+<td>No browser suite</td>
+<td>Sampled frames from all five films</td>
+</tr>
+</tbody>
+</table></div>
+<p>"Browser checks" open the finished offline file, do the main job from start to finish, and fail on any console error or network request.</p>
+<h2>Checks worth knowing about</h2>
+<ul>
+<li><strong>Postline:</strong> the text of the customer PDF was searched for cost, margin, markup, overhead and profit. None appear.</li>
+<li><strong>Asfound:</strong> photos pulled back out of the PDF match their printed codes.</li>
+<li><strong>Backyard Studio:</strong> bid totals and gravel volume were re-added by hand and match.</li>
+<li>
+<p><strong>Marbles film:</strong> the final count (4,875 escaped, 5,125 did not) comes from the simulation with seed 7.</p>
+</li>
+<li>
+<p><strong>Hachure:</strong> print files have the right page sizes, and the OpenStreetMap, USGS and Natural Earth credits are readable on the sheets checked.</p>
+</li>
+<li><strong>Specreel:</strong> writing "best" or changing 24 hours to 36 blocks export until the line is backed up.</li>
+<li><strong>ZIP:</strong> unpacked in an empty folder, then every project installed, tested and built from there.</li>
+</ul>
+<h2>Fixed during review</h2>
+<ul>
+<li><strong>Shop Math film:</strong> cups slid behind the large counter near the end and made it hard to read. The top now fades to the floor colour.</li>
+<li><strong>Marbles film:</strong> compressed from 51 MB to 18 MB.</li>
+<li><strong>Backyard Studio:</strong> chairs could hang off the paving, and one check was missing sideways scroll on three phone screens (found and fixed by its builder).</li>
+<li><strong>Hachure:</strong> the "One line" print drew its map strips at the wrong angle, and a title box hid the start of a route (found and fixed by its builder).</li>
+<li>
+<p><strong>Specreel:</strong> long product names overflowed one layout, and adding several photos at once kept only the first (found and fixed by its builder).</p>
+</li>
+<li>
+<p><strong>Plainwater, after ecfr.gov was allowed:</strong> every limit and goal was compared with the rule's own table by a test. None was wrong. The paraphrased statements were replaced with the rule's text, and a required sentence that slipped alone onto page 2 was moved back to the front page.</p>
+</li>
+</ul>
+<h2>Not tested</h2>
+<ul>
+<li>Real phones, Safari and Firefox.</li>
+<li>Screen readers. Contrast, labels, focus and keyboard use were checked by the builders only.</li>
+<li>Real customer data: no real lab file, fence job, property, yard or GPS track.</li>
+<li>Claims on pages that still will not open: Reddit, EPA's report tool, CDC, Instagram help.</li>
+</ul>
+<p>Run it all again with <code>bash shared/check_all.sh</code>.</p></main></body></html>

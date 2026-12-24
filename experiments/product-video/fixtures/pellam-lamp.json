@@ -1,0 +1,523 @@
+{
+ "version": 1,
+ "id": "pellam-lamp",
+ "fictional": true,
+ "product": {
+  "brand": "Pellam",
+  "name": "Task Lamp",
+  "description": "Counterbalanced desk lamp with one dial."
+ },
+ "facts": [
+  {
+   "id": "feat",
+   "kind": "feature",
+   "label": "What it does",
+   "value": "Light where your hands are",
+   "source": "Sample spec sheet (fictional product)"
+  },
+  {
+   "id": "lm",
+   "kind": "measure",
+   "label": "Light output",
+   "value": "900 lumens",
+   "source": "Sample photometric report, fictional",
+   "condition": "At full brightness, 4000 K"
+  },
+  {
+   "id": "cct",
+   "kind": "measure",
+   "label": "Warm to cool",
+   "value": "2700–5000 K",
+   "source": "Sample spec sheet (fictional product)"
+  },
+  {
+   "id": "bal",
+   "kind": "material",
+   "label": "Counterweight",
+   "value": "Solid brass",
+   "source": "Sample spec sheet (fictional product)"
+  },
+  {
+   "id": "dial",
+   "kind": "feature",
+   "label": "Controls",
+   "value": "One dial. No app.",
+   "source": "Sample spec sheet (fictional product)"
+  },
+  {
+   "id": "base",
+   "kind": "measure",
+   "label": "Steel base",
+   "value": "1.9 kg",
+   "source": "Sample spec sheet (fictional product)"
+  },
+  {
+   "id": "dims",
+   "kind": "dimension",
+   "label": "Size",
+   "value": "445 × 440 mm",
+   "source": "Sample spec sheet (fictional product)"
+  },
+  {
+   "id": "cols",
+   "kind": "variants",
+   "label": "Colours",
+   "value": "Chalk, Graphite, Ochre",
+   "source": "Sample spec sheet (fictional product)"
+  },
+  {
+   "id": "b1",
+   "kind": "inbox",
+   "label": "In the box",
+   "value": "The lamp",
+   "source": "Sample spec sheet (fictional product)"
+  },
+  {
+   "id": "b2",
+   "kind": "inbox",
+   "label": "In the box",
+   "value": "2 m USB-C cable",
+   "source": "Sample spec sheet (fictional product)"
+  },
+  {
+   "id": "b3",
+   "kind": "inbox",
+   "label": "In the box",
+   "value": "30 W wall adapter",
+   "source": "Sample spec sheet (fictional product)"
+  },
+  {
+   "id": "price",
+   "kind": "price",
+   "label": "Price",
+   "value": "$129",
+   "source": "Sample price"
+  },
+  {
+   "id": "war",
+   "kind": "offer",
+   "label": "Warranty",
+   "value": "3-year warranty",
+   "source": "Sample policy"
+  }
+ ],
+ "photos": [
+  {
+   "id": "chalk",
+   "name": "Chalk",
+   "src": "../src/assets/pellam-chalk.webp",
+   "role": "hero",
+   "cutout": true,
+   "focal": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "factId": "b1",
+   "pins": {
+    "cct": {
+     "x": 0.17,
+     "y": 0.1
+    },
+    "bal": {
+     "x": 0.94,
+     "y": 0.485
+    },
+    "dial": {
+     "x": 0.68,
+     "y": 0.925
+    },
+    "base": {
+     "x": 0.68,
+     "y": 0.95
+    }
+   }
+  },
+  {
+   "id": "on",
+   "name": "Chalk, switched on",
+   "src": "../src/assets/pellam-on.webp",
+   "role": "scene",
+   "cutout": true,
+   "focal": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "altOf": "chalk"
+  },
+  {
+   "id": "graphite",
+   "name": "Graphite",
+   "src": "../src/assets/pellam-graphite.webp",
+   "role": "variant",
+   "cutout": true,
+   "focal": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  {
+   "id": "ochre",
+   "name": "Ochre",
+   "src": "../src/assets/pellam-ochre.webp",
+   "role": "variant",
+   "cutout": true,
+   "focal": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  {
+   "id": "desk",
+   "name": "On a desk at night",
+   "src": "../src/assets/pellam-desk.webp",
+   "role": "detail",
+   "cutout": false,
+   "focal": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "factId": "feat"
+  },
+  {
+   "id": "head",
+   "name": "Shade close-up",
+   "src": "../src/assets/pellam-head.webp",
+   "role": "detail",
+   "cutout": false,
+   "focal": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "factId": "cct"
+  },
+  {
+   "id": "joint",
+   "name": "Joint close-up",
+   "src": "../src/assets/pellam-joint.webp",
+   "role": "detail",
+   "cutout": false,
+   "focal": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "factId": "bal"
+  },
+  {
+   "id": "dialp",
+   "name": "Dial close-up",
+   "src": "../src/assets/pellam-dial.webp",
+   "role": "detail",
+   "cutout": false,
+   "focal": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "factId": "dial"
+  },
+  {
+   "id": "cable",
+   "name": "Cable",
+   "src": "../src/assets/pellam-cable.webp",
+   "role": "inbox",
+   "cutout": true,
+   "focal": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "factId": "b2"
+  },
+  {
+   "id": "adapter",
+   "name": "Adapter",
+   "src": "../src/assets/pellam-adapter.webp",
+   "role": "inbox",
+   "cutout": true,
+   "focal": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "factId": "b3"
+  }
+ ],
+ "brand": {
+  "ground": "#1d2a30",
+  "ink": "#f6f4ef",
+  "accent": "#f3b557",
+  "font": "outfit"
+ },
+ "style": "set",
+ "scenes": [
+  {
+   "id": "reveal-1",
+   "type": "reveal",
+   "layout": "a",
+   "duration": 2,
+   "transition": "cut",
+   "photoIds": [
+    "chalk"
+   ],
+   "crop": {
+    "x": 0.5,
+    "y": 0.5,
+    "zoom": 1.1
+   },
+   "lines": [
+    {
+     "id": "reveal-1-title",
+     "slot": "title",
+     "text": "Pellam",
+     "factIds": [
+      "name"
+     ]
+    },
+    {
+     "id": "reveal-1-sub",
+     "slot": "sub",
+     "text": "Task Lamp",
+     "factIds": [
+      "name"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "callouts-2",
+   "type": "callouts",
+   "layout": "a",
+   "duration": 2.6,
+   "transition": "dissolve",
+   "photoIds": [
+    "chalk"
+   ],
+   "crop": {
+    "x": 0.5,
+    "y": 0.5,
+    "zoom": 1.1
+   },
+   "lines": [
+    {
+     "id": "callouts-2-c1",
+     "slot": "c1",
+     "text": "2700–5000 K",
+     "sub": "Warm to cool",
+     "factIds": [
+      "cct"
+     ]
+    },
+    {
+     "id": "callouts-2-c2",
+     "slot": "c2",
+     "text": "Solid brass",
+     "sub": "Counterweight",
+     "factIds": [
+      "bal"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "number-3",
+   "type": "number",
+   "layout": "a",
+   "duration": 2.2,
+   "transition": "dissolve",
+   "photoIds": [
+    "chalk"
+   ],
+   "crop": {
+    "x": 0.5,
+    "y": 0.5,
+    "zoom": 1.1
+   },
+   "lines": [
+    {
+     "id": "number-3-figure",
+     "slot": "figure",
+     "text": "900 lumens",
+     "sub": "Light output",
+     "factIds": [
+      "lm"
+     ]
+    },
+    {
+     "id": "number-3-note",
+     "slot": "note",
+     "text": "At full brightness, 4000 K",
+     "factIds": [
+      "lm"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "macro-4",
+   "type": "macro",
+   "layout": "a",
+   "duration": 2.2,
+   "transition": "dissolve",
+   "photoIds": [
+    "desk"
+   ],
+   "crop": {
+    "x": 0.28,
+    "y": 0.74,
+    "zoom": 1
+   },
+   "lines": [
+    {
+     "id": "macro-4-head",
+     "slot": "head",
+     "text": "Light where your hands are",
+     "factIds": [
+      "feat"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "variants-5",
+   "type": "variants",
+   "layout": "a",
+   "duration": 2.3,
+   "transition": "dissolve",
+   "photoIds": [
+    "chalk",
+    "graphite",
+    "ochre"
+   ],
+   "crop": {
+    "x": 0.5,
+    "y": 0.5,
+    "zoom": 1.1
+   },
+   "lines": [
+    {
+     "id": "variants-5-title",
+     "slot": "title",
+     "text": "Three colours",
+     "factIds": [
+      "cols"
+     ]
+    },
+    {
+     "id": "variants-5-v1",
+     "slot": "v1",
+     "text": "Chalk",
+     "factIds": [
+      "cols"
+     ]
+    },
+    {
+     "id": "variants-5-v2",
+     "slot": "v2",
+     "text": "Graphite",
+     "factIds": [
+      "cols"
+     ]
+    },
+    {
+     "id": "variants-5-v3",
+     "slot": "v3",
+     "text": "Ochre",
+     "factIds": [
+      "cols"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "box-6",
+   "type": "box",
+   "layout": "a",
+   "duration": 2.9,
+   "transition": "dissolve",
+   "photoIds": [
+    "chalk"
+   ],
+   "crop": {
+    "x": 0.5,
+    "y": 0.5,
+    "zoom": 1.1
+   },
+   "lines": [
+    {
+     "id": "box-6-title",
+     "slot": "title",
+     "text": "In the box",
+     "factIds": []
+    },
+    {
+     "id": "box-6-i1",
+     "slot": "i1",
+     "text": "The lamp",
+     "factIds": [
+      "b1"
+     ]
+    },
+    {
+     "id": "box-6-i2",
+     "slot": "i2",
+     "text": "2 m USB-C cable",
+     "factIds": [
+      "b2"
+     ]
+    },
+    {
+     "id": "box-6-i3",
+     "slot": "i3",
+     "text": "30 W wall adapter",
+     "factIds": [
+      "b3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "offer-7",
+   "type": "offer",
+   "layout": "a",
+   "duration": 2.2,
+   "transition": "dissolve",
+   "photoIds": [
+    "chalk"
+   ],
+   "crop": {
+    "x": 0.5,
+    "y": 0.5,
+    "zoom": 1.1
+   },
+   "lines": [
+    {
+     "id": "offer-7-name",
+     "slot": "name",
+     "text": "Pellam Task Lamp",
+     "factIds": [
+      "name"
+     ]
+    },
+    {
+     "id": "offer-7-price",
+     "slot": "price",
+     "text": "$129",
+     "factIds": [
+      "price"
+     ]
+    },
+    {
+     "id": "offer-7-extra",
+     "slot": "extra",
+     "text": "3-year warranty",
+     "factIds": [
+      "war"
+     ]
+    },
+    {
+     "id": "offer-7-cta",
+     "slot": "cta",
+     "text": "Shop now",
+     "factIds": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+1
+00:00:00,100 --> 00:00:02,900
+At cruising height, no pump does this.
+
+2
+00:00:03,200 --> 00:00:06,600
+Cabin air is about three times the pressure of the air outside.
+
+3
+00:00:07,000 --> 00:00:09,200
+Press flush, and a valve snaps open.
+
+4
+00:00:09,400 --> 00:00:12,600
+Cabin air rushes for the way out, and takes everything with it.
+
+5
+00:00:13,000 --> 00:00:16,000
+The tank keeps the waste. Only the air goes overboard.
+
+6
+00:00:16,300 --> 00:00:19,400
+Down low there’s no difference to use, so a blower makes one.

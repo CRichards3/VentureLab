@@ -1,0 +1,49 @@
+Location,Analyte,Result,Units,Date Sampled
+Well 1,Arsenic,1.2,ug/L,04/14/2026
+Well 1,Barium,0.11,mg/L,04/14/2026
+Well 1,Chromium,<2,ug/L,04/14/2026
+Well 1,Fluoride,0.4,mg/L,04/14/2026
+Well 1,Nitrate as N,1.6,mg/L,04/14/2026
+Well 1,Nitrite as N,<0.05,mg/L,04/14/2026
+Well 1,Selenium,<2,ug/L,04/14/2026
+Well 1,Mercury,ND,ug/L,04/14/2026
+Well 1,Gross alpha,2.1,pCi/L,05/06/2024
+Well 1,Combined radium,0.9,pCi/L,05/06/2024
+Well 1,Atrazine,<0.1,ug/L,06/02/2026
+Clubhouse,TTHM,11.4,ug/L,08/11/2026
+Clubhouse,HAA5,4.2,ug/L,08/11/2026
+Tap A,Lead,<1,ug/L,07/21/2026
+Tap B,Lead,1.3,ug/L,07/21/2026
+Tap C,Lead,<1,ug/L,07/22/2026
+Tap D,Lead,2.4,ug/L,07/22/2026
+Tap E,Lead,3.0,ug/L,07/23/2026
+Tap A,Copper,0.14,mg/L,07/21/2026
+Tap B,Copper,0.22,mg/L,07/21/2026
+Tap C,Copper,0.09,mg/L,07/22/2026
+Tap D,Copper,0.31,mg/L,07/22/2026
+Tap E,Copper,0.27,mg/L,07/23/2026
+Clubhouse,Free chlorine,0.7,mg/L,01/13/2026
+Clubhouse,Free chlorine,0.8,mg/L,02/10/2026
+Clubhouse,Free chlorine,0.6,mg/L,03/10/2026
+Clubhouse,Free chlorine,0.7,mg/L,04/14/2026
+Clubhouse,Free chlorine,0.9,mg/L,05/12/2026
+Clubhouse,Free chlorine,0.8,mg/L,06/09/2026
+Clubhouse,Free chlorine,0.6,mg/L,07/14/2026
+Clubhouse,Free chlorine,0.5,mg/L,08/11/2026
+Clubhouse,Free chlorine,0.7,mg/L,09/08/2026
+Clubhouse,Free chlorine,0.8,mg/L,10/13/2026
+Clubhouse,Free chlorine,0.7,mg/L,11/10/2026
+Clubhouse,Free chlorine,0.6,mg/L,12/08/2026
+Clubhouse,Total coliform,Absent,P/A,01/13/2026
+Clubhouse,Total coliform,Absent,P/A,02/10/2026
+Clubhouse,Total coliform,Absent,P/A,03/10/2026
+Clubhouse,Total coliform,Absent,P/A,04/14/2026
+Clubhouse,Total coliform,Absent,P/A,05/12/2026
+Clubhouse,Total coliform,Absent,P/A,06/09/2026
+Clubhouse,Total coliform,Absent,P/A,07/14/2026
+Clubhouse,Total coliform,Absent,P/A,08/11/2026
+Clubhouse,Total coliform,Absent,P/A,09/08/2026
+Clubhouse,Total coliform,Absent,P/A,10/13/2026
+Clubhouse,Total coliform,Absent,P/A,11/10/2026
+Clubhouse,Total coliform,Absent,P/A,12/08/2026
+Well 1,"Hardness, total",212,mg/L,04/14/2026

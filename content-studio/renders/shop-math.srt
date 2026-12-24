@@ -1,0 +1,35 @@
+1
+00:00:00,100 --> 00:00:02,600
+How many coffees before the owner gets paid?
+
+2
+00:00:02,900 --> 00:00:05,300
+A regular coffee sells for about three seventy-nine.
+
+3
+00:00:05,400 --> 00:00:08,000
+After beans, cup and card fee, $2.78 is left.
+
+4
+00:00:08,300 --> 00:00:10,600
+The first 54 cups every day pay the rent.
+
+5
+00:00:10,700 --> 00:00:13,000
+The next 156 pay the staff.
+
+6
+00:00:13,100 --> 00:00:17,600
+Then power. Then insurance and repairs.
+
+7
+00:00:17,800 --> 00:00:20,000
+Then the loan on the espresso machine.
+
+8
+00:00:20,300 --> 00:00:22,400
+That’s 247 cups. Every single day.
+
+9
+00:00:22,600 --> 00:00:25,700
+Number 248 is the first one for the owner.

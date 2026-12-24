@@ -1,0 +1,61 @@
+{
+ "release": "2026-12-16.0",
+ "zoom": 13,
+ "demSources": [
+  "ned",
+  "ned13"
+ ],
+ "terrains": {
+  "rainier": {
+   "id": "rainier",
+   "name": "Mount Rainier",
+   "region": "Washington",
+   "lon": -121.76,
+   "lat": 46.852,
+   "hx": 7680.0,
+   "hy": 10240.0,
+   "nx": 481,
+   "ny": 641,
+   "cell": 32.0,
+   "base": 852,
+   "min": 852,
+   "max": 4390,
+   "water": 4,
+   "streams": 103
+  },
+  "grand-canyon": {
+   "id": "grand-canyon",
+   "name": "Grand Canyon",
+   "region": "Arizona",
+   "lon": -112.115,
+   "lat": 36.09,
+   "hx": 7680.0,
+   "hy": 10240.0,
+   "nx": 481,
+   "ny": 641,
+   "cell": 32.0,
+   "base": 715,
+   "min": 715,
+   "max": 2443,
+   "water": 1,
+   "streams": 160
+  },
+  "crater-lake": {
+   "id": "crater-lake",
+   "name": "Crater Lake",
+   "region": "Oregon",
+   "lon": -122.108,
+   "lat": 42.94,
+   "hx": 7680.0,
+   "hy": 10240.0,
+   "nx": 481,
+   "ny": 641,
+   "cell": 32.0,
+   "base": 1604,
+   "min": 1604,
+   "max": 2716,
+   "water": 1,
+   "streams": 36
+  }
+ }
+}

@@ -1,0 +1,84 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Data licences</title><style>:root{--ink:#17201c;--line:#c9d2cd;--bg:#f3f6f4;--link:#0b5d43}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:820px;margin:0 auto;padding:28px 20px 80px;overflow-wrap:anywhere}h1{font-size:clamp(30px,5vw,42px);line-height:1.1;letter-spacing:-.02em}h2{font-size:26px;line-height:1.2;margin:44px 0 10px}h3{font-size:20px;margin:28px 0 6px}a{color:var(--link);text-underline-offset:3px}a:focus-visible{outline:3px solid #e0a100;outline-offset:3px}.t{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;font-size:16px;overflow-wrap:normal}th,td{text-align:left;vertical-align:top;padding:8px 14px 8px 0;border-bottom:1px solid var(--line)}pre{background:#fff;border:1px solid var(--line);padding:12px 14px;overflow-x:auto}code{font:15px/1.5 ui-monospace,Menlo,Consolas,monospace}li{margin:5px 0}nav a{display:inline-block;padding:10px 0}</style></head><body><main><nav><a href="../index.html">Venture Lab home</a></nav><h1>Data licences</h1>
+<p>Not legal advice. This is a developer's reading of the licences, and the points marked <strong>open</strong> need a lawyer before anything is sold.</p>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Where it is used</th>
+<th>Source</th>
+<th>Licence</th>
+<th>Credit printed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Streets, water, parks, city blocks for six cities</td>
+<td><code>src/data/places/*.bin</code></td>
+<td>Overture Maps release 2026-12-16.0, read from its public S3 bucket</td>
+<td>ODbL 1.0. Overture's own <code>sources</code> column named OpenStreetMap for water and land use in all six cities. In the Paris street extract I counted 410,981 OpenStreetMap and 4,916 TomTom entries, all marked ODbL 1.0. The street mix in the other five was not counted.</td>
+<td>"© OpenStreetMap contributors, Overture Maps Foundation. Data: ODbL, openstreetmap.org/copyright"</td>
+</tr>
+<tr>
+<td>Lakes and streams in three US parks</td>
+<td><code>src/data/terrain/*.bin</code></td>
+<td>Same Overture release</td>
+<td>ODbL 1.0</td>
+<td>same line</td>
+</tr>
+<tr>
+<td>Elevation in three US parks</td>
+<td><code>src/data/terrain/*.bin</code></td>
+<td>AWS Terrain Tiles, zoom 13. The headers of the tiles used list only <code>ned</code> and <code>ned13</code>, which are USGS 3DEP</td>
+<td>US public domain; USGS asks for credit</td>
+<td>"Terrain: USGS 3DEP via AWS Terrain Tiles"</td>
+</tr>
+<tr>
+<td>Country outlines</td>
+<td><code>src/data/world.bin</code></td>
+<td><code>world-atlas</code> 2.0.2, from Natural Earth</td>
+<td>Data public domain, package ISC</td>
+<td>"Outlines: Natural Earth"</td>
+</tr>
+<tr>
+<td>5,721 city positions</td>
+<td><code>src/data/cities.bin</code></td>
+<td>Natural Earth populated places</td>
+<td>Public domain</td>
+<td>same line</td>
+</tr>
+<tr>
+<td>Three sample routes</td>
+<td><code>samples/</code>, <code>src/data/samples/</code></td>
+<td>Invented here. The marathon follows San Francisco streets from the data above, so treat it as ODbL too</td>
+<td>ODbL 1.0 for the marathon</td>
+<td>"Sample route: invented, not a real recording or course"</td>
+</tr>
+<tr>
+<td>A person's own GPX</td>
+<td>Read in the browser only</td>
+<td>Theirs</td>
+<td>Theirs</td>
+<td>"Route from your own GPX recording"</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Is a print a "produced work" or a "derivative database"?</h2>
+<p>ODbL treats these differently. A <strong>produced work</strong> (a picture made from the data) needs a notice but can be sold under any terms. A <strong>derivative database</strong> must itself be offered under ODbL.</p>
+<ol>
+<li><strong>The baked place files are a derivative database.</strong> I simplified streets, dropped fields, and cut the ground between streets into blocks. That is a changed database, not a picture. The files in <code>src/data/places/</code> and the water in <code>src/data/terrain/</code> are therefore offered under <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>, and the scripts that make them are in <code>data-pipeline/</code>.</li>
+<li><strong>The HTML file distributes that database</strong>, because the files are embedded in it. Anyone who publishes it must keep the notice and offer the data. The page footer names the licence, but it does not yet link to a download of the data. <strong>Fix this before publishing.</strong></li>
+<li><strong>An exported print is treated as a produced work.</strong> The OSM Foundation guideline says PNG, JPG, PDF, SVG and printed maps usually are, unless they are made so the data can be extracted.</li>
+<li><strong>Vector files are the weak spot (open).</strong> A PDF or SVG contains real street geometry. In favour of "produced work": coordinates are in paper millimetres, there are no street names, tags or IDs, and the purpose is decoration. Against: someone could trace the geometry back out, and the guideline itself says vector maps are not a bright line. Selling only PNG or paper would lower the risk.</li>
+<li><strong>Even for a produced work, a buyer may ask for the database behind it.</strong> Offering the baked files and scripts answers that.</li>
+</ol>
+<h2>Attribution</h2>
+<ul>
+<li>The OSM Foundation FAQ says printed works should carry "© OpenStreetMap" and the full address openstreetmap.org/copyright. Every street print carries both, and there is no switch to remove them.</li>
+<li>Unit tests check the credit on all nine drawings at all six sizes, at 5 pt or larger, inside the trim, and in the SVG output.</li>
+<li>Overture has been quoted as not requiring text credit on maps. That conflicts with the OSM position, so the stricter one is followed.</li>
+<li>A shop listing should show the credit too. A 2021 draft guideline asks for it at the point of sale.</li>
+</ul>
+<h2>Names</h2>
+<p>Race names, race logos and course marks are not included and must not be added without permission. The Boston Athletic Association, for one, holds registrations that cover posters. See <code>RESEARCH.md</code>.</p>
+<h2>Sources</h2>
+<p>Search results only, 2026-12-24; I did not open these pages: <a href="https://osmfoundation.org/wiki/Licence_and_Legal_FAQ">OSMF legal FAQ</a>, <a href="https://osmfoundation.org/wiki/Community_Guidelines/Produced_Work_-_Guideline">produced work guideline</a>, <a href="https://osmfoundation.org/wiki/Attribution">attribution guideline</a>, <a href="https://docs.overturemaps.org/attribution">Overture attribution</a>, <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">terrain tile attribution</a>.</p></main></body></html>

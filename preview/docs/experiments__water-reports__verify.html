@@ -1,0 +1,326 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Check by hand before any real use</title><style>:root{--ink:#17201c;--line:#c9d2cd;--bg:#f3f6f4;--link:#0b5d43}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:820px;margin:0 auto;padding:28px 20px 80px;overflow-wrap:anywhere}h1{font-size:clamp(30px,5vw,42px);line-height:1.1;letter-spacing:-.02em}h2{font-size:26px;line-height:1.2;margin:44px 0 10px}h3{font-size:20px;margin:28px 0 6px}a{color:var(--link);text-underline-offset:3px}a:focus-visible{outline:3px solid #e0a100;outline-offset:3px}.t{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;font-size:16px;overflow-wrap:normal}th,td{text-align:left;vertical-align:top;padding:8px 14px 8px 0;border-bottom:1px solid var(--line)}pre{background:#fff;border:1px solid var(--line);padding:12px 14px;overflow-x:auto}code{font:15px/1.5 ui-monospace,Menlo,Consolas,monospace}li{margin:5px 0}nav a{display:inline-block;padding:10px 0}</style></head><body><main><nav><a href="../index.html">Venture Lab home</a></nav><h1>Check by hand before any real use</h1>
+<p>Generated from the code by <code>npm run verify</code>. Do not edit by hand.</p>
+<p>On 2026-12-24 the text of 40 CFR Part 141 Subpart O was downloaded from eCFR and compared with the library by script. The copies are in <code>rule-source/</code>. Limits, goals, typical sources, health effects language and required statements in the app now come from that text. <strong>No water operator, state regulator or lawyer has reviewed any of this.</strong></p>
+<p>Library fields: <strong>180 read in the rule or on EPA's site, 1 unverified</strong>, across 36 contaminants.</p>
+<h2>1. Settled by reading the rule</h2>
+<ul>
+<li><strong>Which edition applies.</strong> 141.152(a): from January 1, 2027 systems follow the July 1, 2024 edition (except 141.153(h)(8)(i)), and from November 1, 2027 the July 1, 2025 edition. So a report on 2026 data due July 1, 2027 follows the 2024 edition: <a href="https://www.ecfr.gov/on/2024-07-01/title-40/chapter-I/subchapter-D/part-141/subpart-O">read it here</a>.</li>
+<li><strong>Lead action level in the table is 15 ppb</strong> for that report. The next edition prints 10.</li>
+<li><strong>The lead statement also differs</strong> between the editions. The one on eCFR today is not the one a July 2027 report needs. The app uses the 2024 one, and the later one for reports on 2027 and after.</li>
+<li><strong>Triggers.</strong> Arsenic above 5 and up to and including 10 ppb. Nitrate above 5 ppm but below 10. Separate fluoride notice above 2 and up to 4 ppm, within 12 months (141.208).</li>
+<li><strong>TTHM and HAA5</strong> use the highest yearly average at any one place, with the range of single results. Every place over the limit has to be listed.</li>
+<li><strong>Lead and copper</strong> need the 90th percentile, the number of sites over the action level, and the range.</li>
+<li><strong>90th percentile.</strong> Samples times 0.9 gives the numbered sample. Five samples: average of the two highest. Fewer than five: the highest (141.80(c)(3), 2020 edition, still in force until November 1, 2027).</li>
+<li><strong>The front summary may use graphics</strong> (141.156(d)).</li>
+<li><strong>Rounding</strong> has to happen before the result is multiplied into report units.</li>
+</ul>
+<h2>2. Still open</h2>
+<ul>
+<li>☐ <strong>90th percentile when 0.9 x n is not a whole number</strong> (6 to 9, 11 to 19 samples and so on). The rule does not say what to do. Code takes the point between the two samples and asks the operator to use the figure in the state letter.</li>
+<li>☐ <strong>PFAS timing.</strong> 141.6(l) requires PFAS in these reports from April 26, 2027, so a July 2027 report should carry detected PFAS. Confirm with the state for data collected in 2026.</li>
+<li>☐ <strong>PFAS limits may change.</strong> EPA's pages (last updated October 8, 2026) still call the withdrawal of the PFHxS, PFNA, HFPO-DA and hazard index limits a proposal, and the extra two years for PFOA and PFOS too. Check for a final rule before publishing. The hazard index is not in the app.</li>
+<li>☐ <strong>Five-year cut-off.</strong> The rule says "no data older than 5 years need be included". Code keeps results from January 1 of (report year minus 4).</li>
+<li>☐ <strong>Non-detects count as zero</strong> in averages, sums and percentile ranking. Confirm for each group.</li>
+<li>☐ <strong>How far to round.</strong> Code calls a result over only if it is over after rounding to the precision of the limit (10.4 is not over 10). The rule leaves this to other sections. Confirm, including for lead, copper and radium.</li>
+<li>☐ <strong>LRAA.</strong> Code averages every sample at a place over four quarters. If some quarters have more samples, confirm whether quarterly averages come first.</li>
+<li>☐ <strong>RAA for chlorine.</strong> Monthly averages, then quarterly, then four quarters. Confirm.</li>
+<li>☐ <strong>Quarterly chemicals.</strong> When every place was sampled in all four quarters, code reports the highest place average, otherwise the highest result. The rule ties this to how compliance is determined, so confirm with the state.</li>
+<li>☐ <strong>Uranium.</strong> Appendix A labels it pCi/L but sets the limit at 30 µg/L. The app uses µg/L.</li>
+<li>☐ <strong>PWSID format.</strong> Two letters and seven digits, or EPA region 01 to 10 and seven digits. Confirm.</li>
+<li>☐ <strong>State rules.</strong> Some states ask for more than the federal rule.</li>
+<li>☐ <strong>Not covered</strong>: beta emitters, asbestos, most pesticides and solvents, bromate, chlorite, chlorine dioxide, acrylamide, epichlorohydrin, PFAS hazard index, state-only limits, six-month updates for systems of 10,000 or more, consecutive systems' extra duties, fifth-liter lead samples (November 2027 on). For coliform assessments and corrosion control the app asks for text but does not supply the rule's templates (141.153(h)(7) and (h)(8)(iii)).</li>
+</ul>
+<h2>3. Limits and goals, compared with Appendix A</h2>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Contaminant</th>
+<th>Limit</th>
+<th>Goal</th>
+<th>As printed, mg/L</th>
+<th>As printed, report units</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E. coli bacteria</td>
+<td>See note MCL</td>
+<td>0</td>
+<td>text rule</td>
+<td>text rule</td>
+</tr>
+<tr>
+<td>Cloudiness</td>
+<td>Treatment rule NTU TT <strong>unverified</strong></td>
+<td>none</td>
+<td>TT</td>
+<td>TT</td>
+</tr>
+<tr>
+<td>Alpha emitters</td>
+<td>15 pCi/L MCL</td>
+<td>0</td>
+<td>15 pCi/L</td>
+<td>15</td>
+</tr>
+<tr>
+<td>Combined radium</td>
+<td>5 pCi/L MCL</td>
+<td>0</td>
+<td>5 pCi/L</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Uranium</td>
+<td>30 µg/L MCL</td>
+<td>0</td>
+<td>30 µg/L</td>
+<td>30</td>
+</tr>
+<tr>
+<td>Antimony</td>
+<td>6 µg/L MCL</td>
+<td>6</td>
+<td>.006</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Arsenic</td>
+<td>10 µg/L MCL</td>
+<td>0</td>
+<td>0.010</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Barium</td>
+<td>2 mg/L MCL</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Beryllium</td>
+<td>4 µg/L MCL</td>
+<td>4</td>
+<td>.004</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Cadmium</td>
+<td>5 µg/L MCL</td>
+<td>5</td>
+<td>.005</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Chromium</td>
+<td>100 µg/L MCL</td>
+<td>100</td>
+<td>.1</td>
+<td>100</td>
+</tr>
+<tr>
+<td>Cyanide</td>
+<td>200 µg/L MCL</td>
+<td>200</td>
+<td>.2</td>
+<td>200</td>
+</tr>
+<tr>
+<td>Fluoride</td>
+<td>4 mg/L MCL</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Mercury</td>
+<td>2 µg/L MCL</td>
+<td>2</td>
+<td>.002</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Nitrate</td>
+<td>10 mg/L MCL</td>
+<td>10</td>
+<td>10</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Nitrite</td>
+<td>1 mg/L MCL</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Selenium</td>
+<td>50 µg/L MCL</td>
+<td>50</td>
+<td>.05</td>
+<td>50</td>
+</tr>
+<tr>
+<td>Thallium</td>
+<td>2 µg/L MCL</td>
+<td>0.5</td>
+<td>.002</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Chlorine</td>
+<td>4 mg/L MRDL</td>
+<td>4</td>
+<td>MRDL = 4</td>
+<td>MRDL = 4</td>
+</tr>
+<tr>
+<td>Chloramines</td>
+<td>4 mg/L MRDL</td>
+<td>4</td>
+<td>MRDL = 4</td>
+<td>MRDL = 4</td>
+</tr>
+<tr>
+<td>Total trihalomethanes</td>
+<td>80 µg/L MCL</td>
+<td>none</td>
+<td>0.10/.080</td>
+<td>100/80</td>
+</tr>
+<tr>
+<td>Haloacetic acids</td>
+<td>60 µg/L MCL</td>
+<td>none</td>
+<td>.060</td>
+<td>60</td>
+</tr>
+<tr>
+<td>Lead</td>
+<td>15 µg/L AL</td>
+<td>0</td>
+<td>AL = .015</td>
+<td>AL = 15</td>
+</tr>
+<tr>
+<td>Copper</td>
+<td>1.3 mg/L AL</td>
+<td>1.3</td>
+<td>AL = 1.3</td>
+<td>AL = 1.3</td>
+</tr>
+<tr>
+<td>PFOA</td>
+<td>4 ng/L MCL</td>
+<td>0</td>
+<td>0.0000040</td>
+<td>4.0</td>
+</tr>
+<tr>
+<td>PFOS</td>
+<td>4 ng/L MCL</td>
+<td>0</td>
+<td>0.0000040</td>
+<td>4.0</td>
+</tr>
+<tr>
+<td>PFHxS</td>
+<td>10 ng/L MCL</td>
+<td>10</td>
+<td>0.00001</td>
+<td>10</td>
+</tr>
+<tr>
+<td>PFNA</td>
+<td>10 ng/L MCL</td>
+<td>10</td>
+<td>0.00001</td>
+<td>10</td>
+</tr>
+<tr>
+<td>HFPO-DA (GenX)</td>
+<td>10 ng/L MCL</td>
+<td>10</td>
+<td>0.00001</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Atrazine</td>
+<td>3 µg/L MCL</td>
+<td>3</td>
+<td>.003</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Tetrachloroethylene</td>
+<td>5 µg/L MCL</td>
+<td>0</td>
+<td>.005</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Trichloroethylene</td>
+<td>5 µg/L MCL</td>
+<td>0</td>
+<td>.005</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Benzene</td>
+<td>5 µg/L MCL</td>
+<td>0</td>
+<td>.005</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Vinyl chloride</td>
+<td>2 µg/L MCL</td>
+<td>0</td>
+<td>.002</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Carbofuran</td>
+<td>40 µg/L MCL</td>
+<td>40</td>
+<td>.04</td>
+<td>40</td>
+</tr>
+<tr>
+<td>DBCP</td>
+<td>200 ng/L MCL</td>
+<td>0</td>
+<td>.0002</td>
+<td>200</td>
+</tr>
+</tbody>
+</table></div>
+<p>One correction was made to the published text: "sew age" in the nitrate source is printed as "sewage".</p>
+<h2>4. Sections read</h2>
+<ul>
+<li><a href="https://www.ecfr.gov/on/2024-07-01/title-40/chapter-I/subchapter-D/part-141/subpart-O">40 CFR 141.156</a></li>
+<li><a href="https://www.ecfr.gov/on/2024-07-01/title-40/chapter-I/subchapter-D/part-141/subpart-O">40 CFR 141.153(b)</a></li>
+<li><a href="https://www.ecfr.gov/on/2024-07-01/title-40/chapter-I/subchapter-D/part-141/subpart-O">40 CFR 141.153(c)</a></li>
+<li><a href="https://www.ecfr.gov/on/2024-07-01/title-40/chapter-I/subchapter-D/part-141/subpart-O">40 CFR 141.153(d) and Appendix A to Subpart O</a></li>
+<li><a href="https://www.ecfr.gov/on/2024-07-01/title-40/chapter-I/subchapter-D/part-141/subpart-O">40 CFR 141.153(d)(4)(iv)</a></li>
+<li><a href="https://www.ecfr.gov/on/2024-07-01/title-40/chapter-I/subchapter-D/part-141/subpart-O">40 CFR 141.153(d)(4)(vi) and 141.80(c)</a></li>
+<li><a href="https://www.ecfr.gov/on/2024-07-01/title-40/chapter-I/subchapter-D/part-141/subpart-O">40 CFR 141.153(d)(6) and Appendix A to Subpart O</a></li>
+<li><a href="https://www.ecfr.gov/on/2024-07-01/title-40/chapter-I/subchapter-D/part-141/subpart-O">40 CFR 141.153(f)</a></li>
+<li><a href="https://www.ecfr.gov/on/2024-07-01/title-40/chapter-I/subchapter-D/part-141/subpart-O">40 CFR 141.153(h)</a></li>
+<li><a href="https://www.ecfr.gov/on/2024-07-01/title-40/chapter-I/subchapter-D/part-141/subpart-O">40 CFR 141.154(a)</a></li>
+<li><a href="https://www.ecfr.gov/on/2024-07-01/title-40/chapter-I/subchapter-D/part-141/subpart-O">40 CFR 141.154(b)</a></li>
+<li><a href="https://www.ecfr.gov/on/2024-07-01/title-40/chapter-I/subchapter-D/part-141/subpart-O">40 CFR 141.154(c)</a></li>
+<li><a href="https://www.ecfr.gov/on/2024-07-01/title-40/chapter-I/subchapter-D/part-141/subpart-O">40 CFR 141.154(d)</a></li>
+<li><a href="https://www.ecfr.gov/on/2024-07-01/title-40/chapter-I/subchapter-D/part-141/subpart-O">40 CFR 141.153(d)(3)</a></li>
+<li><a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-141/subpart-Q/section-141.208">40 CFR 141.208</a></li>
+<li><a href="https://www.ecfr.gov/on/2024-07-01/title-40/chapter-I/subchapter-D/part-141/subpart-O">40 CFR 141.155</a></li>
+<li><a href="https://www.ecfr.gov/on/2024-07-01/title-40/chapter-I/subchapter-D/part-141/subpart-O">40 CFR 141.153(e)</a></li>
+<li><a href="https://www.ecfr.gov/on/2024-07-01/title-40/chapter-I/subchapter-D/part-141/subpart-O">40 CFR 141.153(d)(7)</a></li>
+<li><a href="https://www.ecfr.gov/on/2024-07-01/title-40/chapter-I/subchapter-D/part-141/subpart-O">40 CFR 141.153(g)</a></li>
+</ul>
+<h2>5. Delivery checklist</h2>
+<p>Every item was read in 141.155: July 1 delivery, certification within 10 days, mailing waiver only under 10,000 people (with a lighter version at 500 or fewer), good-faith effort, paper copy on request, link pages kept up for three years, copies kept for three years, second delivery by December 31 at 10,000 or more, public website at 50,000 or more.</p>
+<ul>
+<li>☐ Your state may have its own certification form and earlier dates.</li>
+</ul></main></body></html>

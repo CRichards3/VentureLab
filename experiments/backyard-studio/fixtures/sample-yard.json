@@ -1,0 +1,590 @@
+{
+  "app": "backyard-studio",
+  "version": 1,
+  "name": "Sample yard",
+  "site": {
+    "width": 52,
+    "depth": 40,
+    "house": {
+      "side": "top",
+      "start": 6,
+      "length": 36,
+      "projection": 0,
+      "door": 14
+    },
+    "fences": {
+      "top": false,
+      "right": true,
+      "bottom": true,
+      "left": true
+    },
+    "northDeg": 160,
+    "facts": {
+      "gateWidthIn": 42,
+      "existingSurface": "Thin lawn, old 8 x 8 ft concrete step by the door",
+      "slope": "Falls about 6 in. from the house to the back fence",
+      "drainage": "Puddle near the left fence after heavy rain",
+      "utilities": "",
+      "hoa": "",
+      "notes": "Keep the maple at the back right."
+    }
+  },
+  "prefs": {
+    "budget": 24000,
+    "diners": 6,
+    "fire": "gas",
+    "loungeSeats": 4,
+    "surface": "pavers",
+    "planting": "medium"
+  },
+  "guidance": {
+    "walkway": 3,
+    "chairPull": 3,
+    "fire": {
+      "gas": {
+        "structure": 10,
+        "fence": 10,
+        "overhead": 10,
+        "seat": 3
+      },
+      "portable": {
+        "structure": 15,
+        "fence": 15,
+        "overhead": 10,
+        "seat": 6
+      },
+      "wood": {
+        "structure": 25,
+        "fence": 25,
+        "overhead": 10,
+        "seat": 6
+      }
+    }
+  },
+  "specs": {
+    "baseIn": 4,
+    "sandIn": 1,
+    "paverIn": 2.375,
+    "concreteIn": 4,
+    "gravelTopIn": 2,
+    "mulchIn": 3,
+    "wastePct": 10,
+    "flagWastePct": 15,
+    "compaction": 1.25,
+    "sqftPerPlant": 4
+  },
+  "costs": {},
+  "allowances": [],
+  "contingencyPct": 10,
+  "includeFurniture": true,
+  "alternatives": [
+    {
+      "id": "opt0",
+      "name": "Fire at the back",
+      "items": [
+        {
+          "id": "0-maple",
+          "kind": "tree",
+          "shape": "ellipse",
+          "x": 44,
+          "y": 31,
+          "w": 14,
+          "h": 14,
+          "rot": 0,
+          "existing": true
+        },
+        {
+          "id": "0-b1",
+          "kind": "patio",
+          "shape": "rect",
+          "x": 26.75,
+          "y": 5,
+          "w": 17.5,
+          "h": 10,
+          "rot": 0,
+          "material": "pavers",
+          "group": "table"
+        },
+        {
+          "id": "0-b2",
+          "kind": "dining",
+          "shape": "rect",
+          "x": 29.25,
+          "y": 5,
+          "w": 6,
+          "h": 3.25,
+          "rot": 0,
+          "seats": 6,
+          "group": "table"
+        },
+        {
+          "id": "0-b3",
+          "kind": "patio",
+          "shape": "ellipse",
+          "x": 18.5,
+          "y": 28.5,
+          "w": 16,
+          "h": 16,
+          "rot": 0,
+          "material": "gravel",
+          "group": "fire"
+        },
+        {
+          "id": "0-b4",
+          "kind": "firepit",
+          "shape": "ellipse",
+          "x": 18.5,
+          "y": 28.5,
+          "w": 3,
+          "h": 3,
+          "rot": 0,
+          "fire": "gas",
+          "group": "fire"
+        },
+        {
+          "id": "0-b5",
+          "kind": "seating",
+          "shape": "rect",
+          "x": 23.49091693349718,
+          "y": 31.83027749037991,
+          "w": 2.6,
+          "h": 2.8,
+          "rot": 124,
+          "seat": "chair",
+          "group": "fire"
+        },
+        {
+          "id": "0-b6",
+          "kind": "seating",
+          "shape": "rect",
+          "x": 19.11319409541991,
+          "y": 34.468583835495835,
+          "w": 2.6,
+          "h": 2.8,
+          "rot": 174,
+          "seat": "chair",
+          "group": "fire"
+        },
+        {
+          "id": "0-b7",
+          "kind": "seating",
+          "shape": "rect",
+          "x": 14.29047770552804,
+          "y": 32.775502549682734,
+          "w": 2.6,
+          "h": 2.8,
+          "rot": 225,
+          "seat": "chair",
+          "group": "fire"
+        },
+        {
+          "id": "0-b8",
+          "kind": "seating",
+          "shape": "rect",
+          "x": 12.522602011675605,
+          "y": 27.979698847612763,
+          "w": 2.6,
+          "h": 2.8,
+          "rot": 275,
+          "seat": "chair",
+          "group": "fire"
+        },
+        {
+          "id": "0-b9",
+          "kind": "path",
+          "shape": "rect",
+          "x": 19.71602543490199,
+          "y": 15.26678203194894,
+          "w": 11.98,
+          "h": 4,
+          "rot": 95.3,
+          "material": "gravel"
+        },
+        {
+          "id": "0-b10",
+          "kind": "bed",
+          "shape": "rect",
+          "x": 26,
+          "y": 38.25,
+          "w": 52,
+          "h": 3.5,
+          "rot": 0
+        },
+        {
+          "id": "0-b11",
+          "kind": "bed",
+          "shape": "rect",
+          "x": 50.5,
+          "y": 24.75,
+          "w": 3,
+          "h": 23.5,
+          "rot": 0
+        },
+        {
+          "id": "0-b16",
+          "kind": "tree",
+          "shape": "ellipse",
+          "x": 47,
+          "y": 20,
+          "w": 10,
+          "h": 10,
+          "rot": 0
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "opt1",
+      "name": "One terrace",
+      "items": [
+        {
+          "id": "1-maple",
+          "kind": "tree",
+          "shape": "ellipse",
+          "x": 44,
+          "y": 31,
+          "w": 14,
+          "h": 14,
+          "rot": 0,
+          "existing": true
+        },
+        {
+          "id": "1-t1",
+          "kind": "patio",
+          "shape": "rect",
+          "x": 26.75,
+          "y": 5,
+          "w": 17.5,
+          "h": 10,
+          "rot": 0,
+          "material": "pavers",
+          "group": "table"
+        },
+        {
+          "id": "1-t2",
+          "kind": "dining",
+          "shape": "rect",
+          "x": 29.25,
+          "y": 5,
+          "w": 6,
+          "h": 3.25,
+          "rot": 0,
+          "seats": 6,
+          "group": "table"
+        },
+        {
+          "id": "1-t3",
+          "kind": "patio",
+          "shape": "ellipse",
+          "x": 26.5,
+          "y": 18,
+          "w": 16,
+          "h": 16,
+          "rot": 0,
+          "material": "pavers",
+          "group": "fire"
+        },
+        {
+          "id": "1-t4",
+          "kind": "firepit",
+          "shape": "ellipse",
+          "x": 26.5,
+          "y": 18,
+          "w": 3,
+          "h": 3,
+          "rot": 0,
+          "fire": "gas",
+          "group": "fire"
+        },
+        {
+          "id": "1-t5",
+          "kind": "seating",
+          "shape": "rect",
+          "x": 32.28258580538734,
+          "y": 19.60053160022939,
+          "w": 2.6,
+          "h": 2.8,
+          "rot": 105,
+          "seat": "chair",
+          "group": "fire"
+        },
+        {
+          "id": "1-t6",
+          "kind": "seating",
+          "shape": "rect",
+          "x": 28.95078923112584,
+          "y": 23.476644241193473,
+          "w": 2.6,
+          "h": 2.8,
+          "rot": 156,
+          "seat": "chair",
+          "group": "fire"
+        },
+        {
+          "id": "1-t7",
+          "kind": "seating",
+          "shape": "rect",
+          "x": 23.840460520215434,
+          "y": 23.37836868906058,
+          "w": 2.6,
+          "h": 2.8,
+          "rot": 206,
+          "seat": "chair",
+          "group": "fire"
+        },
+        {
+          "id": "1-t8",
+          "kind": "seating",
+          "shape": "rect",
+          "x": 20.660153523702093,
+          "y": 19.37702328712006,
+          "w": 2.6,
+          "h": 2.8,
+          "rot": 257,
+          "seat": "chair",
+          "group": "fire"
+        },
+        {
+          "id": "1-t9",
+          "kind": "bed",
+          "shape": "rect",
+          "x": 26,
+          "y": 38.25,
+          "w": 52,
+          "h": 3.5,
+          "rot": 0
+        },
+        {
+          "id": "1-t10",
+          "kind": "bed",
+          "shape": "rect",
+          "x": 1.5,
+          "y": 24.75,
+          "w": 3,
+          "h": 23.5,
+          "rot": 0
+        },
+        {
+          "id": "1-t11",
+          "kind": "tree",
+          "shape": "ellipse",
+          "x": 5,
+          "y": 35,
+          "w": 10,
+          "h": 10,
+          "rot": 0
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "opt2",
+      "name": "Smallest that works",
+      "items": [
+        {
+          "id": "2-maple",
+          "kind": "tree",
+          "shape": "ellipse",
+          "x": 44,
+          "y": 31,
+          "w": 14,
+          "h": 14,
+          "rot": 0,
+          "existing": true
+        },
+        {
+          "id": "2-l1",
+          "kind": "patio",
+          "shape": "rect",
+          "x": 26,
+          "y": 5,
+          "w": 16,
+          "h": 10,
+          "rot": 0,
+          "material": "concrete",
+          "group": "table"
+        },
+        {
+          "id": "2-l2",
+          "kind": "dining",
+          "shape": "rect",
+          "x": 27.75,
+          "y": 5,
+          "w": 6,
+          "h": 3.25,
+          "rot": 0,
+          "seats": 6,
+          "group": "table"
+        },
+        {
+          "id": "2-l3",
+          "kind": "patio",
+          "shape": "ellipse",
+          "x": 26,
+          "y": 18,
+          "w": 7,
+          "h": 7,
+          "rot": 0,
+          "material": "gravel",
+          "group": "fire"
+        },
+        {
+          "id": "2-l4",
+          "kind": "firepit",
+          "shape": "ellipse",
+          "x": 26,
+          "y": 18,
+          "w": 3,
+          "h": 3,
+          "rot": 0,
+          "fire": "gas",
+          "group": "fire"
+        },
+        {
+          "id": "2-l5",
+          "kind": "seating",
+          "shape": "rect",
+          "x": 31.81229060070959,
+          "y": 19.489052709914237,
+          "w": 2.6,
+          "h": 2.8,
+          "rot": 104,
+          "seat": "chair",
+          "group": "fire"
+        },
+        {
+          "id": "2-l6",
+          "kind": "seating",
+          "shape": "rect",
+          "x": 28.555636790395997,
+          "y": 23.42850997931978,
+          "w": 2.6,
+          "h": 2.8,
+          "rot": 155,
+          "seat": "chair",
+          "group": "fire"
+        },
+        {
+          "id": "2-l7",
+          "kind": "seating",
+          "shape": "rect",
+          "x": 23.444363209604003,
+          "y": 23.42850997931978,
+          "w": 2.6,
+          "h": 2.8,
+          "rot": 205,
+          "seat": "chair",
+          "group": "fire"
+        },
+        {
+          "id": "2-l8",
+          "kind": "seating",
+          "shape": "rect",
+          "x": 20.18770939929041,
+          "y": 19.489052709914237,
+          "w": 2.6,
+          "h": 2.8,
+          "rot": 256,
+          "seat": "chair",
+          "group": "fire"
+        },
+        {
+          "id": "2-l9",
+          "kind": "path",
+          "shape": "rect",
+          "x": 26,
+          "y": 12.25,
+          "w": 5.9,
+          "h": 3,
+          "rot": 90,
+          "material": "gravel"
+        },
+        {
+          "id": "2-l10",
+          "kind": "bed",
+          "shape": "rect",
+          "x": 26,
+          "y": 38.5,
+          "w": 52,
+          "h": 3,
+          "rot": 0
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "activeId": "opt0",
+  "bids": [
+    {
+      "id": "s1",
+      "name": "Sample bidder A",
+      "prices": {
+        "G1": null,
+        "G2": null,
+        "G3": null,
+        "P1": 3120,
+        "P2": 2110,
+        "W1": 450,
+        "F1": null,
+        "B1": 2870,
+        "B1e": 370,
+        "B2": 1110,
+        "B2e": 210,
+        "T2": 630
+      },
+      "extras": 0,
+      "answers": {
+        "base": "3",
+        "warranty": "1"
+      }
+    },
+    {
+      "id": "s2",
+      "name": "Sample bidder B",
+      "prices": {
+        "G1": 900,
+        "G2": 650,
+        "G3": 0,
+        "P1": 3030,
+        "P2": 2050,
+        "W1": 430,
+        "F1": 4080,
+        "B1": 2780,
+        "B1e": 360,
+        "B2": 1080,
+        "B2e": 210,
+        "T2": 610
+      },
+      "extras": 0,
+      "answers": {
+        "base": "6",
+        "edge": "Yes, aluminum",
+        "warranty": "5"
+      }
+    },
+    {
+      "id": "s3",
+      "name": "Sample bidder C",
+      "prices": {
+        "G1": 0,
+        "G2": 0,
+        "G3": 450,
+        "P1": 2830,
+        "P2": 1910,
+        "W1": 410,
+        "F1": 3800,
+        "B1": 2590,
+        "B1e": 340,
+        "B2": 1000,
+        "B2e": 190,
+        "T2": 570
+      },
+      "extras": 0,
+      "answers": {
+        "base": "4",
+        "edge": "Yes, plastic",
+        "warranty": "2"
+      }
+    }
+  ]
+}

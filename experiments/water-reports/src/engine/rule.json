@@ -1,0 +1,333 @@
+{
+ "edition": "2024-07-01",
+ "nextEdition": "2025-07-01",
+ "fetched": "2026-12-24",
+ "url": "https://www.ecfr.gov/on/2024-07-01/title-40/chapter-I/subchapter-D/part-141/subpart-O",
+ "nextUrl": "https://www.ecfr.gov/on/2025-07-01/title-40/chapter-I/subchapter-D/part-141/subpart-O",
+ "definitions": [
+  "Maximum Contaminant Level Goal or MCLG: The level of a contaminant in drinking water below which there is no known or expected risk to health. MCLGs allow for a margin of safety.",
+  "Maximum Contaminant Level or MCL: The highest level of a contaminant that is allowed in drinking water. MCLs are set as close to the MCLGs as feasible using the best available treatment technology.",
+  "Contaminant: Any physical, chemical, biological, or radiological substance or matter in water.",
+  "Treatment Technique: A required process intended to reduce the level of a contaminant in drinking water.",
+  "Action Level: The concentration of a contaminant which, if exceeded, triggers treatment or other requirements which a water system must follow.",
+  "Maximum residual disinfectant level goal or MRDLG: The level of a drinking water disinfectant below which there is no known or expected risk to health. MRDLGs do not reflect the benefits of the use of disinfectants to control microbial contaminants.",
+  "Maximum residual disinfectant level or MRDL: The highest level of a disinfectant allowed in drinking water. There is convincing evidence that addition of a disinfectant is necessary for control of microbial contaminants."
+ ],
+ "general": [
+  "Both tap water and bottled water come from rivers, lakes, streams, ponds, reservoirs, springs, and wells. As water travels over the surface of the land or through the ground, it dissolves naturally occurring minerals and, in some cases, radioactive material. The water can also pick up and transport substances resulting from the presence of animals or from human activity. These substances are also called contaminants.",
+  "Contaminants are any physical, chemical, biological, or radiological substance or matter in water. Contaminants that may be present in source water include:",
+  "Microbial contaminants, such as viruses and bacteria, which may come from sewage treatment plants, septic systems, agricultural livestock operations, and wildlife.",
+  "Inorganic contaminants, such as salts and metals, which can occur naturally in the soil or groundwater or may result from urban stormwater runoff, industrial or domestic wastewater discharges, oil and gas production, mining, or farming.",
+  "Pesticides and herbicides, which may come from a variety of sources such as agriculture, urban stormwater runoff, and residential uses.",
+  "Organic chemical contaminants, including synthetic and volatile organic chemicals, which are by-products of industrial processes and petroleum production, and can also come from gas stations, urban stormwater runoff, and septic systems.",
+  "Radioactive contaminants, which can occur naturally or be the result of oil and gas production and mining activities.",
+  "To protect public health, the Environmental Protection Agency prescribes regulations which limit the amount of certain contaminants in tap water provided by public water systems. The Food and Drug Administration regulations establish limits for contaminants in bottled water which must provide the same protection for public health.",
+  "Drinking water, including bottled water, may reasonably be expected to contain at least small amounts of some contaminants. The presence of contaminants does not necessarily mean that water poses a health risk. More information about contaminants and potential health effects can be obtained by contacting the Environmental Protection Agency by calling the Safe Drinking Water Hotline (800-426-4791) or visiting the website epa.gov/safewater."
+ ],
+ "vulnerable": "Some people may be more vulnerable to contaminants in drinking water than the general population. Immuno-compromised persons such as persons with cancer undergoing chemotherapy, persons who have undergone organ transplants, people with HIV/AIDS or other immune system disorders, some elderly, and infants can be particularly at risk from infections. These people should seek advice about drinking water from their health care providers. EPA/CDC guidelines on appropriate means to lessen the risk of infection by Cryptosporidium and other microbial contaminants are available from the Safe Drinking Water Hotline (800-426-4791) or on EPA's website epa.gov/safewater.",
+ "arsenic": "Arsenic is known to cause cancer in humans. Arsenic also may cause other health effects such as skin damage and circulatory problems. [NAME OF UTILITY] meets the EPA arsenic drinking water standard, also known as a Maximum Contaminant Level (MCL). However, you should know that EPA's MCL for arsenic balances the scientific community's understanding of arsenic-related health effects and the cost of removing arsenic from drinking water. The highest concentration of arsenic found in [YEAR] was [INSERT MAX ARSENIC LEVEL per § 141.153(d)(4)(iv)] ppb.",
+ "nitrate": "Even though [NAME OF UTILITY] meets the EPA nitrate drinking water standard, also known as a Maximum Contaminant Level (MCL), if you are caring for an infant and using tap water to prepare formula, you may want to use alternate sources of water or ask for advice from your health care provider. Nitrate levels above 10 ppm pose a particularly high health concern for infants under 6 months of age and can interfere with the capacity of the infant's blood to carry oxygen, resulting in a serious illness. Symptoms of serious illness include shortness of breath and blueness of the skin, known as “blue baby syndrome.” Nitrate levels in drinking water can increase for short periods of time due to high levels of rainfall or agricultural activity, therefore we test for nitrate [INSERT APPLICABLE SAMPLING FREQUENCY]. The highest level for nitrate found during [YEAR] was [INSERT MAX NITRATE LEVEL per § 141.153(d)(4)(iv)] ppm.",
+ "lead": "Lead can cause serious health problems, especially for pregnant women and young children. Lead in drinking water is primarily from materials and components associated with service lines and home plumbing. [NAME OF UTILITY] is responsible for providing high quality drinking water and removing lead pipes, but cannot control the variety of materials used in plumbing components in your home. You share the responsibility for protecting yourself and your family from the lead in your home plumbing. You can take responsibility by identifying and removing lead materials within your home plumbing and taking steps to reduce your family's risk. Before drinking tap water, flush your pipes for several minutes by running your tap, taking a shower, doing laundry or a load of dishes. You can also use a filter certified by an American National Standards Institute accredited certifier to reduce lead in drinking water. If you are concerned about lead in your water and wish to have your water tested, contact [NAME OF UTILITY and CONTACT INFORMATION]. Information on lead in drinking water, testing methods, and steps you can take to minimize exposure is available at http://www.epa.gov/safewater/lead.",
+ "leadNext": "Lead can cause serious health effects in people of all ages, especially pregnant people, infants (both formula-fed and breastfed), and young children. Lead in drinking water is primarily from materials and parts used in service lines and in home plumbing. [INSERT NAME OF SYSTEM] is responsible for providing high quality drinking water and removing lead pipes but cannot control the variety of materials used in the plumbing in your home. Because lead levels may vary over time, lead exposure is possible even when your tap sampling results do not detect lead at one point in time. You can help protect yourself and your family by identifying and removing lead materials within your home plumbing and taking steps to reduce your family's risk. Using a filter, certified by an American National Standards Institute accredited certifier to reduce lead, is effective in reducing lead exposures. Follow the instructions provided with the filter to ensure the filter is used properly. Use only cold water for drinking, cooking, and making baby formula. Boiling water does not remove lead from water. Before using tap water for drinking, cooking, or making baby formula, flush your pipes for several minutes. You can do this by running your tap, taking a shower, doing laundry or a load of dishes. If you have a lead service line or galvanized requiring replacement service line, you may need to flush your pipes for a longer period. If you are concerned about lead in your water and wish to have your water tested, contact [INSERT NAME OF SYSTEM and CONTACT INFORMATION]. Information on lead in drinking water, testing methods, and steps you can take to minimize exposure is available at https://www.epa.gov/safewater/lead.",
+ "share": "Please share this information with anyone who drinks this water (or their guardians), especially those who may not have received this report directly (for example, people in apartments, nursing homes, schools, and businesses). You can do this by posting this report in a public place or distributing copies by hand, mail, email, or another method.",
+ "appendix": {
+  "ecoli": {
+   "mgL": "Routine and repeat samples are total coliform-positive and either is E. coli-positive or system fails to take repeat samples following E. coli-positive routine sample or system fails to analyze total coliform-positive repeat sample for E. coli",
+   "times": "",
+   "limit": "Routine and repeat samples are total coliform-positive and either is E. coli-positive or system fails to take repeat samples following E. coli-positive routine sample or system fails to analyze total coliform-positive repeat sample for E. coli",
+   "goal": "0",
+   "source": "Human and animal fecal waste",
+   "health": "E. coli are bacteria whose presence indicates that the water may be contaminated with human or animal wastes. Human pathogens in these wastes can cause short-term effects, such as diarrhea, cramps, nausea, headaches, or other symptoms. They may pose a greater health risk for infants, young children, the elderly, and people with severely-compromised immune systems."
+  },
+  "turbidity": {
+   "mgL": "TT",
+   "times": "",
+   "limit": "TT",
+   "goal": "N/A",
+   "source": "Soil runoff",
+   "health": "Turbidity has no health effects. However, turbidity can interfere with disinfection and provide a medium for microbial growth. Turbidity may indicate the presence of disease-causing organisms. These organisms include bacteria, viruses, and parasites that can cause symptoms such as nausea, cramps, diarrhea and associated headaches."
+  },
+  "alpha": {
+   "mgL": "15 pCi/L",
+   "times": "−",
+   "limit": "15",
+   "goal": "0",
+   "source": "Erosion of natural deposits",
+   "health": "Certain minerals are radioactive and may emit a form of radiation known as alpha radiation. Some people who drink water containing alpha emitters in excess of the MCL over many years may have an increased risk of getting cancer."
+  },
+  "radium": {
+   "mgL": "5 pCi/L",
+   "times": "−",
+   "limit": "5",
+   "goal": "0",
+   "source": "Erosion of natural deposits",
+   "health": "Some people who drink water containing radium-226 or -228 in excess of the MCL over many years may have an increased risk of getting cancer."
+  },
+  "uranium": {
+   "mgL": "30 µg/L",
+   "times": "−",
+   "limit": "30",
+   "goal": "0",
+   "source": "Erosion of natural deposits",
+   "health": "Some people who drink water containing uranium in excess of the MCL over many years may have an increased risk of getting cancer and kidney toxicity."
+  },
+  "antimony": {
+   "mgL": ".006",
+   "times": "1000",
+   "limit": "6",
+   "goal": "6",
+   "source": "Discharge from petroleum refineries; fire retardants; ceramics; electronics; solder",
+   "health": "Some people who drink water containing antimony well in excess of the MCL over many years could experience increases in blood cholesterol and decreases in blood sugar."
+  },
+  "arsenic": {
+   "mgL": "0.010",
+   "times": "1000",
+   "limit": "10",
+   "goal": "0",
+   "source": "Erosion of natural deposits; Runoff from orchards; Runoff from glass and electronics production wastes",
+   "health": "Some people who drink water containing arsenic in excess of the MCL over many years could experience skin damage or problems with their circulatory system, and may have an increased risk of getting cancer."
+  },
+  "barium": {
+   "mgL": "2",
+   "times": "",
+   "limit": "2",
+   "goal": "2",
+   "source": "Discharge of drilling wastes; Discharge from metal refineries; Erosion of natural deposits",
+   "health": "Some people who drink water containing barium in excess of the MCL over many years could experience an increase in their blood pressure."
+  },
+  "beryllium": {
+   "mgL": ".004",
+   "times": "1000",
+   "limit": "4",
+   "goal": "4",
+   "source": "Discharge from metal refineries and coal-burning factories; Discharge from electrical, aerospace, and defense industries",
+   "health": "Some people who drink water containing beryllium well in excess of the MCL over many years could develop intestinal lesions"
+  },
+  "cadmium": {
+   "mgL": ".005",
+   "times": "1000",
+   "limit": "5",
+   "goal": "5",
+   "source": "Corrosion of galvanized pipes; Erosion of natural deposits; Discharge from metal refineries; Runoff from waste batteries and paints",
+   "health": "Some people who drink water containing cadmium in excess of the MCL over many years could experience kidney damage."
+  },
+  "chromium": {
+   "mgL": ".1",
+   "times": "1000",
+   "limit": "100",
+   "goal": "100",
+   "source": "Discharge from steel and pulp mills; Erosion of natural deposits",
+   "health": "Some people who use water containing chromium well in excess of the MCL over many years could experience allergic dermatitis."
+  },
+  "cyanide": {
+   "mgL": ".2",
+   "times": "1000",
+   "limit": "200",
+   "goal": "200",
+   "source": "Discharge from steel/metal factories; Discharge from plastic and fertilizer factories",
+   "health": "Some people who drink water containing cyanide well in excess of the MCL over many years could experience nerve damage or problems with their thyroid."
+  },
+  "fluoride": {
+   "mgL": "4",
+   "times": "",
+   "limit": "4",
+   "goal": "4",
+   "source": "Erosion of natural deposits; Water additive which promotes strong teeth; Discharge from fertilizer and aluminum factories",
+   "health": "Some people who drink water containing fluoride in excess of the MCL over many years could get bone disease, including pain and tenderness of the bones. Fluoride in drinking water at half the MCL or more may cause mottling of children's teeth, usually in children less than nine years old. Mottling, also known as dental fluorosis, may include brown staining and/or pitting of the teeth, and occurs only in developing teeth before they erupt from the gums."
+  },
+  "mercury": {
+   "mgL": ".002",
+   "times": "1000",
+   "limit": "2",
+   "goal": "2",
+   "source": "Erosion of natural deposits; Dis charge from refineries and factories; Runoff from landfills; Runoff from cropland",
+   "health": "Some people who drink water containing inorganic mercury well in excess of the MCL over many years could experience kidney damage."
+  },
+  "nitrate": {
+   "mgL": "10",
+   "times": "",
+   "limit": "10",
+   "goal": "10",
+   "source": "Runoff from fertilizer use; Leaching from septic tanks, sew age; Erosion of natural deposits",
+   "health": "Infants below the age of six months who drink water containing nitrate in excess of the MCL could become seriously ill and, if untreated, may die. Symptoms include shortness of breath and blue baby syndrome."
+  },
+  "nitrite": {
+   "mgL": "1",
+   "times": "",
+   "limit": "1",
+   "goal": "1",
+   "source": "Runoff from fertilizer use; Leaching from septic tanks, sew age; Erosion of natural deposits",
+   "health": "Infants below the age of six months who drink water containing nitrite in excess of the MCL could become seriously ill and, if untreated, may die. Symptoms include shortness of breath and blue baby syndrome."
+  },
+  "selenium": {
+   "mgL": ".05",
+   "times": "1000",
+   "limit": "50",
+   "goal": "50",
+   "source": "Discharge from petroleum and metal refineries; Erosion of natural deposits; Discharge from mines",
+   "health": "Selenium is an essential nutrient. However, some people who drink water containing selenium in excess of the MCL over many years could experience hair or fingernail losses, numbness in fingers or toes, or problems with their circulation."
+  },
+  "thallium": {
+   "mgL": ".002",
+   "times": "1000",
+   "limit": "2",
+   "goal": "0.5",
+   "source": "Leaching from ore-processing sites; Discharge from electronics, glass, and drug factories",
+   "health": "Some people who drink water containing thallium in excess of the MCL over many years could experience hair loss, changes in their blood, or problems with their kidneys, intestines, or liver."
+  },
+  "chlorine": {
+   "mgL": "MRDL = 4",
+   "times": "",
+   "limit": "MRDL = 4",
+   "goal": "MRDLG = 4",
+   "source": "Water additive used to control microbes",
+   "health": "Some people who use water containing chlorine well in excess of the MRDL could experience irritating effects to their eyes and nose. Some people who drink water containing chlorine well in excess of the MRDL could experience stomach discomfort."
+  },
+  "chloramines": {
+   "mgL": "MRDL = 4",
+   "times": "",
+   "limit": "MRDL = 4",
+   "goal": "MRDLG = 4",
+   "source": "Water additive used to control microbes",
+   "health": "Some people who use water containing chloramines well in excess of the MRDL could experience irritating effects to their eyes and nose. Some people who drink water containing chloramines well in excess of the MRDL could experience stomach discomfort or anemia."
+  },
+  "tthm": {
+   "mgL": "0.10/.080",
+   "times": "1000",
+   "limit": "100/80",
+   "goal": "N/A",
+   "source": "By-product of drinking water disinfection",
+   "health": "Some people who drink water containing trihalomethanes in excess of the MCL over many years may experience problems with their liver, kidneys, or central nervous systems, and may have an increased risk of getting cancer."
+  },
+  "haa5": {
+   "mgL": ".060",
+   "times": "1000",
+   "limit": "60",
+   "goal": "N/A",
+   "source": "By-product of drinking water disinfection",
+   "health": "Some people who drink water containing haloacetic acids in excess of the MCL over many years may have an increased risk of getting cancer."
+  },
+  "lead": {
+   "mgL": "AL = .015",
+   "times": "1000",
+   "limit": "AL = 15",
+   "goal": "0",
+   "source": "Corrosion of household plumbing systems, Erosion of natural deposits.",
+   "health": "Exposure to lead in drinking water can cause serious health effects in all age groups. Infants and children can have decreases in IQ and attention span. Lead exposure can lead to new learning and behavior problems or exacerbate existing learning and behavior problems. The children of women who are exposed to lead before or during pregnancy can have increased risk of these adverse health effects. Adults can have increased risks of heart disease, high blood pressure, kidney or nervous system problems."
+  },
+  "copper": {
+   "mgL": "AL = 1.3",
+   "times": "",
+   "limit": "AL = 1.3",
+   "goal": "1.3",
+   "source": "Corrosion of household plumbing systems; Erosion of natural deposits",
+   "health": "Copper is an essential nutrient, but some people who drink water containing copper in excess of the action level over a relatively short amount of time could experience gastrointestinal distress. Some people who drink water containing copper in excess of the action level over many years could suffer liver or kidney damage. People with Wilson's disease should consult their personal doctor."
+  },
+  "pfoa": {
+   "mgL": "0.0000040",
+   "times": "1,000,000",
+   "limit": "4.0",
+   "goal": "0",
+   "source": "Discharge from manufacturing and industrial chemical facilities, use of certain consumer products, occupational exposures, and certain firefighting activities",
+   "health": "Some people who drink water containing PFOA in excess of the MCL over many years may have increased health risks such as cardiovascular, immune, and liver effects, as well as increased incidence of certain types of cancers including kidney and testicular cancer. In addition, there may be increased risks of developmental and immune effects for people who drink water containing PFOA in excess of the MCL following repeated exposure during pregnancy and/or childhood."
+  },
+  "pfos": {
+   "mgL": "0.0000040",
+   "times": "1,000,000",
+   "limit": "4.0",
+   "goal": "0",
+   "source": "Discharge from manufacturing and industrial chemical facilities, use of certain consumer products, occupational exposures, and certain firefighting activities",
+   "health": "Some people who drink water containing PFOS in excess of the MCL over many years may have increased health risks such as cardiovascular, immune, and liver effects, as well as increased incidence of certain types of cancers including liver cancer. In addition, there may be increased risks of developmental and immune effects for people who drink water containing PFOS in excess of the MCL following repeated exposure during pregnancy and/or childhood."
+  },
+  "pfhxs": {
+   "mgL": "0.00001",
+   "times": "1,000,000",
+   "limit": "10",
+   "goal": "10",
+   "source": "Discharge from manufacturing and industrial chemical facilities, use of certain consumer products, occupational exposures, and certain firefighting activities",
+   "health": "Some people who drink water containing PFHxS in excess of the MCL over many years may have increased health risks such as immune, thyroid, and liver effects. In addition, there may be increased risks of developmental effects for people who drink water containing PFHxS in excess of the MCL following repeated exposure during pregnancy and/or childhood."
+  },
+  "pfna": {
+   "mgL": "0.00001",
+   "times": "1,000,000",
+   "limit": "10",
+   "goal": "10",
+   "source": "Discharge from manufacturing and industrial chemical facilities, use of certain consumer products, occupational exposures, and certain firefighting activities",
+   "health": "Some people who drink water containing PFNA in excess of the MCL over many years may have increased health risks such as elevated cholesterol levels, immune effects, and liver effects. In addition, there may be increased risks of developmental effects for people who drink water containing PFNA in excess of the MCL following repeated exposure during pregnancy and/or childhood."
+  },
+  "hfpo-da": {
+   "mgL": "0.00001",
+   "times": "1,000,000",
+   "limit": "10",
+   "goal": "10",
+   "source": "Discharge from manufacturing and industrial chemical facilities, use of certain consumer products, occupational exposures, and certain firefighting activities",
+   "health": "Some people who drink water containing HFPO-DA in excess of the MCL over many years may have increased health risks such as immune, liver, and kidney effects. There is also a potential concern for cancer associated with HFPO-DA exposure. In addition, there may be increased risks of developmental effects for people who drink water containing HFPO-DA in excess of the MCL following repeated exposure during pregnancy and/or childhood."
+  },
+  "atrazine": {
+   "mgL": ".003",
+   "times": "1000",
+   "limit": "3",
+   "goal": "3",
+   "source": "Runoff from herbicide used on row crops",
+   "health": "Some people who drink water containing atrazine well in excess of the MCL over many years could experience problems with their cardiovascular system or reproductive difficulties."
+  },
+  "pce": {
+   "mgL": ".005",
+   "times": "1000",
+   "limit": "5",
+   "goal": "0",
+   "source": "Discharge from factories and dry cleaners",
+   "health": "Some people who drink water containing tetrachloroethylene in excess of the MCL over many years could have problems with their liver, and may have an increased risk of getting cancer."
+  },
+  "tce": {
+   "mgL": ".005",
+   "times": "1000",
+   "limit": "5",
+   "goal": "0",
+   "source": "Discharge from metal degreasing sites and other factories",
+   "health": "Some people who drink water containing trichloroethylene in excess of the MCL over many years could experience problems with their liver and may have an increased risk of getting cancer."
+  },
+  "benzene": {
+   "mgL": ".005",
+   "times": "1000",
+   "limit": "5",
+   "goal": "0",
+   "source": "Discharge from factories; Leaching from gas storage tanks and landfills",
+   "health": "Some people who drink water containing benzene in excess of the MCL over many years could experience anemia or a decrease in blood platelets, and may have an increased risk of getting cancer."
+  },
+  "vinyl-chloride": {
+   "mgL": ".002",
+   "times": "1000",
+   "limit": "2",
+   "goal": "0",
+   "source": "Leaching from PVC piping; Discharge from plastics factories",
+   "health": "Some people who drink water containing vinyl chloride in excess of the MCL over many years may have an increased risk of getting cancer."
+  },
+  "carbofuran": {
+   "mgL": ".04",
+   "times": "1000",
+   "limit": "40",
+   "goal": "40",
+   "source": "Leaching of soil fumigant used on rice and alfalfa",
+   "health": "Some people who drink water containing carbofuran in excess of the MCL over many years could experience problems with their blood, or nervous or reproductive systems."
+  },
+  "dbcp": {
+   "mgL": ".0002",
+   "times": "1,000,000",
+   "limit": "200",
+   "goal": "0",
+   "source": "Runoff/leaching from soil fumigant used on soybeans, cotton, pineapples, and orchards",
+   "health": "Some people who drink water containing DBCP in excess of the MCL over many years could experience reproductive problems and may have an increased risk of getting cancer."
+  }
+ },
+ "appendixNext": {
+  "lead": {
+   "mgL": "AL = 0.010",
+   "times": "1,000",
+   "limit": "AL = 10",
+   "goal": "0",
+   "source": "Corrosion of household plumbing systems and service lines connecting buildings to water mains, erosion of natural deposits",
+   "health": "There is no safe level of lead in drinking water. Exposure to lead in drinking water can cause serious health effects in all age groups, especially pregnant people, infants (both formula-fed and breastfed), and young children. Some of the health effects to infants and children include decreases in IQ and attention span. Lead exposure can also result in new or worsened learning and behavior problems. The children of persons who are exposed to lead before or during pregnancy may be at increased risk of these harmful health effects. Adults have increased risks of heart disease, high blood pressure, kidney or nervous system problems. Contact your health care provider for more information about your risks."
+  }
+ }
+}

@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Backyard Studio</title><style>:root{--ink:#17201c;--line:#c9d2cd;--bg:#f3f6f4;--link:#0b5d43}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:820px;margin:0 auto;padding:28px 20px 80px;overflow-wrap:anywhere}h1{font-size:clamp(30px,5vw,42px);line-height:1.1;letter-spacing:-.02em}h2{font-size:26px;line-height:1.2;margin:44px 0 10px}h3{font-size:20px;margin:28px 0 6px}a{color:var(--link);text-underline-offset:3px}a:focus-visible{outline:3px solid #e0a100;outline-offset:3px}.t{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;font-size:16px;overflow-wrap:normal}th,td{text-align:left;vertical-align:top;padding:8px 14px 8px 0;border-bottom:1px solid var(--line)}pre{background:#fff;border:1px solid var(--line);padding:12px 14px;overflow-x:auto}code{font:15px/1.5 ui-monospace,Menlo,Consolas,monospace}li{margin:5px 0}nav a{display:inline-block;padding:10px 0}</style></head><body><main><nav><a href="../index.html">Venture Lab home</a></nav><h1>Backyard Studio</h1>
+<p>Will it fit, what will it cost, and a scope packet that makes contractor bids comparable. A single-file browser tool for a homeowner about to ask for bids on a patio, fire pit, planting and outdoor furniture.</p>
+<h2>Try it</h2>
+<p>Open <code>dist/index.html</code> (or <code>../../preview/backyard-studio.html</code>) in a browser. No server or internet needed.</p>
+<p>Five-minute demo:</p>
+<ol>
+<li>On the landing page, drag the fire pit toward the house. The measured distance, path and cost change, and a warning appears.</li>
+<li><strong>Open the sample yard.</strong> Drag the table toward the wall and watch the chair check.</li>
+<li><strong>Yard</strong> &gt; type your own measurements &gt; <strong>Give me a starting layout</strong> &gt; <strong>Open all three</strong>.</li>
+<li><strong>Compare</strong> the options, then <strong>Packet</strong> &gt; <strong>Save contractor PDF</strong> (no prices or budget in it) and <strong>Your copy</strong> (cost ranges and a comparison sheet).</li>
+<li><strong>Bids</strong> &gt; load the made-up bids. The lowest price on paper is not the lowest once blank lines are filled in.</li>
+</ol>
+<p>Keyboard: Tab to a piece, arrows nudge 3 in., Shift+arrows 1 ft, R turns, Delete removes, Ctrl+Z undoes.</p>
+<h2>Develop</h2>
+<pre><code>npm ci
+npm run dev
+npm test          # unit tests: geometry, quantities, costs, clearances, routes, layouts, bids, PDF
+npm run build     # type-check, writes dist/index.html, copies it to ../../preview/
+npm run smoke     # drives the built file in Chromium through the whole workflow
+node tests/shots.cjs   # retakes screenshots/ and the sample files in fixtures/
+</code></pre>
+<p><code>smoke</code> and <code>shots</code> need <code>playwright</code> and a Chromium that Node can resolve. It is not listed as a dependency on purpose. <code>shots</code> also uses <code>pdftoppm</code> (poppler) to rasterise the packet.</p>
+<h2>Where things are</h2>
+<ul>
+<li><code>src/engine/</code> pure logic, no DOM: geometry, net areas, take-off, costs, walking routes, checks, layout generator, bid levelling, save format.</li>
+<li><code>src/draw/</code> one drawing routine shared by screen, SVG, PNG and PDF. <code>src/pdf/</code> the packet pages.</li>
+<li><code>src/ui/</code> the React screens.</li>
+<li><code>fixtures/</code> sample yard file, sample packet PDF, sample plan (SVG, PNG), synthetic reference picture.</li>
+<li><code>screenshots/</code> every screen at 1440 and 390 px, plus <code>output-packet-1..6.png</code>.</li>
+</ul>
+<h2>Incomplete / mocked</h2>
+<ul>
+<li><strong>The sample yard and the three sample bids are made up.</strong> They are labelled that way in the app.</li>
+<li><strong>Prices.</strong> Paving and built-in fire pit ranges come from search-result snippets of US cost guides that disagree with each other. Planting, edging, sod, trees, pergola, portable fire pit and all furniture are our placeholders with no source. Every "likely" paving figure is our pick within the range. No regional adjustment.</li>
+<li><strong>Clearances are not a code review.</strong> The 25 ft and 15 ft wood-fire distances come from the model fire code as quoted in search results. The 10 ft gas distance and the 10 ft overhead distance are our own starting points. All are editable.</li>
+<li><strong>Yard shape.</strong> Rectangular yards with one straight house wall and one back door. No L-shapes, side yards, slopes, steps, retaining walls or drainage design. Slope and water are text notes only.</li>
+<li><strong>Walking routes</strong> are found on a grid, so the reported pinch width is approximate.</li>
+<li><strong>Moving the fire circle in the planner does not redraw the path to it.</strong> It does on the landing page.</li>
+<li><strong>Low and high totals</strong> add up every low and every high price, so the range is wider than a real one.</li>
+<li><strong>Plants</strong> are a count per square foot, not a planting list. The gas run is a straight line.</li>
+<li><strong>Photo</strong> is a reference pinned beside the plan. It is not measured or traced, and it is not saved into the plan file.</li>
+<li><strong>Storage</strong> is this browser only. No accounts, sync, sharing link, payment or email. Clearing browser data deletes plans that were not saved to a file.</li>
+<li>Letter paper, US units and US prices only.</li>
+<li>Tested in Chromium only. Not tried in Safari, Firefox or on a physical phone, and not tested with a screen reader.</li>
+<li><strong>No contractor or homeowner has seen it.</strong> Whether a contractor will fill in the form is unknown.</li>
+</ul>
+<h2>Licenses</h2>
+<p>The product code has no open license (<code>UNLICENSED</code>). Bundled at run time: react, react-dom, scheduler, pdf-lib, @pdf-lib/fontkit, @pdf-lib/standard-fonts, @pdf-lib/upng (MIT); pako (MIT and Zlib); tslib (0BSD); National Park and Share Tech Mono fonts via Fontsource (OFL-1.1). Build tools: vite, vitest, @vitejs/plugin-react, vite-plugin-singlefile (MIT); typescript (Apache-2.0).</p></main></body></html>

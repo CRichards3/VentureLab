@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Is this a business?</title><style>:root{--ink:#17201c;--line:#c9d2cd;--bg:#f3f6f4;--link:#0b5d43}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:820px;margin:0 auto;padding:28px 20px 80px;overflow-wrap:anywhere}h1{font-size:clamp(30px,5vw,42px);line-height:1.1;letter-spacing:-.02em}h2{font-size:26px;line-height:1.2;margin:44px 0 10px}h3{font-size:20px;margin:28px 0 6px}a{color:var(--link);text-underline-offset:3px}a:focus-visible{outline:3px solid #e0a100;outline-offset:3px}.t{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;font-size:16px;overflow-wrap:normal}th,td{text-align:left;vertical-align:top;padding:8px 14px 8px 0;border-bottom:1px solid var(--line)}pre{background:#fff;border:1px solid var(--line);padding:12px 14px;overflow-x:auto}code{font:15px/1.5 ui-monospace,Menlo,Consolas,monospace}li{margin:5px 0}nav a{display:inline-block;padding:10px 0}</style></head><body><main><nav><a href="../index.html">Venture Lab home</a></nav><h1>Is this a business?</h1>
+<p><strong>Short answer: a small service or a feature, probably not a software company.</strong> The job is real, dated and required by law. It is also once a year, already free from the EPA, and done for $325 by at least one rural water association.</p>
+<h2>What we know</h2>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Fact</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>New rule bites on reports due July 1, 2027</td>
+<td>40 CFR 141.152 and 141.155, read on eCFR</td>
+</tr>
+<tr>
+<td>A trade association charges $325 for systems under 10,000</td>
+<td>Delaware Rural Water Association fee schedule</td>
+</tr>
+<tr>
+<td>A vendor lists $699 to $1,499 per report. Its other pages conflict ($299, or free through launch)</td>
+<td>TapWaterData, see RESEARCH.md</td>
+</tr>
+<tr>
+<td>A free federal tool and at least one free state generator exist</td>
+<td>Connecticut DPH, Wisconsin DNR</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Arithmetic (all assumptions)</h2>
+<ul>
+<li>Planned pricing: $149 per report. Assumption, set at under half the $325 fee.</li>
+<li>Small community systems in the US: about 40,000. Assumption from general knowledge, not looked up.</li>
+<li>1% of them buy: 400 reports, about $60,000 a year, before the cost of reaching 40,000 part-time operators and answering their calls in May and June.</li>
+<li>To reach $250,000 a year needs about 1,700 systems, or 4%. That is hard for a once-a-year purchase with a free alternative.</li>
+</ul>
+<h2>Better shapes than selling to operators one by one</h2>
+<ol>
+<li><strong>Sell to those who already do many reports</strong>: rural water associations, contract operators, small engineering firms. One buyer, dozens of reports. If Delaware charges $325 each, saving two hours a report is worth paying for. Assumption: they do them by hand today.</li>
+<li><strong>Certified labs</strong>, as an add-on: they hold the data, so the paste step goes away.</li>
+<li><strong>A done-for-you service</strong> at about $250, using this tool behind the scenes. Easiest to test.</li>
+</ol>
+<h2>Counter-arguments</h2>
+<ul>
+<li>EPA may update iWriter for the new rule. Then the main timing argument goes.</li>
+<li>States hold the compliance data and could send systems a finished draft. Wisconsin is part of the way there.</li>
+<li>An error in a required report hurts the customer and us. Liability, insurance and yearly rule upkeep are real costs. The PFAS and lead rules are both moving now.</li>
+<li>We have no evidence that operators dislike the free tool.</li>
+</ul>
+<h2>Kill criterion</h2>
+<p>Stop if, by <strong>March 15, 2027</strong>, either is true: EPA has released an iWriter that covers the 2027 rule and three of the first five operators asked say it is fine; or fewer than 2 of 25 contacted associations, contract operators or firms agree to pay for a pilot.</p>
+<h2>Test for under $100</h2>
+<p><strong>Hypothesis:</strong> people who prepare several CCRs a year will pay at least $75 per report to save time on the 2026-data reports.</p>
+<ol>
+<li>Free: open https://sdwis.epa.gov/ccriwriter, or email the EPA contact on https://www.epa.gov/ccr, and find out whether iWriter covers the 2027 rule. Do this first. EPA's public pages do not say.</li>
+<li>About 1 hour: have someone who prepares these reports read section 2 of <code>VERIFY.md</code> and one sample report.</li>
+<li>$0: list 25 associations, contract operators and small firms from public directories.</li>
+<li>$12: a domain. Post the landing page with one form: "Send us last year's lab results and we will return a draft in two days."</li>
+<li>$0: send 25 messages, make 10 calls.</li>
+<li>Up to $80: a small listing or newsletter slot with one state association. Price not checked.</li>
+</ol>
+<p><strong>Pass:</strong> 2 or more agree to a paid pilot at $75 or more a report, or 5 or more send real lab data. <strong>Fail:</strong> anything less.</p>
+<h3>Interview questions</h3>
+<ol>
+<li>Tell me about the last CCR you did. Who did what?</li>
+<li>How long did it take, from getting the lab results to sending it out?</li>
+<li>What did you use? What was annoying about it?</li>
+<li>Has the state ever sent one back? What for?</li>
+<li>What do the lab results look like when you get them? Can I see one with the name removed?</li>
+<li>What have you heard about the 2027 changes?</li>
+<li>Do you pay anyone for any part of this? How much?</li>
+<li>How many do you prepare a year?</li>
+<li>If the free EPA tool covered the new rule, would you need anything else?</li>
+<li>Who would have to approve a $150 purchase?</li>
+</ol>
+<h3>Outreach message: DRAFT, not sent</h3>
+<blockquote>
+<p>Subject: The new CCR rule and your member systems</p>
+<p>Hello,</p>
+<p>I saw that your association helps small systems with their CCRs. I have a working tool that turns pasted lab results into a draft report with the new summary page, and flags things like unit mix-ups, TTHM averages over the limit and missing sections. It is a prototype, and I am trying to learn whether it would save you time.</p>
+<p>Could I have 15 minutes to watch how you do one today? If you have a lab file with the name removed, I will send back a draft at no charge.</p>
+</blockquote></main></body></html>

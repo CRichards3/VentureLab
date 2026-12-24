@@ -1,0 +1,25 @@
+id,idea,customer,seed,demand,diff,feasibility,acquisition,economics,mvp,confidence
+ccr,Water-quality report builder (CCR),Operators of small community water systems,no,4,3,4,4,4,4,Med
+reserve,DIY reserve-study workbook,Volunteer boards of small self-managed HOAs,no,4,2,4,3,5,5,Med
+hood,Kitchen-exhaust cleaning report,Owner-operator hood cleaners,no,3,2,4,4,4,5,Med
+fence,Fence-contractor quoting kit,Small fence contractors,yes,4,2,4,3,4,4,Med
+gpsr,EU product-safety file maker (GPSR),Handmade sellers shipping to the EU,no,3,3,4,3,4,4,Low
+backflow,Backflow test-form filler,Independent backflow testers,no,4,2,2,4,4,3,Med
+exhibit,Offline Mac exhibit binder,Solo attorneys and paralegals on Macs,no,3,2,5,2,5,5,Med
+balcony,California balcony-inspection report assembler,Small engineering and architecture firms,no,3,4,3,3,4,3,Low
+tide,"""The tide that day"" print",Gift buyers with a beach and a date,no,3,3,5,2,3,5,Low
+packet,Accessible agenda-packet builder,Clerks of special districts and small towns,no,4,2,3,3,4,3,Med
+permit,Pool-permit sheet for fence contractors,Fence contractors in one metro,no,4,2,3,3,3,4,Low
+chimney,Chimney inspection report writer,Owner-operator chimney sweeps,no,3,2,4,3,4,4,Med
+interpreter,Court-interpreter claim calculator,Freelance court interpreters,no,2,3,4,3,4,4,Low
+inspection,Property inspection reports,Small landlords,yes,4,1,4,2,3,5,High
+rrp,Lead-safe renovation job binder (RRP),Renovators and painters in pre-1978 homes,no,3,1,4,3,3,5,Med
+puzzle,Family logic-puzzle book,Gift buyers for puzzle-loving relatives,no,2,4,4,2,4,4,Low
+cottage,Cottage-food label and batch sheet,Home bakers and hobby food makers,no,3,2,4,2,3,5,Low
+maps,Personalised map and route prints,Runners/cyclists/couples buying gifts,yes,4,1,4,1,3,5,High
+caption,Offline caption auditor for meeting video,Local-government media staff,no,3,1,4,2,4,4,Med
+estate,Estate-sale lot sheet and tag printer,Small estate liquidators,no,2,2,3,3,4,3,Low
+proptax,Property-tax appeal evidence packet,Homeowners who think they are over-assessed,no,4,2,2,2,3,2,Med
+backyard,Backyard Studio fit/cost/scope packet,Homeowners planning a yard project,yes,3,2,3,2,3,3,Med
+video,Product video from supplied photos,Small online sellers,yes,3,1,3,1,2,4,High
+desk,Desk departure board,Commuters and train enthusiasts,no,2,3,2,2,1,1,Low

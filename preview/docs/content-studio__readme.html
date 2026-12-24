@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Content studio</title><style>:root{--ink:#17201c;--line:#c9d2cd;--bg:#f3f6f4;--link:#0b5d43}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:820px;margin:0 auto;padding:28px 20px 80px;overflow-wrap:anywhere}h1{font-size:clamp(30px,5vw,42px);line-height:1.1;letter-spacing:-.02em}h2{font-size:26px;line-height:1.2;margin:44px 0 10px}h3{font-size:20px;margin:28px 0 6px}a{color:var(--link);text-underline-offset:3px}a:focus-visible{outline:3px solid #e0a100;outline-offset:3px}.t{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;font-size:16px;overflow-wrap:normal}th,td{text-align:left;vertical-align:top;padding:8px 14px 8px 0;border-bottom:1px solid var(--line)}pre{background:#fff;border:1px solid var(--line);padding:12px 14px;overflow-x:auto}code{font:15px/1.5 ui-monospace,Menlo,Consolas,monospace}li{margin:5px 0}nav a{display:inline-block;padding:10px 0}</style></head><body><main><nav><a href="../index.html">Venture Lab home</a></nav><h1>Content studio</h1>
+<p>A small code-based renderer for vertical (1080×1920, 30 fps) explainers. Every film is a pure function of time, so the preview and the export are identical.
+All geometry, motion and type is original. No generative video, stock footage, music or synthetic voice.</p>
+<h2>Films</h2>
+<div class="t"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Concept</th>
+<th>Length</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>renders/scale-theory.mp4</code></td>
+<td>Scale Theory</td>
+<td>62 s</td>
+<td><strong>Complete pilot</strong>: "How big is a trillion?"</td>
+</tr>
+<tr>
+<td><code>renders/shop-math.mp4</code></td>
+<td>Business Decoded ("Shop Math")</td>
+<td>26 s</td>
+<td>Style test: "How many coffees before the owner gets paid?"</td>
+</tr>
+<tr>
+<td><code>renders/borderline.mp4</code></td>
+<td>Borderline</td>
+<td>18 s</td>
+<td>Style test: "Why is everyone in Canada down here?"</td>
+</tr>
+<tr>
+<td><code>renders/inside-toilet.mp4</code></td>
+<td>Inside Everything</td>
+<td>20 s</td>
+<td>Style test: airplane toilet cutaway</td>
+</tr>
+<tr>
+<td><code>renders/marbles.mp4</code></td>
+<td>Simulation Lab</td>
+<td>30 s</td>
+<td>Style test: 10,000 marbles; the final count is computed, not scripted</td>
+</tr>
+</tbody>
+</table></div>
+<p>Exports are <strong>silent</strong>. Each has a matching <code>.srt</code>, which is also the narration script with timings.</p>
+<h2>Commands</h2>
+<pre><code class="language-bash">npm ci
+</code></pre>
+<pre><code class="language-bash">npm run dev
+</code></pre>
+<pre><code class="language-bash">npm test
+</code></pre>
+<pre><code class="language-bash">npm run build &amp;&amp; npm run render -- scale-theory
+</code></pre>
+<p>Preview a film with <code>?film=shop-math</code> (ids: <code>scale-theory</code>, <code>shop-math</code>, <code>borderline</code>, <code>inside-toilet</code>, <code>marbles</code>). The marble film simulates for up to a minute before its first frame.</p>
+<p>Render options: <code>--from 20 --to 32</code> (section), <code>--stills 1,4.5</code> (frames), <code>--workers 3</code>, <code>--crf 19</code>, <code>--out file.mp4</code>.</p>
+<h3>Add your own narration</h3>
+<p>Read the <code>.srt</code> aloud, record it, then:</p>
+<pre><code class="language-bash">npm run render -- scale-theory --narration voice.wav --out renders/scale-theory-voiced.mp4
+</code></pre>
+<p>If your read runs longer or shorter, edit the cue times at the top of <code>src/films/scale-theory.ts</code>.</p>
+<p>Rendering needs <code>ffmpeg</code> and Playwright with Chromium installed.</p>
+<h2>Where the facts come from</h2>
+<ul>
+<li>Trillion: <code>../channels/PILOT_FACTS.md</code>; arithmetic in <code>src/films/scale-facts.ts</code>, tested.</li>
+<li>Canada: Statistics Canada (66% within 100 km of the southern border; about 4% of territory). Natural Earth map data, public domain; prepared by <code>tools/prep_canada.py</code>. Our own geometry gives 4.8% of land for the strip, against the published "about 4%".</li>
+<li>Toilet: pressures from the standard atmosphere formula. The mechanism and the ~15,000 ft blower threshold come from patent and press search results. <strong>Check before publishing.</strong></li>
+<li>Coffee: price is Toast's October 2026 median (vendor data). Every other cost is our assumption, and the film says so.</li>
+<li>Marbles: our simulation. Seed 7 gives 4,875 escaped.</li>
+</ul>
+<h2>Break-even workbook</h2>
+<p><code>break-even-workbook/break-even-workbook.xlsx</code> is the first non-ad revenue test in the 30-day plan. All results are live formulas. Rebuild it with <code>python3 break-even-workbook/build.py</code> (needs openpyxl). Open it in Excel, Numbers or Sheets; file previewers may show blank results because values calculate on opening.</p>
+<h2>Not done</h2>
+<p>No narration or sound. Facts were checked through search results, not by opening the source pages. Nothing has been published.</p>
+<h2>Licences</h2>
+<p>three.js (MIT). Fonts: Archivo, Martian Mono, Overpass, Barlow Semi Condensed, Courier Prime, Big Shoulders (OFL). <code>video-studio</code> (MIT) was inspected, not used: it is a Windows-first desktop app, and its marketplace styles have separate terms.
+<strong>Remotion was not used</strong>: its licence has company-size conditions we could not open to confirm, and a plain canvas pipeline avoids the question.</p></main></body></html>

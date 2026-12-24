@@ -1,0 +1,16 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { GpxError, parseGpx } from '../src/engine/gpx';
+const wrap = (b: string) => `<?xml version="1.0"?><gpx version="1.1" creator="t">${b}</gpx>`;
+const pt = (lat: any, lon: any, x = '') => `<trkpt lat="${lat}" lon="${lon}">${x}</trkpt>`;
+describe('gpx', () => {
+  it('reads points, elevation, time and an escaped name', () => { const g = parseGpx(wrap(`<trk><name>Up &amp; over</name><trkseg>${pt(1, 2, '<ele>10.5</ele><time>2026-01-01T00:00:00Z</time>')}${pt(1.1, 2, '<ele>11</ele><time>2026-01-01T00:01:00Z</time>')}</trkseg></trk>`)); expect(g.name).toBe('Up & over'); expect(g.points).toHaveLength(2); expect(g.points[0].ele).toBe(10.5); expect(g.points[1].t! - g.points[0].t!).toBe(60); expect(g.warnings).toEqual([]); });
+  it('accepts swapped attribute order, single quotes, self-closing points and namespaces', () => { const g = parseGpx(`<x:gpx><x:trk><x:trkseg><x:trkpt lon='2' lat='1'/><x:trkpt lon='2' lat='1.1'><x:ele>5</x:ele></x:trkpt></x:trkseg></x:trk></x:gpx>`); expect(g.points.map(p => p.lat)).toEqual([1, 1.1]); });
+  it('CDATA names and commented-out points', () => { const g = parseGpx(wrap(`<trk><name><![CDATA[A < B]]></name><trkseg><!-- ${pt(9, 9)} -->${pt(1, 2)}${pt(1, 3)}</trkseg></trk>`)); expect(g.name).toBe('A < B'); expect(g.points).toHaveLength(2); });
+  it('falls back to route points and joins segments', () => { expect(parseGpx(wrap('<rte><rtept lat="1" lon="1"/><rtept lat="2" lon="1"/></rte>')).kind).toBe('route'); const g = parseGpx(wrap(`<trk><trkseg>${pt(1, 1)}${pt(1, 2)}</trkseg><trkseg>${pt(1, 3)}</trkseg></trk>`)); expect(g.points).toHaveLength(3); expect(g.warnings.join()).toMatch(/2 pieces/); });
+  it('skips impossible positions and says so', () => { const g = parseGpx(wrap(`<trk><trkseg>${pt(1, 1)}${pt('abc', 1)}${pt(91, 1)}${pt(1, 1.1)}</trkseg></trk>`)); expect(g.points).toHaveLength(2); expect(g.warnings.join()).toMatch(/2 points without a valid position/); });
+  it('keeps what it can from a truncated file', () => { const g = parseGpx(`<gpx><trk><trkseg>${pt(1, 1)}${pt(1, 1.1)}<trkpt lat="1" lo`); expect(g.points).toHaveLength(2); expect(g.warnings.join()).toMatch(/cut off/); });
+  it.each([['', /empty/], ['   ', /empty/], ['dear diary', /GPX/], ['<TrainingCenterDatabase>', /TCX/], ['<kml ></kml>', /KML/], [wrap('<wpt lat="1" lon="1"/>'), /no recorded track/], [wrap(`<trk><trkseg>${pt('x', 'y')}</trkseg></trk>`), /no usable/]])('refuses %j politely', (s, re) => { expect(() => parseGpx(s)).toThrow(GpxError); expect(() => parseGpx(s)).toThrow(re); });
+  it('ignores nonsense elevation and drops patchy time', () => { const g = parseGpx(wrap(`<trk><trkseg>${pt(1, 1, '<ele>high</ele><time>whenever</time>')}${pt(1, 1.1, '<ele>99999</ele>')}</trkseg></trk>`)); expect(g.points.every(p => p.ele === undefined && p.t === undefined)).toBe(true); });
+  it.each(['made-up-marathon', 'made-up-canyon-crossing', 'made-up-ridge-day'])('sample %s says it is invented', n => { const s = readFileSync(`samples/${n}.gpx`, 'utf8'); expect(s).toMatch(/Invented sample data\. Not a real recording/); expect(parseGpx(s).name).toMatch(/sample/); expect(parseGpx(s).warnings).toEqual([]); });
+});

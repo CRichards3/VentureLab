@@ -1,0 +1,897 @@
+{
+  "app": "postline",
+  "kind": "job",
+  "job": {
+    "schema": 1,
+    "id": "sample-2",
+    "name": "L-shaped yard with a gate",
+    "sample": true,
+    "createdAt": "2026-12-24T08:07:18.918Z",
+    "updatedAt": "2026-12-24T08:07:18.918Z",
+    "customer": {
+      "name": "Lee Sample",
+      "phone": "(555) 010-0127",
+      "email": "lee@example.com",
+      "address": "77 Cutler Ave, Sampletown",
+      "notes": "Wants the dog kept in. Gate wide enough for the mower."
+    },
+    "site": {
+      "runs": [
+        {
+          "id": "rmy1a3kw526g",
+          "points": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 64,
+              "y": 0
+            },
+            {
+              "x": 64,
+              "y": 38.5
+            }
+          ],
+          "segments": [
+            {
+              "id": "smy1a3kw5344",
+              "slopePct": 0,
+              "grade": "rack",
+              "tearOut": "none"
+            },
+            {
+              "id": "smy1a3kw54b7",
+              "slopePct": 0,
+              "grade": "rack",
+              "tearOut": "none"
+            }
+          ],
+          "closed": false
+        }
+      ],
+      "gates": [
+        {
+          "id": "g-walk",
+          "segmentId": "smy1a3kw54b7",
+          "offset": 6,
+          "opening": 4,
+          "kind": "walk"
+        }
+      ],
+      "obstacles": [
+        {
+          "id": "ob-ac",
+          "x": 58,
+          "y": 9,
+          "kind": "structure",
+          "note": "AC unit",
+          "extraHours": 0
+        }
+      ],
+      "background": null,
+      "lengthBasis": "ground",
+      "frostDepthIn": 0
+    },
+    "crewOptionId": "omy1a3kw5gws",
+    "extras": [],
+    "book": {
+      "post-4x4-8": {
+        "id": "post-4x4-8",
+        "group": "Wood posts",
+        "label": "4x4 treated post, 8 ft",
+        "unit": "each",
+        "cents": 1300,
+        "sample": true
+      },
+      "post-4x4-10": {
+        "id": "post-4x4-10",
+        "group": "Wood posts",
+        "label": "4x4 treated post, 10 ft",
+        "unit": "each",
+        "cents": 1800,
+        "sample": true
+      },
+      "post-4x4-12": {
+        "id": "post-4x4-12",
+        "group": "Wood posts",
+        "label": "4x4 treated post, 12 ft",
+        "unit": "each",
+        "cents": 2400,
+        "sample": true
+      },
+      "post-4x4-16": {
+        "id": "post-4x4-16",
+        "group": "Wood posts",
+        "label": "4x4 treated post, 16 ft",
+        "unit": "each",
+        "cents": 3600,
+        "sample": true
+      },
+      "post-6x6-8": {
+        "id": "post-6x6-8",
+        "group": "Wood posts",
+        "label": "6x6 treated gate post, 8 ft",
+        "unit": "each",
+        "cents": 3400,
+        "sample": true
+      },
+      "post-6x6-10": {
+        "id": "post-6x6-10",
+        "group": "Wood posts",
+        "label": "6x6 treated gate post, 10 ft",
+        "unit": "each",
+        "cents": 4400,
+        "sample": true
+      },
+      "post-6x6-12": {
+        "id": "post-6x6-12",
+        "group": "Wood posts",
+        "label": "6x6 treated gate post, 12 ft",
+        "unit": "each",
+        "cents": 5400,
+        "sample": true
+      },
+      "post-6x6-16": {
+        "id": "post-6x6-16",
+        "group": "Wood posts",
+        "label": "6x6 treated gate post, 16 ft",
+        "unit": "each",
+        "cents": 7800,
+        "sample": true
+      },
+      "rail-8": {
+        "id": "rail-8",
+        "group": "Wood rails and boards",
+        "label": "2x4 treated rail, 8 ft",
+        "unit": "each",
+        "cents": 525,
+        "sample": true
+      },
+      "rail-16": {
+        "id": "rail-16",
+        "group": "Wood rails and boards",
+        "label": "2x4 treated rail, 16 ft",
+        "unit": "each",
+        "cents": 1250,
+        "sample": true
+      },
+      "picket-pine-6-4": {
+        "id": "picket-pine-6-4",
+        "group": "Wood rails and boards",
+        "label": "1x6 treated picket, 4 ft",
+        "unit": "each",
+        "cents": 240,
+        "sample": true
+      },
+      "picket-pine-6-6": {
+        "id": "picket-pine-6-6",
+        "group": "Wood rails and boards",
+        "label": "1x6 treated picket, 6 ft",
+        "unit": "each",
+        "cents": 340,
+        "sample": true
+      },
+      "picket-pine-6-8": {
+        "id": "picket-pine-6-8",
+        "group": "Wood rails and boards",
+        "label": "1x6 treated picket, 8 ft",
+        "unit": "each",
+        "cents": 560,
+        "sample": true
+      },
+      "picket-cedar-6-4": {
+        "id": "picket-cedar-6-4",
+        "group": "Wood rails and boards",
+        "label": "1x6 cedar picket, 4 ft",
+        "unit": "each",
+        "cents": 410,
+        "sample": true
+      },
+      "picket-cedar-6-6": {
+        "id": "picket-cedar-6-6",
+        "group": "Wood rails and boards",
+        "label": "1x6 cedar picket, 6 ft",
+        "unit": "each",
+        "cents": 590,
+        "sample": true
+      },
+      "picket-cedar-6-8": {
+        "id": "picket-cedar-6-8",
+        "group": "Wood rails and boards",
+        "label": "1x6 cedar picket, 8 ft",
+        "unit": "each",
+        "cents": 870,
+        "sample": true
+      },
+      "picket-pine-4-4": {
+        "id": "picket-pine-4-4",
+        "group": "Wood rails and boards",
+        "label": "1x4 treated picket, 4 ft",
+        "unit": "each",
+        "cents": 195,
+        "sample": true
+      },
+      "picket-pine-4-6": {
+        "id": "picket-pine-4-6",
+        "group": "Wood rails and boards",
+        "label": "1x4 treated picket, 6 ft",
+        "unit": "each",
+        "cents": 275,
+        "sample": true
+      },
+      "picket-pine-4-8": {
+        "id": "picket-pine-4-8",
+        "group": "Wood rails and boards",
+        "label": "1x4 treated picket, 8 ft",
+        "unit": "each",
+        "cents": 440,
+        "sample": true
+      },
+      "picket-cedar-4-4": {
+        "id": "picket-cedar-4-4",
+        "group": "Wood rails and boards",
+        "label": "1x4 cedar picket, 4 ft",
+        "unit": "each",
+        "cents": 310,
+        "sample": true
+      },
+      "picket-cedar-4-6": {
+        "id": "picket-cedar-4-6",
+        "group": "Wood rails and boards",
+        "label": "1x4 cedar picket, 6 ft",
+        "unit": "each",
+        "cents": 440,
+        "sample": true
+      },
+      "picket-cedar-4-8": {
+        "id": "picket-cedar-4-8",
+        "group": "Wood rails and boards",
+        "label": "1x4 cedar picket, 8 ft",
+        "unit": "each",
+        "cents": 660,
+        "sample": true
+      },
+      "cap-8": {
+        "id": "cap-8",
+        "group": "Wood rails and boards",
+        "label": "2x6 cap board, 8 ft",
+        "unit": "each",
+        "cents": 950,
+        "sample": true
+      },
+      "trim-8": {
+        "id": "trim-8",
+        "group": "Wood rails and boards",
+        "label": "1x4 trim board, 8 ft",
+        "unit": "each",
+        "cents": 500,
+        "sample": true
+      },
+      "nails": {
+        "id": "nails",
+        "group": "Fasteners",
+        "label": "Galvanized ring-shank picket nails, box of 1,000",
+        "unit": "box",
+        "cents": 3200,
+        "sample": true
+      },
+      "screws": {
+        "id": "screws",
+        "group": "Fasteners",
+        "label": "3 in exterior rail screws, box of 250",
+        "unit": "box",
+        "cents": 2800,
+        "sample": true
+      },
+      "conc-50": {
+        "id": "conc-50",
+        "group": "Concrete and base",
+        "label": "Concrete mix, 50 lb",
+        "unit": "bag",
+        "cents": 475,
+        "sample": true
+      },
+      "conc-60": {
+        "id": "conc-60",
+        "group": "Concrete and base",
+        "label": "Concrete mix, 60 lb",
+        "unit": "bag",
+        "cents": 525,
+        "sample": true
+      },
+      "conc-80": {
+        "id": "conc-80",
+        "group": "Concrete and base",
+        "label": "Concrete mix, 80 lb",
+        "unit": "bag",
+        "cents": 625,
+        "sample": true
+      },
+      "gravel": {
+        "id": "gravel",
+        "group": "Concrete and base",
+        "label": "Drainage gravel, 0.5 cu ft",
+        "unit": "bag",
+        "cents": 500,
+        "sample": true
+      },
+      "gate-frame-walk": {
+        "id": "gate-frame-walk",
+        "group": "Gate parts",
+        "label": "Steel frame kit for wood gate, walk leaf",
+        "unit": "leaf",
+        "cents": 8500,
+        "sample": true
+      },
+      "gate-frame-wide": {
+        "id": "gate-frame-wide",
+        "group": "Gate parts",
+        "label": "Steel frame kit for wood gate, wide leaf",
+        "unit": "leaf",
+        "cents": 12500,
+        "sample": true
+      },
+      "gate-hinges": {
+        "id": "gate-hinges",
+        "group": "Gate parts",
+        "label": "Heavy hinge pair",
+        "unit": "pair",
+        "cents": 3200,
+        "sample": true
+      },
+      "gate-latch": {
+        "id": "gate-latch",
+        "group": "Gate parts",
+        "label": "Gate latch, lockable",
+        "unit": "each",
+        "cents": 2800,
+        "sample": true
+      },
+      "gate-drop": {
+        "id": "gate-drop",
+        "group": "Gate parts",
+        "label": "Drop rod for double gate",
+        "unit": "each",
+        "cents": 3000,
+        "sample": true
+      },
+      "cl-line-6": {
+        "id": "cl-line-6",
+        "group": "Chain link",
+        "label": "Line post 1-7/8 in, 6 ft",
+        "unit": "each",
+        "cents": 1400,
+        "sample": true
+      },
+      "cl-line-8": {
+        "id": "cl-line-8",
+        "group": "Chain link",
+        "label": "Line post 1-7/8 in, 8 ft",
+        "unit": "each",
+        "cents": 1900,
+        "sample": true
+      },
+      "cl-line-10": {
+        "id": "cl-line-10",
+        "group": "Chain link",
+        "label": "Line post 1-7/8 in, 10 ft",
+        "unit": "each",
+        "cents": 2400,
+        "sample": true
+      },
+      "cl-line-12": {
+        "id": "cl-line-12",
+        "group": "Chain link",
+        "label": "Line post 1-7/8 in, 12 ft",
+        "unit": "each",
+        "cents": 3000,
+        "sample": true
+      },
+      "cl-term-6": {
+        "id": "cl-term-6",
+        "group": "Chain link",
+        "label": "Terminal post 2-3/8 in, 6 ft",
+        "unit": "each",
+        "cents": 2100,
+        "sample": true
+      },
+      "cl-term-8": {
+        "id": "cl-term-8",
+        "group": "Chain link",
+        "label": "Terminal post 2-3/8 in, 8 ft",
+        "unit": "each",
+        "cents": 2800,
+        "sample": true
+      },
+      "cl-term-10": {
+        "id": "cl-term-10",
+        "group": "Chain link",
+        "label": "Terminal post 2-3/8 in, 10 ft",
+        "unit": "each",
+        "cents": 3500,
+        "sample": true
+      },
+      "cl-term-12": {
+        "id": "cl-term-12",
+        "group": "Chain link",
+        "label": "Terminal post 2-3/8 in, 12 ft",
+        "unit": "each",
+        "cents": 4300,
+        "sample": true
+      },
+      "cl-gate-6": {
+        "id": "cl-gate-6",
+        "group": "Chain link",
+        "label": "Gate post 2-7/8 in, 6 ft",
+        "unit": "each",
+        "cents": 3000,
+        "sample": true
+      },
+      "cl-gate-8": {
+        "id": "cl-gate-8",
+        "group": "Chain link",
+        "label": "Gate post 2-7/8 in, 8 ft",
+        "unit": "each",
+        "cents": 4000,
+        "sample": true
+      },
+      "cl-gate-10": {
+        "id": "cl-gate-10",
+        "group": "Chain link",
+        "label": "Gate post 2-7/8 in, 10 ft",
+        "unit": "each",
+        "cents": 5000,
+        "sample": true
+      },
+      "cl-gate-12": {
+        "id": "cl-gate-12",
+        "group": "Chain link",
+        "label": "Gate post 2-7/8 in, 12 ft",
+        "unit": "each",
+        "cents": 6100,
+        "sample": true
+      },
+      "cl-rail": {
+        "id": "cl-rail",
+        "group": "Chain link",
+        "label": "Top rail 1-3/8 in, swedged, 21 ft",
+        "unit": "each",
+        "cents": 2600,
+        "sample": true
+      },
+      "cl-fabric-galv-4": {
+        "id": "cl-fabric-galv-4",
+        "group": "Chain link",
+        "label": "Galvanized fabric 4 ft high, 50 ft roll",
+        "unit": "roll",
+        "cents": 11000,
+        "sample": true
+      },
+      "cl-fabric-galv-5": {
+        "id": "cl-fabric-galv-5",
+        "group": "Chain link",
+        "label": "Galvanized fabric 5 ft high, 50 ft roll",
+        "unit": "roll",
+        "cents": 13800,
+        "sample": true
+      },
+      "cl-fabric-galv-6": {
+        "id": "cl-fabric-galv-6",
+        "group": "Chain link",
+        "label": "Galvanized fabric 6 ft high, 50 ft roll",
+        "unit": "roll",
+        "cents": 16500,
+        "sample": true
+      },
+      "cl-fabric-galv-8": {
+        "id": "cl-fabric-galv-8",
+        "group": "Chain link",
+        "label": "Galvanized fabric 8 ft high, 50 ft roll",
+        "unit": "roll",
+        "cents": 23500,
+        "sample": true
+      },
+      "cl-fabric-black-4": {
+        "id": "cl-fabric-black-4",
+        "group": "Chain link",
+        "label": "Black coated fabric 4 ft high, 50 ft roll",
+        "unit": "roll",
+        "cents": 16500,
+        "sample": true
+      },
+      "cl-fabric-black-5": {
+        "id": "cl-fabric-black-5",
+        "group": "Chain link",
+        "label": "Black coated fabric 5 ft high, 50 ft roll",
+        "unit": "roll",
+        "cents": 20500,
+        "sample": true
+      },
+      "cl-fabric-black-6": {
+        "id": "cl-fabric-black-6",
+        "group": "Chain link",
+        "label": "Black coated fabric 6 ft high, 50 ft roll",
+        "unit": "roll",
+        "cents": 24500,
+        "sample": true
+      },
+      "cl-fabric-black-8": {
+        "id": "cl-fabric-black-8",
+        "group": "Chain link",
+        "label": "Black coated fabric 8 ft high, 50 ft roll",
+        "unit": "roll",
+        "cents": 34500,
+        "sample": true
+      },
+      "cl-ties": {
+        "id": "cl-ties",
+        "group": "Chain link",
+        "label": "Tie wires, bag of 100",
+        "unit": "bag",
+        "cents": 1400,
+        "sample": true
+      },
+      "cl-bar": {
+        "id": "cl-bar",
+        "group": "Chain link",
+        "label": "Tension bar",
+        "unit": "each",
+        "cents": 600,
+        "sample": true
+      },
+      "cl-tband": {
+        "id": "cl-tband",
+        "group": "Chain link",
+        "label": "Tension band with bolt",
+        "unit": "each",
+        "cents": 160,
+        "sample": true
+      },
+      "cl-bband": {
+        "id": "cl-bband",
+        "group": "Chain link",
+        "label": "Brace band with bolt",
+        "unit": "each",
+        "cents": 180,
+        "sample": true
+      },
+      "cl-railend": {
+        "id": "cl-railend",
+        "group": "Chain link",
+        "label": "Rail end cup",
+        "unit": "each",
+        "cents": 220,
+        "sample": true
+      },
+      "cl-loop": {
+        "id": "cl-loop",
+        "group": "Chain link",
+        "label": "Line post loop cap",
+        "unit": "each",
+        "cents": 200,
+        "sample": true
+      },
+      "cl-dome": {
+        "id": "cl-dome",
+        "group": "Chain link",
+        "label": "Terminal post cap",
+        "unit": "each",
+        "cents": 250,
+        "sample": true
+      },
+      "cl-twire": {
+        "id": "cl-twire",
+        "group": "Chain link",
+        "label": "Bottom tension wire",
+        "unit": "ft",
+        "cents": 18,
+        "sample": true
+      },
+      "cl-rings": {
+        "id": "cl-rings",
+        "group": "Chain link",
+        "label": "Hog rings, bag of 100",
+        "unit": "bag",
+        "cents": 900,
+        "sample": true
+      },
+      "cl-leaf": {
+        "id": "cl-leaf",
+        "group": "Chain link",
+        "label": "Ready-made gate leaf, per ft of width",
+        "unit": "ft",
+        "cents": 3800,
+        "sample": true
+      },
+      "cl-gatehw": {
+        "id": "cl-gatehw",
+        "group": "Chain link",
+        "label": "Gate hinge set",
+        "unit": "set",
+        "cents": 2200,
+        "sample": true
+      },
+      "cl-black-extra": {
+        "id": "cl-black-extra",
+        "group": "Chain link",
+        "label": "Black coating extra on posts, rail and fittings",
+        "unit": "ft",
+        "cents": 320,
+        "sample": true
+      },
+      "vy-post-8": {
+        "id": "vy-post-8",
+        "group": "Vinyl",
+        "label": "5x5 vinyl post, 8 ft",
+        "unit": "each",
+        "cents": 3800,
+        "sample": true
+      },
+      "vy-post-9": {
+        "id": "vy-post-9",
+        "group": "Vinyl",
+        "label": "5x5 vinyl post, 9 ft",
+        "unit": "each",
+        "cents": 4300,
+        "sample": true
+      },
+      "vy-post-10": {
+        "id": "vy-post-10",
+        "group": "Vinyl",
+        "label": "5x5 vinyl post, 10 ft",
+        "unit": "each",
+        "cents": 4900,
+        "sample": true
+      },
+      "vy-post-12": {
+        "id": "vy-post-12",
+        "group": "Vinyl",
+        "label": "5x5 vinyl post, 12 ft",
+        "unit": "each",
+        "cents": 6000,
+        "sample": true
+      },
+      "vy-insert": {
+        "id": "vy-insert",
+        "group": "Vinyl",
+        "label": "Aluminum gate post stiffener",
+        "unit": "each",
+        "cents": 4200,
+        "sample": true
+      },
+      "vy-cap": {
+        "id": "vy-cap",
+        "group": "Vinyl",
+        "label": "Vinyl post cap",
+        "unit": "each",
+        "cents": 400,
+        "sample": true
+      },
+      "vy-panel-4": {
+        "id": "vy-panel-4",
+        "group": "Vinyl",
+        "label": "Vinyl panel kit, 4 ft high",
+        "unit": "each",
+        "cents": 9200,
+        "sample": true
+      },
+      "vy-panel-5": {
+        "id": "vy-panel-5",
+        "group": "Vinyl",
+        "label": "Vinyl panel kit, 5 ft high",
+        "unit": "each",
+        "cents": 11800,
+        "sample": true
+      },
+      "vy-panel-6": {
+        "id": "vy-panel-6",
+        "group": "Vinyl",
+        "label": "Vinyl panel kit, 6 ft high",
+        "unit": "each",
+        "cents": 13800,
+        "sample": true
+      },
+      "vy-panel-8": {
+        "id": "vy-panel-8",
+        "group": "Vinyl",
+        "label": "Vinyl panel kit, 8 ft high",
+        "unit": "each",
+        "cents": 23500,
+        "sample": true
+      },
+      "vy-gate": {
+        "id": "vy-gate",
+        "group": "Vinyl",
+        "label": "Vinyl gate leaf kit, per ft of width",
+        "unit": "ft",
+        "cents": 7200,
+        "sample": true
+      },
+      "dump": {
+        "id": "dump",
+        "group": "Tear-out",
+        "label": "Dump run, fee per load",
+        "unit": "load",
+        "cents": 9500,
+        "sample": true
+      }
+    },
+    "rates": {
+      "laborCentsPerHour": 4800,
+      "crewSize": 3,
+      "hoursPerDay": 8,
+      "labor": {
+        "perPost": 0.6,
+        "perGatePost": 0.9,
+        "woodPerFt": 0.11,
+        "bobFactor": 1.35,
+        "vinylPerPanel": 0.6,
+        "chainPerFt": 0.05,
+        "chainPerTerminal": 0.35,
+        "walkGate": 2,
+        "doubleGate": 4,
+        "tearPerFt": 0.05,
+        "tearPerPost": 0.25,
+        "setup": 3,
+        "capPerFt": 0.03
+      },
+      "materialsTaxPct": 7,
+      "overheadPct": 15,
+      "profitMode": "margin",
+      "profitPct": 20,
+      "minimumCents": 150000,
+      "roundToCents": 500,
+      "customerTaxPct": 0,
+      "tearFtPerLoad": 80
+    },
+    "company": {
+      "name": "Sample Fence Co.",
+      "phone": "(555) 010-0142",
+      "email": "office@example.com",
+      "address": "12 Yard Road, Sampletown",
+      "license": ""
+    },
+    "locateTicket": "",
+    "proposal": {
+      "number": "SAMPLE-2",
+      "date": "2026-12-24",
+      "validDays": 30,
+      "scope": "",
+      "permitBy": "customer",
+      "startWindow": "Agreed with you after signing and utility marking",
+      "inclusions": [
+        "All materials and labor for the option you choose",
+        "Posts set in concrete",
+        "Site left clean when the work is done"
+      ],
+      "exclusions": [
+        "Permit and HOA fees",
+        "Hand digging through rock or buried concrete",
+        "Repair of private lines that were not pointed out",
+        "Clearing trees or brush from the fence line"
+      ],
+      "deposit": [
+        {
+          "id": "dmy1a3kw6k27",
+          "label": "On signing",
+          "pct": 10
+        },
+        {
+          "id": "dmy1a3kw6lna",
+          "label": "When posts are set",
+          "pct": 40
+        },
+        {
+          "id": "dmy1a3kw6mog",
+          "label": "When the job is done",
+          "pct": 50
+        }
+      ]
+    },
+    "options": [
+      {
+        "id": "omy1a3kw5gws",
+        "tier": "Good",
+        "title": "4 ft galvanized chain link",
+        "blurb": "Galvanized steel mesh with a top rail and a bottom tension wire.",
+        "enabled": true,
+        "spec": {
+          "systemId": "cl-galv",
+          "kind": "chainlink",
+          "heightFt": 4,
+          "maxSpacingFt": 10,
+          "layoutMode": "even",
+          "minBayFt": 2,
+          "postWidthIn": 1.875,
+          "gatePostWidthIn": 2.875,
+          "holeDiaIn": 8,
+          "gateHoleDiaIn": 12,
+          "gravelIn": 4,
+          "bagLb": 60,
+          "wastePct": 3,
+          "concreteWastePct": 10,
+          "woodStyle": "privacy",
+          "species": "pine",
+          "picketWidthIn": 5.5,
+          "picketGapIn": 0,
+          "overlapIn": 1.5,
+          "rails": 2,
+          "railStockFt": 8,
+          "capTrim": false,
+          "coating": "galv",
+          "topRailStockFt": 21
+        },
+        "qtyOverrides": {}
+      },
+      {
+        "id": "omy1a3kw6hou",
+        "tier": "Better",
+        "title": "4 ft black chain link",
+        "blurb": "Black coated mesh, posts and rail. It disappears against planting.",
+        "enabled": true,
+        "spec": {
+          "systemId": "cl-black",
+          "kind": "chainlink",
+          "heightFt": 4,
+          "maxSpacingFt": 10,
+          "layoutMode": "even",
+          "minBayFt": 2,
+          "postWidthIn": 1.875,
+          "gatePostWidthIn": 2.875,
+          "holeDiaIn": 8,
+          "gateHoleDiaIn": 12,
+          "gravelIn": 4,
+          "bagLb": 60,
+          "wastePct": 3,
+          "concreteWastePct": 10,
+          "woodStyle": "privacy",
+          "species": "pine",
+          "picketWidthIn": 5.5,
+          "picketGapIn": 0,
+          "overlapIn": 1.5,
+          "rails": 2,
+          "railStockFt": 8,
+          "capTrim": false,
+          "coating": "black",
+          "topRailStockFt": 21
+        },
+        "qtyOverrides": {}
+      },
+      {
+        "id": "omy1a3kw6itr",
+        "tier": "Best",
+        "title": "6 ft white vinyl privacy",
+        "blurb": "Tongue-and-groove vinyl panels between routed 5x5 posts. No painting.",
+        "enabled": true,
+        "spec": {
+          "systemId": "vinyl-privacy",
+          "kind": "vinyl",
+          "heightFt": 6,
+          "maxSpacingFt": 8,
+          "layoutMode": "full",
+          "minBayFt": 2,
+          "postWidthIn": 5,
+          "gatePostWidthIn": 5,
+          "holeDiaIn": 12,
+          "gateHoleDiaIn": 16,
+          "gravelIn": 4,
+          "bagLb": 60,
+          "wastePct": 0,
+          "concreteWastePct": 10,
+          "woodStyle": "privacy",
+          "species": "pine",
+          "picketWidthIn": 5.5,
+          "picketGapIn": 0,
+          "overlapIn": 1.5,
+          "rails": 3,
+          "railStockFt": 8,
+          "capTrim": false,
+          "coating": "galv",
+          "topRailStockFt": 21
+        },
+        "qtyOverrides": {}
+      }
+    ]
+  }
+}
