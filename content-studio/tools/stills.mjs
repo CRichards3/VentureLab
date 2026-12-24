@@ -1,0 +1,8 @@
+// node tools/stills.mjs <episode> [--t 1,2.5] [--v main] [--samples 6] [--captions] [--dir out/x] [--sheet name.jpg] [--cols 6]
+import fs from 'node:fs'; import path from 'node:path'; import { spawnSync } from 'node:child_process'; import { open, root } from './browser.mjs';
+const a = process.argv.slice(2), ep = a[0], opt = (k, d) => { const i = a.indexOf('--' + k); return i < 0 ? d : a[i + 1]; }, has = k => a.includes('--' + k);
+const { episode } = await import(path.join(root, `episodes/${ep}/episode.ts`)), v = opt('v', 'main'), ts = opt('t') ? opt('t').split(',').map(Number) : episode.stills, dir = path.resolve(opt('dir', path.join(root, `out/${ep}/stills`))); fs.mkdirSync(dir, { recursive: true });
+const { b, p } = await open(ep); console.log(await p.evaluate(() => window.__studio.gpu())); const files = [], report = [];
+for (const t of ts) { const s = Date.now(), r = await p.evaluate(([t, o]) => window.__studio.shot(t, o), [t, { v, captions: has('captions'), samples: +opt('samples', 6) }]), f = path.join(dir, `${v}-${t.toFixed(2).padStart(6, '0')}.jpg`); fs.writeFileSync(f, Buffer.from(r.img, 'base64')); files.push(f); report.push({ t, boxes: r.boxes }); console.log(t, Date.now() - s + 'ms'); }
+fs.writeFileSync(path.join(dir, `${v}-boxes.json`), JSON.stringify(report)); await b.close();
+if (opt('sheet')) { const cols = +opt('cols', 6), list = path.join(dir, 'list.txt'); fs.writeFileSync(list, files.map(f => `file '${f}'\nduration 1`).join('\n')); spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', list, '-vf', `scale=${opt('w', 330)}:-2,tile=${cols}x${Math.ceil(files.length / cols)}:padding=6`, '-frames:v', '1', '-q:v', '3', path.resolve(opt('sheet'))], { stdio: 'inherit' }); }
