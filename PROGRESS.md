@@ -28,7 +28,8 @@ Branch `claude/focused-dirac-8hrfna`. Read `STARTUP_VALIDATION_MORNING_BRIEFING.
 - [x] Postline: planner for supply yards, local server, checked calculations, research, 37 prospects, sales kit
 - [x] Hachure: any-place studio, batch orders, 31 finished artworks, practice shop, 12 listings, licensing
 - [x] Comparison of the two, and a read-only second look at the other experiments (`commercial-validation/COMPARISON.md`)
-- [x] Two ZIPs, made by `commercial-validation/package.sh`. Full-size artwork and listing pictures are in the ZIP, not in git
+- [x] Two ZIPs, made by `commercial-validation/package.sh`. Listing pictures and print-ready PDFs are in git too. The 300 dpi PNGs are only in the ZIP
+- [ ] Answer `OPEN_QUESTIONS.md` (yours to do)
 - [ ] Talk to ten fence yards (yours to do)
 - [ ] Print one piece and photograph it (yours to do)
 - [ ] Ask a lawyer about the 2015 fence-estimating patent application and about selling SVG files

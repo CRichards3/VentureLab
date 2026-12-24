@@ -84,7 +84,7 @@ if __name__ == '__main__':
           "4. **Set each listing as:** Digital, made to order, with print size as a variation at one price. Designed by a seller. Processing time 1 to 2 days. Renewal: manual.",
           "5. **Search Etsy for the lake's name** before listing it. If the first page is full of it, choose another lake.", "",
           "Titles are under Etsy's 140 characters and near its advice of 15 words. Every tag is 20 characters or fewer.", "",
-          "**Pictures.** Ten for each listing are in the Hachure download, in `etsy-images/<listing>/`. Put your real photo first.", ""]
+          "**Pictures.** Ten for each listing are in `../etsy-images/<listing>/`. Put your real photo first.", ""]
     for i, p in enumerate(P, 1):
         md += [f"## {i}. {p['name']}", "", f"**Title** ({len(p['title'])} characters, {n(p['title'])} words)", "", '> ' + p['title'], "", f"**Price** ${p['price']}. After Etsy fees you keep about ${p['price']-(0.45+0.095*p['price']):.2f}, before your time.", "", "**Tags** " + ', '.join(p['tags']), "",
                "**Personalization questions** " + '; '.join(p['ask']), "", f"**Instructions box** ({len(p['instructions'])} of 120 characters) {p['instructions']}", "", f"**Why this one is different** {p['diff']}", "", "**Description**", "", '```text', p['description'], '```', ""]

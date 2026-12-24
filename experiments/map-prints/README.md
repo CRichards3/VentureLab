@@ -55,7 +55,7 @@ It reads JSON (one order or a list) or a CSV. Each order gets a folder with the 
 
 ## The collection
 
-31 designs are in `collection/`: 26 pieces, and second versions of five. `npm run collection` makes everything again: previews (committed), print files (`collection/print-files/`, not committed) and `collection/catalog.json`. Add ids to do only some, or `--previews` to skip print files. The first run needs the internet.
+31 designs are in `collection/`: 26 pieces, and second versions of five. `npm run collection` makes everything again: previews (committed), print files (`collection/print-files/`: PDFs are committed, the large PNGs are not. To make one from a PDF: `pdftoppm -r 300 -png file.pdf name`, which includes the bleed) and `collection/catalog.json`. Add ids to do only some, or `--previews` to skip print files. The first run needs the internet.
 
 ## Where the maps come from, and a limit that matters
 

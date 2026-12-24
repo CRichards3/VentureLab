@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Writes "Postline.zip" and "Hachure.zip". Keeps the repo's folder names so links inside the documents work.
-# usage: bash commercial-validation/package.sh <output folder> <folder of finished listing pictures>
+# usage: bash commercial-validation/package.sh <output folder>
 # Build both products first (npm ci && npm run build), and run "npm run collection" in experiments/map-prints for the full-size artwork.
 set -euo pipefail
-ROOT=$(cd "$(dirname "$0")/.." && pwd); OUT=$(realpath -m "${1:?output folder}"); PICS=$(realpath "${2:?listing pictures folder}")
+ROOT=$(cd "$(dirname "$0")/.." && pwd); OUT=$(realpath -m "${1:?output folder}"); PICS="$ROOT/commercial-validation/hachure/etsy-images"
 FQ=experiments/fence-quotes; MP=experiments/map-prints; CV=commercial-validation
 for f in "$FQ/dist/yard.html" "$FQ/dist/index.html" "$MP/dist/index.html" "$MP/dist-shop/shop.html" "$MP/collection/print-files"; do [ -e "$ROOT/$f" ] || { echo "Missing $f. Build first."; exit 1; }; done
 mkdir -p "$OUT"; rm -f "$OUT/Postline.zip" "$OUT/Hachure.zip"; T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
@@ -60,8 +60,8 @@ Names in the art are invented and the rooms are computer drawings.
 The shop takes no payments. Nothing has been listed or sold.
 Keep the small credit line on every print. Do not sell the SVG files yet.
 X
-(cd "$ROOT" && zip -qr "$T/p.zip" STARTUP_VALIDATION_MORNING_BRIEFING.md "$FQ" "$CV/postline" "$CV/COMPARISON.md" "$CV/RESEARCH_RULES.md" "${SKIP[@]}")
-(cd "$ROOT" && zip -qr "$T/h.zip" STARTUP_VALIDATION_MORNING_BRIEFING.md "$MP" "$CV/hachure" "$CV/COMPARISON.md" "$CV/RESEARCH_RULES.md" "${SKIP[@]}" "$MP/collection/print-files/*")
+(cd "$ROOT" && zip -qr "$T/p.zip" OPEN_QUESTIONS.md STARTUP_VALIDATION_MORNING_BRIEFING.md "$FQ" "$CV/postline" "$CV/COMPARISON.md" "$CV/RESEARCH_RULES.md" "${SKIP[@]}")
+(cd "$ROOT" && zip -qr "$T/h.zip" OPEN_QUESTIONS.md STARTUP_VALIDATION_MORNING_BRIEFING.md "$MP" "$CV/hachure" "$CV/COMPARISON.md" "$CV/RESEARCH_RULES.md" "${SKIP[@]}" "$MP/collection/print-files/*" "$CV/hachure/etsy-images/*")
 (cd "$T/p/Postline" && unzip -q "$T/p.zip"); (cd "$T/h/Hachure" && unzip -q "$T/h.zip")
 # the briefing shows pictures of both products, so each download carries the few it needs
 cd "$ROOT"; for f in $(grep -o '(experiments/[^)]*\.\(png\|jpg\))' STARTUP_VALIDATION_MORNING_BRIEFING.md | tr -d '()'); do for d in "$T/p/Postline" "$T/h/Hachure"; do mkdir -p "$d/$(dirname "$f")"; cp -n "$f" "$d/$f" 2>/dev/null || true; done; done

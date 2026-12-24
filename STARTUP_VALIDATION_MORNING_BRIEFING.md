@@ -141,8 +141,8 @@ Hachure has no named list. Its first people are families at one lake you know, t
 | Postline, in `commercial-validation/postline/sales/` | Hachure, in `commercial-validation/hachure/` |
 |---|---|
 | Slides, one-page PDF | 12 listings: `sales/ETSY_LISTINGS.md` and `sales/etsy-listings.csv` |
-| First emails, follow-ups, voicemail | 120 listing pictures (in the ZIP, `etsy-images/`) |
-| Discovery call and demo scripts | 31 artworks with print files (in the ZIP, `artwork/`) |
+| First emails, follow-ups, voicemail | 120 listing pictures: `etsy-images/` |
+| Discovery call and demo scripts | 31 artworks: PDFs in `experiments/map-prints/collection/print-files/`, 300 dpi PNGs in the ZIP |
 | Objections, pilot proposal, onboarding checklist | `sales/SHOP_HELP.md`: printing, delivery, replies |
 | Prospect and pricing workbooks | `BRAND.md`, `sales/STRATEGY.md`, `sales/FIRST_FIVE_CUSTOMERS.md` |
 
@@ -243,6 +243,8 @@ If day 1 is a holiday, start on the first working day. Yards will not answer bet
 - The shared `preview/` homepage and web documents were not rebuilt, because other sessions use them. After merging, run `python3 shared/build_home.py && python3 shared/build_docs.py`.
 
 ## 17. Decisions I need from you
+
+Every open question, including those for yards, buyers and a lawyer, is in `OPEN_QUESTIONS.md`.
 
 | Decision | My advice |
 |---|---|

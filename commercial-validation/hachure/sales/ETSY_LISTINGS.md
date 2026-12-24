@@ -12,7 +12,7 @@
 
 Titles are under Etsy's 140 characters and near its advice of 15 words. Every tag is 20 characters or fewer.
 
-**Pictures.** Ten for each listing are in the Hachure download, in `etsy-images/<listing>/`. Put your real photo first.
+**Pictures.** Ten for each listing are in `../etsy-images/<listing>/`. Put your real photo first.
 
 ## 1. Lake Winnipesaukee
 

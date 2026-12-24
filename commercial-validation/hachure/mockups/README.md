@@ -11,7 +11,7 @@ Everything here is made by our own code. No stock photos, no downloaded models, 
 | `in_rooms.py` | Two room pictures per listing |
 | `slides.cjs` | The other eight pictures per listing |
 
-You only need this to change the pictures. The finished ones are in the Hachure download, in `etsy-images/`.
+You only need this to change the pictures. The finished ones are in `../etsy-images/`.
 
 ## Making them again
 

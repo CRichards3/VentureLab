@@ -1,3 +1,4 @@
 .cache/
-collection/print-files/
+# print-ready PDFs are kept; the 179 MB of PNGs are not
+collection/print-files/**/*.png
 dist-shop/
