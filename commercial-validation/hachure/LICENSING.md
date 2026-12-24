@@ -180,3 +180,17 @@ One hour with someone who knows open data and trademarks should cover it. In ord
 - The OSM Foundation's own attribution and produced-work pages could not be opened here, only read through search extracts. Read both before launch: [attribution](https://osmfoundation.org/wiki/Licence/Attribution_Guidelines), [produced work](https://osmfoundation.org/wiki/Licence/Community_Guidelines/Produced_Work_-_Guideline).
 - Overture's FAQ has been quoted as not requiring text credit on maps `[search]`. OpenStreetMap requires it. Follow OpenStreetMap.
 - Contract terms for Mapbox, Google, Apple, Stadia, MapTiler, Thunderforest and Esri were read only in extracts. That is enough to avoid them, not enough to rely on them.
+
+---
+
+## 6. The shop, the rooms and the listing pictures (added 24 December 2026)
+
+| Thing | Whose it is | Can it be used commercially | What to do |
+|---|---|---|---|
+| Rooms behind the prints | Ours. Modelled from simple shapes in `mockups/rooms.py`; no stock photo, texture, model or AI image went in | Yes | Say they are computer drawings. Do not present them as photos |
+| Blender (used to render the rooms) | GPL program | Yes. Blender's makers say the pictures you make belong to you `[from general knowledge, not opened here]` | Nothing |
+| Interface type, Familjen Grotesk | SIL OFL 1.1 | Yes | Never sell the font by itself |
+| Room and print pictures for Etsy | Ours, over ODbL map data | Yes | The credit line stays visible on the art |
+| **Map pieces inside the practice shop page** | OpenStreetMap contributors and Overture, under the ODbL; terrain from the USGS and others | Yes, with a duty | See below |
+
+**Before the shop page goes online.** `dist-shop/shop.html` carries small extracts of map data so its previews work with no network. That is passing on a database, not just a picture. The ODbL then asks you to say the extracts are under the ODbL and to link the licence. The footer already says so. Two ways to avoid the question: serve finished pictures instead of live drawings, or draw on a server and send only the picture. Selling on Etsy does not raise it, because buyers get pictures and PDFs.

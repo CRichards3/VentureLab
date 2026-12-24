@@ -6,7 +6,7 @@
   "price": 29,
   "name": "Lake Winnipesaukee",
   "lead": "The lake your family knows by heart, with your house marked and your name underneath.",
-  "body": "Every cove and island is drawn from its real shoreline. Fine lines follow the edge into the water, the way old engravers did it. Tell us where the house or the dock is, and we mark it.",
+  "body": "Every cove and island is drawn from its real shoreline. The water is one strong flat color, so the shape reads from across a room. Tell us where the house or the dock is, and we mark it.",
   "ask": [
    "Address or dropped pin to mark",
    "Family name and year",
@@ -117,13 +117,13 @@
   "price": 24,
   "name": "It started on this corner",
   "lead": "It started on this corner.",
-  "body": "Every street in the city leans toward one point: the corner where you met. Give us the corner, the date and the names.",
+  "body": "Each line is the shortest walk back to one corner, and the closer it gets the brighter it burns. That corner is where you met. Give us the corner, the date and the names.",
   "ask": [
    "The corner or address",
    "Names",
    "Date",
    "Main line, up to 40 characters",
-   "Color: gilt, oxblood or ink"
+   "Color: gilt, oxblood or black and red"
   ],
   "data": "osm"
  },
@@ -167,7 +167,7 @@
   "price": 24,
   "name": "The front door is here",
   "lead": "A picture of the neighborhood, with one house that matters.",
-  "body": "Soft blocks of color, quiet streets, and your home marked in clay. We draw the streets around you, not the whole city, so people find their own corner.",
+  "body": "Every building within a short walk is drawn in dark ink and the rest of town fades back, with your home marked in clay. We draw the streets around you, not the whole city, so people find their own corner.",
   "ask": [
    "Home address",
    "Name or names",

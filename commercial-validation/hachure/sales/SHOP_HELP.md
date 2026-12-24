@@ -8,11 +8,11 @@ The same words appear in the storefront. Change them in both places.
 
 **Will I see it first?** Yes. We send a proof within two working days. One round of changes is included.
 
-**Can you draw any place?** Most of the world for streets and coast. Lakes work best when they are larger than about 50 acres `[check: test small lakes before promising]`. If your place draws badly, we tell you and return your money.
+**Can you draw any place?** Most of the world for streets and coast. Lakes need to be larger than about 60 acres. If your place draws badly, we tell you and return your money.
 
 **Can I mark our house or dock?** Yes, up to three marks. We need an address, or a dropped pin copied as numbers.
 
-**Is this a chart?** No. It is a picture. **Do not use it to navigate, swim, dive or judge depth.** The lines in the water follow the shore. They are not depth lines.
+**Is this a chart?** No. It is a picture. **Do not use it to navigate, swim, dive or judge depth.** Any bands of color in the water follow the shore. They are not depths.
 
 **How big can I print it?** Up to the size you order at 300 dots per inch. The PDF drawings are mostly lines, so they stay sharp larger than that.
 

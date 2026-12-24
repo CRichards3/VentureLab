@@ -28,14 +28,14 @@ Titles are under Etsy's 140 characters and near its advice of 15 words. Every ta
 
 **Instructions box** (83 of 120 characters) Reply with: address or dropped pin to mark; family name and year; main line; color.
 
-**Why this one is different** Rivals draw a flat outline. This one shades the water from the shore, marks your own house, and comes with a proof.
+**Why this one is different** Rivals draw a flat outline. This one keeps every island, sets the neighboring lakes back in a pale tint, marks your own house, and comes with a proof.
 
 **Description**
 
 ```text
 The lake your family knows by heart, with your house marked and your name underneath.
 
-Every cove and island is drawn from its real shoreline. Fine lines follow the edge into the water, the way old engravers did it. Tell us where the house or the dock is, and we mark it.
+Every cove and island is drawn from its real shoreline. The water is one strong flat color, so the shape reads from across a room. Tell us where the house or the dock is, and we mark it.
 
 WHAT YOU GET
 A print-ready PDF and a high-resolution image (300 dpi) at the size you choose: 11x14, 16x20, 18x24 or 24x36 in. Files only. Nothing is mailed. You see a proof first, and one round of changes is included.
@@ -53,7 +53,7 @@ PRINTING
 Print the PDF at actual size on matte paper, at home or at a print shop. It fits a standard frame.
 
 PLEASE NOTE
-This is a picture, not a chart. The lines in the water follow the shoreline and do not show depth. Do not use it to navigate or judge depth.
+This is a picture, not a chart. Any bands of color in the water follow the shore. They are not depths. Do not use it to navigate, swim or dive.
 
 THE SMALL PRINT
 For your own home or as a gift. Not for resale. Contains map data from OpenStreetMap, available under the Open Database License (openstreetmap.org/copyright). The credit is printed small at the edge of the art and cannot be removed. Lettering uses fonts under the SIL Open Font License, which allows prints and files to be sold.
@@ -103,7 +103,7 @@ PRINTING
 Print the PDF at actual size on matte paper, at home or at a print shop. It fits a standard frame.
 
 PLEASE NOTE
-This is a picture, not a chart. The lines in the water follow the shoreline and do not show depth. Do not use it to navigate or judge depth.
+This is a picture, not a chart. Any bands of color in the water follow the shore. They are not depths. Do not use it to navigate, swim or dive.
 
 THE SMALL PRINT
 For your own home or as a gift. Not for resale. Contains map data from OpenStreetMap, available under the Open Database License (openstreetmap.org/copyright). The credit is printed small at the edge of the art and cannot be removed. Lettering uses fonts under the SIL Open Font License, which allows prints and files to be sold.
@@ -153,7 +153,7 @@ PRINTING
 Print the PDF at actual size on matte paper, at home or at a print shop. It fits a standard frame.
 
 PLEASE NOTE
-This is a picture, not a chart. The lines in the water follow the shoreline and do not show depth. Do not use it to navigate or judge depth.
+This is a picture, not a chart. Any bands of color in the water follow the shore. They are not depths. Do not use it to navigate, swim or dive.
 
 THE SMALL PRINT
 For your own home or as a gift. Not for resale. Contains map data from OpenStreetMap, available under the Open Database License (openstreetmap.org/copyright). The credit is printed small at the edge of the art and cannot be removed. Lettering uses fonts under the SIL Open Font License, which allows prints and files to be sold.
@@ -203,7 +203,7 @@ PRINTING
 Print the PDF at actual size on matte paper, at home or at a print shop. It fits a standard frame.
 
 PLEASE NOTE
-This is a picture, not a chart. The lines in the water follow the shoreline and do not show depth. Do not use it to navigate or judge depth.
+This is a picture, not a chart. Any bands of color in the water follow the shore. They are not depths. Do not use it to navigate, swim or dive.
 
 THE SMALL PRINT
 For your own home or as a gift. Not for resale. Contains map data from OpenStreetMap, available under the Open Database License (openstreetmap.org/copyright). The credit is printed small at the edge of the art and cannot be removed. Lettering uses fonts under the SIL Open Font License, which allows prints and files to be sold.
@@ -252,7 +252,7 @@ PRINTING
 Print the PDF at actual size on matte paper, at home or at a print shop. It fits a standard frame.
 
 PLEASE NOTE
-This is a picture, not a chart. The lines in the water follow the shoreline and do not show depth. Do not use it to navigate or judge depth.
+This is a picture, not a chart. Any bands of color in the water follow the shore. They are not depths. Do not use it to navigate, swim or dive.
 
 THE SMALL PRINT
 For your own home or as a gift. Not for resale. Terrain from the US Geological Survey 3D Elevation Program, which is public domain. A small credit is printed at the edge. Lettering uses fonts under the SIL Open Font License, which allows prints and files to be sold.
@@ -302,7 +302,7 @@ PRINTING
 Print the PDF at actual size on matte paper, at home or at a print shop. It fits a standard frame.
 
 PLEASE NOTE
-This is a picture, not a chart. The lines in the water follow the shoreline and do not show depth. Do not use it to navigate or judge depth.
+This is a picture, not a chart. Any bands of color in the water follow the shore. They are not depths. Do not use it to navigate, swim or dive.
 
 THE SMALL PRINT
 For your own home or as a gift. Not for resale. Contains map data from OpenStreetMap, available under the Open Database License (openstreetmap.org/copyright). The credit is printed small at the edge of the art and cannot be removed. Lettering uses fonts under the SIL Open Font License, which allows prints and files to be sold.
@@ -370,7 +370,7 @@ The names and dates in the pictures are made up.
 
 **Tags** where we met map, anniversary gift, first date map, street corner print, valentines for her, valentines for him, personalized map, couples gift, engagement gift, custom city map, our first date, paper anniversary, printable map art
 
-**Personalization questions** The corner or address; Names; Date; Main line, up to 40 characters; Color: gilt, oxblood or ink
+**Personalization questions** The corner or address; Names; Date; Main line, up to 40 characters; Color: gilt, oxblood or black and red
 
 **Instructions box** (65 of 120 characters) Reply with: the corner or address; names; date; main line; color.
 
@@ -381,7 +381,7 @@ The names and dates in the pictures are made up.
 ```text
 It started on this corner.
 
-Every street in the city leans toward one point: the corner where you met. Give us the corner, the date and the names.
+Each line is the shortest walk back to one corner, and the closer it gets the brighter it burns. That corner is where you met. Give us the corner, the date and the names.
 
 WHAT YOU GET
 A print-ready PDF and a high-resolution image (300 dpi) at the size you choose: 12x12, 16x16 or 20x20 in, square. Files only. Nothing is mailed. You see a proof first, and one round of changes is included.
@@ -391,7 +391,7 @@ WHAT TO TELL US
 2. Names
 3. Date
 4. Main line, up to 40 characters
-5. Color: gilt, oxblood or ink
+5. Color: gilt, oxblood or black and red
 
 TIMING
 A proof within two working days.
@@ -524,7 +524,7 @@ The names and dates in the pictures are made up.
 ```text
 A picture of the neighborhood, with one house that matters.
 
-Soft blocks of color, quiet streets, and your home marked in clay. We draw the streets around you, not the whole city, so people find their own corner.
+Every building within a short walk is drawn in dark ink and the rest of town fades back, with your home marked in clay. We draw the streets around you, not the whole city, so people find their own corner.
 
 WHAT YOU GET
 A print-ready PDF and a high-resolution image (300 dpi) at the size you choose: 11x14, 16x20, 18x24 or 24x36 in. Files only. Nothing is mailed. You see a proof first, and one round of changes is included.

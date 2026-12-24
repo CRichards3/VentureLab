@@ -4,7 +4,7 @@ from pathlib import Path
 H = Path(__file__).resolve().parent
 AI = "Drawn from open map data by our own drawing software, which was built with AI coding tools. A person checks each design. No AI image generator is used."
 FILES = "A print-ready PDF and a high-resolution image (300 dpi) at the size you choose: 11x14, 16x20, 18x24 or 24x36 in. Files only. Nothing is mailed."
-WATER = "This is a picture, not a chart. The lines in the water follow the shoreline and do not show depth. Do not use it to navigate or judge depth."
+WATER = "This is a picture, not a chart. Any bands of color in the water follow the shore. They are not depths. Do not use it to navigate, swim or dive."
 OSM = "Contains map data from OpenStreetMap, available under the Open Database License (openstreetmap.org/copyright). The credit is printed small at the edge of the art and cannot be removed."
 USGS = "Terrain from the US Geological Survey 3D Elevation Program, which is public domain. A small credit is printed at the edge."
 FONTS = "Lettering uses fonts under the SIL Open Font License, which allows prints and files to be sold."
@@ -14,8 +14,8 @@ PLACE, WORDS = "Address or dropped pin to mark", "Main line, up to 40 characters
 P = [
  dict(id='winnipesaukee', design='05-winnipesaukee', group='Lakes and cabins', price=29, name='Lake Winnipesaukee', title="Lake Winnipesaukee Map With Your House Marked, Personalized Cabin Gift, Printable",
   lead="The lake your family knows by heart, with your house marked and your name underneath.",
-  body="Every cove and island is drawn from its real shoreline. Fine lines follow the edge into the water, the way old engravers did it. Tell us where the house or the dock is, and we mark it.",
-  ask=[PLACE, "Family name and year", WORDS, "Color: slate, pine or sepia"], tags="lake winnipesaukee,lake house gift,custom lake map,cabin wall art,new hampshire map,lake house decor,family cabin sign,fathers day lake,personalized map,lake map print,cottage decor,printable lake map,dock gift", data='osm+water', diff="Rivals draw a flat outline. This one shades the water from the shore, marks your own house, and comes with a proof."),
+  body="Every cove and island is drawn from its real shoreline. The water is one strong flat color, so the shape reads from across a room. Tell us where the house or the dock is, and we mark it.",
+  ask=[PLACE, "Family name and year", WORDS, "Color: slate, pine or sepia"], tags="lake winnipesaukee,lake house gift,custom lake map,cabin wall art,new hampshire map,lake house decor,family cabin sign,fathers day lake,personalized map,lake map print,cottage decor,printable lake map,dock gift", data='osm+water', diff="Rivals draw a flat outline. This one keeps every island, sets the neighboring lakes back in a pale tint, marks your own house, and comes with a proof."),
  dict(id='squam', design='26-squam', group='Lakes and cabins', price=29, name='Squam Lake', title="Squam Lake Map, Personalized With Your Dock and Family Name, Printable Cabin Art",
   lead="Our end of the lake. Yours, too, once we have marked it.",
   body="A square print that shows the coves you use rather than the whole lake. Your dock is marked, with two names and a year below.",
@@ -42,8 +42,8 @@ P = [
   ask=["Date of the climb", "Name or names", WORDS, "Color: sepia or cyanotype"], tags="mount washington,hiking gift,summit map,white mountains,new hampshire art,topographic map art,hiker gift,mountain wall art,vintage map print,custom hiking map,retirement hiker,personalized map,printable map art", data='usgs', diff="Drawn with hachures, an engraver's method. In one search we found no other shop doing this."),
  dict(id='corner', design='18-this-corner', group='Two people', price=24, name='It started on this corner', title="Where We Met Map, Personalized Street Corner Print, Anniversary Gift, Printable",
   lead="It started on this corner.",
-  body="Every street in the city leans toward one point: the corner where you met. Give us the corner, the date and the names.",
-  ask=["The corner or address", "Names", "Date", WORDS, "Color: gilt, oxblood or ink"], tags="where we met map,anniversary gift,first date map,street corner print,valentines for her,valentines for him,personalized map,couples gift,engagement gift,custom city map,our first date,paper anniversary,printable map art", data='osm', diff="No heart, no pin. The streets themselves point to the place."),
+  body="Each line is the shortest walk back to one corner, and the closer it gets the brighter it burns. That corner is where you met. Give us the corner, the date and the names.",
+  ask=["The corner or address", "Names", "Date", WORDS, "Color: gilt, oxblood or black and red"], tags="where we met map,anniversary gift,first date map,street corner print,valentines for her,valentines for him,personalized map,couples gift,engagement gift,custom city map,our first date,paper anniversary,printable map art", data='osm', diff="No heart, no pin. The streets themselves point to the place."),
  dict(id='moon', design='07-paris', group='Two people', price=24, name='That night', title="The Night We Met Map With Real Moon Phase, Personalized City Print, Printable Gift",
   lead="The city as it was, under the moon you had.",
   body="A dark city with the river running through it and light around the place you name. The moon in the corner is worked out for your date.",
@@ -54,7 +54,7 @@ P = [
   ask=["First place", "Second place", "Third place", "Names and date", WORDS], tags="wedding gift couple,two hometowns map,long distance gift,personalized map,couples gift,engagement gift,custom city map,anniversary gift,first home together,bridal shower gift,three places map,moving in together,printable map art", data='osm', diff="One picture made of three places, not three small maps in a row."),
  dict(id='front-door', design='03-savannah', group='Homes', price=24, name='The front door is here', title="New Home Map Print, Personalized Housewarming Gift, First House Neighborhood Map",
   lead="A picture of the neighborhood, with one house that matters.",
-  body="Soft blocks of color, quiet streets, and your home marked in clay. We draw the streets around you, not the whole city, so people find their own corner.",
+  body="Every building within a short walk is drawn in dark ink and the rest of town fades back, with your home marked in clay. We draw the streets around you, not the whole city, so people find their own corner.",
   ask=["Home address", "Name or names", "Move-in date", WORDS, "Color: oat, pine or slate"], tags="new home gift,housewarming gift,first home gift,neighborhood map,closing gift,personalized map,realtor gift,custom home map,our first home,home address print,moving gift,scandinavian print,printable map art", data='osm', diff="Drawn at neighborhood scale in muted color. Most home maps are black lines on white at city scale."),
  dict(id='three-addresses', design='16-three-addresses', group='Homes', price=24, name='Three addresses in', title="Every Home We Have Lived In Map, Personalized Moving Gift, Family Address Print",
   lead="Three addresses in, still counting.",
