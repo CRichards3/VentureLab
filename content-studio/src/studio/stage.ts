@@ -38,7 +38,8 @@ export class Stage {
   private ortho = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); private q: THREE.Mesh; private qs = new THREE.Scene();
   private add: THREE.ShaderMaterial; private down: THREE.ShaderMaterial; private blur: THREE.ShaderMaterial; private out: THREE.ShaderMaterial;
 
-  constructor(public W: number, public H: number, samples = 8) {
+  /** `scale` below 1 draws each pass smaller and rebuilds the full picture from the sub-pixel offsets of all passes. */
+  constructor(public W: number, public H: number, samples = 8, public scale = 1) {
     this.samples = samples;
     this.gl = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
     this.gl.setPixelRatio(1); this.gl.setSize(W, H, false); this.gl.shadowMap.enabled = true; this.gl.shadowMap.type = THREE.PCFShadowMap; this.gl.shadowMap.autoUpdate = true;
@@ -49,21 +50,21 @@ export class Stage {
     this.fill = new THREE.HemisphereLight(0xffffff, 0x888888, .3);
     this.scene.add(this.key, this.key.target, this.sky, this.sky.target, this.fill);
     const rt = (w: number, h: number, depth = false) => new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, depthBuffer: depth, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
-    this.sub = rt(W, H, true); this.acc = rt(W, H); this.bl = [4, 4, 16, 16].map(d => rt(Math.ceil(W / d), Math.ceil(H / d)));
-    this.add = quad('uniform sampler2D a; uniform float k; varying vec2 v; void main(){ gl_FragColor=vec4(min(texture2D(a,v).rgb,vec3(24.))*k,1.); }', { a: { value: this.sub.texture }, k: { value: 1 } }, { blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendEquation: THREE.AddEquation, transparent: true });
+    this.sub = rt(Math.round(W * scale), Math.round(H * scale), true); this.acc = rt(W, H); this.bl = [4, 4, 16, 16].map(d => rt(Math.ceil(W / d), Math.ceil(H / d)));
+    this.add = quad('uniform sampler2D a; uniform float k; uniform vec2 o; varying vec2 v; void main(){ gl_FragColor=vec4(min(texture2D(a,v+o).rgb,vec3(24.))*k,1.); }', { a: { value: this.sub.texture }, o: { value: new THREE.Vector2() }, k: { value: 1 } }, { blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendEquation: THREE.AddEquation, transparent: true });
     this.down = quad('uniform sampler2D a; uniform vec2 px; uniform float at; varying vec2 v; vec3 g(vec2 o){ vec3 c=texture2D(a,v+o*px).rgb; float l=max(c.r,max(c.g,c.b)); return c*smoothstep(at,at+.6,l); } void main(){ gl_FragColor=vec4((g(vec2(-1.,-1.))+g(vec2(1.,-1.))+g(vec2(-1.,1.))+g(vec2(1.,1.)))*.25,1.); }', { a: { value: null }, px: { value: new THREE.Vector2() }, at: { value: 1 } });
     this.blur = quad('uniform sampler2D a; uniform vec2 d; varying vec2 v; void main(){ vec3 c=vec3(0.); float w=0.; for(int i=-8;i<=8;i++){ float f=float(i), g=exp(-f*f*.035); c+=texture2D(a,v+d*f).rgb*g; w+=g; } gl_FragColor=vec4(c/w,1.); }', { a: { value: null }, d: { value: new THREE.Vector2() } });
-    this.out = quad(`uniform sampler2D a,b1,b2; uniform float ex,con,sat,vig,gr,bk,seed; uniform vec3 lift,gain; uniform vec2 res; varying vec2 v;
+    this.out = quad(`uniform sampler2D a,b1,b2; uniform float ex,con,sat,vig,gr,bk,seed,shp; uniform vec3 lift,gain; uniform vec2 res; varying vec2 v;
       // Filmic curve with a gentle shoulder that keeps hue (applied to the peak channel, then a little per channel).
       vec3 curve(vec3 x){ return (x*(2.51*x+.03))/(x*(2.43*x+.59)+.14); }
       vec3 tone(vec3 c){ float p=max(c.r,max(c.g,c.b)); vec3 r=p>1e-5?c/p*curve(vec3(p)).r:c; return mix(r,curve(c),.45); }
       float h(vec2 p){ p=fract(p*vec2(.1031,.1030)); p+=dot(p,p.yx+33.33); return fract((p.x+p.y)*p.x*7.13); }
-      void main(){ vec3 c=texture2D(a,v).rgb*ex; c+=bk*(texture2D(b1,v).rgb*.45+texture2D(b2,v).rgb*.8);
+      void main(){ vec3 c=texture2D(a,v).rgb; if(shp>0.){ vec2 e=1./res; vec3 n0=texture2D(a,v+vec2(e.x,0.)).rgb,n1=texture2D(a,v-vec2(e.x,0.)).rgb,n2=texture2D(a,v+vec2(0.,e.y)).rgb,n3=texture2D(a,v-vec2(0.,e.y)).rgb; vec3 lo=min(c,min(min(n0,n1),min(n2,n3))),hi=max(c,max(max(n0,n1),max(n2,n3))); c=clamp(c+shp*(c*4.-n0-n1-n2-n3)*.25,lo*.9,hi*1.1); } c*=ex; c+=bk*(texture2D(b1,v).rgb*.45+texture2D(b2,v).rgb*.8);
         vec2 q=(v-.5)*vec2(res.x/res.y,1.); float d=dot(q,q); c*=1.-vig*smoothstep(.06,.52,d);
         c=tone(c*.82); c=c*gain+lift*(1.-c); float l=dot(c,vec3(.2126,.7152,.0722)); c=mix(vec3(l),c,sat); c=clamp(c,0.,1.);
         c=mix(12.92*c,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c)); c=(c-.5)*con+.5;
         float n=h(gl_FragCoord.xy+seed*61.)+h(gl_FragCoord.yx+seed*37.+11.)-1.; float m=dot(c,vec3(.33)); c+=n*gr*(1.-.6*m); gl_FragColor=vec4(c,1.); }`,
-      { a: { value: this.acc.texture }, b1: { value: this.bl[1].texture }, b2: { value: this.bl[3].texture }, ex: { value: 1 }, con: { value: 1 }, sat: { value: 1 }, vig: { value: 0 }, gr: { value: 0 }, bk: { value: 0 }, seed: { value: 0 }, lift: { value: new THREE.Vector3() }, gain: { value: new THREE.Vector3(1, 1, 1) }, res: { value: new THREE.Vector2(W, H) } });
+      { a: { value: this.acc.texture }, b1: { value: this.bl[1].texture }, b2: { value: this.bl[3].texture }, ex: { value: 1 }, con: { value: 1 }, sat: { value: 1 }, vig: { value: 0 }, gr: { value: 0 }, bk: { value: 0 }, seed: { value: 0 }, shp: { value: scale < 1 ? .55 : 0 }, lift: { value: new THREE.Vector3() }, gain: { value: new THREE.Vector3(1, 1, 1) }, res: { value: new THREE.Vector2(W, H) } });
     this.q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), this.add); this.q.frustumCulled = false; this.qs.add(this.q);
   }
   private pass(m: THREE.ShaderMaterial, to: THREE.WebGLRenderTarget | null, clear = true) { this.q.material = m; this.gl.setRenderTarget(to); if (clear) this.gl.clear(); this.gl.render(this.qs, this.ortho); }
@@ -90,7 +91,7 @@ export class Stage {
       r.set(d.z, 0, -d.x).normalize(); u.crossVectors(d, r); const [sx, sy] = disc(samples > 1 ? b1 : 0, b2); d.addScaledVector(r, sx * S.size).addScaledVector(u, sy * S.size).normalize(); this.key.color.set(S.color); this.key.intensity = S.power; this.place(this.key, d);
       const rr = Math.sqrt(samples > 1 ? c1 : .15) * .97, aa = c2 * Math.PI * 2; d.set(rr * Math.cos(aa), Math.sqrt(1 - rr * rr), rr * Math.sin(aa)); this.sky.color.set(this.dome.color); this.sky.intensity = this.dome.power; this.place(this.sky, d); this.scene.environmentIntensity = this.dome.env;
       cam.aspect = this.W / this.H; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
-      const P = cam.projectionMatrix.elements; if (samples > 1) { P[8] += (a1 - .5) * 2.2 / this.W; P[9] += (a2 - .5) * 2.2 / this.H; } P[8] += this.shiftX; P[9] -= this.shiftY;
+      const P = cam.projectionMatrix.elements; if (samples > 1) { const k = this.scale < 1 ? 2 / this.scale : 2.2, jx = (a1 - .5) * k / this.W, jy = (a2 - .5) * k / this.H; P[8] += jx; P[9] += jy; if (this.scale < 1) this.add.uniforms.o.value.set(-jx / 2, -jy / 2); } else this.add.uniforms.o.value.set(0, 0); P[8] += this.shiftX; P[9] -= this.shiftY;
       if (this.lens.aperture > 0 && samples > 1) { const [lx, ly] = disc(e1, e2), ap = this.lens.aperture; p0.copy(cam.position); r.setFromMatrixColumn(cam.matrixWorld, 0); u.setFromMatrixColumn(cam.matrixWorld, 1); cam.position.addScaledVector(r, lx * ap).addScaledVector(u, ly * ap); cam.updateMatrixWorld(); P[8] -= P[0] * lx * ap / this.lens.focus; P[9] -= P[5] * ly * ap / this.lens.focus; }
       cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
       gl.autoClear = true; gl.setRenderTarget(this.sub); gl.render(this.scene, cam);

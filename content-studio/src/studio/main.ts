@@ -14,7 +14,7 @@ async function boot() {
   const e = (await eps[`../../episodes/${id}/episode.ts`]()).episode, B = BRAND[e.channel], W = 1080, H = 1920;
   await Promise.all([[600, B.font], [700, B.font], [800, B.font], [900, B.font], [700, B.mono]].map(([w, f]) => document.fonts.load(`${w} 40px ${f}`)));
   const c = document.createElement('canvas'); c.width = W; c.height = H; document.body.append(c); const ctx = c.getContext('2d')!, hud = new Hud(ctx, W, H);
-  const stage = new Stage(W, H, +(q.get('samples') ?? 8)), shoot = await (await scenes[`../../episodes/${id}/scene.ts`]()).default(stage);
+  const stage = new Stage(W, H, +(q.get('samples') ?? 8), +(q.get('scale') ?? 1)), shoot = await (await scenes[`../../episodes/${id}/scene.ts`]()).default(stage);
   const def = +(q.get('samples') ?? shoot.samples ?? 8); let voice: Line[] | null = null;
   const caps = (v: string) => chunks(voice ?? linesFor(e, v));
   const frame = (t: number, o: { v?: string; captions?: boolean; samples?: number } = {}) => { const v = o.v ?? v0; const im = stage.render(t, e.fps, x => shoot.pose(x, v), o.samples ?? def); hud.reset(); ctx.drawImage(im, 0, 0); shoot.pose(t, v); shoot.overlay(hud, t, v); if (o.captions) drawCaption(hud, caps(v), t, B.caption); };
@@ -28,7 +28,8 @@ async function boot() {
       text.forEach((s, i) => { const st = { font: B.font, weight: shop ? 800 : 900, stretch: shop ? 'condensed' : 'semi-condensed', size: 330, color: i && i === text.length - 1 ? B.accent : '#fff', shadow: .5 }, size = Math.min(330, 330 * 900 / hud.width(s, st)); y += size * .82; hud.text(s, 90, y, { ...st, size }); y += 34; });
       return { img: c.toDataURL('image/png').split(',')[1], boxes: hud.boxes };
     },
-    setLines: (l: Line[]) => { voice = l; }, /** Triangles drawn for one pass, shadows included. Above about two million a frame gets slow without a graphics chip. */
+    setLines: (l: Line[]) => { voice = l; }, stage, shoot,
+    /** Triangles drawn for one pass, shadows included. Above about two million a frame gets slow without a graphics chip. */
     tris: (t: number, v = 'main') => { const i = stage.gl.info; i.autoReset = false; i.reset(); stage.render(t, e.fps, x => shoot.pose(x, v), 1); const n = i.render.triangles; i.autoReset = true; return n; }, gpu: () => { const g = stage.gl.getContext(), x = g.getExtension('WEBGL_debug_renderer_info'); return x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : '?'; },
   } });
   if (q.has('capture')) return;

@@ -112,6 +112,7 @@ export default async function make(stage: Stage): Promise<Shoot> {
     { t: T.fill[2] + .3, in: 4.6, shot: full(32, .10, .08) },
     { t: T.tense, in: 2.4, shot: { x: 4.3, y: -.35, z: 0, d: 22, az: .26, el: .20 }, drift: { d: -1.0, az: .012 } },
     { t: T.last + .12, in: 1.4, shot: full(24, .20, .10), drift: { d: .4 } },
+    { t: 39.84, in: 2.0, shot: { x: .9, y: 1.55, z: -3, d: 24, az: .10, el: .07 }, drift: { d: -.8 } }, // lean in on the owner
     { t: T.owner - .1, in: 1.6, shot: full(27, -.12, .09, { x: 3.1 }), drift: { az: .012 } },
     { t: T.stack + .2, in: 3.6, shot: full(31, .14, .08, { x: 2.2 }), drift: { az: .01 } },
     { t: T.stackEnd + .4, in: 2.8, shot: full(46, .08, .06, { x: 1.0, y: 6.7 - .165 * 46 }), drift: { d: -.3, az: -.008 } },
