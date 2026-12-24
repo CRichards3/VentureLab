@@ -52,6 +52,25 @@ Amazon does not endorse Specreel. If you publish these ads, keep this credit som
 | Brolli Pop | umbrella/source/3.jpg | B0725CPMP2 | 51tSCca3FwL | 1500 × 1500 |
 | Brolli Pop | umbrella/source/5.jpg | B0725CPMP2 | 6120Ro9uvmL | 1500 × 1500 |
 
+### Prepared but not used in any ad
+
+Same data set, licence and changes. A real maker's mark may still show on these.
+
+| File | ABO item | ABO image | Original size |
+|---|---|---|---|
+| backpack/photos/3.webp | B07TCJ7ZZW | 81RnhNHr67L | 2150 × 2150 |
+| brasslamp/photos/5.webp | B075X2G512 | 91wcmv2sucL | 2560 × 2560 |
+| dumbbell/photos/2.webp | B0747KGX39 | 71kT4R5nbXL | 1442 × 1253 |
+| keyboard/photos/4.webp | B07D8X6CK8 | 818kTiszhZL | 2560 × 2560 |
+| oven/photos/1.webp | B07B4ZFC8S | 7113OneF91L | 2560 × 2077 |
+| passport/photos/0.webp | B01GGNW7QY | 91YHh0DRHVL | 1290 × 2029 |
+| passport/photos/3.webp | B01GGNW7QY | 71iiuMKESfL | 774 × 1813 |
+| planter/photos/2.webp | B07S8CJKW1 | 71QLmMOqbEL | 2560 × 2560 |
+| radio/photos/1.webp | B07CWJR6YB | A1NKWfMoZ6L | 2560 × 2560 |
+| suitcase/photos/3.webp | B07PC5C2FY | 81tRU4GXWXL | 2198 × 2198 |
+| suitcase/photos/4.webp | B07PC5C2FY | 91E0p0hRD1L | 2560 × 2560 |
+| umbrella/photos/4.webp | B0725CPMP2 | 61v7gPx4ADL | 1500 × 1500 |
+
 ## Our own 3D renders (3 ads)
 
 Karsk Roll 22, Ostrel 750, Pellam Task Lamp: product, label and pictures were modelled and rendered in this repository (`experiments/product-video/`). They are **not** photographs, so do not present them as proof that ordinary photos work.

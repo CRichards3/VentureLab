@@ -25,6 +25,7 @@ Short product ads made from the photos a brand already has. A tool to make them,
 cd site
 node build.mjs                      after editing src/
 node build.mjs --masters <folder>   also remakes the small web copies of the films
+node pictures.mjs                   remakes the style pictures and the share image
 NODE_PATH=$(npm root -g) node shots.cjs <folder>   checks it and takes screenshots
 ```
 

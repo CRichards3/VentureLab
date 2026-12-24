@@ -4,6 +4,7 @@ import { execFileSync } from 'node:child_process'; import { mkdirSync, readFileS
 const here = import.meta.dirname, src = process.argv[2], ix = JSON.parse(readFileSync(join(src, 'index.json'))), out = [];
 for (const d of readdirSync(here).filter((d) => existsSync(join(here, d, 'project.json')))) { const p = JSON.parse(readFileSync(join(here, d, 'project.json'))), rows = []; mkdirSync(join(here, d, 'source'), { recursive: true });
   for (const x of p.photos) { const m = ix.find((i) => i.name === d && String(i.k) === x.id); if (!m) continue; execFileSync('convert', [join(src, `${d}_${x.id}.jpg`), '-resize', '900x900>', '-strip', '-quality', '82', join(here, d, 'source', x.id + '.jpg')]); rows.push(`| ${p.brief.name} | ${d}/source/${x.id}.jpg | ${m.item} | ${m.image_id} | ${m.w} × ${m.h} |`); } out.push([d, p, rows]); }
+const spare = readdirSync(here).filter((d) => existsSync(join(here, d, 'photos'))).flatMap((d) => { const f = join(here, d, 'project.json'), used = existsSync(f) ? JSON.parse(readFileSync(f)).photos.map((x) => x.src.split('/').at(-1)) : []; return readdirSync(join(here, d, 'photos')).filter((x) => !used.includes(x)).sort().map((x) => { const m = ix.find((i) => i.name === d && `${i.k}.webp` === x); if (!m) throw new Error(`No source known for ${d}/photos/${x}`); return `| ${d}/photos/${x} | ${m.item} | ${m.image_id} | ${m.w} × ${m.h} |`; }); });
 const own = out.filter((o) => !o[2].length).map((o) => o[1].brief.name);
 writeFileSync(join(here, 'CREDITS.md'), `# Where the pictures come from
 
@@ -20,6 +21,14 @@ Amazon does not endorse Specreel. If you publish these ads, keep this credit som
 | Ad | Small copy of the original | ABO item | ABO image | Original size |
 |---|---|---|---|---|
 ${out.flatMap((o) => o[2]).join('\n')}
+
+### Prepared but not used in any ad
+
+Same data set, licence and changes. A real maker's mark may still show on these.
+
+| File | ABO item | ABO image | Original size |
+|---|---|---|---|
+${spare.join('\n')}
 
 ## Our own 3D renders (${own.length} ads)
 
