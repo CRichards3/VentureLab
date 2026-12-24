@@ -1,0 +1,11 @@
+// node scripts/screens.cjs: takes the screenshots in screenshots/ from the built file, plus one real browser export of a sample.
+const path = require('path'), { execSync } = require('child_process'), { pathToFileURL } = require('url'); let pw; try { pw = require('playwright'); } catch { pw = require(path.join(execSync('npm root -g').toString().trim(), 'playwright')); }
+const root = path.resolve(__dirname, '..'), url = pathToFileURL(path.join(root, 'dist/index.html')).href, out = (n) => path.join(root, 'screenshots', n);
+(async () => { const b = await pw.chromium.launch(); const open = async (w, h, hash) => { const p = await b.newPage({ viewport: { width: w, height: h }, acceptDownloads: true }); await p.goto(url + hash); await p.waitForTimeout(3000); return p; };
+  let p = await open(1440, 900, '#/'); await p.screenshot({ path: out('landing-desktop.png') }); await p.screenshot({ path: out('landing-desktop-full.png'), fullPage: true });
+  p = await open(390, 844, '#/'); await p.screenshot({ path: out('landing-mobile.png') });
+  p = await open(1440, 900, '#/app'); await p.screenshot({ path: out('app-desktop.png') });
+  await p.click('.strip li:nth-child(2) .clip'); await p.locator('.right .line input').first().fill('The best cold for 36 hours'); await p.getByTestId('ready').click(); await p.waitForTimeout(600); await p.screenshot({ path: out('app-claim-blocked.png') }); await p.getByRole('button', { name: 'Undo' }).click(); await p.waitForTimeout(300);
+  await p.click('.tabs [data-k=look]'); await p.waitForTimeout(900); await p.screenshot({ path: out('app-look.png') });
+  await p.click('.tabs [data-k=export]'); await p.getByTestId('export').click(); await p.getByTestId('result').waitFor({ timeout: 400000 }); await p.screenshot({ path: out('app-export.png') }); if (process.argv[2]) { const [d] = await Promise.all([p.waitForEvent('download'), p.locator('a[download]').click()]); await d.saveAs(process.argv[2] + path.extname(d.suggestedFilename())); }
+  p = await open(390, 844, '#/app'); await p.screenshot({ path: out('app-mobile.png') }); await p.click('.tabs [data-k=scene]'); await p.waitForTimeout(300); await p.evaluate(() => scrollTo(0, 420)); await p.waitForTimeout(300); await p.screenshot({ path: out('app-mobile-scene.png') }); await b.close(); })();

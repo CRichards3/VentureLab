@@ -7,7 +7,8 @@ import type { Scene } from '../engine/scene';
 import { toSvg } from '../engine/svg';
 import { pageBoxes, planPng, sizeById } from '../engine/units';
 export function saveBlob(b: Blob, name: string) { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 30000); }
-export const fileName = (d: Design, ext: string) => `hachure-${d.comp}-${(d.title || 'untitled').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'print'}-${d.size}.${ext}`;
+const LATIN: Record<string, string> = { ø: 'o', æ: 'ae', œ: 'oe', ß: 'ss', ł: 'l', đ: 'd', ð: 'd', þ: 'th', ı: 'i' };
+export const fileName = (d: Design, ext: string) => `hachure-${d.comp}-${(d.title || 'untitled').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[øæœßłđðþı]/g, c => LATIN[c]).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'print'}-${d.size}.${ext}`;
 const mb = (n: number) => (n > 1e6 ? `${(n / 1e6).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1e3))} KB`);
 export function ExportPanel({ scene, design, bleed, setBleed, marks, setMarks }: { scene: Scene | null; design: Design; bleed: number; setBleed: (n: number) => void; marks: boolean; setMarks: (b: boolean) => void }) {
   const [fmt, setFmt] = useState<'pdf' | 'svg' | 'png'>('pdf'), [st, setSt] = useState<{ busy: boolean; text: string; bad?: boolean }>({ busy: false, text: '' }), abort = useRef<AbortController | null>(null); const z = sizeById(design.size);

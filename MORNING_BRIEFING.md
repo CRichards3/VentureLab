@@ -35,7 +35,7 @@ Postline is the best of your seed ideas. As a $49 subscription I lean no: there 
 | **Asfound** | Move-in and move-out photos, compared in a PDF | Complete | 56 unit tests, 41 browser checks |
 | **Hachure** | Art prints from places and routes | @@HACHURE |
 | **Backyard Studio** | Will it fit, what will it cost, a packet to bid on | Complete | 61 unit tests, 39 browser checks |
-| **Specreel** | Vertical adverts from product photos | @@SPECREEL |
+| **Specreel** | Vertical adverts from product photos | Complete, with three finished sample adverts | 170 unit tests, 41 browser checks |
 
 "Complete" means the main job works end to end with made-up data. It does not mean ready for customers. Each `README.md` lists what is missing.
 

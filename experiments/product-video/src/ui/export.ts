@@ -6,7 +6,7 @@ import { drawTo } from './player';
 
 export interface Codec { codec: 'avc' | 'vp9' | 'vp8' | 'av1'; ext: 'mp4' | 'webm'; name: string; note: string }
 const LIST: Codec[] = [
-  { codec: 'avc', ext: 'mp4', name: 'MP4 (H.264)', note: 'Accepted everywhere, including TikTok and Meta.' }, { codec: 'vp9', ext: 'webm', name: 'WebM (VP9)', note: 'Plays in browsers. Ad platforms usually want MP4, so convert it or use the command line.' },
+  { codec: 'avc', ext: 'mp4', name: 'MP4 (H.264)', note: 'The usual format for TikTok and Meta ads.' }, { codec: 'vp9', ext: 'webm', name: 'WebM (VP9)', note: 'Plays in browsers. Ad platforms usually want MP4, so convert it or use the command line.' },
   { codec: 'vp8', ext: 'webm', name: 'WebM (VP8)', note: 'Plays in browsers. Convert to MP4 before uploading as an ad.' }, { codec: 'av1', ext: 'mp4', name: 'MP4 (AV1)', note: 'Small files, but check your ad platform takes AV1.' },
 ];
 /** Asks this browser what it can really encode at full size instead of guessing from its name. */

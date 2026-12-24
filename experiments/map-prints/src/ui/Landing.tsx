@@ -20,7 +20,7 @@ export function Landing() {
     <header className="top"><a className="mark" href="#/">Hachure</a><nav><a href="#nine" onClick={e => { e.preventDefault(); document.getElementById('nine')?.scrollIntoView(); }}>Nine drawings</a><a href="#/app">Open the drawers</a></nav></header>
     <main>
       <section className="wall">
-        <div className="say"><h1>Prints drawn from where you went</h1><p>Drop in the GPX file from your watch, or pick a place, a peak or a string of cities. Hachure draws it nine different ways, then saves a file at the exact size of your frame.</p><p className="go"><a className="btn" href="#/app">Open the drawers</a></p><p className="fine">Works in this page. Your route file never leaves your computer.</p></div>
+        <div className="say"><h1>Prints drawn from where you went</h1><p>Drop in the GPX file from your watch, or pick a place, a peak or a string of cities. Hachure draws it nine different ways, then saves a file at the exact size of your frame.</p><p className="go"><a className="btn" href="#/app">Open the drawers</a></p><p className="fine">Works in this page. Your route file never leaves your device.</p></div>
         <Hung id="curtain" size="24x36" eager cls="h1" /><Hung id="hachure" size="18x24" eager cls="h2" /><Hung id="nightflight" size="18x24" cls="h3" /><Hung id="blockwork" size="12x16" cls="h4" /><Hung id="overlap" size="12x16" cls="h5" /><Hung id="oneline" size="18x24" cls="h6" />
       </section>
       <p className="scale">Hung to scale with each other. Every picture on this page is drawn live by the same code that makes the print file. The marathon, the couple and the ridge walk are made up.</p>

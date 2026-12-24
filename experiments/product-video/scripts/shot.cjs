@@ -1,3 +1,0 @@
-// node scripts/shot.cjs url-hash out.png [w] [h] [full]
-const { chromium } = require(process.env.PW || 'playwright'); const path = require('path');
-(async () => { const [, , hash, out, w = 1440, h = 900, full] = process.argv; const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: +w, height: +h } }); p.on('console', (m) => m.type() === 'error' && console.log('console:', m.text())); p.on('pageerror', (e) => console.log('pageerror:', e.message)); await p.goto('file://' + path.resolve(__dirname, '../dist/index.html') + hash); await p.waitForTimeout(3500); console.log('scrollW', await p.evaluate(() => document.documentElement.scrollWidth)); await p.screenshot({ path: out, fullPage: full === 'full' }); await b.close(); })();
