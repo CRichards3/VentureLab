@@ -1,0 +1,70 @@
+{
+ "version": 2,
+ "id": "brasslamp",
+ "demo": "Speculative demo. Brand, price and offer are invented. Photos and measurements: Amazon Berkeley Objects, CC BY 4.0, credit Amazon.com; background removed.",
+ "brief": {
+  "description": "",
+  "cta": "Shop now",
+  "brand": "Corvane",
+  "name": "Corvane Task Lamp",
+  "tagline": "Antiqued brass, aimed by hand",
+  "price": "$118",
+  "url": "corvane.example",
+  "points": [
+   {
+    "id": "p15",
+    "text": "The hood tilts",
+    "sub": "",
+    "pin": {
+     "photoId": "0",
+     "x": 0.36,
+     "y": 0.12
+    }
+   },
+   {
+    "id": "p16",
+    "text": "The arm adjusts",
+    "sub": "",
+    "pin": {
+     "photoId": "0",
+     "x": 0.62,
+     "y": 0.55
+    }
+   },
+   {
+    "id": "p17",
+    "text": "LED bulb included",
+    "sub": "9 watts"
+   }
+  ],
+  "specs": [
+   {
+    "id": "s18",
+    "label": "Height",
+    "value": "14 inches"
+   },
+   {
+    "id": "s19",
+    "label": "Weight",
+    "value": "5 lb"
+   }
+  ]
+ },
+ "photos": [
+  {
+   "id": "0",
+   "name": "0",
+   "src": "photos/0.webp",
+   "cutout": true,
+   "role": "hero"
+  }
+ ],
+ "look": {
+  "format": "9:16",
+  "duration": 15,
+  "seed": 1,
+  "music": true,
+  "direction": "salon"
+ },
+ "scenes": []
+}

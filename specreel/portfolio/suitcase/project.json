@@ -1,0 +1,77 @@
+{
+ "version": 2,
+ "id": "suitcase",
+ "demo": "Speculative demo. Brand, price and offer are invented. Photos and measurements: Amazon Berkeley Objects, CC BY 4.0, credit Amazon.com; background removed.",
+ "brief": {
+  "description": "",
+  "cta": "Shop now",
+  "brand": "Pomba",
+  "name": "Pomba 28",
+  "tagline": "Easy to spot. Hard to stop.",
+  "price": "$96",
+  "offer": "Orange only, for now",
+  "url": "pomba.example",
+  "points": [
+   {
+    "id": "p25",
+    "text": "Eight wheels, any direction",
+    "sub": "",
+    "pin": {
+     "photoId": "0",
+     "x": 0.3,
+     "y": 0.95
+    }
+   },
+   {
+    "id": "p26",
+    "text": "Hard ribbed shell",
+    "sub": "",
+    "pin": {
+     "photoId": "0",
+     "x": 0.55,
+     "y": 0.5
+    }
+   },
+   {
+    "id": "p27",
+    "text": "Telescoping handle",
+    "sub": "",
+    "pin": {
+     "photoId": "0",
+     "x": 0.42,
+     "y": 0.05
+    }
+   }
+  ],
+  "specs": [
+   {
+    "id": "s28",
+    "label": "Extra packing room",
+    "value": "15 %",
+    "note": "When expanded"
+   },
+   {
+    "id": "s29",
+    "label": "Height",
+    "value": "30.6 inches"
+   }
+  ]
+ },
+ "photos": [
+  {
+   "id": "0",
+   "name": "0",
+   "src": "photos/0.webp",
+   "cutout": true,
+   "role": "hero"
+  }
+ ],
+ "look": {
+  "format": "9:16",
+  "duration": 15,
+  "seed": 1,
+  "music": true,
+  "direction": "parade"
+ },
+ "scenes": []
+}

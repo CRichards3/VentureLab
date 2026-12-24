@@ -1,0 +1,78 @@
+{
+ "version": 2,
+ "id": "shoe",
+ "demo": "Speculative demo. Brand, price and offer are invented. Photos and measurements: Amazon Berkeley Objects, CC BY 4.0, credit Amazon.com; background removed.",
+ "brief": {
+  "description": "",
+  "cta": "Shop now",
+  "brand": "Ruvo",
+  "name": "Ruvo Tempo",
+  "tagline": "Light mesh. Loud colour.",
+  "price": "$74",
+  "offer": "90-day warranty",
+  "url": "ruvo.example",
+  "points": [
+   {
+    "id": "p1",
+    "text": "Breathable mesh upper",
+    "sub": "",
+    "pin": {
+     "photoId": "0",
+     "x": 0.3,
+     "y": 0.42
+    }
+   },
+   {
+    "id": "p2",
+    "text": "Lace-up fit",
+    "sub": "",
+    "pin": {
+     "photoId": "0",
+     "x": 0.36,
+     "y": 0.24
+    }
+   },
+   {
+    "id": "p3",
+    "text": "Rounded toe box",
+    "sub": "",
+    "pin": {
+     "photoId": "0",
+     "x": 0.09,
+     "y": 0.8
+    }
+   }
+  ],
+  "specs": [
+   {
+    "id": "s4",
+    "label": "Warranty",
+    "value": "90 days"
+   }
+  ]
+ },
+ "photos": [
+  {
+   "id": "0",
+   "name": "0",
+   "src": "photos/0.webp",
+   "cutout": true,
+   "role": "hero"
+  },
+  {
+   "id": "2",
+   "name": "2",
+   "src": "photos/2.webp",
+   "cutout": true,
+   "role": "angle"
+  }
+ ],
+ "look": {
+  "format": "9:16",
+  "duration": 12,
+  "seed": 1,
+  "music": true,
+  "direction": "kinetic"
+ },
+ "scenes": []
+}

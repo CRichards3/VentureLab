@@ -1,0 +1,114 @@
+{
+ "version": 2,
+ "id": "karsk",
+ "demo": "Speculative demo. The product, brand, price and every specification are invented. Pictures are our own 3D renders.",
+ "brief": {
+  "description": "",
+  "cta": "Shop now",
+  "brand": "Karsk",
+  "name": "Karsk Roll 22",
+  "tagline": "Roll it down when you pack light",
+  "price": "$145",
+  "offer": "Free repairs for 5 years",
+  "url": "karsk.example",
+  "points": [
+   {
+    "id": "p57",
+    "text": "Cinch the load flat",
+    "sub": "Side buckles",
+    "pin": {
+     "photoId": "karsk-ochre",
+     "x": 0.17,
+     "y": 0.3
+    }
+   },
+   {
+    "id": "p58",
+    "text": "420D ripstop nylon",
+    "sub": "Shell",
+    "pin": {
+     "photoId": "karsk-ochre",
+     "x": 0.62,
+     "y": 0.2
+    }
+   },
+   {
+    "id": "p59",
+    "text": "Stretches over a wet jacket",
+    "sub": "Front pocket",
+    "pin": {
+     "photoId": "karsk-ochre",
+     "x": 0.55,
+     "y": 0.65
+    }
+   }
+  ],
+  "specs": [
+   {
+    "id": "s60",
+    "label": "Volume",
+    "value": "22 litres",
+    "note": "Measured rolled three times"
+   },
+   {
+    "id": "s61",
+    "label": "Weight",
+    "value": "780 g"
+   }
+  ],
+  "size": {
+   "w": "290 mm",
+   "h": "450 mm"
+  }
+ },
+ "photos": [
+  {
+   "id": "karsk-ochre",
+   "name": "Ochre",
+   "src": "photos/karsk-ochre.webp",
+   "cutout": true,
+   "role": "hero",
+   "label": "Ochre"
+  },
+  {
+   "id": "karsk-ochre-v",
+   "name": "Ochre",
+   "src": "photos/karsk-ochre.webp",
+   "cutout": true,
+   "role": "variant",
+   "label": "Ochre"
+  },
+  {
+   "id": "karsk-moss",
+   "name": "Moss",
+   "src": "photos/karsk-moss.webp",
+   "cutout": true,
+   "role": "variant",
+   "label": "Moss"
+  },
+  {
+   "id": "karsk-ink",
+   "name": "Ink",
+   "src": "photos/karsk-ink.webp",
+   "cutout": true,
+   "role": "variant",
+   "label": "Ink"
+  },
+  {
+   "id": "karsk-macro",
+   "name": "420D ripstop nylon",
+   "src": "photos/karsk-macro.webp",
+   "cutout": false,
+   "role": "detail",
+   "label": "420D ripstop nylon"
+  }
+ ],
+ "look": {
+  "format": "9:16",
+  "duration": 15,
+  "seed": 1,
+  "music": true,
+  "direction": "datum"
+ },
+ "scenes": []
+}

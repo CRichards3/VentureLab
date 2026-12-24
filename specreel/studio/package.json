@@ -1,0 +1,48 @@
+{
+  "name": "specreel-studio",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Turns ordinary product photos and plain facts into designed, animated product ads. Runs on your own machine.",
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "start": "node scripts/serve.mjs",
+    "test": "vitest run",
+    "smoke": "node tests/smoke.cjs",
+    "render": "node scripts/render.mjs",
+    "cut": "node scripts/cut.mjs",
+    "sheet": "node scripts/sheet.mjs"
+  },
+  "dependencies": {
+    "mediabunny": "1.66.8",
+    "onnxruntime-node": "1.31.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@fontsource/anton": "5.3.1",
+    "@fontsource/archivo-black": "5.3.1",
+    "@fontsource/barlow-condensed": "5.3.1",
+    "@fontsource/bodoni-moda": "5.3.1",
+    "@fontsource/bricolage-grotesque": "5.3.2",
+    "@fontsource/cormorant-garamond": "5.3.1",
+    "@fontsource/figtree": "5.3.1",
+    "@fontsource/hanken-grotesk": "5.3.1",
+    "@fontsource/ibm-plex-mono": "5.3.2",
+    "@fontsource/ibm-plex-sans-condensed": "5.3.1",
+    "@fontsource/instrument-sans": "5.3.1",
+    "@fontsource/sora": "5.3.1",
+    "@fontsource/young-serif": "5.3.1",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.188.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "typescript": "5.9.3",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
+  }
+}

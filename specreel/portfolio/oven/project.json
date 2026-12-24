@@ -1,0 +1,75 @@
+{
+ "version": 2,
+ "id": "oven",
+ "demo": "Speculative demo. Brand, price and offer are invented. Photos and measurements: Amazon Berkeley Objects, CC BY 4.0, credit Amazon.com; background removed.",
+ "brief": {
+  "description": "",
+  "cta": "Shop now",
+  "brand": "Marl",
+  "name": "Marl Dutch Oven",
+  "tagline": "Braise, bake, roast, serve",
+  "price": "$68",
+  "url": "marl.example",
+  "points": [
+   {
+    "id": "p10",
+    "text": "Enamel that won’t react to food",
+    "sub": "",
+    "pin": {
+     "photoId": "0",
+     "x": 0.35,
+     "y": 0.52
+    }
+   },
+   {
+    "id": "p11",
+    "text": "Loop handles, easy to lift",
+    "sub": "",
+    "pin": {
+     "photoId": "0",
+     "x": 0.93,
+     "y": 0.3
+    }
+   },
+   {
+    "id": "p12",
+    "text": "Lid that sits tight",
+    "sub": "",
+    "pin": {
+     "photoId": "0",
+     "x": 0.4,
+     "y": 0.2
+    }
+   }
+  ],
+  "specs": [
+   {
+    "id": "s13",
+    "label": "Capacity",
+    "value": "4.5 quarts"
+   },
+   {
+    "id": "s14",
+    "label": "Oven-safe to",
+    "value": "400 °F"
+   }
+  ]
+ },
+ "photos": [
+  {
+   "id": "0",
+   "name": "0",
+   "src": "photos/0.webp",
+   "cutout": true,
+   "role": "hero"
+  }
+ ],
+ "look": {
+  "format": "9:16",
+  "duration": 15,
+  "seed": 1,
+  "music": true,
+  "direction": "hearth"
+ },
+ "scenes": []
+}

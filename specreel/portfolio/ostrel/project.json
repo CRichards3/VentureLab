@@ -1,0 +1,104 @@
+{
+ "version": 2,
+ "id": "ostrel",
+ "demo": "Speculative demo. The product, brand, price and every specification are invented. Pictures are our own 3D renders.",
+ "brief": {
+  "description": "",
+  "cta": "Shop now",
+  "brand": "Ostrel",
+  "name": "Ostrel 750",
+  "tagline": "Hook a finger through it and go",
+  "price": "$38",
+  "offer": "Free returns for 60 days",
+  "url": "ostrel.example",
+  "points": [
+   {
+    "id": "p62",
+    "text": "Two layers of steel",
+    "sub": "",
+    "pin": {
+     "photoId": "ostrel-rust",
+     "x": 0.5,
+     "y": 0.5
+    }
+   },
+   {
+    "id": "p63",
+    "text": "Loop lid",
+    "sub": "",
+    "pin": {
+     "photoId": "ostrel-rust",
+     "x": 0.5,
+     "y": 0.05
+    }
+   },
+   {
+    "id": "p64",
+    "text": "365 g empty"
+   }
+  ],
+  "specs": [
+   {
+    "id": "s65",
+    "label": "Keeps drinks cold",
+    "value": "24 hours",
+    "note": "Filled at 4 °C, room at 21 °C"
+   },
+   {
+    "id": "s66",
+    "label": "Holds",
+    "value": "750 ml"
+   }
+  ]
+ },
+ "photos": [
+  {
+   "id": "ostrel-rust",
+   "name": "Rust",
+   "src": "photos/ostrel-rust.webp",
+   "cutout": true,
+   "role": "hero",
+   "label": "Rust"
+  },
+  {
+   "id": "ostrel-rust-v",
+   "name": "Rust",
+   "src": "photos/ostrel-rust.webp",
+   "cutout": true,
+   "role": "variant",
+   "label": "Rust"
+  },
+  {
+   "id": "ostrel-pine",
+   "name": "Pine",
+   "src": "photos/ostrel-pine.webp",
+   "cutout": true,
+   "role": "variant",
+   "label": "Pine"
+  },
+  {
+   "id": "ostrel-chalk",
+   "name": "Chalk",
+   "src": "photos/ostrel-chalk.webp",
+   "cutout": true,
+   "role": "variant",
+   "label": "Chalk"
+  },
+  {
+   "id": "ostrel-macro",
+   "name": "Grippy powder coat",
+   "src": "photos/ostrel-macro.webp",
+   "cutout": false,
+   "role": "detail",
+   "label": "Grippy powder coat"
+  }
+ ],
+ "look": {
+  "format": "9:16",
+  "duration": 15,
+  "seed": 1,
+  "music": true,
+  "direction": "bulletin"
+ },
+ "scenes": []
+}

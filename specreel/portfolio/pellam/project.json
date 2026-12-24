@@ -1,0 +1,98 @@
+{
+ "version": 2,
+ "id": "pellam",
+ "demo": "Speculative demo. The product, brand, price and every specification are invented. Pictures are our own 3D renders.",
+ "brief": {
+  "description": "",
+  "cta": "Shop now",
+  "brand": "Pellam",
+  "name": "Pellam Task Lamp",
+  "tagline": "Light where your hands are",
+  "price": "$129",
+  "offer": "3-year warranty",
+  "url": "pellam.example",
+  "points": [
+   {
+    "id": "p67",
+    "text": "Warm to cool light",
+    "sub": "2700–5000 K",
+    "pin": {
+     "photoId": "pellam-on",
+     "x": 0.22,
+     "y": 0.15
+    }
+   },
+   {
+    "id": "p68",
+    "text": "Solid brass counterweight",
+    "sub": "",
+    "pin": {
+     "photoId": "pellam-on",
+     "x": 0.92,
+     "y": 0.5
+    }
+   },
+   {
+    "id": "p69",
+    "text": "USB-C powered"
+   }
+  ],
+  "specs": [
+   {
+    "id": "s70",
+    "label": "Light output",
+    "value": "900 lumens",
+    "note": "At full brightness, 4000 K"
+   }
+  ]
+ },
+ "photos": [
+  {
+   "id": "pellam-on",
+   "name": "pellam-on",
+   "src": "photos/pellam-on.webp",
+   "cutout": true,
+   "role": "hero"
+  },
+  {
+   "id": "pellam-chalk",
+   "name": "Chalk",
+   "src": "photos/pellam-chalk.webp",
+   "cutout": true,
+   "role": "variant",
+   "label": "Chalk"
+  },
+  {
+   "id": "pellam-graphite",
+   "name": "Graphite",
+   "src": "photos/pellam-graphite.webp",
+   "cutout": true,
+   "role": "variant",
+   "label": "Graphite"
+  },
+  {
+   "id": "pellam-ochre",
+   "name": "Ochre",
+   "src": "photos/pellam-ochre.webp",
+   "cutout": true,
+   "role": "variant",
+   "label": "Ochre"
+  },
+  {
+   "id": "pellam-desk",
+   "name": "Light where your hands are",
+   "src": "photos/pellam-desk.webp",
+   "cutout": false,
+   "role": "lifestyle",
+   "label": "Light where your hands are"
+  }
+ ],
+ "look": {
+  "format": "9:16",
+  "duration": 15,
+  "seed": 1,
+  "music": true,
+  "direction": "circuit"
+ },
+ "scenes": []
+}

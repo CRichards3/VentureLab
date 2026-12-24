@@ -1,0 +1,76 @@
+{
+ "version": 2,
+ "id": "radio",
+ "demo": "Speculative demo. Brand, price and offer are invented. Photos and measurements: Amazon Berkeley Objects, CC BY 4.0, credit Amazon.com; background removed.",
+ "brief": {
+  "description": "",
+  "cta": "Shop now",
+  "brand": "Ondel",
+  "name": "Ondel Forty",
+  "tagline": "A speaker that looks like furniture",
+  "price": "$139",
+  "url": "ondel.example",
+  "points": [
+   {
+    "id": "p5",
+    "text": "Wood housing",
+    "sub": "Gold-tone metal accents",
+    "pin": {
+     "photoId": "0",
+     "x": 0.18,
+     "y": 0.45
+    }
+   },
+   {
+    "id": "p6",
+    "text": "Knobs for volume, treble and bass",
+    "sub": "",
+    "pin": {
+     "photoId": "0",
+     "x": 0.53,
+     "y": 0.2
+    }
+   },
+   {
+    "id": "p7",
+    "text": "Bluetooth and 3.5 mm input"
+   }
+  ],
+  "specs": [
+   {
+    "id": "s8",
+    "label": "Power",
+    "value": "40 watts"
+   },
+   {
+    "id": "s9",
+    "label": "Weight",
+    "value": "10.4 lb"
+   }
+  ]
+ },
+ "photos": [
+  {
+   "id": "0",
+   "name": "0",
+   "src": "photos/0.webp",
+   "cutout": true,
+   "role": "hero"
+  },
+  {
+   "id": "5",
+   "name": "5",
+   "src": "photos/5.webp",
+   "cutout": true,
+   "role": "angle"
+  }
+ ],
+ "look": {
+  "format": "9:16",
+  "duration": 15,
+  "seed": 1,
+  "music": true,
+  "direction": "hearth"
+ },
+ "scenes": []
+}

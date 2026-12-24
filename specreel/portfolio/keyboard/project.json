@@ -1,0 +1,83 @@
+{
+ "version": 2,
+ "id": "keyboard",
+ "demo": "Speculative demo. Brand, price and offer are invented. Photos and measurements: Amazon Berkeley Objects, CC BY 4.0, credit Amazon.com; background removed.",
+ "brief": {
+  "description": "",
+  "cta": "Shop now",
+  "brand": "Nokt",
+  "name": "Nokt 104",
+  "tagline": "Every key, your rules",
+  "price": "$89",
+  "url": "nokt.example",
+  "points": [
+   {
+    "id": "p20",
+    "text": "Mechanical switches",
+    "sub": "",
+    "pin": {
+     "photoId": "3",
+     "x": 0.4,
+     "y": 0.42
+    }
+   },
+   {
+    "id": "p21",
+    "text": "Programmable keys",
+    "sub": "",
+    "pin": {
+     "photoId": "3",
+     "x": 0.62,
+     "y": 0.36
+    }
+   },
+   {
+    "id": "p22",
+    "text": "Full palm rest",
+    "sub": "",
+    "pin": {
+     "photoId": "3",
+     "x": 0.45,
+     "y": 0.62
+    }
+   }
+  ],
+  "specs": [
+   {
+    "id": "s23",
+    "label": "Width",
+    "value": "560 mm"
+   },
+   {
+    "id": "s24",
+    "label": "Depth",
+    "value": "258 mm",
+    "note": "With palm rest"
+   }
+  ]
+ },
+ "photos": [
+  {
+   "id": "3",
+   "name": "3",
+   "src": "photos/3.webp",
+   "cutout": true,
+   "role": "hero"
+  },
+  {
+   "id": "0",
+   "name": "0",
+   "src": "photos/0.webp",
+   "cutout": true,
+   "role": "angle"
+  }
+ ],
+ "look": {
+  "format": "9:16",
+  "duration": 15,
+  "seed": 1,
+  "music": true,
+  "direction": "circuit"
+ },
+ "scenes": []
+}
