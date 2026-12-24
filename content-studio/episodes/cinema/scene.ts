@@ -65,7 +65,7 @@ export default function make(stage: Stage): Shoot {
     { t: T.out, shot: { x: 0, y: 7.2, z: 2, d: 31 + .55 * 5.2, az: .10 - .012 * 5.2, el: -.09, fov: 38 }, drift: { d: -.45, az: .01 } },
   ];
   function pose(t: number, v: string) {
-    if (v === 'lost' && t < T.tubes) t = t < 2.8 ? T.out + 1 + t * .5 : T.short + 1.2 + (t - 2.8) * .8;
+    if (v === 'lost' && t < T.tubes) t = t < 2.8 ? 10.7 + t * .98 : T.short + 1.2 + (t - 2.8) * .8;
     const s = follow(moves, t), [wx, wy] = sway(t, .0022), [ex, ey, ez] = eye(s), out = t < T.tubes || t >= T.out; stage.aim(ex + wx * s.d, Math.max(.5, ey + wy * s.d), ez, s.x, s.y, s.z, s.fov); stage.cam.near = out ? 1 : 2; stage.cam.far = 260; stage.lens.shutter = .5; stage.lens.focus = out ? s.d - 6 : s.d; stage.lens.aperture = out ? .05 : .07; street.visible = out; counter.visible = !out;
     scene.environment = out ? envN : envC; scene.background = new THREE.Color(out ? '#141d33' : '#5a1f22'); scene.fog = out ? new THREE.Fog(0x141d33, 45, 130) : null;
     stage.sun = out ? { az: .7, el: .75, color: '#8fb0ff', power: 1.1, size: .06 } : { az: -.75, el: .72, color: '#ffe6c4', power: 3.3, size: .12 }; stage.dome = out ? { color: '#4a65a0', power: .8, env: .7 } : { color: '#ffd9c0', power: .7, env: .75 }; stage.focusArea = out ? { x: 0, y: 3, z: 5, r: 15 } : { x: CX, y: 2.6, z: 1, r: 7 };
@@ -73,7 +73,7 @@ export default function make(stage: Stage): Shoot {
   }
   function overlay(h: Hud, t: number, v: string) {
     const st = { font: B.font, weight: 800, stretch: 'condensed', shadow: .5 };
-    if (v === 'lost' && t < T.tubes) { const two = t >= 2.8; till(h, { label: two ? 'WHAT THEY MADE ON YOU' : 'YOU SPENT', value: two ? '−$2.89' : '$19.71', color: two ? B.loss : B.gain, alpha: two ? 1 : prog(t, .1, .2), pop: two ? 1 - spring(t, 2.8, .4) : 0 }); return; }
+    if (v === 'lost' && t < T.tubes) { const two = t >= 2.8; till(h, { label: two ? 'WHAT THEY MADE ON YOU' : 'YOU SPENT', value: two ? '−$2.89' : '$' + lerp(12.09, 19.71, prog(t, .1, 2.1)).toFixed(2), color: two ? B.loss : B.gain, pop: two ? 1 - spring(t, 2.8, .4) : 0 }); return; }
     const note = (s: string, a: number) => { if (a <= 0) return; const c = h.c, w = Math.min(850, h.width(s, { font: B.font, weight: 600, stretch: 'condensed', size: 34 })); c.save(); c.globalAlpha = a * .8; c.fillStyle = '#0f1d18'; c.beginPath(); c.roundRect(54, 526, w + 60, 52, 14); c.fill(); c.restore(); h.text(s, 84, 564, { font: B.font, weight: 600, stretch: 'condensed', size: 34, color: '#fdf6e6', alpha: a, fit: 850 }); };
     if (t < T.tubes || t >= T.out) return; const full = (n: number, m: number, e: number) => t > e ? m : n / 100, tick = t < T.studio ? full(vt, TICKET, T.pourTEnd) : t < T.bills ? Math.max(LEFT_T, vt / 100) : vt / 100, sn = t < T.food ? full(vs, SNACKS, T.pourSEnd) : t < T.bills ? Math.max(LEFT_S, vs / 100) : vs / 100, end = 1 - prog(t, T.out - .2, T.out);
     const stage3 = t >= T.short; if (stage3) { const k = prog(t, T.short, T.short + 1.7); till(h, { label: 'LEFT, FOR EACH VISITOR', value: '−' + $(LOSS_EACH * k), color: B.loss, alpha: end, pop: 1 - spring(t, T.short + 1.7, .4) }); note('Net loss in 2025. Includes one-off refinancing costs.', inOut(t, T.short + 1.6, T.out - .1)); return; }

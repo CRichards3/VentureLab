@@ -5,8 +5,8 @@ import { canvasTexture, hash, Parts, tree } from '../../src/studio/kit.ts';
 import { eye, follow, go, inOut, land, lerp, prog, spring, sway, type Move } from '../../src/studio/motion.ts';
 import type { Shoot } from '../../src/studio/scene.ts';
 import type { Stage } from '../../src/studio/stage.ts';
-import { cafe, cupGeometry, pegPerson } from '../_kit/shop.ts';
-import { HOOK_LAND, LAND, T } from './episode.ts';
+import { cafe, cupGeometry, pegPerson, till } from '../_kit/shop.ts';
+import { HOOK_LAND, LAND, POUR, T } from './episode.ts';
 import { balance, BILLS, BREAK_EVEN, COLS, CUM, DAY, LEFT, ROWS, WITH_OWNER } from './facts.ts';
 
 /* A cross-section of a street. One unit is one cup across; the pit is exactly 13 cups wide and 20 deep. */
@@ -123,7 +123,7 @@ export default async function make(stage: Stage): Promise<Shoot> {
     const opening = t < T.hero, hook = v === 'main' && opening, inHero = t >= T.hero && t < T.dawn; let s = follow(moves, t);
     if (hook) { moves[0].shot.y = C200[1] + .9 + .93 * drop200(t); s = follow(moves, t); }
     if (opening && v === 'guess') s = follow([{ t: 0, shot: full(24, .3, .1) }, { t: .9, in: 2.2, shot: full(42, .12, .06), drift: { d: -.5 } }], t);
-    if (opening && v === 'nothing') s = follow([{ t: 0, shot: { x: .1, y: -7, z: -.62, d: 21, az: .02, el: 1.22 }, drift: { d: -.5 } }, { t: 1.1, in: 2.2, shot: full(42, .14, .07), drift: { d: -.5 } }], t);
+    if (opening && v === 'nothing') s = follow([{ t: 0, shot: full(38, .34, .12) }, { t: .05, in: 4.2, shot: full(46, .06, .06) }], t);
     if (v === 'thumb') s = full(41, .14, .07);
     const [wx, wy] = sway0(t), [ex, ey, ez] = eye(s); stage.aim(ex + wx * s.d, ey + wy * s.d, ez, s.x, s.y, s.z, 26); stage.cam.near = Math.max(.1, s.d * .1); stage.cam.far = s.d + 220;
     stage.shiftY = inHero ? -.13 : 0; stage.shiftX = 0; stage.lens.focus = s.d; stage.lens.aperture = inHero ? .05 : s.d * .0022; stage.lens.shutter = .55;
@@ -131,7 +131,7 @@ export default async function make(stage: Stage): Promise<Shoot> {
     if (inHero) return poseHero(t);
     stage.look.exposure = 1; const day = opening ? .97 : t < T.fill[0] ? .02 : t < T.owner ? lerp(.04, 1, go(t, T.fill[0], T.fillEnd[4] + 1)) : 1; daylight(day);
     const r = Math.min(26, s.d * .30 + 3); stage.focusArea = { x: s.x, y: s.y + (s.d > 50 ? 0 : 0), z: -2, r };
-    fall200 = hook ? Math.max(0, t) : -1; if (opening) cups(t, i => (v === 'main' ? HOOK_LAND(i) : v === 'thumb' ? -9 : i === 0 ? (v === 'guess' ? 2.3 : 1.9) : i === 1 && v === 'nothing' ? 4.1 : 99), i => (v === 'main' ? (i === 199 ? 1.5 : .7) : 1.5));
+    fall200 = hook ? Math.max(0, t) : -1; if (opening) cups(t, i => (v === 'main' ? HOOK_LAND(i) : v === 'thumb' ? -9 : v === 'nothing' ? POUR(i) : i === 0 ? 2.3 : 99), i => (v === 'main' ? (i === 199 ? 1.5 : .7) : v === 'nothing' ? .8 : 1.5));
     else cups(t, i => (v === 'thumb' ? (i < BREAK_EVEN - 1 ? -9 : 99) : LAND[i]), i => (i === BREAK_EVEN - 1 ? .85 : i >= BREAK_EVEN ? .5 : i >= 57 && i < 221 ? .5 : .55));
     // The owner waits in the doorway, comes out at the end and looks up as the pile grows.
     const w = go(t, T.owner - .2, T.owner + 1.2) * (opening ? 0 : 1); owner.position.set(lerp(0, 7.9, w), Math.abs(Math.sin(w * 15)) * .12 * (w < 1 ? 1 : 0), lerp(-6.4, -1.4, go(w, 0, .6))); owner.rotation.y = lerp(0, -.5, w); owner.visible = !opening;
@@ -162,7 +162,7 @@ export default async function make(stage: Stage): Promise<Shoot> {
     if (t < T.hero) {
       if (v === 'main') { const n = Array.from({ length: 6 }, (_, i) => 198 + i).filter(i => HOOK_LAND(i) <= t).length + 198, hit = t > 2.9 ? 2.9 : HOOK_LAND(199), k = spring(t, hit, .5); h.c.save(); const z = 1 + (hit > 2 ? .09 : .05) * (t > hit ? 1 - k : 0); h.c.translate(540, 420); h.c.scale(z, z); h.c.translate(-540, -420); ledger(h, t, n, balance(n), 1, t < 0 ? '' : 'TODAY SO FAR'); h.c.restore(); }
       if (v === 'guess') { ledger(h, t, t > 2.3 ? 1 : 0, balance(t > 2.3 ? 1 : 0), 1, 'TODAY SO FAR'); const a = inOut(t, 2.7, 9, .2); if (a > 0) h.text('?', 540, 1120, { ...num, size: 520, align: 'center', alpha: a, color: '#fdf6e6', free: true }); }
-      if (v === 'nothing') { h.scrim(0, 640, '10,16,22', .55); h.text('259 cups', 80, 440, { ...num, size: 170, fit: 850, color: '#fdf6e6' }); const a = prog(t, 2.5, 2.7); h.text('$0.00 for the shop', 84, 540, { ...num, size: 78, color: B.loss, alpha: a }); }
+      if (v === 'nothing') { let n = 0; while (POUR(n) <= t) n++; till(h, { label: 'LEFT FOR THE SHOP', value: '$0.00', right: String(n), unit: 'cups', color: B.loss, pop: t > POUR(258) ? 1 - spring(t, POUR(258), .5) : 0 }); }
       if (v === 'thumb') { h.scrim(0, 700, '10,16,22', .7); }
       return;
     }

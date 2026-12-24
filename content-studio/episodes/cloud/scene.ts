@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { BRAND } from '../../src/studio/brand.ts';
 import type { Hud } from '../../src/studio/hud.ts';
 import { block, canvasTexture, car, hash, human, noiseTexture, Parts, streetLamp, tree } from '../../src/studio/kit.ts';
-import { clamp01, eye, follow, go, inOut, lerp, prog, smooth, spring, sway, type Move } from '../../src/studio/motion.ts';
+import { clamp01, eye, follow, go, inOut, land, lerp, prog, smooth, spring, sway, type Move } from '../../src/studio/motion.ts';
 import type { Shoot } from '../../src/studio/scene.ts';
 import type { Stage } from '../../src/studio/stage.ts';
 import { cloud, cumulus, thunderhead } from '../_kit/cloud.ts';
@@ -91,7 +91,7 @@ export default function make(stage: Stage): Shoot {
     if (where === 'town') {
       const back = t > T.home + 2.9 ? prog(t, T.home + 2.9, T.home + 4.1) * 1.2 : 0; carsAt(t > T.home ? 0 : t, t < T.out + 2.6 && !real ? 2 : t > T.home + 2.9 ? back : 0);
       const near = real || t > T.home, k = go(t, T.squeeze, T.squeeze + 1.55), big = t < T.squeeze + 1.8 || t > T.storm - .01; cu.mesh.visible = near ? (t < T.home || back < .9) : big && t > T.out + .5;
-      cu.u.alpha.value = near ? 1 - prog(t, T.home + 2.9, T.home + 3.3) * (t > T.home ? 1 : 0) : t < T.storm ? go(t, T.out + .6, T.out + 1.7) : 1; near ? cu.mesh.position.set(CUX, 600, -900) : cu.mesh.position.set(CUX, 700, 0); cu.mesh.rotation.y = near ? .2 : t * .004;
+      cu.u.alpha.value = near ? 1 - prog(t, T.home + 2.9, T.home + 3.3) * (t > T.home ? 1 : 0) : t < T.storm ? go(t, T.out + .6, T.out + 1.7) : 1; near ? cu.mesh.position.set(CUX, 600 - (real ? 330 * Math.pow(prog(t, .05, 1.15), 2.4) * (1 - land(t, 3.2, 4.3)) + 14 * Math.exp(-Math.max(0, t - 1.15) * 3) * Math.sin((t - 1.15) * 16) * (t > 1.15 ? 1 : 0) : 0), -900) : cu.mesh.position.set(CUX, 700, 0); cu.mesh.rotation.y = near ? .2 : t * .004;
       cu.shift((p, i) => { const h = hash(i * 3), q = near || t > T.storm - .01 ? 0 : smooth(prog(k, h * .35, .65 + h * .35)), w = 1 + .02 * Math.sin(t * .5 + i); return [p.x * w * (1 - q), lerp(p.y, -.55, q * q), p.z * (1 - q), p.r * w * (1 - .93 * q)]; }); if (cu.mesh.visible) cu.sort();
       th.mesh.visible = t >= T.storm && t < T.home; if (th.mesh.visible) { th.mesh.position.set(5400, 900, -3500); const f = (a: number) => t > a ? Math.exp(-(t - a) * 7) * (.6 + .4 * Math.sin((t - a) * 60)) : 0; th.u.glow.value = .5 * f(T.storm + 3.2) + .35 * f(T.storm + 3.45) + .4 * f(T.storm + 4.6); th.sort(); }
       const c = go(t, T.squeeze + 1.0, T.cube + .15), show = t > T.squeeze + .9 && t < T.micro; cube.visible = show; pour.visible = show && t < T.cube + .3; const wob = Math.exp(-Math.max(0, t - T.cube) * 2.2); if (show) { const a = cube.geometry.attributes.position as THREE.BufferAttribute; for (let i = 0; i < a.count; i++) { const x = rest[i * 3], y = rest[i * 3 + 1], z = rest[i * 3 + 2], u = (y / CUBE + .5), b = 1 + (.05 * wob + .006) * Math.sin(u * 5 - t * 13) * u; a.setXYZ(i, x * b, y + (.22 * wob + .03) * Math.sin(x * 1.1 + t * 9) * u, z * b); } a.needsUpdate = true; cube.geometry.computeVertexNormals(); cube.scale.set(1, Math.max(.01, c), 1); cube.position.set(0, CUBE / 2 * c, CUZ); const pw = 1.5 * (1 - go(t, T.cube - .3, T.cube + .25)); pour.scale.set(pw, 1200, pw); pour.position.set(0, 0, CUZ); }

@@ -33,7 +33,7 @@ The tool cleans the sound, moves each line to its place, tightens lines that run
 It tells you if it found the wrong number of lines, or if one is too long to fit.
 
 ## 4. Check and publish
-The finished files are in `out/coffee/final/`: `coffee-voiced.mp4` and `coffee-voiced.srt`. Watch once on your phone with sound and once without.
+The finished files are in `out/coffee/final/`: `coffee-VOICED-captioned.mp4`, `coffee-VOICED-clean.mp4` and `coffee-VOICED.srt`. Watch once on your phone with sound and once without.
 
 ## Notes
 - **Your own voice is the best choice**, and it is free. It also avoids having to label synthetic speech.

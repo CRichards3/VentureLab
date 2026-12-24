@@ -32,8 +32,9 @@ export const episode: Episode = {
   openings: [
     { id: 'price', name: 'The price', hook: 'Your gym should cost $272 a month.', until: 4.1, why: 'Starts with the surprise number. Best for people who already pay for a gym.', lines: [{ at: .1, to: 2.5, say: 'Your gym should cost two seventy-two a month.', show: 'Your gym should cost $272 a month.' }, { at: 2.7, to: 4.0, say: 'It costs fifteen.', show: 'It costs $15.' }] },
   ],
-  cues() {
-    const c: Cue[] = [{ t: 0, kind: 'crowd', len: 11, gain: .5 }, { t: T.up, kind: 'whoosh', len: 1.6, gain: .6 }, { t: T.in, kind: 'whoosh', gain: .5 }, { t: T.line - .1, kind: 'whoosh', gain: .5 }, { t: T.line + 2.7, kind: 'ding', gain: .5 }];
+  cues(v) {
+    const c: Cue[] = [{ t: 0, kind: 'crowd', len: 11, gain: .5 }, { t: T.in, kind: 'whoosh', gain: .5 }, { t: T.line - .1, kind: 'whoosh', gain: .5 }, { t: T.line + 2.7, kind: 'ding', gain: .5 }];
+    if (v === 'price') { many(c, 60, 0, 1.7, 'tick', .4, .8, 1.6); c.push({ t: 1.75, kind: 'till', gain: .9 }, { t: 2.6, kind: 'drop', gain: .8 }, { t: 2.65, kind: 'ding', gain: .6 }); } else c.push({ t: T.up, kind: 'whoosh', len: 1.6, gain: .6 });
     many(c, 17, T.build + .1, T.built, 'thud', .5, 1.2, .8); many(c, 60, T.home, T.homeEnd, 'pop', .22, 1.1, .7); c.push({ t: T.homeEnd + .3, kind: 'drop', gain: .6 });
     many(c, 110, T.pay + .3, T.payEnd, 'tick', .34, .8, 1.5); c.push({ t: T.payEnd + .1, kind: 'till', gain: .9 }, { t: T.pay, kind: 'crowd', len: 7, gain: .35 });
     c.push({ t: T.only, kind: 'suck', len: .5, gain: .7 }, { t: T.only + .5, kind: 'fall', len: 1.2, gain: .4 }, { t: T.only + 1.2, kind: 'boom', gain: .5 }); many(c, 90, T.refill, T.refillEnd, 'tick', .34, .8, 1.6);

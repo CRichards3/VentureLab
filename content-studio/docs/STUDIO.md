@@ -31,7 +31,7 @@ Node must be 22.18 or newer (`node --version`).
 
 A render can be stopped and started again. It keeps every finished 5-second section. Exports land in `out/<episode>/final/`. That folder is not in Git.
 
-**How long a render takes.** Here, on four processor cores and no graphics chip, about 1 to 1.4 seconds a frame, so 30 to 45 minutes a film. A MacBook Air has a graphics chip and should be faster, but **that has not been measured**.
+**How long a render takes.** Here, on four processor cores and no graphics chip, about 2 to 2.5 seconds a frame, so 1 to 1.5 hours a film with its openings. Add `--scale 0.7` to draw a third quicker; side by side we could not see a difference. A MacBook Air has a graphics chip and should be faster, but **that has not been measured**.
 
 ## Your 30 minutes an episode
 | Minutes | You do |
@@ -75,7 +75,7 @@ Neither can tell you if a film is boring. Watch it.
 ## Tools we compared
 | Tool | Verdict | Why |
 |---|---|---|
-| **Our renderer on three.js** | **Used** | About 1 second a frame here with blur and soft shadows. Same picture in preview and export |
+| **Our renderer on three.js** | **Used** | About 2 seconds a frame here with blur and soft shadows. Same picture in preview and export |
 | Blender 5.3.1 with Cycles | Not used | Measured here: 33 s a frame at low quality, 84 to 100 s at good quality. One film would take 15 hours or more. Better light, and worth another look on a computer with a strong graphics card |
 | The older 2D renderer in `src/engine` | Kept, not extended | It still builds the first five films. Its flat look was the main weakness |
 | Remotion | Not used | Its licence has company-size conditions that we could not open and confirm |

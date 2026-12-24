@@ -33,7 +33,7 @@ When the workbook is on sale: *"I put this shop in a spreadsheet you can fill in
 | File | Words | Why |
 |---|---|---|
 | `coffee-thumbnail-1-gap.jpg` | 1 cup short | One empty space in a full wall. The eye wants to fill it. **Start here.** |
-| `coffee-thumbnail-2-hole.jpg` | 259 sold / $0 made | Straight down the pit: the sharpest contradiction. |
+| `coffee-thumbnail-2-pour.jpg` | 259 sold / $0 made | Cups raining into the pit: the sharpest contradiction. |
 | `coffee-thumbnail-3-pit.jpg` | How many to get out? | The whole picture, asked as a question. |
 
 YouTube only lets you pick a frame for a Short in its app, so there the film's own frames matter most. TikTok and Instagram accept a cover image.

@@ -27,9 +27,10 @@ export const episode: Episode = {
   openings: [
     { id: 'lost', name: 'They lost money on you', hook: 'You spent $19.71 at the cinema. They lost money on you.', until: 5.2, why: 'Starts with the last surprise. Best for people who think cinemas overcharge.', lines: [{ at: .1, to: 2.7, say: 'You just spent twenty dollars at the cinema.', show: 'You just spent $20 at the cinema.' }, { at: 2.9, to: 4.7, say: 'They lost money on you.' }] },
   ],
-  cues() {
-    const c: Cue[] = [{ t: .15, kind: 'thud', gain: .7 }, { t: T.burst, kind: 'boom', gain: .7 }, { t: T.burst, kind: 'rustle', len: 3.6, gain: .7 }, { t: T.tubes - .1, kind: 'whoosh', gain: .5 }, { t: T.studio, kind: 'suck', len: 1.6, gain: .7 }, { t: T.studioEnd, kind: 'thud', gain: .5 }, { t: T.food, kind: 'suck', len: .8, gain: .5 }, { t: T.same + .5, kind: 'ding', gain: .8 }, { t: T.bills, kind: 'suck', len: 3, gain: .8 }, { t: T.billsEnd, kind: 'thud', gain: .7 }, { t: T.short + 1.9, kind: 'boom', gain: .7 }, { t: T.out - .1, kind: 'whoosh', gain: .5 }, { t: T.out + .1, kind: 'crowd', len: 5, gain: .3 }];
-    many(c, 60, T.burst + .1, 3.4, 'pop', .4, 1.3, .8); many(c, 90, T.pourT + .4, T.pourTEnd, 'tick', .4, .7, 1.2); many(c, 60, T.pourS + .4, T.pourSEnd, 'tick', .4, .8, 1.2); many(c, 26, T.short, T.short + 1.7, 'pop', .4, .9, .5); return c;
+  cues(v) {
+    const c: Cue[] = [{ t: T.tubes - .1, kind: 'whoosh', gain: .5 }, { t: T.studio, kind: 'suck', len: 1.6, gain: .7 }, { t: T.studioEnd, kind: 'thud', gain: .5 }, { t: T.food, kind: 'suck', len: .8, gain: .5 }, { t: T.same + .5, kind: 'ding', gain: .8 }, { t: T.bills, kind: 'suck', len: 3, gain: .8 }, { t: T.billsEnd, kind: 'thud', gain: .7 }, { t: T.short + 1.9, kind: 'boom', gain: .7 }, { t: T.out - .1, kind: 'whoosh', gain: .5 }, { t: T.out + .1, kind: 'crowd', len: 5, gain: .3 }];
+    if (v === 'lost') { many(c, 60, 0, 2.1, 'tick', .4, .8, 1.3); c.push({ t: 2.15, kind: 'till', gain: .8 }, { t: 2.8, kind: 'drop', gain: .9 }); many(c, 24, 2.85, 4.2, 'pop', .4, .9, .5); } else { c.push({ t: .15, kind: 'thud', gain: .7 }, { t: T.burst, kind: 'boom', gain: .7 }, { t: T.burst, kind: 'rustle', len: 3.6, gain: .7 }); many(c, 60, T.burst + .1, 3.4, 'pop', .4, 1.3, .8); }
+    many(c, 90, T.pourT + .4, T.pourTEnd, 'tick', .4, .7, 1.2); many(c, 60, T.pourS + .4, T.pourSEnd, 'tick', .4, .8, 1.2); many(c, 26, T.short, T.short + 1.7, 'pop', .4, .9, .5); return c;
   },
   music: { root: 46, mood: 'play', bpm: 108, swell: [[0, .9], [5, .5], [9, .7], [14, .5], [22, .9], [28, .6], [32, .2], [36, .5], [40, .7], [46, .9]] },
   stills: [.4, 1.6, 4, 8, 12, 16, 20, 25, 30, 33, 37, 42],

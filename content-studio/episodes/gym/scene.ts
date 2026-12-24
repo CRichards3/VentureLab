@@ -85,7 +85,7 @@ export default function make(stage: Stage): Shoot {
     { t: 40.8, in: 2.6, shot: { x: 1, y: 4.4, z: 36, d: 25, az: Math.PI * 2 + .16, el: .10 } },
   ];
   function pose(t: number, v: string) {
-    if (v === 'price' && t < T.in) t = t < 2.6 ? 34.2 + t * .25 : 24.4 + (t - 2.6) * .2;
+    if (v === 'price' && t < T.in) t = t < 2.6 ? lerp(T.refill + .9, T.refillEnd + .3, prog(t, -.1, 2.1)) + t * .05 : 24.4 + (t - 2.6) * .2;
     const s = follow(moves, t), [wx, wy] = sway(t, .0022), [ex, ey, ez] = eye(s); stage.aim(ex + wx * s.d, Math.max(1.5, ey + wy * s.d), ez, s.x, s.y, s.z, 26); stage.cam.near = Math.max(1, s.d * .1); stage.cam.far = s.d + 1500; stage.lens.focus = s.d; stage.lens.aperture = s.d < 60 ? s.d * .003 : 0; stage.lens.shutter = .5;
     stage.sun = { az: -.75, el: .80, color: '#fff0d8', power: 4.0, size: .03 }; stage.dome = { color: '#bcd6ee', power: 1.25, env: .5 }; stage.focusArea = { x: s.x, y: 2, z: s.z, r: Math.max(26, Math.min(200, s.d * .30)) };
     gyms.forEach(({ g }, i) => { const a = T.build + .05 + i * .10, k = i ? spring(t, a, .6) * (1 - go(t, T.pay - 1.1 + .02 * i, T.pay - .4 + .02 * i)) : 1; g.visible = k > .002; g.scale.set(1, Math.max(.002, k), 1); if (i) g.position.y = -.06 * (1 - k); });
@@ -93,7 +93,7 @@ export default function make(stage: Stage): Shoot {
     const flip = go(t, T.refillEnd - .55, T.refillEnd + .1) - go(t, T.back + 4.2, T.back + 4.3); board.rotation.y = Math.PI * flip; crowd(t, false); money(t);
   }
   function overlay(h: Hud, t: number, v: string) {
-    if (v === 'price' && t < T.in) { const two = t > 2.6; till(h, { label: two ? 'WHAT IT COSTS' : 'WHAT IT SHOULD COST', value: two ? '$15' : '$272', right: 'a month', color: two ? B.gain : B.loss, pop: two ? 1 - spring(t, 2.6, .4) : 0 }); return; }
+    if (v === 'price' && t < T.in) { const two = t > 2.6; till(h, { label: two ? 'WHAT IT COSTS' : 'WHAT IT SHOULD COST', value: two ? '$15' : '$' + Math.round(lerp(15, 272, prog(t, 0, 1.7))), right: 'a month', color: two ? B.gain : B.loss, pop: two ? 1 - spring(t, 2.6, .4) : 0 }); return; }
     const note = (s: string, a: number) => { if (a <= 0) return; const c = h.c, w = Math.min(850, h.width(s, { font: B.font, weight: 600, stretch: 'condensed', size: 34 })); c.save(); c.globalAlpha = a * .8; c.fillStyle = '#0f1d18'; c.beginPath(); c.roundRect(54, 526, w + 60, 52, 14); c.fill(); c.restore(); h.text(s, 84, 564, { font: B.font, weight: 600, stretch: 'condensed', size: 34, color: '#fdf6e6', alpha: a, fit: 850 }); };
     if (t < T.in + .5) { till(h, { label: 'MEMBERS OF ONE GYM', value: '7,260', alpha: prog(t, .2, .4) * (1 - prog(t, T.in + .3, T.in + .5)), pop: 1 - spring(t, .2, .4) }); note('An average Planet Fitness club, September 2026', inOut(t, 1.2, T.in + .4)); return; }
     if (t < T.line + .3) { till(h, { label: 'ROOM FOR, AT ONCE', value: '400', alpha: prog(t, T.in + .5, T.in + .7) * (1 - prog(t, T.line + .1, T.line + .3)), color: B.accent }); note('20,000 sq ft, at 50 sq ft a person', inOut(t, T.in + 1, T.line + .2)); return; }
