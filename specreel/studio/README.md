@@ -41,6 +41,7 @@ The app's own export is good for review. For files you deliver:
 
 ```
 npm run render -- ../portfolio/brasslamp/project.json --out ~/Desktop/ads --formats 9:16,4:5 --samples 3 --stills 9 --silent-copy
+npm run render -- ../portfolio/brasslamp/project.json --out ~/Desktop/ads --stills-only   # just the pictures, in seconds
 ```
 
 Needs two extra free tools, installed once: `brew install ffmpeg` and `npm i -g playwright && npx playwright install chromium`. `--samples 3` adds motion blur. Other options: `--direction hearth`, `--seed 4`, `--duration 12`, `--scale 0.5` for a quick look, `--crf 19`, `--workers 2`.
