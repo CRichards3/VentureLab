@@ -4,7 +4,7 @@ Each prototype was built by one agent and then checked again separately by the l
 
 | Project | Unit tests | Browser checks on the built file | Output looked at |
 |---|---|---|---|
-| Plainwater | 164 of 164 | 44 of 44 | Report PDFs |
+| Plainwater | 171 of 171 | 47 of 47 | Report PDFs |
 | Postline | 102 of 102 | 38 of 38 | Customer proposal and crew sheets |
 | Asfound | 56 of 56 | 41 of 41 | All 11 pages of the comparison PDF |
 | Backyard Studio | 61 of 61 | 39 of 39 | All 6 pages of the owner packet |
@@ -31,10 +31,12 @@ Each prototype was built by one agent and then checked again separately by the l
 - **Hachure:** the "One line" print drew its map strips at the wrong angle, and a title box hid the start of a route (found and fixed by its builder).
 - **Specreel:** long product names overflowed one layout, and adding several photos at once kept only the first (found and fixed by its builder).
 
+- **Plainwater, after ecfr.gov was allowed:** every limit and goal was compared with the rule's own table by a test. None was wrong. The paraphrased statements were replaced with the rule's text, and a required sentence that slipped alone onto page 2 was moved back to the front page.
+
 ## Not tested
 - Real phones, Safari and Firefox.
 - Screen readers. Contrast, labels, focus and keyboard use were checked by the builders only.
 - Real customer data: no real lab file, fence job, property, yard or GPS track.
-- Any claim that needed a blocked website to be opened.
+- Claims on pages that still will not open: Reddit, EPA's report tool, CDC, Instagram help.
 
 Run it all again with `bash shared/check_all.sh`.

@@ -6,7 +6,7 @@
 
 | Fact | Source |
 |---|---|
-| New rule bites on reports due July 1, 2027 | Mass.gov, see RESEARCH.md |
+| New rule bites on reports due July 1, 2027 | 40 CFR 141.152 and 141.155, read on eCFR |
 | A trade association charges $325 for systems under 10,000 | Delaware Rural Water Association fee schedule |
 | A vendor lists $699 to $1,499 per report. Its other pages conflict ($299, or free through launch) | TapWaterData, see RESEARCH.md |
 | A free federal tool and at least one free state generator exist | Connecticut DPH, Wisconsin DNR |
@@ -39,8 +39,8 @@ Stop if, by **March 15, 2027**, either is true: EPA has released an iWriter that
 
 **Hypothesis:** people who prepare several CCRs a year will pay at least $75 per report to save time on the 2026-data reports.
 
-1. Free: open epa.gov and check whether iWriter covers the 2027 rule. Do this first.
-2. About 3 hours: check `VERIFY.md` against the rule.
+1. Free: open https://sdwis.epa.gov/ccriwriter, or email the EPA contact on https://www.epa.gov/ccr, and find out whether iWriter covers the 2027 rule. Do this first. EPA's public pages do not say.
+2. About 1 hour: have someone who prepares these reports read section 2 of `VERIFY.md` and one sample report.
 3. $0: list 25 associations, contract operators and small firms from public directories.
 4. $12: a domain. Post the landing page with one form: "Send us last year's lab results and we will return a draft in two days."
 5. $0: send 25 messages, make 10 calls.

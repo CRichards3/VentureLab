@@ -1,6 +1,6 @@
 # Research: rental inspection records
 
-Accessed 2026-12-24. **Limits of this research.** We could read web *search results* (titles, snippets and a search tool's summary), not the pages themselves. Direct fetches of leginfo.legislature.ca.gov, apps.apple.com and getrentcheck.com were blocked in this environment. Every line below is therefore "what a search result said", not "what the page says". Check anything that matters.
+Accessed 2026-12-24. **Limits of this research.** We could read web *search results* (titles, snippets and a search tool's summary), not the pages themselves. Direct fetches of leginfo.legislature.ca.gov, apps.apple.com and getrentcheck.com were blocked in this environment. RentCheck's pricing page was opened later the same day, once access was allowed. Every other line below is "what a search result said", not "what the page says". Check anything that matters.
 
 Tags: `[vendor]` a company about itself, `[third-party]` a directory, review or public site, `[competitor-authored]` a company about a rival, `[estimate]` our inference.
 
@@ -16,8 +16,8 @@ Chosen instead: **Asfound** (from "as found / as left", the instrument-calibrati
 
 | Product | What search results say | Source |
 |---|---|---|
-| RentCheck | Free Starter plan for individual landlords: unlimited inspections, up to **10 units**. Pro at $1 per unit per month | `[third-party]` https://www.trustradius.com/products/rentcheck/pricing |
-| RentCheck | $1 per unit/month tier with 30-day trial; Professional $1.25 per unit/month; Enterprise by quote. No monthly minimum seen | `[vendor]` https://www.getrentcheck.com/pricing |
+| RentCheck | **Opened 2026-12-24.** Per door per month: Launch $1.00, Accelerate $1.25, Velocity $1.75. 14-day free trial. Unlimited inspections and users. No free plan and no minimum mentioned | `[vendor]` https://www.getrentcheck.com/plan-pricing |
+| RentCheck | A directory still lists a free plan up to 10 units. RentCheck's own page does not show one, so treat this as **outdated** | `[third-party]` https://www.trustradius.com/products/rentcheck/pricing |
 | zInspector | **Conflicting.** Capterra: from $22 per user/month, free version exists | `[third-party]` https://www.capterra.com/p/176250/zInspector/pricing/ |
 | zInspector | TrustRadius: four editions, $16 to $28 per month; free for 1 user and up to 5 units | `[third-party]` https://www.trustradius.com/products/zinspector/pricing |
 | zInspector | SoftwareSuggest: Core plan $60 per month | `[third-party]` https://www.softwaresuggest.com/zinspector/pricing |
@@ -35,7 +35,7 @@ Chosen instead: **Asfound** (from "as found / as left", the instrument-calibrati
 
 Free templates are everywhere: Landlord Studio (fillable PDF) https://www.landlordstudio.com/resource/rental-move-in-and-move-out-checklist `[vendor]`, TurboTenant https://www.turbotenant.com/property-management/rental-inspection-checklists/ `[vendor]`, Los Angeles County https://file.lacounty.gov/SDSInter/hsh/1202788_Landlord-TenantMove-inChecklistForm.pdf `[third-party]`. LA County's form has cost-to-correct columns; ours deliberately has none.
 
-**What this does to the brief's wedge.** "No unit minimum" is not a gap: RentCheck is reported free to 10 units with no minimum found above that, and myInspections is listed at a flat $8 a month with unlimited inspections. "On the device" is not unique either: RoomProof advertises local storage. What we did not see claimed together: paired photos taken against the earlier picture, a comparison report that refuses to draw conclusions, printed gaps, and photo hashes that can be checked from the PDF itself. `[estimate]` Not seeing it in snippets does not mean it is absent.
+**What this does to the brief's wedge.** "No unit minimum" is not a gap: RentCheck charges $1 a unit with no minimum shown, and myInspections is listed at a flat $8 a month with unlimited inspections. "On the device" is not unique either: RoomProof advertises local storage. What we did not see claimed together: paired photos taken against the earlier picture, a comparison report that refuses to draw conclusions, printed gaps, and photo hashes that can be checked from the PDF itself. `[estimate]` Not seeing it in snippets does not mean it is absent.
 
 ## Complaints
 

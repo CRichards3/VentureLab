@@ -32,14 +32,16 @@ Double-click `dist/index.html` to use it. No network, no account.
 ## What is in here
 
 - `src/engine/` units, import, calculations, checks, wording, report. No UI code.
-- `src/engine/library.ts` 36 contaminants. Every value has a source note: `search-confirmed` with a URL, or `unverified`.
+- `src/engine/library.ts` 36 contaminants. Limits, goals, sources and health wording come from `rule.json`, or are tested against it.
+- `rule-source/` the July 1, 2024 and July 1, 2025 editions of Subpart O, downloaded from eCFR. `python3 scripts/extract-rule.py` turns them into `src/engine/rule.json`.
 - `fixtures/` two sample lab files (invented, numbers start ZZ). `fixtures/output/` sample reports as HTML and PDF.
 - `screenshots/`
 
 ## Incomplete or mocked
 
-- **No official regulatory text is included.** Every required statement is our paraphrase, marked as a to-do. A report cannot be marked final until each one is replaced.
-- Limits were checked through web search results only, never by opening the rule. See `VERIFY.md`.
+- **The required wording is the rule's own text** (July 1, 2024 edition, which reports due July 1, 2027 follow). A named person still has to check each piece before a report can be marked final. No operator, regulator or lawyer has reviewed the app.
+- Reports on 2027 data follow a later edition. The app uses its lead statement and lists what else has to be added by hand.
+- Turbidity limits depend on the system, so the operator has to look them up. Other open points are in `VERIFY.md`.
 - The PDF comes from the browser's print window. Chrome's output is tagged (checked). Safari and Firefox were not tested. The smoke test prints through Playwright, so the native print window itself was not exercised. No PDF/UA validator or screen reader was run.
 - Not covered: beta emitters, asbestos, many pesticides and solvents, bromate, chlorite, chlorine dioxide, state-only limits, fifth-liter lead sampling, six-month updates for systems of 10,000 or more, multi-language reports.
 - Excel files cannot be opened directly. Copy and paste from Excel works.

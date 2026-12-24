@@ -2,7 +2,7 @@
 
 Target: 45–60 s, vertical, original 2D/3D animation. Access date for every source: **2026-12-24**.
 
-**How this was checked.** Direct page fetches were blocked, so everything marked "seen" means *a web-search result for that page reported the figure*. Nobody has opened the page itself. Open the six links in the last section (about 10 minutes) before publishing.
+**How this was checked.** Lines marked "opened" were read on the official page on 24 December. "Seen" means only a web-search result reported the figure. What is still left to open is in section 9.
 Arithmetic is in `scripts/pilot_math.py`; its output is saved in `scripts/pilot_math_output.txt`.
 
 Tags: `[official]` government or governing body · `[third-party]` · `[calculated]` from tagged inputs · `[assumption]` ours.
@@ -31,11 +31,11 @@ All in US $100 notes, packed with no air gaps. All `[calculated]`.
 |---|---|---|---|---|
 | F1 | Note size, all denominations | 6.14 × 2.61 in | BEP history of currency document, https://www.bep.gov/media/1081/download?inline= ; https://www.uscurrency.gov/ $100 note page | `[official]`, seen in search result |
 | F2 | Note thickness | 0.0043 in (0.109 mm) | Archived 2004 BEP page: https://webharvest.gov/peth04/20041015012917/http://www.moneyfactory.com/section.cfm/19 | `[official, archived]`, seen in search result. **Not found on a current BEP page** |
-| F3 | Cross-check on F2 | A mile-high stack holds "more than 14.5 million" notes | https://www.uscurrency.gov/about-us/currency-facts | `[official]`, seen. Implies 0.00437 in per note, 1.6% above F2, so the two agree |
-| F4 | Note weight | about 1 gram, any denomination | https://www.bep.gov/currency/faqs/ | `[official]`, seen |
+| F3 | Cross-check on F2 | A mile-high stack holds "more than 14.5 million" notes | https://www.uscurrency.gov/about-us/currency-facts | `[official]`, **opened**. Implies 0.00437 in per note, 1.6% above F2, so the two agree |
+| F4 | Note weight | about 1 gram, any denomination | https://www.uscurrency.gov/about-us/currency-facts | `[official]`, **opened** (454 notes to the pound) |
 | F5 | Strap / bundle | 100 notes / 1,000 notes in ten straps. In $100s: $10,000 / $100,000 | https://www.frbservices.org/resources/financial-services/fedcash-services-resources/depositing-ordering/deposit-visual-reference-guide/ | `[official]`, seen |
 | F6 | Cash Pak | 16,000 notes ($1.6M in $100s) | https://www.frbservices.org/resources/financial-services/fedcash-services-resources/fedcash-frequently-asked-questions/currency-coin-faq/ | `[official]`, seen |
-| F7 | $100 notes in circulation, 31 Dec 2025 | 19.9 billion notes, $1,988.8 billion | https://www.federalreserve.gov/paymentsystems/coin_currcircvolume.htm and https://www.federalreserve.gov/paymentsystems/coin_currcircvalue.htm | `[official]`, seen |
+| F7 | $100 notes in circulation, 31 Dec 2025 | 19.9 billion notes, $1,988.8 billion | https://www.federalreserve.gov/paymentsystems/coin_currcircvolume.htm and https://www.federalreserve.gov/paymentsystems/coin_currcircvalue.htm | `[official]`, **opened**, both tables. 2025 is the newest year shown |
 | F8 | FIFA recommended pitch | 105 × 68 m (7,140 m²) | https://publications.fifa.com/ stadium guidelines §5.3 "Pitch dimensions and surrounding areas" | `[official]` for the sides, seen; area `[calculated]` |
 | F9 | Statue of Liberty, ground to torch | 305 ft 1 in / 92.99 m | https://www.nps.gov/stli/learn/historyculture/statue-statistics.htm | `[official]`, seen |
 | F10 | Average US adult height (20+) | men 68.9 in, women 63.5 in | https://www.cdc.gov/nchs/fastats/body-measurements.htm | `[official]`, seen |
@@ -78,7 +78,7 @@ Use either the solid slab on the pitch or the pallet grid, not both: they give d
 
 ## 6. Drawing money legally
 
-Not legal advice. Sources seen in search results only.
+Not legal advice. The Currency Education Program page was opened and says what is written here about colour, size, one side and deleting files. The statute text itself was not opened.
 
 - **18 U.S.C. § 504** (https://www.law.cornell.edu/uscode/text/18/504) and **31 CFR § 411.1** (https://www.govinfo.gov/content/pkg/CFR-2025-title31-vol2/pdf/CFR-2025-title31-vol2-part411.pdf) allow *colour* illustrations of US currency only if all three hold: each part is **under 3/4 or over 1½ times** real linear size; the illustration is **one-sided**; and negatives, plates and **digital files used to make it are destroyed or deleted after final use**. The Currency Education Program repeats these: https://www.uscurrency.gov/media/currency-image-use `[official]`
 - § 504 also separately restricts electronic reproduction unless Treasury authorises it. The search summary was not detailed enough to rely on; read the statute text.
@@ -109,19 +109,19 @@ Not legal advice. Sources seen in search results only.
 
 ## 8. Do not say
 
-- "All the money in the world" or "all the cash in America". F7 is $100 notes only; total US currency in circulation was about $2,394.9 billion `[official]`, seen.
+- "All the money in the world" or "all the cash in America". F7 is $100 notes only; total US currency in circulation was about $2,394.9 billion `[official]`, opened.
 - "This is how the Fed stores it." We have no source for that.
 - "A stack would reach the space station" without "more than twice as far as".
 - Any named person's wealth or a national debt figure, unless freshly sourced on publishing day.
 
 ## 9. Open by hand before publishing
 
-1. https://www.uscurrency.gov/about-us/currency-facts: size, weight, mile-high stack
-2. The archived BEP page in F2: 0.0043 in
-3. https://www.federalreserve.gov/paymentsystems/coin_currcircvalue.htm: $1,988.8 billion, and whether a newer year is posted
-4. https://www.uscurrency.gov/media/currency-image-use: reproduction rules
-5. https://www.cdc.gov/nchs/fastats/body-measurements.htm: 63.5 in
-6. FIFA stadium guidelines §5.3: 105 × 68 m
+Done on 24 December: note weight and mile-high stack, the $1,988.8 billion figure, and the reproduction rules. Still to open:
+
+1. The archived BEP page in F2: 0.0043 in. The mile-high stack figure agrees with it to within 1.6%.
+2. A current page for the note size, 6.14 x 2.61 in
+3. https://www.cdc.gov/nchs/fastats/body-measurements.htm: 63.5 in. The site refused an automated visit.
+4. FIFA stadium guidelines section 5.3: 105 x 68 m
 
 ## 10. Publishing notes that affect the pilot
 

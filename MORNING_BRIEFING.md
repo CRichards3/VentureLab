@@ -1,8 +1,8 @@
 # Morning briefing · 24 December 2026
 
-**You have six working prototypes, one finished pilot film, four shorter film tests, and a ranked plan. You do not yet have evidence that anyone would pay for any of it.** No customer has been interviewed, and the research comes from search results, not from opening the pages.
+**You have six working prototypes, one finished pilot film, four shorter film tests, and a ranked plan. You do not yet have evidence that anyone would pay for any of it.** No customer has been interviewed, and most of the research comes from search results. Later the same day you allowed some of the blocked sites, and the facts that matter most were checked on the page itself.
 
-If you do one thing this week, do this: open epa.gov and see whether the free report tool covers the 2027 water-report rules. It costs nothing, and it decides the top idea.
+If you do one thing this week, do this: open https://sdwis.epa.gov/ccriwriter and see whether the free report tool covers the 2027 water-report rules. EPA's public pages do not say, and the tool's own site turns away automated visits. It costs nothing, and it decides the top idea.
 
 **Start here:** open `preview/index.html` in a browser. It works offline and links to every prototype, film and document.
 
@@ -30,7 +30,7 @@ Postline is the best of your seed ideas. As a $49 subscription I lean no: there 
 
 | Product | What it does | State | Checks I ran myself |
 |---|---|---|---|
-| **Plainwater** | Messy lab file in, yearly water report out | Complete | 164 unit tests, 44 browser checks |
+| **Plainwater** | Messy lab file in, yearly water report out | Complete | 171 unit tests, 47 browser checks |
 | **Postline** | Draw a fence, get materials, price and proposal | Complete | 102 unit tests, 38 browser checks |
 | **Asfound** | Move-in and move-out photos, compared in a PDF | Complete | 56 unit tests, 41 browser checks |
 | **Hachure** | Art prints from places and routes | Complete. Six cities and three parks | 118 unit tests, 22 browser checks |
@@ -41,8 +41,8 @@ Postline is the best of your seed ideas. As a $49 subscription I lean no: there 
 
 | Other work | State |
 |---|---|
-| Research: 24 ideas scored from 52 searches | Complete, search results only |
-| Eight channel briefs, ranking, platform rules, 30-day plan | Complete, search results only |
+| Research: 24 ideas scored from 52 searches | Complete, mostly from search results |
+| Eight channel briefs, ranking, platform rules, 30-day plan | Complete. Main YouTube and TikTok rules read on the page |
 | Pilot film (62 s) and four style tests (18 to 30 s) | Complete but **silent**. Each has a timed script to read aloud |
 | Break-even workbook for Shop Math | Complete. The coffee costs in it are assumptions |
 | **Not done** | The six Reddit threads (blocked), narration and sound, tests on real phones, Safari and Firefox, trademark and domain checks, the optional overflow experiments |
@@ -59,7 +59,7 @@ Scores are my judgement out of 100. "Evidence" is how sure I am of the score, so
 | 2 | Reserve-study workbook for small HOAs | 73 | Medium | Not built. Best next test: a kit sells for $499, and professionals charge about $1,500 to $3,500 |
 | 3 | Kitchen-exhaust cleaning reports | 71 | Medium | Not built. Call 20 cleaners before any code |
 | 4 | Fence quoting (**Postline**) | 69 | Medium | Test through supply yards |
-| 14 | Inspection reports (**Asfound**) | 61 | High | Park. RentCheck looks free up to 10 units |
+| 14 | Inspection reports (**Asfound**) | 61 | High | Park. RentCheck costs $1 a unit a month, and a rival is $8 flat |
 | 18 | Map prints (**Hachure**) | 56 | High | Kill as a software business. The prints are the best-looking work here, so a small Etsy test is fair if you enjoy it |
 | 22 | Yard planning (**Backyard Studio**) | 52 | Medium | Kill, unless contractors would bid from the packet. Check Belgard's free patio tool first |
 | 23 | Product video (**Specreel**) | 44 | High | Kill. Rivals start at $0.99 a month or free |
@@ -93,7 +93,7 @@ Water offices will be quiet over the holidays, so this runs **Monday 4 to Sunday
 |---|---|---|
 | **Before the 4th** (1 h) | See whether EPA's free tool covers the 2027 rule | Watch the pilot. Register a name |
 | **Mon** | List 25 associations, contract operators and labs | Record the pilot's script on your phone |
-| **Tue** | Check the 12 most used limits in `VERIFY.md` against the rule | Check the six source pages in `channels/PILOT_FACTS.md` |
+| **Tue** | Ask someone who prepares these reports to read one sample and section 2 of `VERIFY.md` | Open the four source pages left in `channels/PILOT_FACTS.md` |
 | **Wed** | Make one sample from a published report | Add the voice and show three people. Ask what the point was |
 | **Thu** | Call 5 associations | Post the pilot by hand |
 | **Fri** | Call 5 contract operators. Offer a paid pilot at $75 or more | Reply to comments |
@@ -104,27 +104,28 @@ Water offices will be quiet over the holidays, so this runs **Monday 4 to Sunday
 ## 6. Risks and things I could not confirm
 
 **Do not use for real yet**
-- **Plainwater:** 75 contaminant fields were confirmed through searches and **106 were not**. The official wording is my paraphrase, and the app will not mark a report final until you replace it. A wrong report hurts a customer.
-- **Lead limit:** sources pointed to 10 ppb, but 15 appears to apply until 1 November 2027. The app uses 15 for 2026 data. Check this one first.
+- **Plainwater:** the limits, goals and required wording now come from the rule's own text, and none of the limits was wrong. **No water operator or regulator has looked at it.** A named person has to check each piece of wording before a report can be final. Open points, such as state rules and pending PFAS changes, are in its `VERIFY.md`.
+- **Lead limit: settled.** Reports due 1 July 2027 follow the July 2024 edition of the rule, which prints 15 ppb. The 10 ppb version applies from 1 November 2027.
 - **Postline:** all prices, labour and hours are samples. California's $1,000 deposit limit is not applied.
 - **Asfound:** the codes show a copy is unchanged. They do not prove when a photo was taken.
 - **Hachure:** before publishing it or selling files, settle the OpenStreetMap licence. The page would need a link to its map data, and whether a vector print counts as a finished work is a question for a lawyer.
 
 **Unverified**
-- Competitor prices come from search listings. RentCheck's own page disagrees with the directory that calls it free.
-- The YouTube changes come from search results on YouTube's own help and blog pages. I could not open them directly.
+- Competitor prices come from search listings, except RentCheck's, which I read on its own page. It has a 14-day trial and no free plan, so the "free up to 10 units" claim I reported first was wrong.
+- The YouTube changes are confirmed on YouTube's own pages. Instagram's and Facebook's rules are still from search results only.
 - Coffee-shop costs, airplane-toilet pressures and the franchise material need checking before you post.
 - The security-scanner revenue claim in your brief could not be verified. Nothing relies on it.
 
 **Blocked**
-- This environment refused reddit.com, support.google.com, support.tiktok.com, help.instagram.com and remotion.dev, among others. I did not ask for access because you asked not to be disturbed. I can request it whenever you like.
+- Reddit cannot be added to this environment, so the six threads are still unread. If they matter, paste their text into a session.
+- EPA's report tool, the CDC height page and Instagram's help text would not load for an automated visit.
 - My usage limit ran out partway through and stopped four builds. All four were resumed.
 
 **Choices worth knowing**
-- I did not use Remotion, because I could not open its licence terms. Your `video-studio` repository was inspected but not used; it is a Windows-first desktop app. The films use a small renderer written for this project.
+- I did not use Remotion, because I could not open its licence terms. The `video-studio` repository named in your brief was inspected but not used; it is a Windows-first desktop app. The films use a small renderer written for this project.
 
 ## 7. Next session, in order
-1. Request access to the blocked sites, read the six threads and check the 106 limits.
+1. Find out whether EPA's tool covers the 2027 rule, then start the Plainwater calls.
 2. Put your narration on the trillion film (one command, in `content-studio/README.md`).
 3. Reserve-study workbook: talk to five HOA treasurers, then build the spreadsheet.
 4. Kitchen-exhaust reports: if 5 of 20 cleaners send photos, build it. Much of Asfound can be reused.
@@ -139,7 +140,7 @@ Water offices will be quiet over the holidays, so this runs **Monday 4 to Sunday
 | What | Path |
 |---|---|
 | Homepage | `preview/index.html` |
-| Films and scripts | `content-studio/renders/*.mp4` and `.srt` |
+| Films and scripts | `content-studio/renders/*.mp4` and `.srt`. In the GitHub copy the `.mp4` files are in a separate ZIP |
 | Screenshots | `experiments/<product>/screenshots/` |
 | Workbook | `content-studio/break-even-workbook/break-even-workbook.xlsx` |
 | Test report | `reports/QA.md` |

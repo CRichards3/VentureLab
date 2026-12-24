@@ -1,6 +1,6 @@
 # Research summary
 
-I ranked 24 ideas from 52 web searches. **Nobody has been interviewed, and I read search results rather than the pages themselves.** Treat this as an order for testing, not a forecast. Full scores are in `IDEA_SCORECARD.md`.
+I ranked 24 ideas from 52 web searches. **Nobody has been interviewed, and I read search results rather than the pages themselves.** The exceptions, opened later on 24 December, are EPA's water-report pages, the rule text, and RentCheck's price page. Treat this as an order for testing, not a forecast. Full scores are in `IDEA_SCORECARD.md`.
 
 ## Top five
 | Rank | Idea | Score | Why it ranks | What could sink it |
@@ -14,7 +14,7 @@ I ranked 24 ideas from 52 web searches. **Nobody has been interviewed, and I rea
 Ranks 5 to 13 are within 5 points of each other, so treat them as a group.
 
 ## Biggest surprise
-The property inspection tool's planned advantage may not exist. `DECISIONS.md` relies on rivals charging per unit, but one directory lists RentCheck as free for landlords with up to 10 units, and myInspections has an $8 plan. RentCheck's own page shows different pricing, so check it first.
+The property inspection tool's planned advantage may not exist. `DECISIONS.md` relies on rivals charging per unit, but myInspections has a flat $8 plan. A directory also called RentCheck free up to 10 units. Its own page says otherwise: $1 to $1.75 per unit a month after a 14-day trial. That leaves a little more room than I first wrote, but not enough to change the verdict.
 
 ## Best idea outside the seeds
 **The water-quality report builder.** It has a legal duty, a dated rule change and a rival with published prices ($299 to $1,499 per report). It is also plain calculation and document work with no paid inference. The weak point is willingness to pay: a price list is not proof of sales. If operators are happy with the free tool, its score falls to 67.
@@ -25,7 +25,7 @@ The property inspection tool's planned advantage may not exist. `DECISIONS.md` r
 | Seed | Rank | Verdict |
 |---|---|---|
 | Fence quoting kit | 4 | **Keep and test.** The only seed in the top ten |
-| Property inspection reports | 14 | **Pause** until it beats free RentCheck with real landlords |
+| Property inspection reports | 14 | **Pause** until landlords prefer it to RentCheck at $1 a unit |
 | Map and route prints | 18 | **Kill** as a business. Crowded, and ads would eat a margin of about $14 |
 | Backyard Studio | 22 | **Kill** as a business unless contractors say they would bid from the packet |
 | Product video | 23 | **Kill.** Rivals start at $0.99 a month or free |

@@ -6,12 +6,24 @@ Six working product prototypes, eight researched channel concepts, one pilot fil
 
 Nothing here has been published, deployed, bought or sent to anyone. All customer data is invented.
 
+## The films are not in Git
+The eight finished MP4s (about 65 MB) are left out because they are large and can be made again. Everything else about them is here: source, timed scripts, posters and contact sheets. To get them:
+
+- Unzip `venture-lab-videos.zip` in the top folder. Each file goes back to its place, and the homepage plays them. Or
+- Make them again. This needs ffmpeg and Playwright with Chromium, and takes a while:
+
+```bash
+cd content-studio && npm ci && npm run build && npm run render -- scale-theory
+```
+
+Film names: `scale-theory`, `shop-math`, `borderline`, `inside-toilet`, `marbles`. The three adverts are made in `experiments/product-video`; its README has the command.
+
 ## What is where
 | Folder | Contents |
 |---|---|
 | `preview/` | Homepage, all six prototypes as single files, and every document as a web page (`preview/docs/`) |
 | `experiments/<product>/` | Source, tests, screenshots, `README.md`, `RESEARCH.md`, `BUSINESS.md` |
-| `content-studio/` | Film renderer, finished MP4s with timed scripts, break-even workbook |
+| `content-studio/` | Film renderer (the video production engine), timed scripts, break-even workbook |
 | `channels/` | Eight briefs, ranking, platform rules, 30-day plan |
 | `research/` | 24 scored ideas and the evidence log |
 | `reports/` | What was tested and what was found |
@@ -55,7 +67,7 @@ npm install -g playwright && npx playwright install chromium
 ```
 
 ## Rebuild the homepage, documents and ZIP
-Needs Python 3 with `markdown` and `pillow`, plus ffmpeg.
+Needs Python 3 with `markdown` and `pillow`. ffmpeg is used for film posters when the MP4s are present.
 
 ```bash
 python3 shared/build_home.py && python3 shared/build_docs.py
@@ -65,4 +77,4 @@ bash shared/package.sh
 ```
 
 ## Continue with Claude Code
-Open this folder. `CLAUDE.md` holds the working rules, `PROGRESS.md` the state, `DECISIONS.md` the reasons, and the end of `MORNING_BRIEFING.md` the next steps.
+Open this folder, or pick this repository in a cloud session. `CLAUDE.md` holds the working rules, `PROGRESS.md` the state, `DECISIONS.md` the reasons, and the end of `MORNING_BRIEFING.md` the next steps.

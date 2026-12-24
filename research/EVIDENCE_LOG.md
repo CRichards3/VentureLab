@@ -61,7 +61,7 @@ Numbered roughly in the order run.
 | 39 | TapWaterData prices | $299, $699, $1,499 per report; free EPA tool | Its homepage says "free through launch", which conflicts |
 | 40 | Water-system data | Bulk downloads exist | **Contact emails not confirmed** |
 | 41 | Accessible PDFs | 20-40% extra time; DocAccess exists | Vendor estimate; no per-page prices |
-| 42 | Rental inspection apps | Free or $8 options for small landlords | **Counts against idea 14.** RentCheck's price conflicts |
+| 42 | Rental inspection apps | $1 a unit, or a flat $8, for small landlords | **Counts against idea 14.** RentCheck's price was opened and settled later the same day |
 | 43 | Balcony software, second try | Required report contents and sampling | Still no prices; sources differ on who may sign |
 | 44 | GPSR simplification | No micro-business exemption found | Status could change |
 | 45 | State reserve laws | 12 states listed; Hawaii law signed June 2026 | Hawaii needs an independent preparer, **which counts against idea 2** |
@@ -75,14 +75,14 @@ Numbered roughly in the order run.
 
 ## Check these on the live page first
 1. **EPA rule page and your state's page:** exactly what changes for systems under 10,000 people.
-2. **EPA iWriter:** whether it is updated for 2027 and how hard it is to use. This decides idea 1.
+2. **EPA iWriter:** whether it is updated for 2027 and how hard it is to use. This decides idea 1. EPA's CCR pages were opened on 24 December and do not say.
 3. **ECHO download:** whether it includes operator contact details.
 4. **TapWaterData:** current price, and whether it is still free.
-5. **RentCheck:** whether the free plan for up to 10 units still exists. This decides idea 14.
+5. ~~**RentCheck:** whether the free plan for up to 10 units still exists.~~ Settled: its own page shows no free plan.
 6. **Fenceworks.ai and QuoteIQ:** current price and whether they count fence materials.
 7. **State reserve laws:** whether a board may prepare its own study in the states you target.
 8. **Bundle Builder:** price and limits.
 
 ## Conflicts with DECISIONS.md
-- **Decision 4** says incumbent inspection tools price per unit for managers. Search results show a free plan for up to 10 units and an $8 landlord plan. The planned wedge looks weak.
+- **Decision 4** says incumbent inspection tools price per unit for managers. RentCheck charges $1 a unit with no minimum shown, and a rival has an $8 landlord plan. The planned wedge looks weak.
 - **Decision 2** lists fence tools at about $99 to $299. I found $150 to $175, plus CA$180, which fits. I could not confirm the Fenceworks.ai figures.

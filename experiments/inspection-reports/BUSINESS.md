@@ -1,6 +1,6 @@
 # Is this a business?
 
-**Short answer: not on its own, on the evidence so far.** It is a good tool and a plausible free feature or lead magnet. As a standalone subscription for small landlords it faces a reported free tier from the category leader, look-alike apps with the original working name, and a customer who needs it a couple of times a year.
+**Short answer: not on its own, on the evidence so far.** It is a good tool and a plausible free feature or lead magnet. As a standalone subscription for small landlords it faces a category leader at $1 per unit a month, a flat $8 rival plan, look-alike apps with the original working name, and a customer who needs it a couple of times a year.
 
 Sources are in RESEARCH.md. Everything marked (A) is our assumption.
 
@@ -11,13 +11,13 @@ A person who owns or manages 1 to 50 homes, standing in an empty unit at a move-
 | | 5 units | 30 units |
 |---|---|---|
 | Turnovers per year at 35% (A) | under 2 | about 10 |
-| RentCheck, as reported | $0 (free to 10 units) | about $360/yr at $1 per unit per month |
+| RentCheck, cheapest plan on its own page | about $60/yr at $1 per unit per month | about $360/yr |
 | myInspections Landlord plan, as listed | $96/yr flat, or about $60 paid yearly | same |
 | Asfound at a planned one-off $29 (A) | $29 once | $29 once |
 | Asfound at $9 per finished comparison (A) | about $16/yr | about $95/yr |
 
 - At $29 once, paying even $15 to win a customer (A) leaves about $13 after payment fees. To replace a modest $4,000 a month you would need roughly 310 new buyers **every month** (about 145 if every buyer arrived free), with no repeat income.
-- At 1 to 10 units we would be charging for something the leader is reported to give away.
+- At 1 to 10 units RentCheck costs $12 to $120 a year, with a 14-day trial. A $29 one-off price is cheaper than that from three units up, so there is some room here. An earlier version of this file said RentCheck was free to 10 units. That came from a directory, and RentCheck's own page shows no such plan.
 - At 11 to 50 units RentCheck would run about $132 to $600 a year, but myInspections is listed at a flat $60 to $96, so the saving is small. And these owners start to want tenant self-inspection, shared access and property-software links, which an on-device tool cannot give.
 
 ## Reasons it might still work
@@ -28,7 +28,7 @@ A person who owns or manages 1 to 50 homes, standing in an empty unit at a move-
 
 ## Reasons it probably will not
 1. **Free and good enough**: camera roll plus a free template.
-2. **RentCheck's free tier** covers the core of our segment.
+2. **RentCheck is cheap at small sizes**: $5 a month for five units, with unlimited inspections and tenant self-inspection.
 3. **Cheap flat plans exist**: "no unit minimum" and "flat price" are not advantages we can claim.
 4. **Crowded shelf**: at least five similar apps turned up in one search, including RoomProof with local storage.
 5. **Rare use**: people forget the app exists between turnovers.

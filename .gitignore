@@ -1,10 +1,41 @@
+# Dependencies and builds (the finished builds are kept in preview/)
 node_modules/
 dist/
+.vite/
+*.tsbuildinfo
+
+# Secrets and credentials
 .env*
-*.log
+!.env.example
+*.pem
+*.key
+*.p12
+credentials*.json
+.claude/settings.local.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.whl
+
+# Test output and logs
 test-results/
 playwright-report/
-.DS_Store
-*.whl
-__pycache__/
+coverage/
+*.log
+
+# Large generated video and archives. Films come from `npm run render`, or from venture-lab-videos.zip
+*.mp4
+*.mov
+*.webm
+*.wav
 *.zip
+
+# System and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

@@ -2,6 +2,15 @@
 <p>Six working product prototypes, eight researched channel concepts, one pilot film and four style tests.</p>
 <p><strong>Open <code>preview/index.html</code> in a browser.</strong> It works offline and links to everything. Then read <code>MORNING_BRIEFING.md</code>.</p>
 <p>Nothing here has been published, deployed, bought or sent to anyone. All customer data is invented.</p>
+<h2>The films are not in Git</h2>
+<p>The eight finished MP4s (about 65 MB) are left out because they are large and can be made again. Everything else about them is here: source, timed scripts, posters and contact sheets. To get them:</p>
+<ul>
+<li>Unzip <code>venture-lab-videos.zip</code> in the top folder. Each file goes back to its place, and the homepage plays them. Or</li>
+<li>Make them again. This needs ffmpeg and Playwright with Chromium, and takes a while:</li>
+</ul>
+<pre><code class="language-bash">cd content-studio &amp;&amp; npm ci &amp;&amp; npm run build &amp;&amp; npm run render -- scale-theory
+</code></pre>
+<p>Film names: <code>scale-theory</code>, <code>shop-math</code>, <code>borderline</code>, <code>inside-toilet</code>, <code>marbles</code>. The three adverts are made in <code>experiments/product-video</code>; its README has the command.</p>
 <h2>What is where</h2>
 <div class="t"><table>
 <thead>
@@ -21,7 +30,7 @@
 </tr>
 <tr>
 <td><code>content-studio/</code></td>
-<td>Film renderer, finished MP4s with timed scripts, break-even workbook</td>
+<td>Film renderer (the video production engine), timed scripts, break-even workbook</td>
 </tr>
 <tr>
 <td><code>channels/</code></td>
@@ -92,10 +101,10 @@
 <pre><code class="language-bash">npm install -g playwright &amp;&amp; npx playwright install chromium
 </code></pre>
 <h2>Rebuild the homepage, documents and ZIP</h2>
-<p>Needs Python 3 with <code>markdown</code> and <code>pillow</code>, plus ffmpeg.</p>
+<p>Needs Python 3 with <code>markdown</code> and <code>pillow</code>. ffmpeg is used for film posters when the MP4s are present.</p>
 <pre><code class="language-bash">python3 shared/build_home.py &amp;&amp; python3 shared/build_docs.py
 </code></pre>
 <pre><code class="language-bash">bash shared/package.sh
 </code></pre>
 <h2>Continue with Claude Code</h2>
-<p>Open this folder. <code>CLAUDE.md</code> holds the working rules, <code>PROGRESS.md</code> the state, <code>DECISIONS.md</code> the reasons, and the end of <code>MORNING_BRIEFING.md</code> the next steps.</p></main></body></html>
+<p>Open this folder, or pick this repository in a cloud session. <code>CLAUDE.md</code> holds the working rules, <code>PROGRESS.md</code> the state, <code>DECISIONS.md</code> the reasons, and the end of <code>MORNING_BRIEFING.md</code> the next steps.</p></main></body></html>

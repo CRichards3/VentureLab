@@ -11,11 +11,14 @@
 - [x] Preview homepage, web copies of all documents, QA report, briefing
 - [x] ZIP built, unpacked in a clean folder, installed and tested
 - [ ] Narration on the pilot film (needs your voice)
-- [ ] Six Reddit threads and 106 unconfirmed water limits (sites blocked)
+- [x] Water limits and required wording checked against the rule text; YouTube, TikTok, Federal Reserve and RentCheck facts read on the page
+- [ ] Does EPA's free report tool cover the 2027 rule? Needs a person with a browser: https://sdwis.epa.gov/ccriwriter
+- [ ] Six Reddit threads (Reddit cannot be added to the cloud environment)
 - [ ] Optional overflow experiments: not started
 
 A usage limit stopped four builds partway. All were resumed and finished. Next steps are in section 7 of `MORNING_BRIEFING.md`.
 
 ## Blockers
-- Network policy refuses reddit.com, support.google.com, support.tiktok.com, help.instagram.com, remotion.dev, overpass-api.de, naturalearthdata.com. Search summaries were used instead. The six Reddit threads are unread.
-- Not asked for overnight, because you asked not to be prompted.
+- Reddit cannot be allowed in the cloud environment. Paste the threads' text if they matter.
+- sdwis.epa.gov and cdc.gov refuse automated visits. Instagram's help pages load without their text.
+- support.tiktok.com, remotion.dev, overpass-api.de and naturalearthdata.com were never allowed. Nothing in progress needs them.

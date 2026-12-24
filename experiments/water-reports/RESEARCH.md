@@ -1,19 +1,18 @@
 # Research
 
-Access date for everything: 2026-12-24. We could read **web search results only**, not the pages behind them. The search tool returns a machine-written summary with short quotes. 17 searches were run (one over the 10 to 16 planned).
+Access date for everything: 2026-12-24. Two rounds. First, 17 web searches, reading **search results only**. Later that day the user allowed epa.gov and ecfr.gov, and the federal pages were **opened and read**. Lines marked `[read]` come from that second round. State, vendor and association pages have still only been seen in search results.
 
 Labels: `[official]` government page, `[vendor]`, `[third-party]`, `[competitor-authored]`, `[estimate]`.
 
 ## The rule
 
-- Revised CCR rule: comply from January 1, 2027; first reports due July 1, 2027, on 2026 data. [official] https://www.mass.gov/info-details/consumer-confidence-reports
-- New: a summary at the front, starting with what the report is for, with contact, compliance overview, paper copy, translation, notices and a "please share" statement. [official] https://www.federalregister.gov/documents/2024/05/24/2024-10919/national-primary-drinking-water-regulations-consumer-confidence-reports
-- Certification moves from three months to 10 days after the delivery deadline. Mailing waivers only for systems under 10,000. Same source. [official]
-- Systems of 10,000 or more deliver twice a year. The small systems this tool is for do not. [official]
-- Lead action level goes from 15 to 10 ppb on November 1, 2027. [official] https://www.federalregister.gov/documents/2024/10/30/2024-23549/national-primary-drinking-water-regulations-for-lead-and-copper-improvements-lcri
-- **Conflict:** a search result shows that the Appendix A table for CCRs already prints the lead action level as 10. [official] https://www.law.cornell.edu/cfr/text/40/appendix-A_to_subpart_O_of_part_141
-- PFOA and PFOS limits stay at 4.0 ppt. An extension to 2031 and withdrawal of the other PFAS limits were proposed in May 2026. No final rule found as of October 18, 2026. [official] https://www.epa.gov/sdwa/proposed-pfoa-and-pfos-compliance-extension-rule and https://www.epa.gov/sdwa/proposed-pfas-rescission-rule
-- 90th percentile with five samples is the average of the two highest. [official] https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-141/subpart-I/section-141.80 . The search tool read an EPA slide deck ("4th and 5th" after sorting low to high) as contradicting this. It is the same thing.
+- From January 1, 2027 systems follow the rule as printed on **July 1, 2024**, and from November 1, 2027 as printed on July 1, 2025. So reports due July 1, 2027 use the 2024 edition. [read] 40 CFR 141.152(a), https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-141/subpart-O
+- **The earlier conflict about lead is settled.** The 2024 edition prints an action level of 15 ppb. The 2025 edition and today's eCFR page print 10, with a different lead statement. [read] https://www.ecfr.gov/on/2024-07-01/title-40/chapter-I/subchapter-D/part-141/subpart-O
+- The front summary needs: what the report is, violations, a contact, paper copy directions, translation help where it applies, any public notice, and a set "please share" statement. It may use graphics. [read] 141.156
+- Certification within 10 days. Mailing waivers only for systems under 10,000, with a lighter version at 500 or fewer. Twice a year at 10,000 or more. Public website at 50,000 or more. Copies kept three years. [read] 141.155
+- PFAS have to appear in these reports from April 26, 2027. [read] 141.6(l)
+- PFOA and PFOS limits are 4.0 ppt, to be met by April 26, 2029. Two more years for those, and withdrawal of the other PFAS limits, were proposed on May 18, 2026. EPA's pages, last updated October 8, 2026, still call both proposals. [read] https://www.epa.gov/sdwa/proposed-pfoa-and-pfos-compliance-extension-rule and https://www.epa.gov/sdwa/proposed-pfas-rescission-rule
+- 90th percentile: samples times 0.9; five samples use the average of the two highest; fewer than five use the highest. The rule does not say what to do when the product is not a whole number. [read] 141.80(c)(3)
 
 ## Against the business
 
@@ -21,7 +20,7 @@ Labels: `[official]` government page, `[vendor]`, `[third-party]`, `[competitor-
 - Wisconsin's DNR has its own CCR generator that hands the system a Word file to finish. [official] https://dnr.wisconsin.gov/topic/DrinkingWater/CCR.html
 - Maryland offers CCR preparation help. [official] https://mde.maryland.gov/programs/water/water_supply/Pages/CCR-Preparation-Assistance.aspx
 - Massachusetts lists a template and certification form. [official] https://www.mass.gov/info-details/consumer-confidence-reports
-- We searched for whether iWriter is being updated for 2027 and **found nothing either way**. This is the most important open question.
+- EPA's own pages still promote CCRiWriter as free, web-based, able to convert lab units and insert EPA's text. **None of the EPA pages opened (CCR home, rule revisions, compliance help, FAQ, fact sheet, crosswalk) says whether it covers the 2027 rule.** The tool itself could not be opened. This is still the most important open question. [read] https://www.epa.gov/ccr and https://www.epa.gov/ccr/compliance-help
 - No operator complaints about the free tools were found, in this round or in the scorecard round.
 
 ## For paid demand

@@ -1,7 +1,7 @@
 # Idea scorecard: 24 ideas
 
 ## How to read this
-**The evidence is search results, not pages.** Almost everything here comes from search listings and the search tool's own summary of them. I did not open the linked pages. Where a summary covered several pages, I linked the page it most likely came from. Check a price or legal point on the live page before relying on it. `EVIDENCE_LOG.md` lists what to check.
+**The evidence is search results, not pages**, except where a line says "opened". Almost everything here comes from search listings and the search tool's own summary of them. I did not open the linked pages. Where a summary covered several pages, I linked the page it most likely came from. Check a price or legal point on the live page before relying on it. `EVIDENCE_LOG.md` lists what to check.
 
 **Tags**, all accessed 2026-12-24: `official` (government, court, utility), `vendor` (its own site or store listing), `third-party` (directory, review, press), `competitor-authored` (a seller describing its market), `forum`, `estimate` (my assumption). Prices I suggest, conversion rates and costs are always estimates.
 
@@ -237,13 +237,13 @@ Total = sum of weight × score ÷ 5, out of 100. `score.py` calculates it from `
 - **What:** dated move-in and move-out photo record for deposits.
 - **Customer, pain, frequency:** small landlords, at each turnover.
 - **Rule:** California AB 2801 requires photos at move-in, after move-out and after repairs that will be deducted ([San Francisco](https://www.sf.gov/upcoming-changes-to-security-deposit-laws-photograph-requirements) `official, 2026-12-24`). Results conflict on start dates.
-- **Alternatives:** RentCheck, reported free for individual landlords up to 10 units ([TrustRadius](https://www.trustradius.com/products/rentcheck/pricing) `third-party, 2026-12-24`), though its own page lists $1.25 per unit a month with a 14-day trial ([RentCheck](https://www.getrentcheck.com/roi) `vendor, 2026-12-24`). myInspections has an $8 landlord plan and a free version ([Capterra](https://www.capterra.com/p/10029009/myInspections/) `third-party, 2026-12-24`). **This contradicts the "no unit minimums" wedge in `DECISIONS.md`.**
+- **Alternatives:** RentCheck, $1.00, $1.25 or $1.75 per unit a month after a 14-day trial, with no free plan shown ([RentCheck](https://www.getrentcheck.com/plan-pricing) `vendor, opened 2026-12-24`). A directory still lists a free plan for up to 10 units; that looks outdated ([TrustRadius](https://www.trustradius.com/products/rentcheck/pricing) `third-party, 2026-12-24`). myInspections has an $8 landlord plan and a free version ([Capterra](https://www.capterra.com/p/10029009/myInspections/) `third-party, 2026-12-24`). **This weakens the "no unit minimums" wedge in `DECISIONS.md`.**
 - **Willingness to pay:** weak for small landlords. A phone camera also satisfies most of the need.
 - **Build, running cost, upkeep:** low; already being prototyped.
 - **Distribution and friction:** landlord forums and associations. Used a few times a year, so easily forgotten.
 - **Economics:** $15 per turnover leaves about $14.25 `estimate`.
 - **Risks:** photos of tenants' homes. Do not suggest it decides what may be deducted.
-- **Fastest disproof:** ask 10 small landlords to compare it with free RentCheck. Fail if fewer than 4 prefer it.
+- **Fastest disproof:** ask 10 small landlords to compare it with RentCheck at $1 a unit. Fail if fewer than 4 prefer it.
 
 ### 15. Lead-safe renovation job binder (RRP) — 61
 - **What:** checklist, photos and signed notices for work on pre-1978 homes, kept for three years.
