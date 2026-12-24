@@ -1,0 +1,42 @@
+7,260 members, room for 400
+Main opening. 12 lines, 99 words, 45 seconds.
+
+Read one line at a time. Leave a clear one-second gap between lines and do not hurry.
+You do not have to match the times: "studio.mjs voice" places each line for you.
+If you stumble, stop, wait a second, and start the recording again.
+
+ 1.  [0:00.1 to 0:02.4]
+     This gym has seven thousand members.
+
+ 2.  [0:02.6 to 0:04.1]
+     Room for four hundred.
+
+ 3.  [0:07.3 to 0:10.5]
+     Everyone else would make a line over two miles long.
+
+ 4.  [0:11.0 to 0:13.7]
+     To fit them all, you’d need eighteen gyms.
+
+ 5.  [0:14.3 to 0:18.0]
+     But on an average day, four in five gym members don’t go.
+
+ 6.  [0:18.2 to 0:19.5]
+     They still pay.
+
+ 7.  [0:19.9 to 0:22.4]
+     Fifteen dollars a month each.
+
+ 8.  [0:22.7 to 0:26.4]
+     All together, that’s a hundred and nine thousand dollars a month.
+
+ 9.  [0:27.2 to 0:30.0]
+     Now let in only the four hundred who fit.
+
+10.  [0:30.4 to 0:35.0]
+     To bring in the same money, each one pays two hundred and seventy-two dollars.
+
+11.  [0:36.0 to 0:40.2]
+     So the people who don’t go are paying for the people who do.
+
+12.  [0:41.2 to 0:43.4]
+     Which one are you?

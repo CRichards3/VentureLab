@@ -1,0 +1,63 @@
+1
+00:00:00,100 --> 00:00:02,500
+Your gym should cost $272 a month.
+
+2
+00:00:02,700 --> 00:00:04,000
+It costs $15.
+
+3
+00:00:07,300 --> 00:00:09,696
+Everyone else would make a line over 2
+
+4
+00:00:09,696 --> 00:00:10,500
+miles long.
+
+5
+00:00:11,000 --> 00:00:13,700
+To fit them all, you’d need 18 gyms.
+
+6
+00:00:14,300 --> 00:00:16,807
+But on an average day, 4 in 5 gym
+
+7
+00:00:16,807 --> 00:00:18,000
+members don’t go.
+
+8
+00:00:18,200 --> 00:00:19,500
+They still pay.
+
+9
+00:00:19,900 --> 00:00:22,400
+$15 a month each.
+
+10
+00:00:22,700 --> 00:00:26,400
+All together, that’s $109,000 a month.
+
+11
+00:00:27,200 --> 00:00:30,000
+Now let in only the 400 who fit.
+
+12
+00:00:30,400 --> 00:00:33,950
+To bring in the same money, each one
+
+13
+00:00:33,950 --> 00:00:35,000
+pays $272.
+
+14
+00:00:36,000 --> 00:00:38,521
+So the people who don’t go are paying
+
+15
+00:00:38,521 --> 00:00:40,200
+for the people who do.
+
+16
+00:00:41,200 --> 00:00:43,400
+Which one are you?
