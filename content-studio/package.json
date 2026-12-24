@@ -1,0 +1,28 @@
+{
+  "name": "content-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "vitest run",
+    "render": "node tools/render.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "5.3.1",
+    "@fontsource-variable/big-shoulders": "5.3.1",
+    "@fontsource-variable/martian-mono": "5.3.1",
+    "@fontsource-variable/overpass": "5.3.1",
+    "@fontsource/barlow-semi-condensed": "5.3.1",
+    "@fontsource/courier-prime": "5.3.1",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.188.0",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "vite-plugin-singlefile": "2.3.4",
+    "vitest": "5.1.2"
+  }
+}

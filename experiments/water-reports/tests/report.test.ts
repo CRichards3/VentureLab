@@ -1,0 +1,101 @@
+import { describe, expect, it } from 'vitest';
+import { LIBRARY, byId, limitFor } from '../src/engine/library';
+import { convert } from '../src/engine/units';
+import { emptyProject, importInto, loadProject, sampleClean, sampleMessy, saveProject } from '../src/engine/project';
+import { checkPwsid, evaluate, isFinal } from '../src/engine/checks';
+import { checklist, headline, render, standalone } from '../src/engine/report';
+import { isResolved } from '../src/engine/blocks';
+import type { Project } from '../src/engine/types';
+
+const has = (p: Project, id: string) => evaluate(p).checks.some(c => c.id === id);
+const sev = (p: Project, id: string) => evaluate(p).checks.find(c => c.id === id)?.severity;
+const withRows = (rows: string, base = emptyProject()) => importInto(base, 'Site,Analyte,Result,Units,Date\n' + rows).project;
+/** do everything a person would have to do, to prove the gate opens only then */
+function complete(p: Project): Project {
+  const q = structuredClone(p); q.sample = false; q.system.pwsid = 'WY1234567';
+  const e = evaluate(q);
+  for (const b of e.wording) q.official[b.key] = { text: `Official text for ${b.key}`, checkedBy: 'LE', checkedOn: '2027-05-01' };
+  for (const id of e.valuesToCheck) q.valueChecks[id] = { by: 'LE', on: '2027-05-01' };
+  for (const c of e.checks) if (c.severity === 'review') q.acknowledged[c.id] = 'LE';
+  q.attestation = { by: 'Lee Example', on: '2027-05-01', tableCompared: true, stateRules: true };
+  return q;
+}
+
+describe('library provenance', () => {
+  it('covers 25 to 40 regulated contaminants', () => { expect(LIBRARY.length).toBeGreaterThanOrEqual(25); expect(LIBRARY.length).toBeLessThanOrEqual(40); });
+  it('every sourced field says where it came from; confirmed ones carry an official URL', () => {
+    for (const c of LIBRARY) for (const [k, f] of Object.entries({ limit: c.limit, goal: c.goal, src: c.typicalSource, health: c.healthParaphrase, trad: c.traditionalMgL, note: c.statusNote })) {
+      if (!f) continue; expect(['search-confirmed', 'unverified'], `${c.id}.${k}`).toContain(f.prov.status);
+      if (f.prov.status === 'search-confirmed') expect(f.prov.url, `${c.id}.${k}`).toMatch(/^https:\/\/(www\.)?(ecfr|epa|federalregister|govinfo)\.gov\/|^https:\/\/www\.law\.cornell\.edu\//);
+      else expect(f.prov.note, `${c.id}.${k}`).toBeTruthy();
+    }
+  });
+  it('no health effects paraphrase is passed off as confirmed', () => { for (const c of LIBRARY) expect(c.healthParaphrase.prov.status).toBe('unverified'); });
+  it('mg/L limit x conversion = report-unit limit', () => { for (const c of LIBRARY) if (c.traditionalMgL) expect(convert(c.traditionalMgL.value, 'mg/L', c.ccrUnit), c.id).toBeCloseTo(c.limit.value!, 6); });
+  it('every generated block has a CFR section and a reason', () => { for (const p of [sampleClean(), sampleMessy()]) { const r = render(p, undefined, true); for (const id of r.blockOrder) { expect(r.why[id].cite.ref, id).toMatch(/40 CFR 141/); expect(r.why[id].why.length, id).toBeGreaterThan(20); expect(r.body).toContain(`data-why="${id}"`); } } });
+});
+
+describe('triggers', () => {
+  const key = (rows: string, k: string) => evaluate(withRows(rows)).wording.some(b => b.key === k);
+  it('arsenic above 5 and up to 10', () => { expect(key('W,Arsenic,5,ug/L,3/1/26', 'arsenic')).toBe(false); expect(key('W,Arsenic,5.1,ug/L,3/1/26', 'arsenic')).toBe(true); expect(key('W,Arsenic,10,ug/L,3/1/26', 'arsenic')).toBe(true); expect(key('W,Arsenic,11,ug/L,3/1/26', 'arsenic')).toBe(false); expect(key('W,Arsenic,11,ug/L,3/1/26', 'he:arsenic')).toBe(true); });
+  it('nitrate above 5', () => { expect(key('W,Nitrate,5.0,mg/L,3/1/26', 'nitrate')).toBe(false); expect(key('W,Nitrate,5.2,mg/L,3/1/26', 'nitrate')).toBe(true); });
+  it('lead statement is always there', () => expect(evaluate(emptyProject()).wording.map(b => b.key)).toEqual(expect.arrayContaining(['lead', 'vulnerable', 'definitions', 'general', 'share'])));
+  it('fluoride between 2 and 4', () => { expect(has(withRows('W,Fluoride,2.4,mg/L,3/1/26'), 'fluoride')).toBe(true); expect(has(withRows('W,Fluoride,1.9,mg/L,3/1/26'), 'fluoride')).toBe(false); });
+  it('lead between the old and new action level', () => { expect(sev(sampleMessy(), 'lead2027')).toBe('review'); expect(has(sampleClean(), 'lead2027')).toBe(false); });
+  it('the summary wording is only required from the 2026 report', () => { const p = emptyProject(2025); expect(evaluate(p).wording.some(b => b.key === 'share')).toBe(false); expect(has(p, 'year')).toBe(true); });
+});
+
+describe('checks', () => {
+  it('PWSID', () => { expect(checkPwsid('WY1234567')).toBe('ok'); expect(checkPwsid('wy1234567 ')).toBe('ok'); expect(checkPwsid('084690001')).toBe('ok'); expect(checkPwsid('ZZ0000001')).toBe('sample'); for (const s of ['', 'WY123456', 'QQ1234567', 'WY12345678', '12345']) expect(checkPwsid(s), s).toBe('bad'); });
+  it('an over-limit result blocks until explained', () => { const p = withRows('W,Arsenic,14,ug/L,3/1/26'); expect(sev(p, 'over:arsenic')).toBe('block'); p.notViolation.arsenic = 'State says no.'; expect(sev(p, 'over:arsenic')).toBe('info'); });
+  it('lead over the action level blocks too', () => expect(sev(withRows(['20', '20', '20', '20', '20'].map((v, i) => `T${i},Lead,${v},ug/L,7/1/26`).join('\n')), 'al:lead')).toBe('block'));
+  it('missing unit, unknown name and bad date block', () => { const p = withRows('W,Arsenic,7,,3/1/26\nW,Zorbium,7,ug/L,3/1/26\nW,Barium,1,mg/L,soon'); expect(evaluate(p).checks.filter(c => c.id.startsWith('row:'))).toHaveLength(3); });
+  it('1,000x slip offers the fix', () => { const c = evaluate(sampleMessy(false)).checks.find(c => c.id.startsWith('unit:'))!; expect(c.title).toMatch(/Copper at Tap 03: 310 mg\/L/); expect(c.fix!.unit).toBe('µg/L'); });
+  it('a skipped month is noticed', () => { const p = sampleMessy(); expect(sev(p, 'gap:coliform')).toBe('info'); p.violations = []; expect(sev(p, 'gap:coliform')).toBe('review'); });
+  it('old results are named, not silently dropped', () => expect(evaluate(sampleMessy()).checks.find(c => c.id === 'tooold:alpha')!.detail).toMatch(/overdue/));
+  it('said yes to missed tests but gave no entry', () => { const p = sampleMessy(); p.violations = p.violations.filter(v => v.kind !== 'monitoring'); expect(sev(p, 'q:missed')).toBe('block'); });
+  it('empty project lists what is missing', () => { const ids = evaluate(emptyProject()).checks.map(c => c.id); expect(ids).toEqual(expect.arrayContaining(['pwsid', 'missing:name', 'missing:translation', 'missing:sources', 'missing:population', 'no-results', 'q:missed', 'attest', 'word:lead'])); });
+});
+
+describe('final status', () => {
+  it('sample data can never be final', () => { const p = complete(sampleClean()); p.sample = true; p.final = true; expect(isFinal(p)).toBe(false); });
+  it('opens when everything is done, and only then', () => { const p = complete(sampleClean()); p.final = true; expect(evaluate(p).openBlocks).toEqual([]); expect(isFinal(p)).toBe(true); const h = standalone(p); expect(h).not.toMatch(/To do:|Draft\. Not checked|DRAFT/); });
+  it.each<[string, (p: Project) => void]>([
+    ['one official text missing', p => { delete p.official.lead; }],
+    ['our paraphrase pasted back as official', p => { const b = evaluate(p).wording.find(w => w.key === 'lead')!; p.official.lead = { text: ` ${b.paraphrase} `, checkedBy: 'LE', checkedOn: '' }; }],
+    ['official text with no name against it', p => { p.official.lead.checkedBy = ' '; }],
+    ['an unverified limit not checked', p => { delete p.valueChecks.radium; }],
+    ['no sign-off', p => { p.attestation.stateRules = false; }],
+    ['a contact phone removed', p => { p.system.phone = ''; }],
+    ['a question unanswered', p => { p.questions.crypto.answer = ''; }],
+    ['a new over-limit result', p => { p.results = withRows('W,Arsenic,14,ug/L,3/1/26', p).results; }],
+    ['an unusable lab row', p => { p.results = withRows('W,Arsenic,14,,3/1/26', p).results; }],
+    ['a fictional water system number', p => { p.system.pwsid = 'ZZ0000009'; }],
+  ])('goes back to draft: %s', (_n, brk) => { const p = complete(sampleClean()); p.final = true; expect(isFinal(p)).toBe(true); brk(p); expect(isFinal(p)).toBe(false); expect(standalone(p)).toContain('Draft. Not checked or approved'); });
+  it('the harder sample can also be completed', () => { const p = complete(sampleMessy()); p.final = true; expect(evaluate(p).openBlocks).toEqual([]); expect(isFinal(p)).toBe(true); });
+  it('unresolved review items hold it back', () => { const p = complete(sampleMessy()); p.final = true; delete p.acknowledged.lead2027; expect(isFinal(p)).toBe(false); });
+});
+
+describe('the report', () => {
+  it('says the true thing first', () => {
+    const t = (p: Project) => { const h = headline(p, evaluate(p).findings); return (h.main + ' ' + h.also).replace(/<[^>]+>/g, ''); };
+    expect(t(sampleMessy())).toBe('One result was above the federal limit: total trihalomethanes. We have results for 15 substances. Twelve were found in the water. We also missed one required test.');
+    expect(t(sampleClean())).toMatch(/^Everything we found was within federal limits\./);
+    expect(t(withRows('W,Arsenic,7,,3/1/26\nW,Barium,1,mg/L,3/1/26'))).toMatch(/^Not ready: 1 lab result/);
+    const p = sampleClean(); p.violations = [{ id: 'x', kind: 'treatment', contaminantId: null, title: 't', start: '2026-01-01', end: '', whatHappened: 'a', whatWeDid: 'b' }]; expect(t(p)).toMatch(/^We did not meet every drinking water rule/);
+    expect(t(emptyProject())).toMatch(/No results/);
+  });
+  it('never claims the water is safe', () => { for (const p of [sampleClean(), sampleMessy()]) expect(render(p).body.replace(/<[^>]+>/g, ' ')).not.toMatch(/\b(is|was) safe\b|safe to drink/i); });
+  it('messy sample shows the right numbers', () => { const b = render(sampleMessy()).body.replace(/<[^>]+>/g, '|'); expect(b).toMatch(/Arsenic\|.*?7\.1/s); expect(b).toMatch(/84\|.*?44 to 102/s); expect(b).toContain('11.2'); expect(b).toContain('1 of 10'); expect(b).toContain('Sep'); });
+  it('is one self-contained file with summary first, a title and a language', () => { const h = standalone(sampleMessy(), 'data:font/woff2;base64,AA'); expect(h).toMatch(/<html lang="en">/); expect(h).not.toMatch(/<script|<link|src="http/); expect(h.indexOf('class="summary"')).toBeLessThan(h.indexOf('<table')); expect(h).toContain('counter(page)'); expect((h.match(/<h1/g) ?? [])).toHaveLength(1); });
+  it('escapes everything typed or pasted', () => { const p = withRows('W,Arsenic,14,ug/L,3/1/26'); const x = '"><img src=x onerror=alert(1)></style><script>'; p.system.name = x; p.system.pwsid = x; p.system.meetings = x; p.system.sources[0].name = x; p.notViolation.arsenic = x; p.violations = [{ id: 'a', kind: 'mcl', contaminantId: 'arsenic', title: x, start: x, end: x, whatHappened: x, whatWeDid: x }]; p.official.lead = { text: x, checkedBy: x, checkedOn: x }; p.results.forEach(r => { r.site = x; }); for (const h of [standalone(p), checklist(p)]) { expect(h).not.toMatch(/<img|<script/); expect(h.match(/<\/style>/g)).toHaveLength(1); } });
+  it('unresolved wording is marked in the draft', () => { const p = sampleClean(); const e = evaluate(p); expect((render(p, e).body.match(/class="todo"/g) ?? []).length).toBe(e.wording.filter(b => !isResolved(p, b)).length); });
+  it('checklist: draft, 10-day certification, waiver only under 10,000', () => { const p = sampleClean(); const h = checklist(p); expect(h).toContain('Not an official form'); expect(h).toContain('July 11, 2027'); expect(h).toContain('waiver'); p.system.population = 12000; expect(checklist(p)).not.toContain('waiver from mailing'); expect(checklist(p)).toContain('December 31, 2027'); });
+});
+
+describe('save and load', () => {
+  it('round trips', () => { const p = sampleMessy(); const q = loadProject(saveProject(p)); expect(q).toEqual(JSON.parse(JSON.stringify(p))); expect(standalone(q)).toBe(standalone(p)); });
+  it('rejects other files with a plain message', () => { for (const s of ['', 'x', '{}', '[]', 'null', '{"format":"plainwater-project","version":9}', '{"format":"plainwater-project","version":1}']) expect(() => loadProject(s)).toThrow(/project/); });
+  it('fills in fields missing from a partial file', () => expect(() => render(loadProject('{"format":"plainwater-project","version":1,"year":2026,"results":[],"violations":[]}'))).not.toThrow());
+  it('lead limit helper is used by findings', () => expect(limitFor(byId('lead')!, '2026-07-15')).toBe(15));
+});

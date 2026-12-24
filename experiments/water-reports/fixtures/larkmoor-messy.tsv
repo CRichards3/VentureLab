@@ -1,0 +1,92 @@
+*** SAMPLE DATA - invented for demonstration, not a real lab report ***
+Example Analytical (fictional)	Client: Larkmoor Water Assoc.
+Work order SAMPLE-0002
+
+Sample Pt	Parameter	Finding	U/M	Collected	MRL
+EP-01	Arsenic, Total	0.0071	mg/L	3/17/26	0.001
+EP-01	ARSENIC	7.1	ug/L	2026-03-17	1.0
+EP-01	Barium	81	ppb	3/17/26	2
+EP-01	Chromium, Total	<0.002	mg/L	3/17/26	0.002
+EP-01	Fluoride	0.62	MG/L	3/17/26	0.1
+EP-01	Nitrate (as NO3)	10.4	mg/L	17-Mar-26	0.2
+EP-01	Nitrite-N	ND	mg/L	17-Mar-26	0.05
+EP-01	Uranium	0.0022	mg/L	3/17/26	0.001
+EP-01	Gross Alpha	4.8	pCi/L	6/11/2019	3
+EP-01	Radium-226	0.6	pCi/L	9/12/2023	0.5
+EP-01	Radium-228	1.1	pCi/L	9/12/2023	0.8
+EP-01	PFOA	0.0021	ug/L	5/5/26	0.002
+EP-01	PFOS	<2.0	ng/L	5/5/26	2.0
+EP-01	Hardness, total	186	mg/L	3/17/26	5
+DBP-1	TTHM	41	ug/L	5/13/25	0.5
+DBP-1	TTHM	55	ug/L	8/12/25	0.5
+DBP-1	TTHM	47	ug/L	11/11/25	0.5
+DBP-1	TTHM	44	ug/L	2/10/26	0.5
+DBP-1	TTHM	52	ug/L	5/12/26	0.5
+DBP-1	TTHM	63	ug/L	8/11/26	0.5
+DBP-1	TTHM	49	ug/L	11/10/26	0.5
+DBP-2	Total Trihalomethanes	68	ug/L	5/13/25	0.5
+DBP-2	Total Trihalomethanes	88	ug/L	8/12/25	0.5
+DBP-2	Total Trihalomethanes	74	ug/L	11/11/25	0.5
+DBP-2	Total Trihalomethanes	71	ug/L	2/10/26	0.5
+DBP-2	Total Trihalomethanes	84	ug/L	5/12/26	0.5
+DBP-2	Total Trihalomethanes	102	ug/L	8/11/26	0.5
+DBP-2	Total Trihalomethanes	0.079	mg/L	11/10/26	0.5
+DBP-1	HAA5	22	ppb	5/13/25	1
+DBP-1	HAA5	19	ppb	8/12/25	1
+DBP-1	HAA5	24	ppb	11/11/25	1
+DBP-1	HAA5	21	ppb	2/10/26	1
+DBP-1	HAA5	25	ppb	5/12/26	1
+DBP-1	HAA5	31	ppb	8/11/26	1
+DBP-1	HAA5	23	ppb	11/10/26	1
+DBP-2	HAA5	30	ppb	5/13/25	1
+DBP-2	HAA5	36	ppb	8/12/25	1
+DBP-2	HAA5	33	ppb	11/11/25	1
+DBP-2	HAA5	29	ppb	2/10/26	1
+DBP-2	HAA5	38	ppb	5/12/26	1
+DBP-2	HAA5	44	ppb	8/11/26	1
+DBP-2	HAA5	35	ppb	11/10/26	1
+Tap 01	Lead, 1st draw	ND	ug/L	7/14/26	1.0
+Tap 01	Copper	0.08	mg/L	7/14/26	0.05
+Tap 02	Lead, 1st draw	<1.0	ug/L	7/15/26	1.0
+Tap 02	Copper	0.11	mg/L	7/15/26	0.05
+Tap 03	Lead, 1st draw	1.2	ug/L	7/13/26	1.0
+Tap 03	Copper	310	mg/L	7/13/26	0.05
+Tap 04	Lead, 1st draw	2.1	ug/L	7/14/26	1.0
+Tap 04	Copper	0.19	mg/L	7/14/26	0.05
+Tap 05	Lead, 1st draw	0.0034	mg/L	7/15/26	1.0
+Tap 05	Copper	0.24	mg/L	7/15/26	0.05
+Tap 06	Lead, 1st draw	4.0	ug/L	7/13/26	1.0
+Tap 06	Copper	0.36	mg/L	7/13/26	0.05
+Tap 07	Lead, 1st draw	5.5	ug/L	7/14/26	1.0
+Tap 07	Copper	0.42	mg/L	7/14/26	0.05
+Tap 08	Lead, 1st draw	7.9	ug/L	7/15/26	1.0
+Tap 08	Copper	0.51	mg/L	7/15/26	0.05
+Tap 09	Lead, 1st draw	11.2	ug/L	7/13/26	1.0
+Tap 09	Copper	0.77	mg/L	7/13/26	0.05
+Tap 10	Lead, 1st draw	16.4	ug/L	7/14/26	1.0
+Tap 10	Copper	0.93	mg/L	7/14/26	0.05
+DBP-2	Chlorine residual, free	0.9	mg/L	1/13/26	
+Dist-1	Total Coliform	Absent	P/A	1/13/26	
+DBP-2	Chlorine residual, free	1.0	mg/L	2/10/26	
+Dist-1	Total Coliform	Absent	P/A	2/10/26	
+DBP-2	Chlorine residual, free	1.1	mg/L	3/10/26	
+Dist-1	Total Coliform	Absent	P/A	3/10/26	
+DBP-2	Chlorine residual, free	0.8	mg/L	4/14/26	
+Dist-1	Total Coliform	Absent	P/A	4/14/26	
+DBP-2	Chlorine residual, free	0.9	mg/L	5/12/26	
+Dist-1	Total Coliform	Absent	P/A	5/12/26	
+DBP-2	Chlorine residual, free	0.7	mg/L	6/9/26	
+Dist-1	Total Coliform	Absent	P/A	6/9/26	
+DBP-2	Chlorine residual, free	0.7	mg/L	7/14/26	
+Dist-1	Total Coliform	Absent	P/A	7/14/26	
+DBP-2	Chlorine residual, free	0.6	mg/L	8/11/26	
+Dist-1	Total Coliform	Absent	P/A	8/11/26	
+DBP-2	Chlorine residual, free	0.8	mg/L	9/8/26	
+DBP-2	Chlorine residual, free	1.0	mg/L	10/13/26	
+Dist-1	Total Coliform	Absent	P/A	10/13/26	
+DBP-2	Chlorine residual, free	1.1	mg/L	11/10/26	
+Dist-1	Total Coliform	Absent	P/A	11/10/26	
+DBP-2	Chlorine residual, free	1.0	mg/L	12/8/26	
+Dist-1	Total Coliform	Absent	P/A	12/8/26	
+
+End of report. <  = below reporting limit

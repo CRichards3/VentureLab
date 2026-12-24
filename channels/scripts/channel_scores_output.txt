@@ -1,0 +1,18 @@
+BASE {'audience': 20, 'originality': 20, 'repeatable': 20, 'sources': 15, 'cost': 10, 'non_ad': 15}
+  Scale Theory       [8, 6, 9, 9, 8, 5]  75.0
+  Business Decoded   [7, 6, 8, 7, 8, 9]  74.0
+  Borderline         [8, 5, 8, 9, 8, 5]  71.0
+  Simulation Lab     [7, 5, 9, 9, 8, 3]  68.0
+  The Real Cost      [7, 6, 6, 4, 6, 6]  59.0
+  Alternate Earth    [7, 5, 6, 7, 5, 4]  57.5
+  Inside Everything  [9, 5, 4, 6, 3, 6]  57.0
+  Tiny Spaces        [6, 5, 5, 5, 5, 7]  55.0
+equal weights: Scale Theory 75.0, Business Decoded 75.0, Borderline 71.7, Simulation Lab 68.3
+audience first (40): Scale Theory 76.5, Borderline 73.5, Business Decoded 73.0, Simulation Lab 69.0
+policy risk first (originality 40): Business Decoded 71.0, Scale Theory 70.0, Borderline 64.5, Simulation Lab 61.5
+revenue first (non-ad 40): Business Decoded 78.5, Scale Theory 67.5, Borderline 64.5, Tiny Spaces 59.5
+ignore non-ad revenue: Scale Theory 79.0, Borderline 74.5, Simulation Lab 74.0, Business Decoded 70.5
+
+One-point wobble: how often each concept is in the top two when every single score moves by -1 or +1, one at a time
+  Scale Theory: 96/96
+  Business Decoded: 96/96
