@@ -1,0 +1,85 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hachure</title><style>:root{--ink:#17201c;--line:#c9d2cd;--bg:#f3f6f4;--link:#0b5d43}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:820px;margin:0 auto;padding:28px 20px 80px;overflow-wrap:anywhere}h1{font-size:clamp(30px,5vw,42px);line-height:1.1;letter-spacing:-.02em}h2{font-size:26px;line-height:1.2;margin:44px 0 10px}h3{font-size:20px;margin:28px 0 6px}a{color:var(--link);text-underline-offset:3px}a:focus-visible{outline:3px solid #e0a100;outline-offset:3px}.t{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;font-size:16px;overflow-wrap:normal}th,td{text-align:left;vertical-align:top;padding:8px 14px 8px 0;border-bottom:1px solid var(--line)}pre{background:#fff;border:1px solid var(--line);padding:12px 14px;overflow-x:auto}code{font:15px/1.5 ui-monospace,Menlo,Consolas,monospace}li{margin:5px 0}nav a{display:inline-block;padding:10px 0}</style></head><body><main><nav><a href="../index.html">Venture Lab home</a></nav><h1>Hachure</h1>
+<p>Turns a route, a place, a peak or a trip into a print. There are nine drawings, eight palettes, five type sets and six paper sizes. It runs in the browser, offline, from one HTML file.</p>
+<p><strong>Just look at it:</strong> double-click <code>dist/index.html</code>, or <code>../../preview/map-prints.html</code>.</p>
+<p><img alt="Landing page" src="../../experiments/map-prints/screenshots/landing-desktop-1440.png" /></p>
+<h2>Demo in two minutes</h2>
+<ol>
+<li>Open the file and choose <strong>Open the drawers</strong>.</li>
+<li>In <strong>Curtain</strong>, choose <strong>Use my GPX file</strong>, or keep the made-up marathon. Turn it by dragging.</li>
+<li>Open <strong>All nine</strong> to see the same words and colours in every drawing.</li>
+<li>Pick a size, look at <strong>On paper</strong>, then save a PDF, SVG or PNG.</li>
+</ol>
+<p>Finished prints are in <code>samples/prints/</code>. Sample GPX files are in <code>samples/</code>; all three are invented.</p>
+<h2>Run it</h2>
+<p>Needs Node 22 (the version used here).</p>
+<pre><code>npm ci
+npm run dev      # local server
+npm test         # unit tests
+npm run build    # type check, dist/index.html, copy to ../../preview/map-prints.html
+npm run smoke    # full run in a real browser, after a build
+</code></pre>
+<p><code>npm run smoke</code> needs <code>playwright</code> and its Chromium to be available globally. <code>node tests/smoke.cjs --shots</code> also rewrites <code>screenshots/</code>. <code>node scripts/render.mjs OUT_DIR all 18x24 - pdf</code> makes prints without a browser.</p>
+<h2>The drawings</h2>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Drawing</th>
+<th>Needs</th>
+<th>Works for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Curtain, Kilometres</td>
+<td>A route</td>
+<td>Anywhere</td>
+</tr>
+<tr>
+<td>Strata, Hachure</td>
+<td>Terrain</td>
+<td>Mount Rainier, Grand Canyon, Crater Lake</td>
+</tr>
+<tr>
+<td>Blockwork, Night flight, Lettered, Overlap</td>
+<td>Streets</td>
+<td>Amsterdam, Barcelona, New York, Paris, San Francisco, Savannah</td>
+</tr>
+<tr>
+<td>One line</td>
+<td>Two or more cities</td>
+<td>5,721 cities worldwide</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Incomplete / mocked</h2>
+<p><strong>Not built</strong></p>
+<ul>
+<li>No shop, payment, accounts or print ordering.</li>
+<li>No address search. Places outside the list above are not available, and there is no way to add one from the page.</li>
+<li>Portrait only.</li>
+<li>PDFs are RGB. There is no CMYK, colour profile or PDF/X, so ask the print shop what it accepts.</li>
+<li>Your own GPX file is not remembered after a reload. This is on purpose.</li>
+<li>The page does not link to a download of the ODbL data. Add that before publishing (<code>DATA_LICENSES.md</code>).</li>
+</ul>
+<p><strong>Limits</strong></p>
+<ul>
+<li>Nothing has been printed on real paper. The print check covers line width, lettering size and trim, not how ink looks.</li>
+<li>The check does not notice a title box covering part of a route. It hides the start of the sample route in Hachure at 8 × 10; drag the map to fix it.</li>
+<li>Titles need Latin letters. Others are flagged before export.</li>
+<li>Moon phase is right to about half a day.</li>
+<li>Distances in One line are straight lines over the globe, city to city.</li>
+<li>Overlap uses the six cities, and the spots inside them cannot be moved.</li>
+<li>The preview can pause for up to about 2 seconds on heavy drawings.</li>
+<li>Tested in Chromium only.</li>
+</ul>
+<p><strong>Made up:</strong> the marathon, the canyon day, the ridge day, and the names and dates in the example prints.</p>
+<h2>How it is built</h2>
+<p>Every drawing makes one list of shapes in millimetres. The screen, PDF, SVG and PNG are all drawn from that list, so they match. Text becomes outlines, so no print shop needs the fonts. PNGs are written in strips to keep memory down.</p>
+<p><code>src/engine</code> geometry and file writers, <code>src/compositions</code> drawings, <code>src/ui</code> page, <code>data-pipeline</code> the Python that made the map data, <code>tests</code> unit and browser tests.</p>
+<h2>Licences</h2>
+<ul>
+<li><strong>Data:</strong> see <code>DATA_LICENSES.md</code>. The street files are ODbL 1.0.</li>
+<li><strong>Fonts (OFL 1.1, via Fontsource):</strong> League Gothic, Barlow Condensed, Old Standard TT, Syne, Martian Mono, Archivo Black, Familjen Grotesk, Alfa Slab One.</li>
+<li><strong>In the page:</strong> React, opentype.js and fflate (MIT); d3-geo, d3-contour, topojson-client and world-atlas (ISC).</li>
+<li><strong>Build only:</strong> Vite, Vitest, @vitejs/plugin-react, vite-plugin-singlefile and the type packages (MIT); TypeScript (Apache 2.0). Vite brings in lightningcss, which is MPL 2.0 and is not part of the page.</li>
+</ul></main></body></html>

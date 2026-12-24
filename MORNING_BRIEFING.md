@@ -33,7 +33,7 @@ Postline is the best of your seed ideas. As a $49 subscription I lean no: there 
 | **Plainwater** | Messy lab file in, yearly water report out | Complete | 164 unit tests, 44 browser checks |
 | **Postline** | Draw a fence, get materials, price and proposal | Complete | 102 unit tests, 38 browser checks |
 | **Asfound** | Move-in and move-out photos, compared in a PDF | Complete | 56 unit tests, 41 browser checks |
-| **Hachure** | Art prints from places and routes | @@HACHURE |
+| **Hachure** | Art prints from places and routes | Complete. Six cities and three parks | 117 unit tests, 22 browser checks |
 | **Backyard Studio** | Will it fit, what will it cost, a packet to bid on | Complete | 61 unit tests, 39 browser checks |
 | **Specreel** | Vertical adverts from product photos | Complete, with three finished sample adverts | 170 unit tests, 41 browser checks |
 
@@ -60,8 +60,8 @@ Scores are my judgement out of 100. "Evidence" is how sure I am of the score, so
 | 3 | Kitchen-exhaust cleaning reports | 71 | Medium | Not built. Call 20 cleaners before any code |
 | 4 | Fence quoting (**Postline**) | 69 | Medium | Test through supply yards |
 | 14 | Inspection reports (**Asfound**) | 61 | High | Park. RentCheck looks free up to 10 units |
-| 18 | Map prints (**Hachure**) | 56 | High | Kill as a business. Adverts would eat a margin of about $14 |
-| 22 | Yard planning (**Backyard Studio**) | 52 | Medium | Kill, unless contractors would bid from the packet |
+| 18 | Map prints (**Hachure**) | 56 | High | Kill as a software business. The prints are the best-looking work here, so a small Etsy test is fair if you enjoy it |
+| 22 | Yard planning (**Backyard Studio**) | 52 | Medium | Kill, unless contractors would bid from the packet. Check Belgard's free patio tool first |
 | 23 | Product video (**Specreel**) | 44 | High | Kill. Rivals start at $0.99 a month or free |
 
 All 24 are in `research/IDEA_SCORECARD.md`. Every `BUSINESS.md` has a test for under $100 and a rule for when to stop.
@@ -130,7 +130,7 @@ Water offices will be quiet over the holidays, so this runs **Monday 4 to Sunday
 5. Postline: compare its material list with three finished jobs from a real contractor.
 6. Finish "How many coffees" as a full Shop Math video with checked costs.
 
-**Kill now:** Specreel and Hachure as businesses, plus the channels Tiny Spaces, Alternate Earth and Inside Everything.
+**Kill now:** Specreel and Hachure as software businesses, plus the channels Tiny Spaces, Alternate Earth and Inside Everything.
 **Park:** Asfound and Backyard Studio.
 
 ## 8. Where things are

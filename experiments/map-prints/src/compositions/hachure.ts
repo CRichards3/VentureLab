@@ -1,8 +1,8 @@
 import { loadTerrain } from '../data/terrain';
 import { contrast, mix, readable } from '../engine/color';
 import type { Source } from '../engine/credits';
-import { resampleLocal } from '../engine/track';
 import type { Design, RouteInput } from './design';
+import { resampleLocal } from '../engine/track';
 import { clampView, fill, flat, fmtDate, fmtInt, group, Kit, Path, polygons, polylines, stroke } from './kit';
 import { bands, blur, pageGrid, routeLine, routeOnTerrain } from './terrainkit';
 import { formatLatLon } from '../engine/geo';
@@ -39,10 +39,11 @@ export function hachure(d: Design, route: RouteInput | null) {
   const lake = polygons(t.water, F.f, world); if (!lake.empty) art.push(fill(lake, p.water, { evenodd: true }), stroke(lake, p.ink, k.lw(0.3)));
   const score = (c: string) => Math.min(contrast(c, p.paper), contrast(c, p.ink)), routeC = score(p.accent) >= 2 ? p.accent : score(p.pop) >= score(p.accent) ? p.pop : p.accent;
   if (R) art.push(...routeLine(k, R, t, F, p.paper, routeC, 1.8)); k.push(...art);
-  // cartouche: a bite out of the sheet, bottom left
-  const tw = W * 0.6, rows = [[d.subtitle, fmtDate(d.date)].filter(Boolean).join('   '), d.inscription || formatLatLon(t)].filter(Boolean), em = k.bs(4.4), probe = k.titleBlock(d.title, p.ink, m, 0, tw - m * 1.6, W * 0.2, { max: W * 0.13, maxLines: 2, bias: 1.7 }, []), ph = m * 0.8 + probe.bottom + rows.length * em * 1.45 + em * 0.35 + m * 0.4 + k.bs(2.1) * 2.6 + m * 0.35, y0 = H - ph;
-  k.push(fill(new Path().rect(-8, y0, tw + 8, ph + 8), p.paper), stroke(new Path().moveTo(-8, y0).lineTo(tw, y0).lineTo(tw, H + 8), p.ink, k.lw(0.5), { cap: 'butt' }), stroke(new Path().moveTo(-8, y0 + k.lw(1.3)).lineTo(tw - k.lw(1.3), y0 + k.lw(1.3)).lineTo(tw - k.lw(1.3), H + 8), p.ink, k.lw(0.18), { cap: 'butt' })); let y = k.titleBlock(d.title, p.ink, m, y0 + m * 0.8, tw - m * 1.6, W * 0.2, { max: W * 0.13, maxLines: 2, bias: 1.7 }).bottom;
+  // cartouche: a bite out of the sheet, bottom left, or top left when the route runs under it
+  const tw = W * 0.6, rows = [[d.subtitle, fmtDate(d.date)].filter(Boolean).join('   '), d.inscription || formatLatLon(t)].filter(Boolean), em = k.bs(4.4), probe = k.titleBlock(d.title, p.ink, m, 0, tw - m * 1.6, W * 0.2, { max: W * 0.13, maxLines: 2, bias: 1.7 }, []), ph = m * 0.8 + probe.bottom + rows.length * em * 1.45 + em * 0.35 + m * 0.4 + k.bs(2.1) * 2.6 + m * 0.35;
+  const under = (a: number, b: number) => (R ? resampleLocal(R.track, t, 400).filter(q => { const [x, y] = F.f(q.x, q.y), g = k.lw(5); return x < tw + g && y > a - g && y < b + g; }).length : 0); const up = under(H - ph, H) > under(0, ph), y0 = up ? 0 : H - ph, e = up ? ph : y0, far = up ? -8 : H + 8, s1 = up ? -1 : 1;
+  k.push(fill(new Path().rect(-8, up ? -8 : y0, tw + 8, ph + 8), p.paper), stroke(new Path().moveTo(-8, e).lineTo(tw, e).lineTo(tw, far), p.ink, k.lw(0.5), { cap: 'butt' }), stroke(new Path().moveTo(-8, e + s1 * k.lw(1.3)).lineTo(tw - k.lw(1.3), e + s1 * k.lw(1.3)).lineTo(tw - k.lw(1.3), far), p.ink, k.lw(0.18), { cap: 'butt' })); let y = k.titleBlock(d.title, p.ink, m, y0 + m * 0.8, tw - m * 1.6, W * 0.2, { max: W * 0.13, maxLines: 2, bias: 1.7 }).bottom;
   rows.forEach((r, i) => { y += em * (i ? 1.4 : 1.75); k.body(r, p.ink, m, y, 4.4, { width: tw - m * 1.6 }); });
-  const src: Source[] = ['terrain', 'osm']; if (R) src.push(R.sample ? 'sample' : 'gpx'); k.credit(src, readable(p.paper, mix(p.ink, p.paper, 0.2), p.ink), m, H - m * 0.42, { width: tw - m * 1.6 });
+  const src: Source[] = ['terrain', 'osm']; if (R) src.push(R.sample ? 'sample' : 'gpx'); k.credit(src, readable(p.paper, mix(p.ink, p.paper, 0.2), p.ink), m, y0 + ph - m * 0.42, { width: tw - m * 1.6 });
   void group; k.notes.push(`${fmtInt(count)} strokes drawn downhill, ${step} m apart`); return k.scene('Hachure', { view: F.view, metresPerMm: mPerMm, sourceToleranceM: 16 });
 }

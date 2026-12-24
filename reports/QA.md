@@ -8,7 +8,8 @@ Each prototype was built by one agent and then checked again separately by the l
 | Postline | 102 of 102 | 38 of 38 | Customer proposal and crew sheets |
 | Asfound | 56 of 56 | 41 of 41 | All 11 pages of the comparison PDF |
 | Backyard Studio | 61 of 61 | 39 of 39 | All 6 pages of the owner packet |
-@@REST
+| Specreel | 170 of 170 | 41 of 41 | Contact sheets of all three videos, plus the claim check |
+| Hachure | 117 of 117 | 22 of 22 | Seven print PDFs, one 300 dpi PNG, printed map credits |
 | Content studio | 17 of 17 | No browser suite | Sampled frames from all five films |
 
 "Browser checks" open the finished offline file, do the main job from start to finish, and fail on any console error or network request.
@@ -19,11 +20,15 @@ Each prototype was built by one agent and then checked again separately by the l
 - **Backyard Studio:** bid totals and gravel volume were re-added by hand and match.
 - **Marbles film:** the final count (4,875 escaped, 5,125 did not) comes from the simulation with seed 7.
 
+- **Hachure:** print files have the right page sizes, and the OpenStreetMap, USGS and Natural Earth credits are readable on the sheets checked.
+- **Specreel:** writing "best" or changing 24 hours to 36 blocks export until the line is backed up.
+- **ZIP:** unpacked in an empty folder, then every project installed, tested and built from there.
+
 ## Fixed during review
 - **Shop Math film:** cups slid behind the large counter near the end and made it hard to read. The top now fades to the floor colour.
 - **Marbles film:** compressed from 51 MB to 18 MB.
 - **Backyard Studio:** chairs could hang off the paving, and one check was missing sideways scroll on three phone screens (found and fixed by its builder).
-@@FIXED
+- **Specreel:** long product names overflowed one layout, and adding several photos at once kept only the first (found and fixed by its builder).
 
 ## Not tested
 - Real phones, Safari and Firefox.

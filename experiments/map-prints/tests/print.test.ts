@@ -36,8 +36,9 @@ describe('attribution', () => {
     const { scene } = render(id, { size }), c = creditOf(scene); for (const k of need[id]) expect(c.text).toContain(CREDIT[k]);
     for (const n of c.n) { const b = n.path.bounds(); expect(b.x0).toBeGreaterThan(0); expect(b.x1).toBeLessThan(scene.w); expect(b.y1).toBeLessThan(scene.h); expect(n.sizeMm! * 72 / 25.4).toBeGreaterThanOrEqual(5); } expect(printChecks(scene).ok).toBe(true);
   });
-  it('the credit survives into SVG and PDF', () => { for (const id of ids) { const r = render(id), svg = r.svg(); expect(svg).not.toMatch(/<text|<image|font-family/); for (const k of need[id]) expect(svg).toContain(CREDIT[k]); } });
+  it('the credit survives into SVG, as outlines', () => { for (const id of ids) { const r = render(id), svg = r.svg(); expect(svg).not.toMatch(/<text|<image|font-family/); for (const k of need[id]) expect(svg).toContain(CREDIT[k]); } });
   it('empty words and awkward words never remove it', () => { for (const id of ids) for (const title of ['', 'A', 'W'.repeat(48), 'Donaudampfschifffahrtsgesellschaft am See & Söhne']) { const { scene } = render(id, { title, subtitle: '', inscription: '', date: '' }); expect(creditOf(scene).text.length).toBeGreaterThan(15); } });
+  it('the Hachure title plate moves out of the way of a route', () => { const top = (o: any) => [...walk(render('hachure', o).scene.nodes)].find(n => n.role === 'credit')!.path.bounds().y1; for (const s of SIZES) { expect(top({ size: s.id })).toBeLessThan(s.h * 0.4); expect(top({ size: s.id, showRoute: false })).toBeGreaterThan(s.h * 0.9); } });
   it('route drawings ask for a route', () => expect(() => compose(showDesign('curtain').design, null)).toThrow(NeedsRoute));
 });
 describe('pdf', () => {
