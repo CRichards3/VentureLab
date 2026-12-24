@@ -12,12 +12,13 @@ A person who owns or manages 1 to 50 homes, standing in an empty unit at a move-
 |---|---|---|
 | Turnovers per year at 35% (A) | under 2 | about 10 |
 | RentCheck, as reported | $0 (free to 10 units) | about $360/yr at $1 per unit per month |
+| myInspections Landlord plan, as listed | $96/yr flat, or about $60 paid yearly | same |
 | Asfound at a planned one-off $29 (A) | $29 once | $29 once |
 | Asfound at $9 per finished comparison (A) | about $16/yr | about $95/yr |
 
 - At $29 once, paying even $15 to win a customer (A) leaves about $13 after payment fees. To replace a modest $4,000 a month you would need roughly 310 new buyers **every month** (about 145 if every buyer arrived free), with no repeat income.
 - At 1 to 10 units we would be charging for something the leader is reported to give away.
-- At 11 to 50 units the saving is real money (about $132 to $600 a year at $1 per unit), but those owners start to want tenant self-inspection, shared access and property-software links, which an on-device tool cannot give.
+- At 11 to 50 units RentCheck would run about $132 to $600 a year, but myInspections is listed at a flat $60 to $96, so the saving is small. And these owners start to want tenant self-inspection, shared access and property-software links, which an on-device tool cannot give.
 
 ## Reasons it might still work
 - California now has photo duties, so "I took some pictures" is less comfortable than it was.
@@ -28,10 +29,11 @@ A person who owns or manages 1 to 50 homes, standing in an empty unit at a move-
 ## Reasons it probably will not
 1. **Free and good enough**: camera roll plus a free template.
 2. **RentCheck's free tier** covers the core of our segment.
-3. **Crowded shelf**: at least five similar apps turned up in one search, including RoomProof with local storage.
-4. **Rare use**: people forget the app exists between turnovers.
-5. **On-device is a risk as well as a promise.** The two photo sets are a year or more apart. Phones get replaced. One lost record undoes the whole point, and sync or cloud storage would remove the difference.
-6. **Trust ceiling**: hashes show a copy is unchanged since locking. They do not show when a photo was taken. Anyone who sells this as proof is overselling.
+3. **Cheap flat plans exist**: "no unit minimum" and "flat price" are not advantages we can claim.
+4. **Crowded shelf**: at least five similar apps turned up in one search, including RoomProof with local storage.
+5. **Rare use**: people forget the app exists between turnovers.
+6. **On-device is a risk as well as a promise.** The two photo sets are a year or more apart. Phones get replaced. One lost record undoes the whole point, and sync or cloud storage would remove the difference.
+7. **Trust ceiling**: hashes show a copy is unchanged since locking. They do not show when a photo was taken. Anyone who sells this as proof is overselling.
 
 ## Best use of what is built
 1. Free, public, printable-report tool that brings landlords to something they pay for monthly. **Recommended if you already have such a product.**

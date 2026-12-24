@@ -1,0 +1,371 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Check by hand before any real use</title><style>:root{--ink:#17201c;--line:#c9d2cd;--bg:#f3f6f4;--link:#0b5d43}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:820px;margin:0 auto;padding:28px 20px 80px;overflow-wrap:anywhere}h1{font-size:clamp(30px,5vw,42px);line-height:1.1;letter-spacing:-.02em}h2{font-size:26px;line-height:1.2;margin:44px 0 10px}h3{font-size:20px;margin:28px 0 6px}a{color:var(--link);text-underline-offset:3px}a:focus-visible{outline:3px solid #e0a100;outline-offset:3px}.t{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;font-size:16px;overflow-wrap:normal}th,td{text-align:left;vertical-align:top;padding:8px 14px 8px 0;border-bottom:1px solid var(--line)}pre{background:#fff;border:1px solid var(--line);padding:12px 14px;overflow-x:auto}code{font:15px/1.5 ui-monospace,Menlo,Consolas,monospace}li{margin:5px 0}nav a{display:inline-block;padding:10px 0}</style></head><body><main><nav><a href="../index.html">Venture Lab home</a></nav><h1>Check by hand before any real use</h1>
+<p>Generated from the code by <code>npm run verify</code>. Do not edit by hand.</p>
+<p>"Seen" means an official page came up in a web search on 2026-12-24 and the search result stated the value. Those results are machine summaries of the page. <strong>Nobody has opened the pages.</strong> Two of the searches also had the expected numbers in the query, so for metals, radionuclides, chlorine, atrazine, PCE and TCE the search tool could partly be agreeing with us. (It did refuse to confirm several, which it later found in another search.) Treat "seen" as "probably right", and "unverified" as "from general knowledge".</p>
+<p>Library fields: <strong>75 seen, 106 unverified</strong> (181 in all, across 36 contaminants). Limits only: 29 of 36 seen. All 36 health-effects texts are our own paraphrases.</p>
+<h2>1. Read these first</h2>
+<ul>
+<li>☐ <strong>Lead action level.</strong> Code uses 15 ppb for samples up to 2027-10-31 and 10 ppb after. A search result showed that the current Appendix A to Subpart O already prints AL = 10. Confirm which number a report on 2026 data must print in the table.</li>
+<li>☐ <strong>PFAS.</strong> PFOA and PFOS limits of 4.0 ppt stood as of October 18, 2026. Limits for PFHxS, PFNA, HFPO-DA and the hazard index were proposed for withdrawal in May 2026. The hazard index is not in the library. Check for a final rule, and whether PFAS results must be in the report on 2026 data.</li>
+<li>☐ <strong>90th percentile when 0.9 x n is not a whole number</strong> (6 to 9, 11 to 19 samples and so on). Code interpolates and asks the operator to check. Find the EPA or state rule for rounding.</li>
+<li>☐ <strong>90th percentile, LCRI sampling.</strong> From November 2027 lead uses first-liter and fifth-liter pairs. Code has no fifth-liter handling.</li>
+<li>☐ <strong>Five-year cut-off.</strong> Code keeps results from January 1 of (report year minus 4). Confirm that is how "five years" is counted.</li>
+<li>☐ <strong>Non-detects count as zero</strong> in averages, sums and percentile ranking. Confirm for each group.</li>
+<li>☐ <strong>Rounding.</strong> A result counts as over only if it is over after rounding to the precision of the limit (10.4 is not over 10). Confirm, including for lead, copper and radium.</li>
+<li>☐ <strong>LRAA.</strong> Code averages every sample at a place over four quarters. If some quarters have more samples than others, confirm whether quarterly averages come first.</li>
+<li>☐ <strong>RAA for chlorine.</strong> Monthly averages, then quarterly, then four quarters. Confirm.</li>
+<li>☐ <strong>Quarterly chemicals.</strong> When every place was sampled in all four quarters, code reports the highest place average. Otherwise the highest result. Confirm against 141.153(d)(4).</li>
+<li>☐ <strong>Radium 226 + 228.</strong> Added with non-detects as zero. Confirm.</li>
+<li>☐ <strong>Nitrate as NO3</strong> is multiplied by 14.007 / 62.004.</li>
+<li>☐ <strong>PWSID format.</strong> Two letters and seven digits, or EPA region 01 to 10 and seven digits. Confirm.</li>
+<li>☐ <strong>Triggers.</strong> Arsenic above 5 to 10 ppb, nitrate above 5 to 10 ppm (seen). Fluoride above 2 to 4 ppm under 141.208 (unverified).</li>
+<li>☐ <strong>What the summary page must contain</strong> (141.156), including whether our own chart and headline can sit in it.</li>
+<li>☐ <strong>Things not covered</strong>: beta emitters, asbestos, most pesticides and solvents, bromate, chlorite, chlorine dioxide, acrylamide, epichlorohydrin, state-only limits, six-month updates for systems of 10,000 or more, consecutive systems' extra duties, lead public education.</li>
+</ul>
+<h2>2. Limits, goals and sources</h2>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Contaminant</th>
+<th>Limit (report units)</th>
+<th>Goal</th>
+<th>mg/L form</th>
+<th>Typical source</th>
+<th>Health text</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E. coli bacteria</td>
+<td>See note  MCL <a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-141/subpart-O">seen</a></td>
+<td>0 <strong>unverified</strong></td>
+<td></td>
+<td><strong>unverified</strong></td>
+<td>paraphrase</td>
+</tr>
+<tr>
+<td>Cloudiness</td>
+<td>Treatment rule NTU TT <strong>unverified</strong></td>
+<td>none <strong>unverified</strong></td>
+<td></td>
+<td><strong>unverified</strong></td>
+<td>paraphrase</td>
+</tr>
+<tr>
+<td>Alpha emitters</td>
+<td>15 pCi/L MCL <a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-141/subpart-O/appendix-Appendix%20A%20to%20Subpart%20O%20of%20Part%20141">seen</a></td>
+<td>0 <a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-141/subpart-O/appendix-Appendix%20A%20to%20Subpart%20O%20of%20Part%20141">seen</a></td>
+<td></td>
+<td><a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-141/subpart-O/appendix-Appendix%20A%20to%20Subpart%20O%20of%20Part%20141">seen</a></td>
+<td>paraphrase</td>
+</tr>
+<tr>
+<td>Combined radium</td>
+<td>5 pCi/L MCL <a href="https://www.law.cornell.edu/cfr/text/40/appendix-A_to_subpart_O_of_part_141">seen</a></td>
+<td>0 <a href="https://www.law.cornell.edu/cfr/text/40/appendix-A_to_subpart_O_of_part_141">seen</a></td>
+<td></td>
+<td><strong>unverified</strong></td>
+<td>paraphrase</td>
+</tr>
+<tr>
+<td>Uranium</td>
+<td>30 µg/L MCL <a href="https://www.law.cornell.edu/cfr/text/40/appendix-A_to_subpart_O_of_part_141">seen</a></td>
+<td>0 <a href="https://www.law.cornell.edu/cfr/text/40/appendix-A_to_subpart_O_of_part_141">seen</a></td>
+<td>0.03 <strong>unverified</strong></td>
+<td><strong>unverified</strong></td>
+<td>paraphrase</td>
+</tr>
+<tr>
+<td>Antimony</td>
+<td>6 µg/L MCL <a href="https://www.law.cornell.edu/cfr/text/40/appendix-A_to_subpart_O_of_part_141">seen</a></td>
+<td>6 <a href="https://www.law.cornell.edu/cfr/text/40/appendix-A_to_subpart_O_of_part_141">seen</a></td>
+<td>0.006 <strong>unverified</strong></td>
+<td><strong>unverified</strong></td>
+<td>paraphrase</td>
+</tr>
+<tr>
+<td>Arsenic</td>
+<td>10 µg/L MCL <a href="https://www.law.cornell.edu/cfr/text/40/appendix-A_to_subpart_O_of_part_141">seen</a></td>
+<td>0 <a href="https://www.law.cornell.edu/cfr/text/40/appendix-A_to_subpart_O_of_part_141">seen</a></td>
+<td>0.01 <a href="https://www.epa.gov/system/files/documents/2026-01/revised-ccr-rule-crosswalk-jan-2026.pdf">seen</a></td>
+<td><strong>unverified</strong></td>
+<td>paraphrase</td>
+</tr>
+<tr>
+<td>Barium</td>
+<td>2 mg/L MCL <a href="https://www.law.cornell.edu/cfr/text/40/appendix-A_to_subpart_O_of_part_141">seen</a></td>
+<td>2 <a href="https://www.law.cornell.edu/cfr/text/40/appendix-A_to_subpart_O_of_part_141">seen</a></td>
+<td>2 <strong>unverified</strong></td>
+<td><strong>unverified</strong></td>
+<td>paraphrase</td>
+</tr>
+<tr>
+<td>Beryllium</td>
+<td>4 µg/L MCL <a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-141/subpart-O/appendix-Appendix%20A%20to%20Subpart%20O%20of%20Part%20141">seen</a></td>
+<td>4 <a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-141/subpart-O/appendix-Appendix%20A%20to%20Subpart%20O%20of%20Part%20141">seen</a></td>
+<td>0.004 <strong>unverified</strong></td>
+<td><strong>unverified</strong></td>
+<td>paraphrase</td>
+</tr>
+<tr>
+<td>Cadmium</td>
+<td>5 µg/L MCL <a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-141">seen</a></td>
+<td>5 <a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-141">seen</a></td>
+<td>0.005 <strong>unverified</strong></td>
+<td><strong>unverified</strong></td>
+<td>paraphrase</td>
+</tr>
+<tr>
+<td>Chromium</td>
+<td>100 µg/L MCL <a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-141/subpart-O/appendix-Appendix%20A%20to%20Subpart%20O%20of%20Part%20141">seen</a></td>
+<td>100 <a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-141/subpart-O/appendix-Appendix%20A%20to%20Subpart%20O%20of%20Part%20141">seen</a></td>
+<td>0.1 <strong>unverified</strong></td>
+<td><strong>unverified</strong></td>
+<td>paraphrase</td>
+</tr>
+<tr>
+<td>Cyanide</td>
+<td>200 µg/L MCL <a href="https://www.law.cornell.edu/cfr/text/40/appendix-A_to_subpart_O_of_part_141">seen</a></td>
+<td>200 <a href="https://www.law.cornell.edu/cfr/text/40/appendix-A_to_subpart_O_of_part_141">seen</a></td>
+<td>0.2 <strong>unverified</strong></td>
+<td><a href="https://www.law.cornell.edu/cfr/text/40/appendix-A_to_subpart_O_of_part_141">seen</a></td>
+<td>paraphrase</td>
+</tr>
+<tr>
+<td>Fluoride</td>
+<td>4 mg/L MCL <a href="https://www.law.cornell.edu/cfr/text/40/appendix-A_to_subpart_O_of_part_141">seen</a></td>
+<td>4 <a href="https://www.law.cornell.edu/cfr/text/40/appendix-A_to_subpart_O_of_part_141">seen</a></td>
+<td>4 <strong>unverified</strong></td>
+<td><a href="https://www.law.cornell.edu/cfr/text/40/appendix-A_to_subpart_O_of_part_141">seen</a></td>
+<td>paraphrase</td>
+</tr>
+<tr>
+<td>Mercury</td>
+<td>2 µg/L MCL <a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-141/subpart-O">seen</a></td>
+<td>2 <a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-141/subpart-O">seen</a></td>
+<td>0.002 <strong>unverified</strong></td>
+<td><strong>unverified</strong></td>
+<td>paraphrase</td>
+</tr>
+<tr>
+<td>Nitrate</td>
+<td>10 mg/L MCL <a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-141/subpart-O">seen</a></td>
+<td>10 <a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-141/subpart-O">seen</a></td>
+<td>10 <strong>unverified</strong></td>
+<td><strong>unverified</strong></td>
+<td>paraphrase</td>
+</tr>
+<tr>
+<td>Nitrite</td>
+<td>1 mg/L MCL <a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-141/subpart-O">seen</a></td>
+<td>1 <a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-141/subpart-O">seen</a></td>
+<td>1 <strong>unverified</strong></td>
+<td><strong>unverified</strong></td>
+<td>paraphrase</td>
+</tr>
+<tr>
+<td>Selenium</td>
+<td>50 µg/L MCL <a href="https://www.law.cornell.edu/cfr/text/40/appendix-A_to_subpart_O_of_part_141">seen</a></td>
+<td>50 <a href="https://www.law.cornell.edu/cfr/text/40/appendix-A_to_subpart_O_of_part_141">seen</a></td>
+<td>0.05 <strong>unverified</strong></td>
+<td><strong>unverified</strong></td>
+<td>paraphrase</td>
+</tr>
+<tr>
+<td>Thallium</td>
+<td>2 µg/L MCL <a href="https://www.law.cornell.edu/cfr/text/40/appendix-A_to_subpart_O_of_part_141">seen</a></td>
+<td>0.5 <a href="https://www.law.cornell.edu/cfr/text/40/appendix-A_to_subpart_O_of_part_141">seen</a></td>
+<td>0.002 <strong>unverified</strong></td>
+<td><strong>unverified</strong></td>
+<td>paraphrase</td>
+</tr>
+<tr>
+<td>Chlorine</td>
+<td>4 mg/L MRDL <a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-141/subpart-O/appendix-Appendix%20A%20to%20Subpart%20O%20of%20Part%20141">seen</a></td>
+<td>4 <a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-141/subpart-O/appendix-Appendix%20A%20to%20Subpart%20O%20of%20Part%20141">seen</a></td>
+<td>4 <strong>unverified</strong></td>
+<td><a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-141/subpart-O/appendix-Appendix%20A%20to%20Subpart%20O%20of%20Part%20141">seen</a></td>
+<td>paraphrase</td>
+</tr>
+<tr>
+<td>Chloramines</td>
+<td>4 mg/L MRDL <strong>unverified</strong></td>
+<td>4 <strong>unverified</strong></td>
+<td>4 <strong>unverified</strong></td>
+<td><strong>unverified</strong></td>
+<td>paraphrase</td>
+</tr>
+<tr>
+<td>Total trihalomethanes</td>
+<td>80 µg/L MCL <a href="https://www.law.cornell.edu/cfr/text/40/appendix-A_to_subpart_O_of_part_141">seen</a></td>
+<td>none <a href="https://www.law.cornell.edu/cfr/text/40/appendix-A_to_subpart_O_of_part_141">seen</a></td>
+<td>0.08 <a href="https://www.epa.gov/system/files/documents/2024-05/202404-dbpr-101-final.pdf">seen</a></td>
+<td><strong>unverified</strong></td>
+<td>paraphrase</td>
+</tr>
+<tr>
+<td>Haloacetic acids</td>
+<td>60 µg/L MCL <a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-141">seen</a></td>
+<td>none <a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-141">seen</a></td>
+<td>0.06 <a href="https://www.epa.gov/system/files/documents/2024-05/202404-dbpr-101-final.pdf">seen</a></td>
+<td><strong>unverified</strong></td>
+<td>paraphrase</td>
+</tr>
+<tr>
+<td>Lead</td>
+<td>15 µg/L AL <a href="https://www.federalregister.gov/documents/2024/10/30/2024-23549/national-primary-drinking-water-regulations-for-lead-and-copper-improvements-lcri">seen</a></td>
+<td>0 <a href="https://www.law.cornell.edu/cfr/text/40/appendix-A_to_subpart_O_of_part_141">seen</a></td>
+<td>0.015 <a href="https://www.federalregister.gov/documents/2024/10/30/2024-23549/national-primary-drinking-water-regulations-for-lead-and-copper-improvements-lcri">seen</a></td>
+<td><strong>unverified</strong></td>
+<td>paraphrase</td>
+</tr>
+<tr>
+<td>Copper</td>
+<td>1.3 mg/L AL <a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-141/subpart-O/appendix-Appendix%20A%20to%20Subpart%20O%20of%20Part%20141">seen</a></td>
+<td>1.3 <a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-141/subpart-O/appendix-Appendix%20A%20to%20Subpart%20O%20of%20Part%20141">seen</a></td>
+<td>1.3 <strong>unverified</strong></td>
+<td><a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-141/subpart-O/appendix-Appendix%20A%20to%20Subpart%20O%20of%20Part%20141">seen</a></td>
+<td>paraphrase</td>
+</tr>
+<tr>
+<td>PFOA</td>
+<td>4 ng/L MCL <a href="https://www.epa.gov/sdwa/proposed-pfoa-and-pfos-compliance-extension-rule">seen</a></td>
+<td>0 <a href="https://www.law.cornell.edu/cfr/text/40/appendix-A_to_subpart_O_of_part_141">seen</a></td>
+<td>0.000004 <a href="https://www.law.cornell.edu/cfr/text/40/appendix-A_to_subpart_O_of_part_141">seen</a></td>
+<td><strong>unverified</strong></td>
+<td>paraphrase</td>
+</tr>
+<tr>
+<td>PFOS</td>
+<td>4 ng/L MCL <a href="https://www.epa.gov/sdwa/proposed-pfoa-and-pfos-compliance-extension-rule">seen</a></td>
+<td>0 <a href="https://www.epa.gov/sdwa/proposed-pfoa-and-pfos-compliance-extension-rule">seen</a></td>
+<td>0.000004 <strong>unverified</strong></td>
+<td><strong>unverified</strong></td>
+<td>paraphrase</td>
+</tr>
+<tr>
+<td>PFHxS</td>
+<td>10 ng/L MCL <strong>unverified</strong></td>
+<td>10 <strong>unverified</strong></td>
+<td>0.00001 <strong>unverified</strong></td>
+<td><strong>unverified</strong></td>
+<td>paraphrase</td>
+</tr>
+<tr>
+<td>PFNA</td>
+<td>10 ng/L MCL <strong>unverified</strong></td>
+<td>10 <strong>unverified</strong></td>
+<td>0.00001 <strong>unverified</strong></td>
+<td><strong>unverified</strong></td>
+<td>paraphrase</td>
+</tr>
+<tr>
+<td>HFPO-DA (GenX)</td>
+<td>10 ng/L MCL <strong>unverified</strong></td>
+<td>10 <strong>unverified</strong></td>
+<td>0.00001 <strong>unverified</strong></td>
+<td><strong>unverified</strong></td>
+<td>paraphrase</td>
+</tr>
+<tr>
+<td>Atrazine</td>
+<td>3 µg/L MCL <a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-141">seen</a></td>
+<td>3 <a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-141">seen</a></td>
+<td>0.003 <strong>unverified</strong></td>
+<td><a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-141">seen</a></td>
+<td>paraphrase</td>
+</tr>
+<tr>
+<td>Tetrachloroethylene</td>
+<td>5 µg/L MCL <a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-141">seen</a></td>
+<td>0 <a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-141">seen</a></td>
+<td>0.005 <strong>unverified</strong></td>
+<td><a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-141">seen</a></td>
+<td>paraphrase</td>
+</tr>
+<tr>
+<td>Trichloroethylene</td>
+<td>5 µg/L MCL <a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-141/subpart-O/appendix-Appendix%20A%20to%20Subpart%20O%20of%20Part%20141">seen</a></td>
+<td>0 <a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-141/subpart-O/appendix-Appendix%20A%20to%20Subpart%20O%20of%20Part%20141">seen</a></td>
+<td>0.005 <strong>unverified</strong></td>
+<td><a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-141/subpart-O/appendix-Appendix%20A%20to%20Subpart%20O%20of%20Part%20141">seen</a></td>
+<td>paraphrase</td>
+</tr>
+<tr>
+<td>Benzene</td>
+<td>5 µg/L MCL <strong>unverified</strong></td>
+<td>0 <strong>unverified</strong></td>
+<td>0.005 <strong>unverified</strong></td>
+<td><strong>unverified</strong></td>
+<td>paraphrase</td>
+</tr>
+<tr>
+<td>Vinyl chloride</td>
+<td>2 µg/L MCL <strong>unverified</strong></td>
+<td>0 <strong>unverified</strong></td>
+<td>0.002 <strong>unverified</strong></td>
+<td><strong>unverified</strong></td>
+<td>paraphrase</td>
+</tr>
+<tr>
+<td>Carbofuran</td>
+<td>40 µg/L MCL <a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-141/subpart-O/appendix-Appendix%20A%20to%20Subpart%20O%20of%20Part%20141">seen</a></td>
+<td>40 <strong>unverified</strong></td>
+<td>0.04 <a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-141/subpart-O/appendix-Appendix%20A%20to%20Subpart%20O%20of%20Part%20141">seen</a></td>
+<td><strong>unverified</strong></td>
+<td>paraphrase</td>
+</tr>
+<tr>
+<td>DBCP</td>
+<td>200 ng/L MCL <a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-141/subpart-O/appendix-Appendix%20A%20to%20Subpart%20O%20of%20Part%20141">seen</a></td>
+<td>0 <strong>unverified</strong></td>
+<td>0.0002 <a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-141/subpart-O/appendix-Appendix%20A%20to%20Subpart%20O%20of%20Part%20141">seen</a></td>
+<td><strong>unverified</strong></td>
+<td>paraphrase</td>
+</tr>
+</tbody>
+</table></div>
+<p>The wording of every typical source is shortened by us, including the "seen" ones. Compare with the Appendix A wording.</p>
+<p>Notes on limits:</p>
+<ul>
+<li>E. coli bacteria: The search result described the entry: a routine sample and its repeat are both total-coliform positive and one is E. coli positive, or required repeat sampling was not done.</li>
+<li>Lead: 0.015 mg/L until November 1, 2027, then 0.010 mg/L. The search result showed that current Appendix A already prints AL = 10.</li>
+</ul>
+<h2>3. Required wording to replace</h2>
+<p>The app blocks "final" until each of these is replaced and someone's name is recorded.</p>
+<ul>
+<li>☐ Definitions, 40 CFR 141.153(c). Search results showed the opening sentence of the MCL and MCLG definitions only, so the full official text still has to be pasted in.</li>
+<li>☐ What can be in drinking water, 40 CFR 141.153(h). Paraphrase from general knowledge.</li>
+<li>☐ People who may be more at risk, 40 CFR 141.154(a). A search result showed the first sentence of the official text only.</li>
+<li>☐ About lead in drinking water, 40 CFR 141.154(d). A search result showed two sentences of the official figure, not the whole statement.</li>
+<li>☐ Please share this report, 40 CFR 141.156. A search result confirmed the requirement, not the wording.</li>
+<li>☐ About arsenic, 40 CFR 141.154(b). A search result showed one sentence of the suggested wording.</li>
+<li>☐ Health effects: total trihalomethanes, 40 CFR 141.153(d)(6) and Appendix A to Subpart O. Paraphrase. Replace with the official Appendix A wording.</li>
+<li>☐ About nitrate and babies, 40 CFR 141.154(c). One sentence of the suggested wording was seen.</li>
+<li>☐ Health effects text for each of the other 35 contaminants, Appendix A to Subpart O.</li>
+</ul>
+<h2>4. Section numbers</h2>
+<ul>
+<li>☐ 40 CFR 141.156: <a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-141/subpart-O/section-141.156">seen</a></li>
+<li>☐ 40 CFR 141.153(b): <strong>unverified</strong></li>
+<li>☐ 40 CFR 141.153(c): <a href="https://www.federalregister.gov/documents/2024/05/24/2024-10919/national-primary-drinking-water-regulations-consumer-confidence-reports">seen</a></li>
+<li>☐ 40 CFR 141.153(d) and Appendix A to Subpart O: <a href="https://www.law.cornell.edu/cfr/text/40/141.153">seen</a></li>
+<li>☐ 40 CFR 141.153(d)(4): <strong>unverified</strong></li>
+<li>☐ 40 CFR 141.153(d) and 141.80(c): <a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-141/subpart-I/section-141.80">seen</a></li>
+<li>☐ 40 CFR 141.153(d)(6) and Appendix A to Subpart O: <a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-141/subpart-O/section-141.156">seen</a></li>
+<li>☐ 40 CFR 141.153(f): <a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-141/subpart-O/section-141.156">seen</a></li>
+<li>☐ 40 CFR 141.153(h): <strong>unverified</strong></li>
+<li>☐ 40 CFR 141.154(a): <a href="https://www.epa.gov/system/files/documents/2026-01/revised-ccr-rule-crosswalk-jan-2026.pdf">seen</a></li>
+<li>☐ 40 CFR 141.154(b): <a href="https://www.epa.gov/system/files/documents/2026-01/revised-ccr-rule-crosswalk-jan-2026.pdf">seen</a></li>
+<li>☐ 40 CFR 141.154(c): <a href="https://www.epa.gov/system/files/documents/2026-01/revised-ccr-rule-crosswalk-jan-2026.pdf">seen</a></li>
+<li>☐ 40 CFR 141.154(d): <a href="https://www.epa.gov/system/files/documents/2026-01/revised-ccr-rule-crosswalk-jan-2026.pdf">seen</a></li>
+<li>☐ 40 CFR 141.153(d): <a href="https://www.law.cornell.edu/cfr/text/40/141.153">seen</a></li>
+<li>☐ 40 CFR 141.208: <strong>unverified</strong></li>
+<li>☐ 40 CFR 141.155: <a href="https://www.federalregister.gov/documents/2024/05/24/2024-10919/national-primary-drinking-water-regulations-consumer-confidence-reports">seen</a></li>
+<li>☐ 40 CFR 141.153(e): <strong>unverified</strong></li>
+<li>☐ 40 CFR 141.153(g): <strong>unverified</strong></li>
+</ul>
+<h2>5. Delivery checklist</h2>
+<ul>
+<li>☐ Seen: July 1 delivery, certification within 10 days, mailing waiver only under 10,000 people, second delivery by December 31 at 10,000 or more.</li>
+<li>☐ Unverified: good-faith effort, three-year record keeping, copy to the state, direct-link rule for email, and any lighter rule for systems of 500 people or fewer (searched for, not found).</li>
+</ul></main></body></html>

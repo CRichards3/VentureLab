@@ -166,7 +166,7 @@ export async function inspectionPdf(prop: Property, i: Inspection, blobs: Photos
   }
 
   // --- closing ---
-  d.newPage(); remarksAndAddenda(d, i, clean); signatures(d, o.redactNames); d.need(290); scale(d); checkSection(d, [{ label: 'Record code (SHA-256)', i }], o.redactNames);
+  d.newPage(); remarksAndAddenda(d, i, clean); signatures(d, o.redactNames); d.need(345); scale(d); checkSection(d, [{ label: 'Record code (SHA-256)', i }], o.redactNames);
   for (const rp of roomPages) if (rp.at) { const s = String(rp.page); d.put(s, d.w - d.m - d.width(s, 10, 'bold'), rp.at.y, { size: 10, face: 'bold' }, d.pdf.getPage(rp.at.p)); }
   const id = i.locked ? `Record ${shortHash(i.locked.fingerprint)}` : 'DRAFT';
   return d.finish((n, t) => [`${clean(addr)}  |  ${TYPE_LABEL[i.type]} ${fmtDate(i.date)}  |  ${id}`, `Page ${n} of ${t}`], { title: `${TYPE_LABEL[i.type]} inspection ${fmtDate(i.date)}, ${clean(addr)}` });
@@ -234,7 +234,7 @@ export async function comparisonPdf(prop: Property, x: Inspection, y: Inspection
     d.put('Photos', d.m + 256, d.y, { size: 8.5, color: GREY }); d.put('Note, same on both dates', d.m + 305, d.y, { size: 8.5, color: GREY }); d.y += 13;
     for (const i of same) row(`${clean(i.roomName)}: ${clean(i.itemName)}`, i.after!.condition, `${i.before!.photos.length} / ${i.after!.photos.length}`, clean((i.after as Item).note.trim()));
   }
-  d.newPage(); remarksAndAddenda(d, a, clean, `, ${la}`); remarksAndAddenda(d, b, clean, `, ${lb}`); signatures(d, o.redactNames); d.need(290); scale(d); checkSection(d, [{ label: `Record code, ${la}`, i: a }, { label: `Record code, ${lb}`, i: b }], o.redactNames);
+  d.newPage(); remarksAndAddenda(d, a, clean, `, ${la}`); remarksAndAddenda(d, b, clean, `, ${lb}`); signatures(d, o.redactNames); d.need(345); scale(d); checkSection(d, [{ label: `Record code, ${la}`, i: a }, { label: `Record code, ${lb}`, i: b }], o.redactNames);
   for (const r of refs) if (r.page) { const s = String(r.page); d.put(s, d.w - d.m - d.width(s, 9.5, 'bold'), r.y, { face: 'bold' }, d.pdf.getPage(r.p)); }
   return d.finish((n, t) => [`${clean(addr)}  |  Comparison ${la} and ${lb}`, `Page ${n} of ${t}`], { title: `Comparison ${la} and ${lb}, ${clean(addr)}` });
 }

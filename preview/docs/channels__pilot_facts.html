@@ -1,0 +1,301 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pilot facts: &quot;What would a trillion dollars look like?&quot;</title><style>:root{--ink:#17201c;--line:#c9d2cd;--bg:#f3f6f4;--link:#0b5d43}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:820px;margin:0 auto;padding:28px 20px 80px;overflow-wrap:anywhere}h1{font-size:clamp(30px,5vw,42px);line-height:1.1;letter-spacing:-.02em}h2{font-size:26px;line-height:1.2;margin:44px 0 10px}h3{font-size:20px;margin:28px 0 6px}a{color:var(--link);text-underline-offset:3px}a:focus-visible{outline:3px solid #e0a100;outline-offset:3px}.t{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;font-size:16px;overflow-wrap:normal}th,td{text-align:left;vertical-align:top;padding:8px 14px 8px 0;border-bottom:1px solid var(--line)}pre{background:#fff;border:1px solid var(--line);padding:12px 14px;overflow-x:auto}code{font:15px/1.5 ui-monospace,Menlo,Consolas,monospace}li{margin:5px 0}nav a{display:inline-block;padding:10px 0}</style></head><body><main><nav><a href="../index.html">Venture Lab home</a></nav><h1>Pilot facts: "What would a trillion dollars look like?"</h1>
+<p>Target: 45–60 s, vertical, original 2D/3D animation. Access date for every source: <strong>2026-12-24</strong>.</p>
+<p><strong>How this was checked.</strong> Direct page fetches were blocked, so everything marked "seen" means <em>a web-search result for that page reported the figure</em>. Nobody has opened the page itself. Open the six links in the last section (about 10 minutes) before publishing.
+Arithmetic is in <code>scripts/pilot_math.py</code>; its output is saved in <code>scripts/pilot_math_output.txt</code>.</p>
+<p>Tags: <code>[official]</code> government or governing body · <code>[third-party]</code> · <code>[calculated]</code> from tagged inputs · <code>[assumption]</code> ours.</p>
+<h2>1. The answer in one table</h2>
+<p>All in US $100 notes, packed with no air gaps. All <code>[calculated]</code>.</p>
+<div class="t"><table>
+<thead>
+<tr>
+<th></th>
+<th>$1 million</th>
+<th>$1 billion</th>
+<th>$1 trillion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Notes</td>
+<td>10,000</td>
+<td>10 million</td>
+<td>10 billion</td>
+</tr>
+<tr>
+<td>Straps of 100</td>
+<td>100</td>
+<td>100,000</td>
+<td>100 million</td>
+</tr>
+<tr>
+<td>Bundles of 1,000</td>
+<td>10</td>
+<td>10,000</td>
+<td>10 million</td>
+</tr>
+<tr>
+<td>Weight</td>
+<td>10 kg / 22 lb</td>
+<td>10 tonnes / 22,046 lb</td>
+<td>10,000 tonnes / 22 million lb</td>
+</tr>
+<tr>
+<td>Volume</td>
+<td>11.3 litres</td>
+<td>11.3 m³</td>
+<td>11,292 m³</td>
+</tr>
+<tr>
+<td><strong>Solid cube, side length</strong></td>
+<td><strong>22 cm / 8.8 in</strong></td>
+<td><strong>2.24 m / 7 ft 4 in</strong></td>
+<td><strong>22.4 m / 73.6 ft</strong></td>
+</tr>
+<tr>
+<td>Single stack of notes</td>
+<td>1.09 m / 43 in</td>
+<td>1.09 km / 0.68 mi</td>
+<td>1,092 km / 679 mi</td>
+</tr>
+<tr>
+<td>Pallets at $100M each</td>
+<td>1/100 of one</td>
+<td>10</td>
+<td>10,000</td>
+</tr>
+<tr>
+<td>Same number of seconds</td>
+<td>11.6 days</td>
+<td>31.7 years</td>
+<td>31,688 years</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Best visual spine:</strong> 1,000 times the money makes a cube exactly <strong>10 times wider</strong> (22 cm → 2.24 m → 22.4 m). One camera pull-back per step is honest and needs no trick scale.</p>
+<h2>2. Source inputs</h2>
+<div class="t"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Fact</th>
+<th>Value</th>
+<th>Source</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1</td>
+<td>Note size, all denominations</td>
+<td>6.14 × 2.61 in</td>
+<td>BEP history of currency document, https://www.bep.gov/media/1081/download?inline= ; https://www.uscurrency.gov/ $100 note page</td>
+<td><code>[official]</code>, seen in search result</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>Note thickness</td>
+<td>0.0043 in (0.109 mm)</td>
+<td>Archived 2004 BEP page: https://webharvest.gov/peth04/20041015012917/http://www.moneyfactory.com/section.cfm/19</td>
+<td><code>[official, archived]</code>, seen in search result. <strong>Not found on a current BEP page</strong></td>
+</tr>
+<tr>
+<td>F3</td>
+<td>Cross-check on F2</td>
+<td>A mile-high stack holds "more than 14.5 million" notes</td>
+<td>https://www.uscurrency.gov/about-us/currency-facts</td>
+<td><code>[official]</code>, seen. Implies 0.00437 in per note, 1.6% above F2, so the two agree</td>
+</tr>
+<tr>
+<td>F4</td>
+<td>Note weight</td>
+<td>about 1 gram, any denomination</td>
+<td>https://www.bep.gov/currency/faqs/</td>
+<td><code>[official]</code>, seen</td>
+</tr>
+<tr>
+<td>F5</td>
+<td>Strap / bundle</td>
+<td>100 notes / 1,000 notes in ten straps. In $100s: $10,000 / $100,000</td>
+<td>https://www.frbservices.org/resources/financial-services/fedcash-services-resources/depositing-ordering/deposit-visual-reference-guide/</td>
+<td><code>[official]</code>, seen</td>
+</tr>
+<tr>
+<td>F6</td>
+<td>Cash Pak</td>
+<td>16,000 notes ($1.6M in $100s)</td>
+<td>https://www.frbservices.org/resources/financial-services/fedcash-services-resources/fedcash-frequently-asked-questions/currency-coin-faq/</td>
+<td><code>[official]</code>, seen</td>
+</tr>
+<tr>
+<td>F7</td>
+<td>$100 notes in circulation, 31 Dec 2025</td>
+<td>19.9 billion notes, $1,988.8 billion</td>
+<td>https://www.federalreserve.gov/paymentsystems/coin_currcircvolume.htm and https://www.federalreserve.gov/paymentsystems/coin_currcircvalue.htm</td>
+<td><code>[official]</code>, seen</td>
+</tr>
+<tr>
+<td>F8</td>
+<td>FIFA recommended pitch</td>
+<td>105 × 68 m (7,140 m²)</td>
+<td>https://publications.fifa.com/ stadium guidelines §5.3 "Pitch dimensions and surrounding areas"</td>
+<td><code>[official]</code> for the sides, seen; area <code>[calculated]</code></td>
+</tr>
+<tr>
+<td>F9</td>
+<td>Statue of Liberty, ground to torch</td>
+<td>305 ft 1 in / 92.99 m</td>
+<td>https://www.nps.gov/stli/learn/historyculture/statue-statistics.htm</td>
+<td><code>[official]</code>, seen</td>
+</tr>
+<tr>
+<td>F10</td>
+<td>Average US adult height (20+)</td>
+<td>men 68.9 in, women 63.5 in</td>
+<td>https://www.cdc.gov/nchs/fastats/body-measurements.htm</td>
+<td><code>[official]</code>, seen</td>
+</tr>
+<tr>
+<td>F11</td>
+<td>ISS altitude</td>
+<td>roughly 400 km / 250 mi; varies</td>
+<td>https://www.nasa.gov/reference/international-space-station/</td>
+<td><code>[official]</code>, seen. NASA pages differ (370–460 km range), so say "about"</td>
+</tr>
+<tr>
+<td>F12</td>
+<td>48 × 40 in wooden pallet, rated load</td>
+<td>2,500 lb (one product)</td>
+<td>https://www.uline.com/Product/Detail/H-1260/</td>
+<td><code>[vendor]</code>, seen. Other makers quote about 2,000–2,800 lb moving</td>
+</tr>
+</tbody>
+</table></div>
+<h2>3. Volume maths, step by step</h2>
+<ol>
+<li>One note: 6.14 × 2.61 × 0.0043 in = 0.068909 in³. Multiply by 16.387 = <strong>1.1292 cm³</strong>.</li>
+<li><strong>$1M</strong> = 1,000,000 ÷ 100 = 10,000 notes. × 1.1292 cm³ = 11,292 cm³ = 11.3 L. Cube root = 22.4 cm.</li>
+<li><strong>$1B</strong> = 10,000,000 notes. × 1.1292 cm³ = 11.292 m³. Cube root = 2.244 m.</li>
+<li><strong>$1T</strong> = 10,000,000,000 notes. × 1.1292 cm³ = 11,292 m³. Cube root = 22.435 m.</li>
+<li>Stack height: 10,000 × 0.0043 in = 43 in. ×1,000 = 1,092 m. ×1,000 = 1,092 km.</li>
+<li>Weight: 1 g × notes = 10 kg, 10 t, 10,000 t.</li>
+</ol>
+<p><strong>Sensitivity.</strong> Used or loosely packed notes are thicker. At 0.0050 in per note the trillion is 13,130 m³ and the pitch depth below becomes 1.84 m. Say "about" and "packed tight".</p>
+<h2>4. Comparisons that survive scrutiny</h2>
+<ul>
+<li>
+<p><strong>Football pitch (recommended payoff).</strong> 11,292 m³ ÷ 7,140 m² = <strong>1.58 m deep (62 in)</strong> over a full 105 × 68 m pitch. That is about 3 cm short of the average US woman's height (F10). A billion on the same pitch is <strong>1.6 mm</strong> deep. Same pitch, a film versus nearly head height.
+  Say "soccer pitch" or "football pitch"; an American football field is a different size.</p>
+</li>
+<li>
+<p><strong>Statue of Liberty.</strong> The $1T cube is 22.4 m, about 24% of ground-to-torch height. A single $1B stack is 11.7 statues tall.</p>
+</li>
+<li><strong>Space.</strong> The $1T single stack would be 1,092 km, more than twice the ISS altitude. Hypothetical only; a real stack would collapse.</li>
+<li><strong>All the hundreds.</strong> $1T is about <strong>half (50.3%)</strong> of the value of every $100 note in circulation at the end of 2025 (F7). Strong closing line, and few competing videos can date it.</li>
+<li><strong>Time.</strong> 1 million seconds = 11.6 days; 1 billion = 31.7 years; 1 trillion = 31,688 years (365.25-day years).</li>
+<li><strong>Spending.</strong> $1M a day exhausts $1T in 2,738 years.</li>
+</ul>
+<h2>5. Pallet model (assumptions, not a standard)</h2>
+<p>No official source describes "a standard pallet of cash". Internet versions vary. Label ours on screen: <em>"our pallet: $100 million"</em>.</p>
+<ul>
+<li>Footprint 48 × 40 in. Up to 108 bundles fit per layer (18 × 6, short side along the 48 in edge). <code>[calculated]</code></li>
+<li>$100M = 1,000 bundles = 9.26 full layers, so draw <strong>10 layers, 43 in of cash</strong>, the top one partial. <code>[calculated]</code></li>
+<li>Wooden base 5 in high, total 48 in. <code>[assumption]</code></li>
+<li>Load 1,000 kg / 2,205 lb of notes: inside the 2,500 lb rating in F12, before packaging.</li>
+<li>$1B = 10 pallets. $1T = <strong>10,000 pallets</strong>, a 100 × 100 grid. With no aisles that grid is 122 × 102 m, or 1.73 pitches.</li>
+<li>Stacked two high (2.44 m) with no aisles, all 10,000 fit on one pitch: 86 × 66 = 5,676 positions, 5,000 needed.</li>
+</ul>
+<p>Use either the solid slab on the pitch or the pallet grid, not both: they give different depths, because pallets add gaps and wood.</p>
+<h2>6. Drawing money legally</h2>
+<p>Not legal advice. Sources seen in search results only.</p>
+<ul>
+<li><strong>18 U.S.C. § 504</strong> (https://www.law.cornell.edu/uscode/text/18/504) and <strong>31 CFR § 411.1</strong> (https://www.govinfo.gov/content/pkg/CFR-2025-title31-vol2/pdf/CFR-2025-title31-vol2-part411.pdf) allow <em>colour</em> illustrations of US currency only if all three hold: each part is <strong>under 3/4 or over 1½ times</strong> real linear size; the illustration is <strong>one-sided</strong>; and negatives, plates and <strong>digital files used to make it are destroyed or deleted after final use</strong>. The Currency Education Program repeats these: https://www.uscurrency.gov/media/currency-image-use <code>[official]</code></li>
+<li>§ 504 also separately restricts electronic reproduction unless Treasury authorises it. The search summary was not detailed enough to rely on; read the statute text.</li>
+<li>18 U.S.C. § 475 restricts advertisements that look like US obligations, so avoid note likenesses in thumbnails and promotions too. <code>[official]</code>, mentioned in search result</li>
+<li>On-screen size cannot be controlled across phones and TVs, and deleting project files after "final use" does not suit a repository that re-renders. <strong>Conclusion: do not depict notes at all.</strong></li>
+</ul>
+<p><strong>Pilot rule: stylised blocks.</strong></p>
+<ul>
+<li>Plain matte green-grey slabs with a paper-edge line texture on the sides and a coloured band.</li>
+<li>The Fed table gives mustard as the $100 strap colour <code>[official]</code>, seen. It is a nice accurate detail.</li>
+<li>Printed text limited to our own typeface: "$10,000", "$100,000", "$100M".</li>
+<li>No portrait, seal, serial number, signature, border engraving, "Federal Reserve Note", or scanned texture. No stock photo or AI-generated image of a banknote.</li>
+</ul>
+<h2>7. Beat sheet (about 125 words of narration, 50–55 s)</h2>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Narration</th>
+<th>Picture</th>
+<th>Facts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–4</td>
+<td>"This is a million dollars. You could carry it."</td>
+<td>22 cm block beside a hand or backpack silhouette</td>
+<td>F1, F2, F4</td>
+</tr>
+<tr>
+<td>4–11</td>
+<td>"Ten thousand hundred-dollar bills. Twenty-two pounds."</td>
+<td>Ten bundles snap together</td>
+<td>F4, F5</td>
+</tr>
+<tr>
+<td>11–20</td>
+<td>"Now a billion. A thousand times more money, but the cube is only ten times wider. Taller than any person you know."</td>
+<td>Pull back; 2.24 m cube beside a 1.75 m figure</td>
+<td>calc</td>
+</tr>
+<tr>
+<td>20–27</td>
+<td>"So a trillion should be a bit bigger, right?"</td>
+<td>Hold on the billion. Silence for one beat</td>
+<td>–</td>
+</tr>
+<tr>
+<td>27–36</td>
+<td>"Seventy-three feet. On every side."</td>
+<td>Pull back; 22.4 m cube, billion cube at its foot</td>
+<td>calc</td>
+</tr>
+<tr>
+<td>36–47</td>
+<td>"Spread a billion across a soccer pitch and it is thinner than two millimetres. Spread a trillion, and it comes up to here."</td>
+<td>Same pitch twice; slab rises to 1.58 m beside a 1.61 m figure</td>
+<td>F8, F10</td>
+</tr>
+<tr>
+<td>47–55</td>
+<td>"And that is about half of all the hundred-dollar bills in circulation, anywhere."</td>
+<td>Second identical slab ghosts in</td>
+<td>F7</td>
+</tr>
+</tbody>
+</table></div>
+<p>"Taller than any person you know" is safe at 7 ft 4 in for nearly everyone, but "taller than a basketball player" is not. The last line needs the on-screen date "Fed, end of 2025".</p>
+<p><strong>On-screen source line (last 3 s):</strong> "Note size: U.S. Bureau of Engraving and Printing. Circulation: Federal Reserve, 31 Dec 2025. Pitch: FIFA. Assumes tightly packed new $100 notes."</p>
+<h2>8. Do not say</h2>
+<ul>
+<li>"All the money in the world" or "all the cash in America". F7 is $100 notes only; total US currency in circulation was about $2,394.9 billion <code>[official]</code>, seen.</li>
+<li>"This is how the Fed stores it." We have no source for that.</li>
+<li>"A stack would reach the space station" without "more than twice as far as".</li>
+<li>Any named person's wealth or a national debt figure, unless freshly sourced on publishing day.</li>
+</ul>
+<h2>9. Open by hand before publishing</h2>
+<ol>
+<li>https://www.uscurrency.gov/about-us/currency-facts: size, weight, mile-high stack</li>
+<li>The archived BEP page in F2: 0.0043 in</li>
+<li>https://www.federalreserve.gov/paymentsystems/coin_currcircvalue.htm: $1,988.8 billion, and whether a newer year is posted</li>
+<li>https://www.uscurrency.gov/media/currency-image-use: reproduction rules</li>
+<li>https://www.cdc.gov/nchs/fastats/body-measurements.htm: 63.5 in</li>
+<li>FIFA stadium guidelines §5.3: 105 × 68 m</li>
+</ol>
+<h2>10. Publishing notes that affect the pilot</h2>
+<ul>
+<li><strong>This exact question has been answered many times.</strong> PageTutor's SketchUp version (https://pagetutor.com/trillion, 2009) uses double-stacked $100M pallets with a red human figure; Gizmodo, CNBC and Finance Monthly all have versions. <code>[third-party]</code>, seen. Do not copy the pallet-field-with-red-figure composition. The cube progression, the pitch depth and the "half of all hundreds" line are our way in.</li>
+<li><strong>45–60 s is fine for a pilot but too short for TikTok rewards</strong>, which need more than one minute (see <code>PLATFORM_POLICIES.md</code>). That does not matter until 10,000 followers.</li>
+<li><strong>Voice.</strong> A human voice avoids most AI-label questions. Realistic synthetic speech needs a disclosure on Meta, and should be labelled on TikTok.</li>
+</ul></main></body></html>

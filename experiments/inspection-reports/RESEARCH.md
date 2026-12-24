@@ -24,6 +24,9 @@ Chosen instead: **Asfound** (from "as found / as left", the instrument-calibrati
 | zInspector | Vendor page: core features free for 15 days. The snippet did not confirm a permanent free plan | `[vendor]` https://zinspector.com/pricing/ |
 | zInspector | "Max Plan starting at $75 per unit" (looks odd next to the others; treat as unreliable) | `[competitor-authored]` https://getrentcheck.com/blog/zinspector-review-features-pricing-more |
 | HappyCo / Inspector | Described by RentCheck as enterprise-only, one plan from $7 per unit per walk, mixed Google Play reviews | `[competitor-authored]` https://www.getrentcheck.com/competitor-comparison and https://www.getrentcheck.com/blog/happyco-is-it-the-right-property-management-and-inspection-platform-for-me |
+| myInspections | **Conflicting.** Landlord plan $8 per month flat with unlimited inspections and storage; Manager $25, Team $50; free version and trial listed | `[third-party]` https://www.capterra.com/p/10029009/myInspections/ |
+| myInspections | App Store in-app prices: Landlord $7.99 a month or $59.99 a year | `[vendor]` https://apps.apple.com/app/id1625024239 |
+| myInspections | A review site lists other tiers: Solo $12, Plus $35, Max $65 | `[third-party]` https://androidexperto.com/apps/myinspections/ |
 | MoveProof | Renter side: timestamped move-in photos that lock, before/after slider, PDF export | `[vendor]` Google Play link above |
 | ProofMi | Before/after pairing, multi-property, other party co-signs by link | `[vendor]` App Store link above |
 | TurnSnap | Side-by-side before/after comparison with zoom | `[vendor]` https://apps.apple.com/us/app/-/id6758029417 |
@@ -32,7 +35,7 @@ Chosen instead: **Asfound** (from "as found / as left", the instrument-calibrati
 
 Free templates are everywhere: Landlord Studio (fillable PDF) https://www.landlordstudio.com/resource/rental-move-in-and-move-out-checklist `[vendor]`, TurboTenant https://www.turbotenant.com/property-management/rental-inspection-checklists/ `[vendor]`, Los Angeles County https://file.lacounty.gov/SDSInter/hsh/1202788_Landlord-TenantMove-inChecklistForm.pdf `[third-party]`. LA County's form has cost-to-correct columns; ours deliberately has none.
 
-**What this does to the brief's wedge.** "No unit minimum" is not a gap: RentCheck is reported free to 10 units and no minimum was found above that. "On the device" is not unique either: RoomProof advertises local storage. What we did not see claimed together: paired photos taken against the earlier picture, a comparison report that refuses to draw conclusions, printed gaps, and photo hashes that can be checked from the PDF itself. `[estimate]` Not seeing it in snippets does not mean it is absent.
+**What this does to the brief's wedge.** "No unit minimum" is not a gap: RentCheck is reported free to 10 units with no minimum found above that, and myInspections is listed at a flat $8 a month with unlimited inspections. "On the device" is not unique either: RoomProof advertises local storage. What we did not see claimed together: paired photos taken against the earlier picture, a comparison report that refuses to draw conclusions, printed gaps, and photo hashes that can be checked from the PDF itself. `[estimate]` Not seeing it in snippets does not mean it is absent.
 
 ## Complaints
 
@@ -58,5 +61,5 @@ Not legal advice. Laws change; read the current text.
 **Elsewhere in the US.** Two blogs disagree: 16 states versus 17 with some form of required move-in statement. Neither is authoritative. Nothing usable was found for Maryland, Michigan or Colorado.
 **UK.** We did not get usable results on rules. Prior art is mature: check-in and check-out inventories are an established paid service there, with dedicated software. `[estimate]`
 
-## Queries run (13)
-Name conflict (4: Roomproof, As Found in category, Samewall, AsFound trademark); AB 2801 dates (3); zInspector and RentCheck pricing (1); templates (1); reviews and complaints (1); UK tools (1); other states (1); how small landlords do it now (1).
+## Queries run (14)
+Name conflict (4: Roomproof, As Found in category, Samewall, AsFound trademark); AB 2801 dates (3); zInspector and RentCheck pricing (1); templates (1); reviews and complaints (1); UK tools (1); other states (1); how small landlords do it now (1); myInspections pricing (1).

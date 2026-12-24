@@ -52,6 +52,8 @@ function draw(ctx: CanvasRenderingContext2D, t: number) {
   for (const m of [...parts, sleeve]) { m.visible = many; m.instanceMatrix.needsUpdate = true; }
   gl.render(scene, cam); ctx.drawImage(gl.domElement, 0, 0);
 
+  // The pull-in pushes cups up behind the counter: fade the top to floor green so the digits stay readable.
+  if (back) { const g = ctx.createLinearGradient(0, 0, 0, 640); g.addColorStop(0, 'rgba(58,124,94,1)'); g.addColorStop(.7, 'rgba(58,124,94,.96)'); g.addColorStop(1, 'rgba(58,124,94,0)'); ctx.globalAlpha = Math.min(1, back * 4); ctx.fillStyle = g; ctx.fillRect(0, 0, W, 640); ctx.globalAlpha = 1; }
   ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; const white = '#fbf8ef';
   const a1 = window01(t, -1, T.one, .1, .25); if (a1) { ctx.globalAlpha = a1; ctx.fillStyle = white; ctx.font = `900 122px ${F}`; ['How many coffees', 'before the owner', 'gets paid?'].forEach((l, i) => ctx.fillText(l, 66, 330 + i * 122)); ctx.globalAlpha = 1; }
   const a2 = window01(t, T.one + .1, T.bills - .1, .25, .25); if (a2) { ctx.globalAlpha = a2; const spent = easeInOut(prog(t, 5.4, 6.8)); const v = lerp(PRICE, LEFT, spent); ctx.fillStyle = white; ctx.font = `900 270px ${F}`; ctx.fillText('$' + v.toFixed(2), 60, 470); ctx.font = `700 60px ${F}`; ctx.fillText(spent < .02 ? 'one regular coffee' : 'left from each cup', 70, 550); ctx.globalAlpha = 1; }

@@ -1,0 +1,889 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Idea scorecard: 24 ideas</title><style>:root{--ink:#17201c;--line:#c9d2cd;--bg:#f3f6f4;--link:#0b5d43}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:820px;margin:0 auto;padding:28px 20px 80px;overflow-wrap:anywhere}h1{font-size:clamp(30px,5vw,42px);line-height:1.1;letter-spacing:-.02em}h2{font-size:26px;line-height:1.2;margin:44px 0 10px}h3{font-size:20px;margin:28px 0 6px}a{color:var(--link);text-underline-offset:3px}a:focus-visible{outline:3px solid #e0a100;outline-offset:3px}.t{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;font-size:16px;overflow-wrap:normal}th,td{text-align:left;vertical-align:top;padding:8px 14px 8px 0;border-bottom:1px solid var(--line)}pre{background:#fff;border:1px solid var(--line);padding:12px 14px;overflow-x:auto}code{font:15px/1.5 ui-monospace,Menlo,Consolas,monospace}li{margin:5px 0}nav a{display:inline-block;padding:10px 0}</style></head><body><main><nav><a href="../index.html">Venture Lab home</a></nav><h1>Idea scorecard: 24 ideas</h1>
+<h2>How to read this</h2>
+<p><strong>The evidence is search results, not pages.</strong> Almost everything here comes from search listings and the search tool's own summary of them. I did not open the linked pages. Where a summary covered several pages, I linked the page it most likely came from. Check a price or legal point on the live page before relying on it. <code>EVIDENCE_LOG.md</code> lists what to check.</p>
+<p><strong>Tags</strong>, all accessed 2026-12-24: <code>official</code> (government, court, utility), <code>vendor</code> (its own site or store listing), <code>third-party</code> (directory, review, press), <code>competitor-authored</code> (a seller describing its market), <code>forum</code>, <code>estimate</code> (my assumption). Prices I suggest, conversion rates and costs are always estimates.</p>
+<p><strong>Scores</strong> run 1 (bad) to 5 (good) and are my judgement.</p>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Score</th>
+<th>Weight</th>
+<th>1 means</th>
+<th>5 means</th>
+<th>Why this weight</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Demand evidence</td>
+<td>25</td>
+<td>Nobody visibly pays or is forced to do it</td>
+<td>A rule forces it <em>and</em> people visibly pay</td>
+<td>Most solo products fail here</td>
+</tr>
+<tr>
+<td>Customer acquisition</td>
+<td>25</td>
+<td>Paid ads against big brands</td>
+<td>A public list of buyers you can contact cheaply</td>
+<td>You have no stated audience, so reach matters as much as demand</td>
+</tr>
+<tr>
+<td>Differentiation</td>
+<td>15</td>
+<td>Good free or near-free versions exist</td>
+<td>No direct product found</td>
+<td>Matters, but small trades will switch for a better fit</td>
+</tr>
+<tr>
+<td>Solo feasibility</td>
+<td>15</td>
+<td>Needs a team, licence or closed systems</td>
+<td>Plain deterministic software</td>
+<td>You are an engineer, so this rarely decides it</td>
+</tr>
+<tr>
+<td>Operating economics</td>
+<td>10</td>
+<td>Stock, returns or heavy inference</td>
+<td>Near-zero cost per sale</td>
+<td>Most ideas here are cheap to run, so it separates few</td>
+</tr>
+<tr>
+<td>Time to MVP</td>
+<td>10</td>
+<td>Hardware or many integrations</td>
+<td>One screen and one document</td>
+<td>A slow start hurts less than no buyers</td>
+</tr>
+</tbody>
+</table></div>
+<p>Total = sum of weight × score ÷ 5, out of 100. <code>score.py</code> calculates it from <code>scores.csv</code>. Ties break on demand, then acquisition.</p>
+<p><strong>Confidence</strong> is how sure I am of the <em>evidence</em>, not of success. High confidence can mean "clearly a bad market".</p>
+<p><strong>Do not over-read small gaps.</strong> Ranks 5 to 13 sit within 5 points, and one changed score moves a total by 2 to 5 points.</p>
+<h2>Ranking</h2>
+<!-- RANKING -->
+
+<div class="t"><table>
+<thead>
+<tr>
+<th>Rank</th>
+<th>Idea</th>
+<th>Customer</th>
+<th>Demand</th>
+<th>Differ.</th>
+<th>Feasible</th>
+<th>Acquire</th>
+<th>Economics</th>
+<th>MVP</th>
+<th><strong>Total</strong></th>
+<th>Confidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Water-quality report builder (CCR)</td>
+<td>Operators of small community water systems</td>
+<td>4</td>
+<td>3</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+<td><strong>77</strong></td>
+<td>Med</td>
+</tr>
+<tr>
+<td>2</td>
+<td>DIY reserve-study workbook</td>
+<td>Volunteer boards of small self-managed HOAs</td>
+<td>4</td>
+<td>2</td>
+<td>4</td>
+<td>3</td>
+<td>5</td>
+<td>5</td>
+<td><strong>73</strong></td>
+<td>Med</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Kitchen-exhaust cleaning report</td>
+<td>Owner-operator hood cleaners</td>
+<td>3</td>
+<td>2</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+<td>5</td>
+<td><strong>71</strong></td>
+<td>Med</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Fence-contractor quoting kit (seed)</td>
+<td>Small fence contractors</td>
+<td>4</td>
+<td>2</td>
+<td>4</td>
+<td>3</td>
+<td>4</td>
+<td>4</td>
+<td><strong>69</strong></td>
+<td>Med</td>
+</tr>
+<tr>
+<td>5</td>
+<td>EU product-safety file maker (GPSR)</td>
+<td>Handmade sellers shipping to the EU</td>
+<td>3</td>
+<td>3</td>
+<td>4</td>
+<td>3</td>
+<td>4</td>
+<td>4</td>
+<td><strong>67</strong></td>
+<td>Low</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Backflow test-form filler</td>
+<td>Independent backflow testers</td>
+<td>4</td>
+<td>2</td>
+<td>2</td>
+<td>4</td>
+<td>4</td>
+<td>3</td>
+<td><strong>66</strong></td>
+<td>Med</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Offline Mac exhibit binder</td>
+<td>Solo attorneys and paralegals on Macs</td>
+<td>3</td>
+<td>2</td>
+<td>5</td>
+<td>2</td>
+<td>5</td>
+<td>5</td>
+<td><strong>66</strong></td>
+<td>Med</td>
+</tr>
+<tr>
+<td>8</td>
+<td>California balcony-inspection report assembler</td>
+<td>Small engineering and architecture firms</td>
+<td>3</td>
+<td>4</td>
+<td>3</td>
+<td>3</td>
+<td>4</td>
+<td>3</td>
+<td><strong>65</strong></td>
+<td>Low</td>
+</tr>
+<tr>
+<td>9</td>
+<td>"The tide that day" print</td>
+<td>Gift buyers with a beach and a date</td>
+<td>3</td>
+<td>3</td>
+<td>5</td>
+<td>2</td>
+<td>3</td>
+<td>5</td>
+<td><strong>65</strong></td>
+<td>Low</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Accessible agenda-packet builder</td>
+<td>Clerks of special districts and small towns</td>
+<td>4</td>
+<td>2</td>
+<td>3</td>
+<td>3</td>
+<td>4</td>
+<td>3</td>
+<td><strong>64</strong></td>
+<td>Med</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Pool-permit sheet for fence contractors</td>
+<td>Fence contractors in one metro</td>
+<td>4</td>
+<td>2</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>4</td>
+<td><strong>64</strong></td>
+<td>Low</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Chimney inspection report writer</td>
+<td>Owner-operator chimney sweeps</td>
+<td>3</td>
+<td>2</td>
+<td>4</td>
+<td>3</td>
+<td>4</td>
+<td>4</td>
+<td><strong>64</strong></td>
+<td>Med</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Court-interpreter claim calculator</td>
+<td>Freelance court interpreters</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>3</td>
+<td>4</td>
+<td>4</td>
+<td><strong>62</strong></td>
+<td>Low</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Property inspection reports (seed)</td>
+<td>Small landlords</td>
+<td>4</td>
+<td>1</td>
+<td>4</td>
+<td>2</td>
+<td>3</td>
+<td>5</td>
+<td><strong>61</strong></td>
+<td>High</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Lead-safe renovation job binder (RRP)</td>
+<td>Renovators and painters in pre-1978 homes</td>
+<td>3</td>
+<td>1</td>
+<td>4</td>
+<td>3</td>
+<td>3</td>
+<td>5</td>
+<td><strong>61</strong></td>
+<td>Med</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Family logic-puzzle book</td>
+<td>Gift buyers for puzzle-loving relatives</td>
+<td>2</td>
+<td>4</td>
+<td>4</td>
+<td>2</td>
+<td>4</td>
+<td>4</td>
+<td><strong>60</strong></td>
+<td>Low</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Cottage-food label and batch sheet</td>
+<td>Home bakers and hobby food makers</td>
+<td>3</td>
+<td>2</td>
+<td>4</td>
+<td>2</td>
+<td>3</td>
+<td>5</td>
+<td><strong>59</strong></td>
+<td>Low</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Personalised map and route prints (seed)</td>
+<td>Runners/cyclists/couples buying gifts</td>
+<td>4</td>
+<td>1</td>
+<td>4</td>
+<td>1</td>
+<td>3</td>
+<td>5</td>
+<td><strong>56</strong></td>
+<td>High</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Offline caption auditor for meeting video</td>
+<td>Local-government media staff</td>
+<td>3</td>
+<td>1</td>
+<td>4</td>
+<td>2</td>
+<td>4</td>
+<td>4</td>
+<td><strong>56</strong></td>
+<td>Med</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Estate-sale lot sheet and tag printer</td>
+<td>Small estate liquidators</td>
+<td>2</td>
+<td>2</td>
+<td>3</td>
+<td>3</td>
+<td>4</td>
+<td>3</td>
+<td><strong>54</strong></td>
+<td>Low</td>
+</tr>
+<tr>
+<td>21</td>
+<td>Property-tax appeal evidence packet</td>
+<td>Homeowners who think they are over-assessed</td>
+<td>4</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+<td>3</td>
+<td>2</td>
+<td><strong>52</strong></td>
+<td>Med</td>
+</tr>
+<tr>
+<td>22</td>
+<td>Backyard Studio fit/cost/scope packet (seed)</td>
+<td>Homeowners planning a yard project</td>
+<td>3</td>
+<td>2</td>
+<td>3</td>
+<td>2</td>
+<td>3</td>
+<td>3</td>
+<td><strong>52</strong></td>
+<td>Med</td>
+</tr>
+<tr>
+<td>23</td>
+<td>Product video from supplied photos (seed)</td>
+<td>Small online sellers</td>
+<td>3</td>
+<td>1</td>
+<td>3</td>
+<td>1</td>
+<td>2</td>
+<td>4</td>
+<td><strong>44</strong></td>
+<td>High</td>
+</tr>
+<tr>
+<td>24</td>
+<td>Desk departure board</td>
+<td>Commuters and train enthusiasts</td>
+<td>2</td>
+<td>3</td>
+<td>2</td>
+<td>2</td>
+<td>1</td>
+<td>1</td>
+<td><strong>39</strong></td>
+<td>Low</td>
+</tr>
+</tbody>
+</table></div>
+<!-- /RANKING -->
+
+<h3>Does the order survive different weights?</h3>
+<p>"Demand-heavy" puts 40 on demand. "Builder-friendly" puts 45 on feasibility and time to MVP combined. The first two places hold in all three. The backflow idea swings most.</p>
+<!-- SENSITIVITY -->
+
+<div class="t"><table>
+<thead>
+<tr>
+<th>Idea</th>
+<th>Base rank</th>
+<th>equal</th>
+<th>demand-heavy</th>
+<th>builder-friendly</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Water-quality report builder (CCR)</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>DIY reserve-study workbook</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Kitchen-exhaust cleaning report</td>
+<td>3</td>
+<td>3</td>
+<td>5</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Fence-contractor quoting kit</td>
+<td>4</td>
+<td>5</td>
+<td>3</td>
+<td>6</td>
+</tr>
+<tr>
+<td>EU product-safety file maker (GPSR)</td>
+<td>5</td>
+<td>6</td>
+<td>9</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Backflow test-form filler</td>
+<td>6</td>
+<td>12</td>
+<td>4</td>
+<td>19</td>
+</tr>
+<tr>
+<td>Offline Mac exhibit binder</td>
+<td>7</td>
+<td>4</td>
+<td>10</td>
+<td>3</td>
+</tr>
+<tr>
+<td>California balcony-inspection report assembler</td>
+<td>8</td>
+<td>8</td>
+<td>11</td>
+<td>14</td>
+</tr>
+<tr>
+<td>"The tide that day" print</td>
+<td>9</td>
+<td>7</td>
+<td>13</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Accessible agenda-packet builder</td>
+<td>10</td>
+<td>13</td>
+<td>6</td>
+<td>17</td>
+</tr>
+<tr>
+<td>Pool-permit sheet for fence contractors</td>
+<td>11</td>
+<td>14</td>
+<td>7</td>
+<td>15</td>
+</tr>
+<tr>
+<td>Chimney inspection report writer</td>
+<td>12</td>
+<td>9</td>
+<td>12</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Court-interpreter claim calculator</td>
+<td>13</td>
+<td>10</td>
+<td>19</td>
+<td>9</td>
+</tr>
+<tr>
+<td>Property inspection reports</td>
+<td>14</td>
+<td>15</td>
+<td>8</td>
+<td>11</td>
+</tr>
+<tr>
+<td>Lead-safe renovation job binder (RRP)</td>
+<td>15</td>
+<td>16</td>
+<td>15</td>
+<td>12</td>
+</tr>
+<tr>
+<td>Family logic-puzzle book</td>
+<td>16</td>
+<td>11</td>
+<td>20</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Cottage-food label and batch sheet</td>
+<td>17</td>
+<td>17</td>
+<td>16</td>
+<td>13</td>
+</tr>
+<tr>
+<td>Personalised map and route prints</td>
+<td>18</td>
+<td>18</td>
+<td>14</td>
+<td>16</td>
+</tr>
+<tr>
+<td>Offline caption auditor for meeting video</td>
+<td>19</td>
+<td>19</td>
+<td>18</td>
+<td>18</td>
+</tr>
+<tr>
+<td>Estate-sale lot sheet and tag printer</td>
+<td>20</td>
+<td>20</td>
+<td>22</td>
+<td>20</td>
+</tr>
+<tr>
+<td>Property-tax appeal evidence packet</td>
+<td>21</td>
+<td>22</td>
+<td>17</td>
+<td>23</td>
+</tr>
+<tr>
+<td>Backyard Studio fit/cost/scope packet</td>
+<td>22</td>
+<td>21</td>
+<td>21</td>
+<td>21</td>
+</tr>
+<tr>
+<td>Product video from supplied photos</td>
+<td>23</td>
+<td>23</td>
+<td>23</td>
+<td>22</td>
+</tr>
+<tr>
+<td>Desk departure board</td>
+<td>24</td>
+<td>24</td>
+<td>24</td>
+<td>24</td>
+</tr>
+</tbody>
+</table></div>
+<!-- /SENSITIVITY -->
+
+<p><strong>Stress test on first place:</strong> if water operators turn out happy with the free EPA template, demand and acquisition both drop to 3 and the total falls from 77 to 67. That is level with fifth. The lead depends on one unproven assumption.</p>
+<h2>Profiles</h2>
+<h3>1. Water-quality report builder (CCR) — 77</h3>
+<ul>
+<li><strong>What:</strong> turn lab results into the annual water-quality report ("Consumer Confidence Report") that community water systems must send customers.</li>
+<li><strong>Customer, pain, frequency:</strong> operators of small systems. Yearly; systems serving 10,000 or more must distribute twice a year (<a href="https://www.mass.gov/info-details/epa-2027-consumer-confidence-report-rule-revisions">Mass.gov</a> <code>official, 2026-12-24</code>). Revised rules start 1 January 2027, first affecting reports due 1 July 2027 (<a href="https://www.epa.gov/system/files/documents/2026-01/revised-ccr-rule-crosswalk-jan-2026.pdf">EPA crosswalk</a> <code>official, 2026-12-24</code>).</li>
+<li><strong>Willingness to pay:</strong> one vendor lists $299, $699 and $1,499 per report (<a href="https://www.tapwaterdata.com/ccr/ccr-software-pricing">TapWaterData</a> <code>vendor, 2026-12-24</code>). That shows an asking price, not sales.</li>
+<li><strong>Alternatives:</strong> the EPA's free iWriter, which that same vendor says some systems should use instead of paying; free help from state and rural water groups (<a href="https://doh.wa.gov/tr/node/5572">Washington DOH</a> <code>official, 2026-12-24</code>); a Florida template (<a href="https://hillsborough.floridahealth.gov/wp-content/uploads/sites/30/2026/03/Final-2025-CCR-Template-And-Instructions.pdf">FL Health</a> <code>official, 2026-12-24</code>). I found no operator complaints.</li>
+<li><strong>Build, running cost, upkeep:</strong> medium. Contaminant table, unit conversion, required wording, state variants, PDF. Near-zero running cost. Upkeep is rule changes.</li>
+<li><strong>Distribution and friction:</strong> EPA offers downloadable system data (<a href="https://echo.epa.gov/node/422">ECHO</a> <code>official, 2026-12-24</code>), but I could not confirm it includes contact details. Friction: cautious public buyers and a free alternative.</li>
+<li><strong>Economics:</strong> $149 per report leaves about $144 after card fees. 100 systems is about $14,400 a year before support <code>estimate</code>.</li>
+<li><strong>Risks:</strong> a wrong contaminant statement is a public compliance error. The operator must review and sign off. EPA data is public.</li>
+<li><strong>Fastest disproof:</strong> hand-build three reports from published ones, then contact 40 small systems before spring. Fail if fewer than 4 would pay $99 or more, or most say the free template is fine.</li>
+</ul>
+<h3>2. DIY reserve-study workbook — 73</h3>
+<ul>
+<li><strong>What:</strong> a guided tool that lists shared components, projects 30 years of repair costs and prints a board-ready funding plan.</li>
+<li><strong>Customer, pain, frequency:</strong> volunteer boards of small associations, yearly at budget time. A trade body lists 12 states requiring reserve studies or schedules for condominiums (<a href="https://www.caionline.org/getmedia/2caa5b0d-8693-49f6-b2ca-fd6a5b06fb62/Summary-of-State-Reserve-Fund-LawsJune2026.pdf">CAI, June 2026</a> <code>third-party, 2026-12-24</code>).</li>
+<li><strong>Willingness to pay:</strong> guides put a professional study for a small association at about $1,500 to $3,500 (<a href="https://www.propfusion.com/hoa-reserve-study/how-much-do-hoa-reserve-studies-cost">PropFusion</a> <code>competitor-authored, 2026-12-24</code>).</li>
+<li><strong>Alternatives:</strong> a $499 DIY kit (<a href="https://www.reservestudy.com/services/do-it-yourself-reserve-study-kit/">Association Reserves</a> <code>vendor, 2026-12-24</code>); its uPlanIt tool at $399 (<a href="https://reservestudy.com/uplanit">same firm</a> <code>vendor, 2026-12-24</code>); spreadsheets at $59.99 to $79.99 (<a href="https://adamboesel.gumroad.com/l/uNrpQ">Gumroad</a> <code>vendor, 2026-12-24</code>); a free percent-funded calculator (<a href="https://boardstack-web.pages.dev/free/reserve-fund-calculator/">Boardstack</a> <code>vendor, 2026-12-24</code>).</li>
+<li><strong>Build, running cost, upkeep:</strong> low to medium, all arithmetic, no servers needed. Upkeep is cost tables and state notes.</li>
+<li><strong>Distribution and friction:</strong> search and HOA forums. Boards decide slowly, by vote, and change members.</li>
+<li><strong>Economics:</strong> $149 once leaves about $144 <code>estimate</code>. Repeat sales are weak unless yearly updates are sold.</li>
+<li><strong>Risks:</strong> some states want an independent preparer. Hawaii's 2026 law does, with a waiver for some associations under 20 units (<a href="https://data.capitol.hawaii.gov/sessions/session2026/bills/HB1824_CD1_.pdf">HB 1824</a> <code>official, 2026-12-24</code>). Never call the output a professional reserve study.</li>
+<li><strong>Fastest disproof:</strong> a landing page with a sample plan plus 10 board interviews. Fail if boards say only a professional's signature counts, or if the $60 spreadsheet is good enough.</li>
+</ul>
+<h3>3. Kitchen-exhaust cleaning report — 71</h3>
+<ul>
+<li><strong>What:</strong> photos in, dated before/after report and deficiency list out, before the crew leaves.</li>
+<li><strong>Customer, pain, frequency:</strong> hood cleaners, every job. Utah's fire marshal expects a completion or deficiency report with before and after photos (<a href="https://firemarshal.utah.gov/licensing-and-certification/kitchen-exhaust-duct-cleaning-systems-2">Utah</a> <code>official, 2026-12-24</code>). New York tells restaurants to ask for time-stamped photos (<a href="https://www.nyc.gov/assets/fdny/downloads/pdf/business/Support/fire-safety-in-commercial-cooking-locations.pdf">FDNY</a> <code>official, 2026-12-24</code>).</li>
+<li><strong>Willingness to pay:</strong> HoodOps is listed at $99 a month (<a href="https://www.getapp.com/all-software/a/hoodops/">GetApp</a> <code>third-party, 2026-12-24</code>).</li>
+<li><strong>Alternatives:</strong> QuoteIQ from $29.99 a month (<a href="https://myquoteiq.com/crm-for-hood-vent-cleaning/">QuoteIQ</a> <code>vendor, 2026-12-24</code>); Smart Service, no price found (<a href="https://www.smartservice.com/industry/hood-cleaning-software">Smart Service</a> <code>vendor, 2026-12-24</code>). Two searches found <strong>no</strong> cleaner complaining about paperwork.</li>
+<li><strong>Build, running cost, upkeep:</strong> low. Photo handling, checklist, PDF. Photos can stay on the phone. Little upkeep.</li>
+<li><strong>Distribution and friction:</strong> some fire departments publish contractor lists (<a href="https://docs.bryantx.gov/fire/Commercial-Hood-Contractor-Contact-List.pdf">Bryan, TX</a> <code>official, 2026-12-24</code>), so a call list is possible. Friction: owners work nights and may already use a general field app.</li>
+<li><strong>Economics:</strong> $29 a month leaves about $27.80; 100 customers is about $2,780 a month <code>estimate</code>.</li>
+<li><strong>Risks:</strong> NFPA text is copyrighted, so do not reproduce it. One vendor's claim that NFPA 96 now requires digital records is unconfirmed. Photos may show private premises.</li>
+<li><strong>Fastest disproof:</strong> call 20 cleaners from public lists and offer to turn last night's photos into a report free. Fail if fewer than 5 send photos or none would pay $29.</li>
+</ul>
+<h3>4. Fence-contractor quoting kit — 69</h3>
+<ul>
+<li><strong>What:</strong> draw the line, get posts, panels, concrete, price and a customer quote.</li>
+<li><strong>Customer, pain, frequency:</strong> small fence contractors, several quotes a week <code>estimate</code>.</li>
+<li><strong>Willingness to pay:</strong> the clearest price evidence of any seed. Fence Cloud $175 a month (<a href="https://sourceforge.net/software/product/Fence-Cloud/">SourceForge</a> <code>third-party, 2026-12-24</code>), Fence Forger $160 (<a href="https://www.capterra.com/p/10040512/Fence-Forger/">Capterra</a> <code>third-party, 2026-12-24</code>), Visual Fence Pro $150 (<a href="https://www.capterra.com/p/10038635/Visual-Fence-Pro/">Capterra</a> <code>third-party, 2026-12-24</code>), FenceTracer CA$180 (<a href="https://www.capterra.com/p/10045959/FenceTracer/">Capterra</a> <code>third-party, 2026-12-24</code>).</li>
+<li><strong>Alternatives and complaints:</strong> QuoteIQ starts at $29.99 (<a href="https://myquoteiq.com/top-10-fencing-estimating-software-in-2026/">QuoteIQ</a> <code>competitor-authored, 2026-12-24</code>), so "cheaper" alone is not a position. No complaints surfaced. My search did not surface Fenceworks.ai or its free tier, which <code>DECISIONS.md</code> mentions.</li>
+<li><strong>Build, running cost, upkeep:</strong> medium. Geometry and materials logic, no servers needed. Users maintain their own prices.</li>
+<li><strong>Distribution and friction:</strong> business listings, calls, supplier counters. Setting up a price list is the main barrier.</li>
+<li><strong>Economics:</strong> $49 a month leaves about $47; 50 customers is about $2,360 a month <code>estimate</code>.</li>
+<li><strong>Risks:</strong> a material error costs the contractor money. State the assumptions on every quote.</li>
+<li><strong>Fastest disproof:</strong> re-quote three past jobs each for 8 contractors. Fail if the material count is off by more than 5%, or fewer than 2 would pay $49.</li>
+</ul>
+<h3>5. EU product-safety file maker (GPSR) — 67</h3>
+<ul>
+<li><strong>What:</strong> a questionnaire by product type that produces the risk assessment, technical file and label text.</li>
+<li><strong>Customer, pain, frequency:</strong> handmade sellers shipping to the EU, once per product type plus updates. There is no general craft or micro-business exemption (<a href="https://craftybase.com/blog/what-is-gpsr">Craftybase</a> <code>vendor, 2026-12-24</code>). One seller thread is titled "Total Nightmare" (<a href="https://community.shopify.com/t/eu-ni-general-product-safety-regulations-gpsd-gpsr-total-nightmare/338849/11">Shopify Community</a> <code>forum, 2026-12-24</code>).</li>
+<li><strong>Willingness to pay:</strong> EaseCert lists a technical file at €400 (<a href="https://easecert.com/a/s/products/gpsr-technical-file-documentation">EaseCert</a> <code>vendor, 2026-12-24</code>); a Fiverr seller offers documentation and labels at $20 to $50 (<a href="https://fiverr.com/osanda_c/help-prepare-gpsr-technical-documentation-and-labels-for-eu-marketplaces">Fiverr</a> <code>vendor, 2026-12-24</code>).</li>
+<li><strong>Alternatives:</strong> a free label tool (<a href="https://maker-label-studio.vercel.app/gpsr-label/">Maker Label Studio</a> <code>vendor, 2026-12-24</code>), and simply not shipping to the EU. I found no dedicated file generator, though I only searched twice.</li>
+<li><strong>Build, running cost, upkeep:</strong> low to medium. The hard part is a sound hazard library for each craft. Upkeep is following guidance.</li>
+<li><strong>Distribution and friction:</strong> Etsy and craft groups, search. Friction: sellers still need an EU Responsible Person, which this does not supply.</li>
+<li><strong>Economics:</strong> $39 for up to 10 products leaves about $37.50 <code>estimate</code>. Mostly one-off.</li>
+<li><strong>Risks:</strong> highest liability of the top five. Avoid toys, cosmetics and electricals. EU rules are being simplified, but I found no GPSR exemption for micro-businesses.</li>
+<li><strong>Fastest disproof:</strong> make a $39 candle-only pack and show it to 20 sellers. Fail if fewer than 3 buy, or most have stopped selling to the EU.</li>
+</ul>
+<h3>6. Backflow test-form filler — 66</h3>
+<ul>
+<li><strong>What:</strong> enter a test once, get each water provider's own form filled in, plus due-date reminders.</li>
+<li><strong>Customer, pain, frequency:</strong> independent testers, daily in season. Tampa wants results within seven days (<a href="https://www.tampa.gov/water/water-quality/backflow-testing">Tampa</a> <code>official, 2026-12-24</code>).</li>
+<li><strong>Willingness to pay:</strong> testers already pay portal fees: $10 per passing test in Longmont (<a href="https://longmontcolorado.gov/wp-content/uploads/2026/02/Backflow-Website-FAQs-SC-Edits-2026.pdf">Longmont</a> <code>official, 2026-12-24</code>), $14.95 in Broomfield (<a href="https://broomfield.org/DocumentCenter/View/50283">Broomfield</a> <code>official, 2026-12-24</code>), $18 in Portland, Maine (<a href="https://www.pwd.org/wp-content/uploads/2026/01/VEPO_Inspector_Letter_Final_1.22.2026.pdf">PWD</a> <code>official, 2026-12-24</code>). Those fees are compulsory, so they do not prove demand for another tool.</li>
+<li><strong>Alternatives:</strong> C3Backflow from $15 a month (<a href="https://www.capterra.com/p/165034/C3Backflow/">Capterra</a> <code>third-party, 2026-12-24</code>), Syncta from $29 (<a href="https://www.capterra.com/p/208106/Syncta/">Capterra</a> <code>third-party, 2026-12-24</code>), Backflow Assistant $9.99 (<a href="https://apps.apple.com/ca/app/the-backflow-assistant/id6746165015">App Store</a> <code>vendor, 2026-12-24</code>). App reviews for Syncta are mixed.</li>
+<li><strong>Build, running cost, upkeep:</strong> easy for one form, painful for hundreds. Upkeep is constant.</li>
+<li><strong>Distribution and friction:</strong> some utilities publish tester information (<a href="https://www.csu.org/Pages/BackflowTesters.aspx">Colorado Springs</a> <code>official, 2026-12-24</code>). Portals are replacing paper forms, which shrinks the need each year.</li>
+<li><strong>Economics:</strong> $15 a month leaves about $14.25; 200 testers is $2,850 a month <code>estimate</code>.</li>
+<li><strong>Risks:</strong> portal terms may ban automated entry. A wrong reading is a safety record error.</li>
+<li><strong>Fastest disproof:</strong> ask 15 testers in one metro how many providers still accept a PDF. Fail if most volume already goes through mandatory portals.</li>
+</ul>
+<h3>7. Offline Mac exhibit binder — 66</h3>
+<ul>
+<li><strong>What:</strong> drop in a folder, get stamped, numbered exhibits with an index, all on your Mac.</li>
+<li><strong>Customer, pain, frequency:</strong> solo attorneys and paralegals, each filing or production.</li>
+<li><strong>Willingness to pay:</strong> PDF Page Number Stamper is $19 once, $99 for an office (<a href="https://flaviocopes.com/apps/pdf-page-number-stamper/">Flavio Copes</a> <code>vendor, 2026-12-24</code>); PDF Splitter Pro is $99 (<a href="https://www.coolutils.com/PDFSplitterPro/Add-Bates-Stamps-to-PDF">CoolUtils</a> <code>vendor, 2026-12-24</code>).</li>
+<li><strong>Alternatives:</strong> Bundle Builder already offers exhibit stamps and an index (<a href="https://apps.apple.com/app/id6780907186">App Store</a> <code>vendor, 2026-12-24</code>), which is close to this exact idea. Acrobat and PDF Expert also number pages.</li>
+<li><strong>Build, running cost, upkeep:</strong> low. No servers. Upkeep is macOS updates and odd PDFs.</li>
+<li><strong>Distribution and friction:</strong> Mac App Store search and legal blogs. Low volume and hard to reach directly.</li>
+<li><strong>Economics:</strong> $39 once at a 15% store fee leaves about $33 <code>estimate</code>. No recurring income.</li>
+<li><strong>Risks:</strong> a skipped page in a filing is serious. "Files never leave your Mac" is the real selling point.</li>
+<li><strong>Fastest disproof:</strong> compare against Bundle Builder on one 200-page set. Stop if you cannot name two things it does badly.</li>
+</ul>
+<h3>8. California balcony-inspection report assembler — 65</h3>
+<ul>
+<li><strong>What:</strong> sampling calculator, photo log and report assembly for the state's balcony laws.</li>
+<li><strong>Customer, pain, frequency:</strong> small engineering and architecture firms. Every six years for apartments, nine for condominiums (<a href="https://www.structuremag.org/article/elevated-accountability-the-role-of-california-sb-326-sb-721-in-exterior-elevated-element-safety/">Structure Magazine</a> <code>third-party, 2026-12-24</code>).</li>
+<li><strong>Why software fits:</strong> one law asks for at least 15% of each element type, the other for a 95%-confidence sample. Reports must cover condition, expected service life and photos, and later ones must include earlier reports (<a href="https://legiscan.com/CA/text/SB721/2017">SB 721</a> <code>official, 2026-12-24</code>).</li>
+<li><strong>Willingness to pay:</strong> unknown. Two searches found no prices for inspections or software.</li>
+<li><strong>Alternatives:</strong> Word templates and general inspection apps <code>estimate</code>. I found no dedicated product, which could mean a gap or no market.</li>
+<li><strong>Build, running cost, upkeep:</strong> medium. Large photo sets, statistics, city forms such as <a href="https://www.oaklandca.gov/Planning-Building/Building-Inspections/Building-Inspections/Inspections-of-Balconies-Decks-and-other-Exterior-Elements">Oakland's</a> <code>official, 2026-12-24</code>.</li>
+<li><strong>Distribution and friction:</strong> a small, findable set of firms. Engineers guard their report formats.</li>
+<li><strong>Economics:</strong> $79 per report leaves about $76 <code>estimate</code>.</li>
+<li><strong>Risks:</strong> first deadlines (January 2025 and 2026) have passed, so the rush may be over. Results conflict on who may sign condominium inspections.</li>
+<li><strong>Fastest disproof:</strong> call 12 firms and ask how many reports they expect in 2027. Fail if most say under 10.</li>
+</ul>
+<h3>9. "The tide that day" print — 65</h3>
+<ul>
+<li><strong>What:</strong> the tide curve, moon and sunrise for one beach on one date, such as a wedding or a birth.</li>
+<li><strong>Customer, pain, frequency:</strong> gift buyers, once per occasion.</li>
+<li><strong>Willingness to pay:</strong> custom nautical chart prints sell from about $37.50 to $159 on Etsy (<a href="https://www.etsy.com/listing/843670000">Etsy</a> <code>vendor, 2026-12-24</code>); a local tide calendar is $14.95 (<a href="https://www.hansensurf.com/products/encinitas-2026-tide-calendar">Hansen's</a> <code>vendor, 2026-12-24</code>).</li>
+<li><strong>Alternatives:</strong> a Maine tide poster by <a href="https://reach.dog/shop/kit-supply-co/products/2025-tide-chart">Tideland Prints</a> <code>third-party, 2026-12-24</code>; free tide calendars (<a href="https://cms.santamonicabay.org/?p=26744">Santa Monica Bay</a> <code>third-party, 2026-12-24</code>). I found no "your date, your beach" version, but Etsy is poorly covered by search.</li>
+<li><strong>Build, running cost, upkeep:</strong> very low. NOAA covers over 3,000 US locations (<a href="https://tidesandcurrents.noaa.gov/PageHelp.html">NOAA</a> <code>official, 2026-12-24</code>).</li>
+<li><strong>Distribution and friction:</strong> Etsy, coastal shops, wedding venues. Discovery is the whole problem.</li>
+<li><strong>Economics:</strong> $45 print, less about $15 printing, $7 shipping and $4.50 fees, leaves about $18.50 before ads <code>estimate</code>.</li>
+<li><strong>Risks:</strong> say "predicted tide, not for navigation". Check the licence for non-US data. Easy to copy.</li>
+<li><strong>Fastest disproof:</strong> list 5 real beaches on Etsy with a $30 ad cap. Fail if there are no sales in 300 visits.</li>
+</ul>
+<h3>10. Accessible agenda-packet builder — 64</h3>
+<ul>
+<li><strong>What:</strong> write the agenda once, publish an accessible web page and tagged PDF, instead of repairing PDFs later.</li>
+<li><strong>Customer, pain, frequency:</strong> clerks, every meeting. Deadline 26 April 2027 for populations of 50,000 or more, 26 April 2028 for smaller places and special districts (<a href="https://www.federalregister.gov/documents/2026/04/20/2026-07663/extension-of-compliance-dates-for-nondiscrimination-on-the-basis-of-disability-accessibility-of-web">Federal Register</a> <code>official, 2026-12-24</code>).</li>
+<li><strong>Willingness to pay:</strong> a vendor estimates accessible agendas add 20% to 40% to preparation time (<a href="https://publicinput.com/wp/ada-compliance-in-public-meetings-risks-that-clerks-need-to-know/">PublicInput</a> <code>competitor-authored, 2026-12-24</code>). An SBA slide suggests roughly $6,000 to $12,000 upfront per small city (<a href="https://advocacy.sba.gov/?p=35072">SBA Advocacy</a> <code>official, 2026-12-24</code>).</li>
+<li><strong>Alternatives:</strong> Streamline's DocAccess and CivicPlus (search summary, no prices found).</li>
+<li><strong>Build, running cost, upkeep:</strong> medium to high. Tagged PDF is fiddly, and packets include other people's scans.</li>
+<li><strong>Distribution and friction:</strong> associations and clerk networks. Slow budgets, and the deadline already moved once.</li>
+<li><strong>Economics:</strong> $49 a month leaves about $47 <code>estimate</code>.</li>
+<li><strong>Risks:</strong> never promise legal compliance. Hosting public records adds duties.</li>
+<li><strong>Fastest disproof:</strong> rebuild two real packets and show 10 clerks. Fail if attachments, not agendas, are most of the pain.</li>
+</ul>
+<h3>11. Pool-permit sheet for fence contractors — 64</h3>
+<ul>
+<li><strong>What:</strong> a short weekly list of new pool permits in one metro, sold to fence contractors. The premise that pools usually need a barrier is background knowledge I did not source <code>estimate</code>.</li>
+<li><strong>Customer, pain, frequency:</strong> contractors wanting early leads, weekly.</li>
+<li><strong>Willingness to pay:</strong> DataSignal lists $99 to $499 a month for Florida roofing permits (<a href="https://datasignalai.pages.dev/contractors">DataSignal</a> <code>vendor, 2026-12-24</code>); Shovels lists $599 (<a href="https://aws.amazon.com/marketplace/pp/prodview-acu5gjcotmk4c">AWS Marketplace</a> <code>vendor, 2026-12-24</code>).</li>
+<li><strong>Alternatives:</strong> over a dozen permit scrapers on Apify, one at $10 per 1,000 rows (<a href="https://apify.com/larkmoor/us-building-permits">example</a> <code>vendor, 2026-12-24</code>). Raw data is a commodity.</li>
+<li><strong>Build, running cost, upkeep:</strong> one city is easy. Each new city is another fragile feed.</li>
+<li><strong>Distribution and friction:</strong> calls, plus the same buyers as the fence kit. Leads must turn into jobs quickly or they cancel.</li>
+<li><strong>Economics:</strong> $49 a month leaves about $47 <code>estimate</code>. Capped by contractors per metro.</li>
+<li><strong>Risks:</strong> homeowner names and addresses. Check portal terms and mail or call rules.</li>
+<li><strong>Fastest disproof:</strong> hand-build four weekly sheets for 5 contractors. Fail if nobody books an estimate.</li>
+</ul>
+<h3>12. Chimney inspection report writer — 64</h3>
+<ul>
+<li><strong>What:</strong> guided inspection with photos, producing a plain-language homeowner report.</li>
+<li><strong>Customer, pain, frequency:</strong> sweeps, most jobs in season.</li>
+<li><strong>Willingness to pay:</strong> SweepNspect lists $49 a month, but looks like an early-access offer (<a href="https://sweepnspect-website.pages.dev/">SweepNspect</a> <code>vendor, 2026-12-24</code>). Homeowners pay $150 to $1,000 for a Level 2 inspection (<a href="https://www.fixr.com/costs/chimney-inspection">Fixr</a> <code>third-party, 2026-12-24</code>).</li>
+<li><strong>Alternatives:</strong> Chimspect (<a href="https://apps.apple.com/us/app/id1359289262">App Store</a> <code>vendor, 2026-12-24</code>), QuoteIQ from $29.99, a free ServiceTitan template (<a href="https://www.servicetitan.com/templates/chimney-sweep/inspection-report">ServiceTitan</a> <code>vendor, 2026-12-24</code>). No complaints surfaced.</li>
+<li><strong>Build, running cost, upkeep:</strong> low to medium, near-identical to the hood report.</li>
+<li><strong>Distribution and friction:</strong> trade associations and calls. Avoid launching in autumn, their busy season <code>estimate</code>.</li>
+<li><strong>Economics:</strong> $29 a month leaves about $27.80 <code>estimate</code>.</li>
+<li><strong>Risks:</strong> NFPA 211 text is copyrighted. Reports can end up in insurance disputes.</li>
+<li><strong>Fastest disproof:</strong> redo 5 old reports for 5 sweeps. Fail if none would swap their current method.</li>
+</ul>
+<h3>13. Court-interpreter claim calculator — 62</h3>
+<ul>
+<li><strong>What:</strong> log the assignment, apply that court's rules, fill in its claim form.</li>
+<li><strong>Customer, pain, frequency:</strong> freelance interpreters, each assignment.</li>
+<li><strong>Why software fits:</strong> rules differ by court. Northern Illinois pays no travel time under 50 miles (<a href="https://www.ilnd.uscourts.gov/_assets/_documents/_forms/_public/CONTRACT%20INTERPRETER%20LOCAL%20TRAVEL%20EXPENSE%20FORM.pdf">ILND form</a> <code>official, 2026-12-24</code>); Idaho pays mileage after 30 miles and travel time after 40 (<a href="https://isc.idaho.gov/interpreters/Interpreter_Invoice-Instructions.pdf">Idaho</a> <code>official, 2026-12-24</code>); Middle Florida counts travel in the day rate (<a href="https://www.flmd.uscourts.gov/sites/flmd/files/forms/flmd-2026-interpreter-claim-for-compensation-and-expenses-effective-07-01-2026.pdf">FLMD</a> <code>official, 2026-12-24</code>).</li>
+<li><strong>Willingness to pay:</strong> none found, and no complaints either. That is why demand scores 2.</li>
+<li><strong>Alternatives:</strong> OneTerp, usage-priced (<a href="https://www.capterra.com/p/10048974/OneTerp/">Capterra</a> <code>third-party, 2026-12-24</code>); interpretingWorks (<a href="https://apps.apple.com/app/id6477602063">App Store</a> <code>vendor, 2026-12-24</code>); free court forms.</li>
+<li><strong>Build, running cost, upkeep:</strong> low for five courts. Forms change, sometimes twice a year.</li>
+<li><strong>Distribution and friction:</strong> interpreter associations. An interpreter who works for one court needs no tool.</li>
+<li><strong>Economics:</strong> $9 a month leaves about $8.40; 300 users is about $2,530 a month <code>estimate</code>.</li>
+<li><strong>Risks:</strong> case details are sensitive, so store them locally. Wrong claims to a court are serious.</li>
+<li><strong>Fastest disproof:</strong> ask 10 interpreters how many courts they billed last quarter. Fail if the median is under 3.</li>
+</ul>
+<h3>14. Property inspection reports — 61</h3>
+<ul>
+<li><strong>What:</strong> dated move-in and move-out photo record for deposits.</li>
+<li><strong>Customer, pain, frequency:</strong> small landlords, at each turnover.</li>
+<li><strong>Rule:</strong> California AB 2801 requires photos at move-in, after move-out and after repairs that will be deducted (<a href="https://www.sf.gov/upcoming-changes-to-security-deposit-laws-photograph-requirements">San Francisco</a> <code>official, 2026-12-24</code>). Results conflict on start dates.</li>
+<li><strong>Alternatives:</strong> RentCheck, reported free for individual landlords up to 10 units (<a href="https://www.trustradius.com/products/rentcheck/pricing">TrustRadius</a> <code>third-party, 2026-12-24</code>), though its own page lists $1.25 per unit a month with a 14-day trial (<a href="https://www.getrentcheck.com/roi">RentCheck</a> <code>vendor, 2026-12-24</code>). myInspections has an $8 landlord plan and a free version (<a href="https://www.capterra.com/p/10029009/myInspections/">Capterra</a> <code>third-party, 2026-12-24</code>). <strong>This contradicts the "no unit minimums" wedge in <code>DECISIONS.md</code>.</strong></li>
+<li><strong>Willingness to pay:</strong> weak for small landlords. A phone camera also satisfies most of the need.</li>
+<li><strong>Build, running cost, upkeep:</strong> low; already being prototyped.</li>
+<li><strong>Distribution and friction:</strong> landlord forums and associations. Used a few times a year, so easily forgotten.</li>
+<li><strong>Economics:</strong> $15 per turnover leaves about $14.25 <code>estimate</code>.</li>
+<li><strong>Risks:</strong> photos of tenants' homes. Do not suggest it decides what may be deducted.</li>
+<li><strong>Fastest disproof:</strong> ask 10 small landlords to compare it with free RentCheck. Fail if fewer than 4 prefer it.</li>
+</ul>
+<h3>15. Lead-safe renovation job binder (RRP) — 61</h3>
+<ul>
+<li><strong>What:</strong> checklist, photos and signed notices for work on pre-1978 homes, kept for three years.</li>
+<li><strong>Customer, pain, frequency:</strong> renovators and painters, each qualifying job.</li>
+<li><strong>Rule and pain:</strong> firms must keep records three years. ReArch paid $18,715 in 2026 over alleged violations (<a href="https://www.constructionowners.com/news/rearch-company-reaches-epa-settlement-over-lead-safety-violations-at-new-hampshire-housing-renovation">Construction Owners</a> <code>third-party, 2026-12-24</code>).</li>
+<li><strong>Alternatives:</strong> the EPA's free checklist (<a href="https://www.epa.gov/lead/sample-renovation-recordkeeping-checklist">EPA</a> <code>official, 2026-12-24</code>); LeadSafe Job Binder at $7.99 a month (<a href="https://apps.apple.com/app/id6792638807">App Store</a> <code>vendor, 2026-12-24</code>); Lead Masters, free (<a href="https://apps.apple.com/us/app/lead-masters/id6470849379">App Store</a> <code>vendor, 2026-12-24</code>).</li>
+<li><strong>Willingness to pay:</strong> capped near $8 a month by that app.</li>
+<li><strong>Build, running cost, upkeep:</strong> low.</li>
+<li><strong>Distribution and friction:</strong> training providers could bundle it. Many non-compliant firms do not see a problem.</li>
+<li><strong>Economics:</strong> $49 a year leaves about $47 <code>estimate</code>.</li>
+<li><strong>Risks:</strong> never claim it proves compliance. Some states run their own programmes.</li>
+<li><strong>Fastest disproof:</strong> ask 5 RRP trainers whether they would hand it out. Fail if they already give paper forms and see no need.</li>
+</ul>
+<h3>16. Family logic-puzzle book — 60</h3>
+<ul>
+<li><strong>What:</strong> answer questions about your relatives, get a printable book of logic-grid puzzles that are proven to have one solution. The most original software here.</li>
+<li><strong>Customer, pain, frequency:</strong> gift buyers, once a year.</li>
+<li><strong>Willingness to pay:</strong> adjacent only. A cover-personalised crossword book is $11 (<a href="https://bookscloud.io/products/great-grandmas-book-of-crosswords-100-novelty-crossword-puzzles-paperback">Bookscloud</a> <code>vendor, 2026-12-24</code>); Uncommon Goods sells a <a href="https://uncommongoods.com/product/personalized-crossword-print">personalised crossword print</a> <code>vendor, 2026-12-24</code>.</li>
+<li><strong>Alternatives:</strong> Fiverr makers of custom crossword books (<a href="https://fiverr.com/nafretiti/create-custom-themed-crossword-puzzles">Fiverr</a> <code>vendor, 2026-12-24</code>). I found no custom logic-grid book.</li>
+<li><strong>Build, running cost, upkeep:</strong> medium. A constraint solver and good clue wording. No paid inference.</li>
+<li><strong>Distribution and friction:</strong> Etsy and puzzle groups. The questionnaire is work, and buyers must grasp the idea quickly.</li>
+<li><strong>Economics:</strong> $24 download leaves about $23 <code>estimate</code>.</li>
+<li><strong>Risks:</strong> family details, so generate in the browser. Awkward clues ruin gifts.</li>
+<li><strong>Fastest disproof:</strong> make 5 for friends of friends at $15. Fail if recipients do not finish even one puzzle.</li>
+</ul>
+<h3>17. Cottage-food label and batch sheet — 59</h3>
+<ul>
+<li><strong>What:</strong> recipe in, state-correct label and batch record out. Suits bakers and honey or jam sellers.</li>
+<li><strong>Customer, pain, frequency:</strong> home food sellers, each new product.</li>
+<li><strong>Rule:</strong> states differ. Michigan wants sub-ingredients and metric weights (<a href="https://www.michigan.gov/mdard/food-dairy/cottage-food/labeling">Michigan</a> <code>official, 2026-12-24</code>); Minnesota wants a set "homemade" notice (<a href="https://extension.umn.edu/cottage-food/labeling-cottage-food-items">Minnesota</a> <code>official, 2026-12-24</code>).</li>
+<li><strong>Alternatives:</strong> ReciPal (<a href="https://www.recipal.com/nutrition-labels/cottage-foods">ReciPal</a> <code>vendor, 2026-12-24</code>), BulkWork Suite (<a href="https://scriptstribe.com/production/cottage-food-calculator-suite.html">Scriptstribe</a> <code>vendor, 2026-12-24</code>), Etsy spreadsheets. No prices or complaints found.</li>
+<li><strong>Willingness to pay:</strong> unproven, and these are small hobby budgets.</li>
+<li><strong>Build, running cost, upkeep:</strong> low per state. 50 sets of rules is the upkeep.</li>
+<li><strong>Distribution and friction:</strong> farmers' market groups and extension courses.</li>
+<li><strong>Economics:</strong> $29 a year leaves about $27.80 <code>estimate</code>.</li>
+<li><strong>Risks:</strong> a missed allergen can hurt someone.</li>
+<li><strong>Fastest disproof:</strong> a free single-state tool. Fail if under 5% of users would pay $9 for saved labels.</li>
+</ul>
+<h3>18. Personalised map and route prints — 56</h3>
+<ul>
+<li><strong>What:</strong> posters of a place or a recorded route.</li>
+<li><strong>Customer, pain, frequency:</strong> gift buyers and runners, once per event.</li>
+<li><strong>Willingness to pay:</strong> proven. Etsy route posters run from about $14 to $56 (<a href="https://www.etsy.com/listing/1259302151">Etsy</a> <code>vendor, 2026-12-24</code>).</li>
+<li><strong>Alternatives:</strong> PathPosters (<a href="https://www.producthunt.com/posts/pathposters">Product Hunt</a> <code>third-party, 2026-12-24</code>), Mapiful (<a href="https://au.trustpilot.com/review/www.mapiful.com">Trustpilot</a> <code>third-party, 2026-12-24</code>), MyAdventureMaps (<a href="https://ie.trustpilot.com/review/myadventuremaps.com">Trustpilot</a> <code>third-party, 2026-12-24</code>) and many Etsy shops. Crowded and easy to copy.</li>
+<li><strong>Build, running cost, upkeep:</strong> low.</li>
+<li><strong>Distribution and friction:</strong> paid ads or marketplace ranking against established sellers. This is what kills it.</li>
+<li><strong>Economics:</strong> $40 less about $26 of printing, shipping and fees leaves $14 before ads <code>estimate</code>. One ad-driven sale can wipe that out.</li>
+<li><strong>Risks:</strong> map-data attribution and Strava's terms were not checked.</li>
+<li><strong>Fastest disproof:</strong> 5 listings with $50 of ads. Fail if ad cost per sale is over $14.</li>
+</ul>
+<h3>19. Offline caption auditor for meeting video — 56</h3>
+<ul>
+<li><strong>What:</strong> check a folder of caption files for gaps, speed and sync, fix the easy ones and export an audit list.</li>
+<li><strong>Customer, pain, frequency:</strong> local-government media staff, each meeting plus old archives.</li>
+<li><strong>Rule:</strong> the same accessibility rule and dates as idea 10. Video needs captions under it (<a href="https://www.3playmedia.com/blog/ada-title-ii-for-public-entities/">3Play</a> <code>competitor-authored, 2026-12-24</code>).</li>
+<li><strong>Alternatives:</strong> Subtitle Edit, free (<a href="https://www.videohelp.com/software/subtitle-edit">VideoHelp</a> <code>third-party, 2026-12-24</code>); a Mac subtitle checker (<a href="https://flaviocopes.com/apps/subtitle-checker/">Flavio Copes</a> <code>vendor, 2026-12-24</code>); free browser checkers.</li>
+<li><strong>Willingness to pay:</strong> none found for checking alone. Buyers want captions made, not marked.</li>
+<li><strong>Build, running cost, upkeep:</strong> low, runs locally.</li>
+<li><strong>Distribution and friction:</strong> local-government media groups, slow purchasing.</li>
+<li><strong>Economics:</strong> $199 a year leaves about $193 <code>estimate</code>.</li>
+<li><strong>Risks:</strong> software cannot judge whether the words are right.</li>
+<li><strong>Fastest disproof:</strong> audit 3 cities' public archives free. Fail if nobody asks for the rest.</li>
+</ul>
+<h3>20. Estate-sale lot sheet and tag printer — 54</h3>
+<ul>
+<li><strong>What:</strong> photograph items by room, get price tags, lot sheets and a family settlement report.</li>
+<li><strong>Customer, pain, frequency:</strong> small estate liquidators, each sale.</li>
+<li><strong>Alternatives and price:</strong> PROSALE from $29 a month with inventory and label printing (<a href="https://www.softwareadvice.com/retail/prosale-profile">Software Advice</a> <code>third-party, 2026-12-24</code>); Xpert Auction at $295 per user (<a href="https://www.capterra.com/p/146086/Xpert-Auction-Software/">Capterra</a> <code>third-party, 2026-12-24</code>).</li>
+<li><strong>Willingness to pay:</strong> thin. The only complaint found was slow photo uploads in PROSALE.</li>
+<li><strong>Build, running cost, upkeep:</strong> medium. Label printers and offline sync. Pricing items is judgement, not software.</li>
+<li><strong>Distribution and friction:</strong> public sale directories make them findable <code>estimate</code>. Habits are strong.</li>
+<li><strong>Economics:</strong> $19 a month leaves about $18 <code>estimate</code>.</li>
+<li><strong>Risks:</strong> photos of a deceased person's belongings, and money owed to families.</li>
+<li><strong>Fastest disproof:</strong> attend 3 local sales and watch setup. Fail if tagging is not among the top two time costs.</li>
+</ul>
+<h3>21. Property-tax appeal evidence packet — 52</h3>
+<ul>
+<li><strong>What:</strong> flat-fee comparable-sales packet for a homeowner to file.</li>
+<li><strong>Customer, pain, frequency:</strong> homeowners, yearly, in a short window.</li>
+<li><strong>Willingness to pay:</strong> Ownwell is reported to take 25% to 35% of savings (<a href="https://www.moneycrashers.com/ownwell-review/">Money Crashers</a> <code>third-party, 2026-12-24</code>). Reviews complain about billing and cancellation (<a href="https://www.trustpilot.com/review/ownwell.com?page=2">Trustpilot</a> <code>third-party, 2026-12-24</code>).</li>
+<li><strong>Alternatives:</strong> AppealDesk's $49 packet, which is this exact idea (<a href="https://www.appealdesk.com/blog/ownwell-pricing-review">AppealDesk</a> <code>competitor-authored, 2026-12-24</code>). Counties point out that appealing is free (<a href="https://www.ajc.com/news/2025/07/some-companies-offer-paid-help-with-taxes-county-officials-say-its-free">AJC</a> <code>third-party, 2026-12-24</code>).</li>
+<li><strong>Build, running cost, upkeep:</strong> high. Sales data differs by county and may need a licence <code>estimate</code>.</li>
+<li><strong>Distribution and friction:</strong> expensive consumer search ads, one short season.</li>
+<li><strong>Economics:</strong> $49 leaves about $47 before sales data and ads <code>estimate</code>.</li>
+<li><strong>Risks:</strong> some states regulate paid tax representatives. Check before offering advice.</li>
+<li><strong>Fastest disproof:</strong> build 10 packets by hand in one county. Fail if fewer than 6 show a real case.</li>
+</ul>
+<h3>22. Backyard Studio fit/cost/scope packet — 52</h3>
+<ul>
+<li><strong>What:</strong> will it fit, roughly what will it cost, and a scope contractors can bid on.</li>
+<li><strong>Customer, pain, frequency:</strong> homeowners, perhaps once a decade <code>estimate</code>.</li>
+<li><strong>Willingness to pay:</strong> real for design. Yardzen lists packages from $995 to $1,995 (<a href="https://yardzen.com/packages">Yardzen</a> <code>vendor, 2026-12-24</code>). Nothing found shows people paying for a <em>scope packet</em> without a designer.</li>
+<li><strong>Alternatives:</strong> free or cheap apps such as Yard AI (<a href="https://apps.apple.com/us/app/id6747615328">App Store</a> <code>vendor, 2026-12-24</code>) and iScape, listed at $29.99 a month for Pro (<a href="https://dupple.com/learn/best-ai-landscape-design-tools">Dupple</a> <code>third-party, 2026-12-24</code>); free contractor estimates.</li>
+<li><strong>Build, running cost, upkeep:</strong> medium to high. Local costs, setbacks and rules go stale.</li>
+<li><strong>Distribution and friction:</strong> a new customer every time, against funded brands.</li>
+<li><strong>Economics:</strong> $79 leaves about $76 before ads <code>estimate</code>.</li>
+<li><strong>Risks:</strong> wrong cost or setback figures cause real harm. Contractors may ignore the packet.</li>
+<li><strong>Fastest disproof:</strong> give 5 finished packets to 10 contractors. Fail if fewer than 5 would bid from one without a visit first.</li>
+</ul>
+<h3>23. Product video from supplied photos — 44</h3>
+<ul>
+<li><strong>What:</strong> short product clips from still photos.</li>
+<li><strong>Customer, pain, frequency:</strong> small online sellers, each product.</li>
+<li><strong>Alternatives:</strong> Shopify's AI Product Video app from $0.99 a month (<a href="https://apps.shopify.com/ai-product-video">Shopify</a> <code>vendor, 2026-12-24</code>); Animate Product AI from $6.50 (<a href="https://apps.shopify.com/animate-image">Shopify</a> <code>vendor, 2026-12-24</code>); CapCut and Amazon have free options (<a href="https://www.heygen.com/blog/best-ai-video-tools-ecommerce-product-videos">HeyGen roundup</a> <code>competitor-authored, 2026-12-24</code>).</li>
+<li><strong>Willingness to pay:</strong> exists, but falling prices take it away. One review says Creatify retired its standalone product-video tool in 2026 (search summary).</li>
+<li><strong>Build, running cost, upkeep:</strong> template video is cheap. Matching generated video needs heavy paid inference, which the brief rules out.</li>
+<li><strong>Distribution and friction:</strong> app stores full of rivals.</li>
+<li><strong>Economics:</strong> $9 a month leaves about $8.40 before rendering <code>estimate</code>.</li>
+<li><strong>Risks:</strong> supplied-photo rights, and motion that misrepresents the product.</li>
+<li><strong>Fastest disproof:</strong> show 10 sellers your clip beside a $0.99 app's. Fail if they cannot tell why yours costs more.</li>
+</ul>
+<h3>24. Desk departure board — 39</h3>
+<ul>
+<li><strong>What:</strong> a small physical board showing your next trains.</li>
+<li><strong>Customer, pain, frequency:</strong> commuters and train fans, one purchase.</li>
+<li><strong>Willingness to pay:</strong> one eBay seller lists a UK version at about £85 (<a href="https://www.ebay.com/itm/157621697848">eBay</a> <code>vendor, 2026-12-24</code>).</li>
+<li><strong>Alternatives:</strong> a phone. No consumer rivals surfaced, but the search was thin.</li>
+<li><strong>Build, running cost, upkeep:</strong> high. Parts, assembly, certification, shipping, returns, and a data feed that must work for years.</li>
+<li><strong>Distribution and friction:</strong> marketplaces and hobby press.</li>
+<li><strong>Economics:</strong> $119 less about $84 of parts, shipping and fees leaves $35 before returns <code>estimate</code>.</li>
+<li><strong>Risks:</strong> electrical safety and radio approval, feed licences, stock.</li>
+<li><strong>Fastest disproof:</strong> a pre-order page with a rendered image clearly marked as a concept. Fail under 20 sign-ups in 500 visits.</li>
+</ul>
+<h2>Searched and left out</h2>
+<ul>
+<li><strong>Farriers:</strong> at least four dedicated apps, one with a free tier (<a href="https://www.capterra.com/p/10183106/FarrierPlanner/">FarrierPlanner</a> <code>third-party, 2026-12-24</code>).</li>
+<li><strong>Piano tuners:</strong> Gazelle, Mazurka Suite at $29.99 a month (<a href="https://mazurka-suite.web.app/">Mazurka</a> <code>vendor, 2026-12-24</code>), PianoCal and Vivace already share a small trade.</li>
+<li><strong>Church bookkeepers:</strong> ChurchTrac is listed from $9 a month (<a href="https://capterra.com/p/125787/ChurchTrac/">Capterra</a> <code>third-party, 2026-12-24</code>). People do complain about Aplos price rises, but a cheap switch exists.</li>
+<li><strong>Small cemeteries:</strong> Cemify from $799 a year (<a href="https://www.cemify.com/learn/pricing">Cemify</a> <code>vendor, 2026-12-24</code>), but Everspot is listed as free.</li>
+</ul></main></body></html>
