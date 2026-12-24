@@ -212,6 +212,7 @@ table.prices,table.compare,table.bids{border-collapse:collapse;width:100%}
  .layout{grid-template-columns:1fr}.sheets{grid-template-columns:1fr 1fr;gap:12px}
  .grid4{grid-template-columns:1fr 1fr}.allow{grid-template-columns:1fr 1fr 1fr}.allow>:first-child{grid-column:1/-1}
  .bids thead th{width:136px}.bids thead th:first-child{width:112px}.bids thead th:nth-child(2){width:76px}.bids th:first-child,.compare th:first-child,.compare td:first-child{position:sticky;left:0;background:var(--ground);z-index:1;font-size:14.5px;line-height:1.3}.compare tbody th{width:92px}
+ .prices{min-width:620px}.prices tbody th{width:92px;font-size:14.5px;line-height:1.3}.prices td:nth-child(2){font-size:14px}.prices td .field{width:76px}.prices td,.prices th{padding-right:6px}
  .yard-form h1,.doc h1,.packet-form h1{font-size:30px}.lede{font-size:17px}
 }
 @media (prefers-reduced-motion:no-preference){.btn,.palette button{transition:background .12s}}

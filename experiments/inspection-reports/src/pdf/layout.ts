@@ -54,20 +54,26 @@ export class Doc {
     if (typeof document === 'undefined') return [...r.text].length * size;
     const g = document.createElement('canvas').getContext('2d')!; g.font = this.canvasFont(face, size); return g.measureText(r.text).width + 1;
   }
-  width(t: string, size = 9.5, face: Face = 'regular'): number { return this.runs(t, this.faces[face]).reduce((n, r) => n + this.runWidth(r, size, face), 0); }
+  private widths = new Map<string, number>();
+  width(t: string, size = 9.5, face: Face = 'regular'): number {
+    const key = `${face}|${size}|${t}`, hit = this.widths.get(key); if (hit !== undefined) return hit;
+    const w = this.measure(t, size, face); this.widths.set(key, w); return w;
+  }
+  private measure(t: string, size: number, face: Face): number { return this.runs(t, this.faces[face]).reduce((n, r) => n + this.runWidth(r, size, face), 0); }
   wrap(t: string, width: number, size = 9.5, face: Face = 'regular'): string[] {
     const lines: string[] = [];
     for (const para of t.replace(/\r/g, '').replace(/\t/g, ' ').split('\n')) {
-      let line = '';
+      // Words are measured once and added up, so a very long note stays quick to lay out.
+      const space = this.width(' ', size, face); let line = '', lw = 0;
       for (let word of para.split(/ +/)) {
-        while (this.width(word, size, face) > width) {
-          if (line) { lines.push(line); line = ''; }
-          const chars = [...word]; let n = chars.length - 1;
-          while (n > 1 && this.width(chars.slice(0, n).join(''), size, face) > width) n--;
-          lines.push(chars.slice(0, n).join('')); word = chars.slice(n).join('');
+        if (this.width(word, size, face) > width) {
+          if (line) { lines.push(line); line = ''; lw = 0; }
+          let part = '', pw = 0;
+          for (const ch of word) { const c = this.width(ch, size, face); if (part && pw + c > width) { lines.push(part); part = ''; pw = 0; } part += ch; pw += c; }
+          word = part;
         }
-        const next = line ? `${line} ${word}` : word;
-        if (this.width(next, size, face) > width) { lines.push(line); line = word; } else line = next;
+        const ww = this.width(word, size, face);
+        if (line && lw + space + ww > width) { lines.push(line); line = word; lw = ww; } else { lw += (line ? space : 0) + ww; line = line ? `${line} ${word}` : word; }
       }
       lines.push(line);
     }
