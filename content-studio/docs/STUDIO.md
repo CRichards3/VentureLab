@@ -72,6 +72,12 @@ Rules that keep films repeatable: a scene depends only on the time it is given, 
 
 Neither can tell you if a film is boring. Watch it.
 
+**The opening test.** Print pictures at 0.05, 0.6, 1.2 and 2.2 seconds, side by side. If two neighbours look the same, the opening is a still picture and needs rebuilding. Six of our own openings failed this and were redone.
+```bash
+node tools/stills.mjs coffee --v nothing --t 0.05,0.6,1.2,2.2 --sheet check.jpg --cols 4 --w 300
+```
+**Too slow?** `node tools/weigh.mjs coffee` counts the triangles at each moment. Above about two million, simplify what is far away.
+
 ## Tools we compared
 | Tool | Verdict | Why |
 |---|---|---|
