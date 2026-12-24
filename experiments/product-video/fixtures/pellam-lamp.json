@@ -312,15 +312,6 @@
      "factIds": [
       "bal"
      ]
-    },
-    {
-     "id": "callouts-2-c3",
-     "slot": "c3",
-     "text": "1.9 kg",
-     "sub": "Steel base",
-     "factIds": [
-      "base"
-     ]
     }
    ]
   },
@@ -368,9 +359,9 @@
     "desk"
    ],
    "crop": {
-    "x": 0.5,
-    "y": 0.5,
-    "zoom": 1.1
+    "x": 0.28,
+    "y": 0.74,
+    "zoom": 1
    },
    "lines": [
     {

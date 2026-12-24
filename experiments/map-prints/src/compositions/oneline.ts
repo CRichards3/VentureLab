@@ -8,7 +8,7 @@ import { fill, fmtDate, fmtInt, group, Kit, Path, stroke } from './kit';
 /** Rotation that lays the great circle a→b along the equator with its midpoint at 0,0 */
 export function legRotation(a: LL, b: LL): [number, number, number] {
   const mid = geoInterpolate([a.lon, a.lat], [b.lon, b.lat])(0.5) as [number, number], r = Math.PI / 180; const φ1 = mid[1] * r, λ = (b.lon - mid[0]) * r, φ2 = b.lat * r;
-  const brg = Math.atan2(Math.sin(λ) * Math.cos(φ2), Math.cos(φ1) * Math.sin(φ2) - Math.sin(φ1) * Math.cos(φ2) * Math.cos(λ)); return [-mid[0], -mid[1], 90 - brg / r];
+  const brg = Math.atan2(Math.sin(λ) * Math.cos(φ2), Math.cos(φ1) * Math.sin(φ2) - Math.sin(φ1) * Math.cos(φ2) * Math.cos(λ)); return [-mid[0], -mid[1], brg / r - 90];
 }
 /** Each leg gets its own strip map, turned so the straight line between the two stops runs up (or down) the page. The strips
  *  alternate direction, so one unbroken line runs through the whole trip. After Ogilby's road strips of 1675. */

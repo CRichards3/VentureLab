@@ -1,0 +1,101 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Venture Lab</title><style>:root{--ink:#17201c;--line:#c9d2cd;--bg:#f3f6f4;--link:#0b5d43}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:820px;margin:0 auto;padding:28px 20px 80px;overflow-wrap:anywhere}h1{font-size:clamp(30px,5vw,42px);line-height:1.1;letter-spacing:-.02em}h2{font-size:26px;line-height:1.2;margin:44px 0 10px}h3{font-size:20px;margin:28px 0 6px}a{color:var(--link);text-underline-offset:3px}a:focus-visible{outline:3px solid #e0a100;outline-offset:3px}.t{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;font-size:16px;overflow-wrap:normal}th,td{text-align:left;vertical-align:top;padding:8px 14px 8px 0;border-bottom:1px solid var(--line)}pre{background:#fff;border:1px solid var(--line);padding:12px 14px;overflow-x:auto}code{font:15px/1.5 ui-monospace,Menlo,Consolas,monospace}li{margin:5px 0}nav a{display:inline-block;padding:10px 0}</style></head><body><main><nav><a href="../index.html">Venture Lab home</a></nav><h1>Venture Lab</h1>
+<p>Six working product prototypes, eight researched channel concepts, one pilot film and four style tests.</p>
+<p><strong>Open <code>preview/index.html</code> in a browser.</strong> It works offline and links to everything. Then read <code>MORNING_BRIEFING.md</code>.</p>
+<p>Nothing here has been published, deployed, bought or sent to anyone. All customer data is invented.</p>
+<h2>What is where</h2>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>preview/</code></td>
+<td>Homepage, all six prototypes as single files, and every document as a web page (<code>preview/docs/</code>)</td>
+</tr>
+<tr>
+<td><code>experiments/&lt;product&gt;/</code></td>
+<td>Source, tests, screenshots, <code>README.md</code>, <code>RESEARCH.md</code>, <code>BUSINESS.md</code></td>
+</tr>
+<tr>
+<td><code>content-studio/</code></td>
+<td>Film renderer, finished MP4s with timed scripts, break-even workbook</td>
+</tr>
+<tr>
+<td><code>channels/</code></td>
+<td>Eight briefs, ranking, platform rules, 30-day plan</td>
+</tr>
+<tr>
+<td><code>research/</code></td>
+<td>24 scored ideas and the evidence log</td>
+</tr>
+<tr>
+<td><code>reports/</code></td>
+<td>What was tested and what was found</td>
+</tr>
+<tr>
+<td><code>shared/</code></td>
+<td>Build rules and the scripts below</td>
+</tr>
+</tbody>
+</table></div>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Product</th>
+<th>Folder</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plainwater, water-quality reports</td>
+<td><code>experiments/water-reports</code></td>
+</tr>
+<tr>
+<td>Postline, fence quotes</td>
+<td><code>experiments/fence-quotes</code></td>
+</tr>
+<tr>
+<td>Asfound, before-and-after inspections</td>
+<td><code>experiments/inspection-reports</code></td>
+</tr>
+<tr>
+<td>Hachure, map prints</td>
+<td><code>experiments/map-prints</code></td>
+</tr>
+<tr>
+<td>Backyard Studio, yard plans and bid packets</td>
+<td><code>experiments/backyard-studio</code></td>
+</tr>
+<tr>
+<td>Specreel, product videos</td>
+<td><code>experiments/product-video</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Run one from source</h2>
+<p>Needs Node 22 or newer. From the product's folder:</p>
+<pre><code class="language-bash">npm ci
+</code></pre>
+<pre><code class="language-bash">npm run dev
+</code></pre>
+<pre><code class="language-bash">npm test
+</code></pre>
+<p><code>npm run build</code> makes a single offline HTML file and copies it to <code>preview/</code>. Commands are the same in every product and in <code>content-studio/</code>.</p>
+<h2>Check everything</h2>
+<p>Unit tests and browser checks for all projects. Browser checks need Playwright with Chromium, and film export also needs ffmpeg.</p>
+<pre><code class="language-bash">bash shared/check_all.sh
+</code></pre>
+<p>If Playwright is missing:</p>
+<pre><code class="language-bash">npm install -g playwright &amp;&amp; npx playwright install chromium
+</code></pre>
+<h2>Rebuild the homepage, documents and ZIP</h2>
+<p>Needs Python 3 with <code>markdown</code> and <code>pillow</code>, plus ffmpeg.</p>
+<pre><code class="language-bash">python3 shared/build_home.py &amp;&amp; python3 shared/build_docs.py
+</code></pre>
+<pre><code class="language-bash">bash shared/package.sh
+</code></pre>
+<h2>Continue with Claude Code</h2>
+<p>Open this folder. <code>CLAUDE.md</code> holds the working rules, <code>PROGRESS.md</code> the state, <code>DECISIONS.md</code> the reasons, and the end of <code>MORNING_BRIEFING.md</code> the next steps.</p></main></body></html>

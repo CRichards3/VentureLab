@@ -81,7 +81,7 @@ export function Landing() {
       </section>
       <section className="limits">
         <h2>What it will not do</h2>
-        <ul><li>No 3D view and no picture of your house with a new patio pasted in. Plenty of free apps do that.</li><li>It does not know your prices. It starts from published US ranges and placeholders, says which is which, and lets you type over all of them.</li><li>It is not a survey, an engineer or a permit drawing. Retaining walls, drainage and gas lines need a professional.</li><li>It does not sell your details to contractors. There is no account, and nothing leaves your browser.</li></ul>
+        <ul><li>No 3D view and no picture of your house with a new patio pasted in. Other apps do that.</li><li>It does not know your prices. It starts from published US ranges and placeholders, says which is which, and lets you type over all of them.</li><li>It is not a survey, an engineer or a permit drawing. Retaining walls, drainage and gas lines need a professional.</li><li>It does not sell your details to contractors. There is no account, and nothing leaves your browser.</li></ul>
         <a className="btn" href="#/app/yard">Plan my yard</a>
       </section>
     </main>

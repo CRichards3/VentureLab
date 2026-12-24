@@ -44,8 +44,8 @@ export const GUIDANCE_NOTES = {
   chairPull: 'Guides give 30 to 36 in. from the table edge for a pulled-out chair.',
   wood: 'Model International Fire Code 307.4.2: 25 ft from a structure or combustible material for an open recreational fire. Local amendments differ (we saw 10, 12 and 15 ft). Check your local code.',
   portable: 'Model International Fire Code: 15 ft from a structure or combustible material for a portable outdoor fireplace. Check your local code and the maker\'s manual.',
-  gas: 'No single code figure found. 10 ft is a cautious starting point used by some cities for contained fires. The burner maker\'s manual and your local code decide.',
-  overhead: 'We found no published figure for overhead clearance. 10 ft measured sideways from any canopy or pergola is our own cautious assumption.',
+  gas: 'No code figure found for gas. 10 ft is our starting point, not a rule. The burner maker\'s manual and your local code decide.',
+  overhead: 'We found no published figure for overhead clearance. 10 ft measured sideways from any canopy or pergola is our own assumption.',
   seat: 'Comfort, not code: guides give 36 to 60 in. for gas and 6 to 7 ft for wood.',
 };
 

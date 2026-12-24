@@ -206,7 +206,7 @@
    "id": "callouts-2",
    "type": "callouts",
    "layout": "a",
-   "duration": 3.2,
+   "duration": 3.5,
    "transition": "slats",
    "photoIds": [
     "ochre"
@@ -220,10 +220,10 @@
     {
      "id": "callouts-2-c1",
      "slot": "c1",
-     "text": "420D ripstop nylon",
-     "sub": "Shell",
+     "text": "Cinch the load flat",
+     "sub": "Side buckles",
      "factIds": [
-      "shell"
+      "side"
      ]
     },
     {
@@ -284,14 +284,14 @@
    "id": "macro-4",
    "type": "macro",
    "layout": "a",
-   "duration": 2,
+   "duration": 1.9,
    "transition": "wipe",
    "photoIds": [
     "weave"
    ],
    "crop": {
-    "x": 0.5,
-    "y": 0.5,
+    "x": 0.6,
+    "y": 0.86,
     "zoom": 1.1
    },
    "lines": [
@@ -354,7 +354,7 @@
    "id": "variants-6",
    "type": "variants",
    "layout": "a",
-   "duration": 2.3,
+   "duration": 2.2,
    "transition": "slats",
    "photoIds": [
     "ochre",
