@@ -6,17 +6,14 @@ Six working product prototypes, eight researched channel concepts, one pilot fil
 
 Nothing here has been published, deployed, bought or sent to anyone. All customer data is invented.
 
-## The films are not in Git
-The eight finished MP4s (about 65 MB) are left out because they are large and can be made again. Everything else about them is here: source, timed scripts, posters and contact sheets. To get them:
-
-- Unzip `venture-lab-videos.zip` in the top folder. Each file goes back to its place, and the homepage plays them. Or
-- Make them again. This needs ffmpeg and Playwright with Chromium, and takes a while:
+## The films
+The eight finished MP4s (about 65 MB) are in the repository: five in `content-studio/renders/` and three adverts in `experiments/product-video/renders/`. The homepage plays the five films. To make one again (needs ffmpeg and Playwright with Chromium):
 
 ```bash
 cd content-studio && npm ci && npm run build && npm run render -- scale-theory
 ```
 
-Film names: `scale-theory`, `shop-math`, `borderline`, `inside-toilet`, `marbles`. The three adverts are made in `experiments/product-video`; its README has the command.
+Film names: `scale-theory`, `shop-math`, `borderline`, `inside-toilet`, `marbles`. The product-video README has the command for the adverts. Git keeps every version of a film, so commit a new render only when it is finished.
 
 ## What is where
 | Folder | Contents |

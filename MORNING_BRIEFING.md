@@ -140,7 +140,7 @@ Water offices will be quiet over the holidays, so this runs **Monday 4 to Sunday
 | What | Path |
 |---|---|
 | Homepage | `preview/index.html` |
-| Films and scripts | `content-studio/renders/*.mp4` and `.srt`. In the GitHub copy the `.mp4` files are in a separate ZIP |
+| Films and scripts | `content-studio/renders/*.mp4` and `.srt` |
 | Screenshots | `experiments/<product>/screenshots/` |
 | Workbook | `content-studio/break-even-workbook/break-even-workbook.xlsx` |
 | Test report | `reports/QA.md` |

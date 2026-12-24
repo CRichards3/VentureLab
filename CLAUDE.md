@@ -52,7 +52,8 @@ Needs Node 22+, Python 3, Playwright with Chromium installed globally, ffmpeg fo
 - Plainwater: never retype rule text. Change the extractor and rerun it. Keep the named sign-off.
 
 ## Git
-- Never commit secrets, `node_modules`, `dist` or video. `.gitignore` covers them. The MP4s live in `venture-lab-videos.zip`.
+- Never commit secrets, `node_modules` or `dist`. `.gitignore` covers them.
+- The eight finished films are committed, in `content-studio/renders/` and `experiments/product-video/renders/`. Every version stays in the history, so commit a new render only when it is final. Write drafts elsewhere with `--out`.
 - Work on a branch.
 
 ## Finishing

@@ -2,15 +2,11 @@
 <p>Six working product prototypes, eight researched channel concepts, one pilot film and four style tests.</p>
 <p><strong>Open <code>preview/index.html</code> in a browser.</strong> It works offline and links to everything. Then read <code>MORNING_BRIEFING.md</code>.</p>
 <p>Nothing here has been published, deployed, bought or sent to anyone. All customer data is invented.</p>
-<h2>The films are not in Git</h2>
-<p>The eight finished MP4s (about 65 MB) are left out because they are large and can be made again. Everything else about them is here: source, timed scripts, posters and contact sheets. To get them:</p>
-<ul>
-<li>Unzip <code>venture-lab-videos.zip</code> in the top folder. Each file goes back to its place, and the homepage plays them. Or</li>
-<li>Make them again. This needs ffmpeg and Playwright with Chromium, and takes a while:</li>
-</ul>
+<h2>The films</h2>
+<p>The eight finished MP4s (about 65 MB) are in the repository: five in <code>content-studio/renders/</code> and three adverts in <code>experiments/product-video/renders/</code>. The homepage plays the five films. To make one again (needs ffmpeg and Playwright with Chromium):</p>
 <pre><code class="language-bash">cd content-studio &amp;&amp; npm ci &amp;&amp; npm run build &amp;&amp; npm run render -- scale-theory
 </code></pre>
-<p>Film names: <code>scale-theory</code>, <code>shop-math</code>, <code>borderline</code>, <code>inside-toilet</code>, <code>marbles</code>. The three adverts are made in <code>experiments/product-video</code>; its README has the command.</p>
+<p>Film names: <code>scale-theory</code>, <code>shop-math</code>, <code>borderline</code>, <code>inside-toilet</code>, <code>marbles</code>. The product-video README has the command for the adverts. Git keeps every version of a film, so commit a new render only when it is finished.</p>
 <h2>What is where</h2>
 <div class="t"><table>
 <thead>

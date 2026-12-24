@@ -26,8 +26,10 @@ playwright-report/
 coverage/
 *.log
 
-# Large generated video and archives. Films come from `npm run render`, or from venture-lab-videos.zip
+# Video and archives. Only the eight finished films are kept; drafts and test renders are not
 *.mp4
+!content-studio/renders/*.mp4
+!experiments/product-video/renders/*.mp4
 *.mov
 *.webm
 *.wav
