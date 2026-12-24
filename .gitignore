@@ -6,3 +6,5 @@ test-results/
 playwright-report/
 .DS_Store
 *.whl
+__pycache__/
+*.zip

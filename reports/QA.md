@@ -9,7 +9,7 @@ Each prototype was built by one agent and then checked again separately by the l
 | Asfound | 56 of 56 | 41 of 41 | All 11 pages of the comparison PDF |
 | Backyard Studio | 61 of 61 | 39 of 39 | All 6 pages of the owner packet |
 | Specreel | 170 of 170 | 41 of 41 | Contact sheets of all three videos, plus the claim check |
-| Hachure | 117 of 117 | 22 of 22 | Seven print PDFs, one 300 dpi PNG, printed map credits |
+| Hachure | 118 of 118 | 22 of 22 | Seven print PDFs, one 300 dpi PNG, printed map credits |
 | Content studio | 17 of 17 | No browser suite | Sampled frames from all five films |
 
 "Browser checks" open the finished offline file, do the main job from start to finish, and fail on any console error or network request.
@@ -28,6 +28,7 @@ Each prototype was built by one agent and then checked again separately by the l
 - **Shop Math film:** cups slid behind the large counter near the end and made it hard to read. The top now fades to the floor colour.
 - **Marbles film:** compressed from 51 MB to 18 MB.
 - **Backyard Studio:** chairs could hang off the paving, and one check was missing sideways scroll on three phone screens (found and fixed by its builder).
+- **Hachure:** the "One line" print drew its map strips at the wrong angle, and a title box hid the start of a route (found and fixed by its builder).
 - **Specreel:** long product names overflowed one layout, and adding several photos at once kept only the first (found and fixed by its builder).
 
 ## Not tested

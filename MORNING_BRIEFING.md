@@ -33,7 +33,7 @@ Postline is the best of your seed ideas. As a $49 subscription I lean no: there 
 | **Plainwater** | Messy lab file in, yearly water report out | Complete | 164 unit tests, 44 browser checks |
 | **Postline** | Draw a fence, get materials, price and proposal | Complete | 102 unit tests, 38 browser checks |
 | **Asfound** | Move-in and move-out photos, compared in a PDF | Complete | 56 unit tests, 41 browser checks |
-| **Hachure** | Art prints from places and routes | Complete. Six cities and three parks | 117 unit tests, 22 browser checks |
+| **Hachure** | Art prints from places and routes | Complete. Six cities and three parks | 118 unit tests, 22 browser checks |
 | **Backyard Studio** | Will it fit, what will it cost, a packet to bid on | Complete | 61 unit tests, 39 browser checks |
 | **Specreel** | Vertical adverts from product photos | Complete, with three finished sample adverts | 170 unit tests, 41 browser checks |
 
@@ -108,6 +108,7 @@ Water offices will be quiet over the holidays, so this runs **Monday 4 to Sunday
 - **Lead limit:** sources pointed to 10 ppb, but 15 appears to apply until 1 November 2027. The app uses 15 for 2026 data. Check this one first.
 - **Postline:** all prices, labour and hours are samples. California's $1,000 deposit limit is not applied.
 - **Asfound:** the codes show a copy is unchanged. They do not prove when a photo was taken.
+- **Hachure:** before publishing it or selling files, settle the OpenStreetMap licence. The page would need a link to its map data, and whether a vector print counts as a finished work is a question for a lawyer.
 
 **Unverified**
 - Competitor prices come from search listings. RentCheck's own page disagrees with the directory that calls it free.
