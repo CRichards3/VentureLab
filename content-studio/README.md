@@ -8,6 +8,7 @@ Two faceless video channels, and the tools that make their films. Vertical, 1080
 |---|---|
 | [`docs/STUDIO.md`](docs/STUDIO.md) | Setting up a Mac, the commands, making a new film, tools and licences |
 | [`docs/NARRATION.md`](docs/NARRATION.md) | Recording and adding your voice |
+| [`docs/PUBLISHING_STRATEGY.md`](docs/PUBLISHING_STRATEGY.md) | Where, when and what to measure |
 | [`docs/BACKLOG.md`](docs/BACKLOG.md) | 60 film ideas, in order |
 | [`docs/CREATIVE_AUDIT.md`](docs/CREATIVE_AUDIT.md) | What was wrong with the first films and what changed |
 | [`docs/CREATIVE_RESEARCH.md`](docs/CREATIVE_RESEARCH.md), `docs/facts/` | Research and sources |

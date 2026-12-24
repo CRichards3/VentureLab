@@ -151,6 +151,17 @@ Share of the way down: recreational limit 0.4%, sunlight zone 1.8%, scuba record
 
 Reserve: all Earth's water as one ball about 860 miles across, and all its lakes and rivers as one of about 35 miles (USGS, https://www.usgs.gov/media/files/all-water-earth-a-sphere-placed-over-a-dry-globe, [search]; both diameters agree with [calc]). Widely seen already.
 
+## E. Voyager 1 and the speed of light
+
+| Figure | Value | Source | Status |
+|---|---|---|---|
+| One light-day from Earth | 18 Nov 2026, 16.09 billion miles (25.9 billion km) | https://svs.gsfc.nasa.gov/15120 and https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/ | [search]; [calc] agrees |
+| Message time | about a day each way | same | [search] |
+| Transmitter | 22 W (JPL), 23 W (another JPL account), 20 W (some outlets) | https://www.jpl.nasa.gov/images/pia17047-voyager-signal-spotted-by-earth-radio-telescopes/ | [search] |
+| Watch-battery comparison, 160 bits a second | not confirmed | | Do not use |
+| Light time, planets in one line | Moon 1.28 s, Mars 4.4 min, Jupiter 35, Saturn 71, Neptune 242 | standard mean distances, not opened | [calc] |
+| Nearest star | 4.24 light-years, 1,549 light-days | standard value, not opened | [calc] |
+
 ## Open before publishing
 1. Pilot: FIFA pitch size and note thickness at source. Any use of the Karman line, Earth's radius, a 40 ft bus or a 3 m storey needs a source first.
 2. Cloud: open the USGS page, and name the source for droplet fall speed.
