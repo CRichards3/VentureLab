@@ -10,10 +10,10 @@
  "comp": "ferry",
  "palette": "apricot",
  "type": "marquee",
- "terrainId": "terrain:46.00000,9.26000,26000",
+ "terrainId": "terrain:45.98000,9.25000,30000",
  "tview": {
-  "cx": 0,
-  "cy": -1000,
+  "cx": 1500,
+  "cy": 4500,
   "span": 30000
  },
  "spot": {
@@ -22,10 +22,10 @@
  },
  "markers": [
   {
-   "lat": 45.8128,
-   "lon": 9.0816,
+   "lat": 46.144,
+   "lon": 9.308,
    "style": "dot",
-   "label": "Como"
+   "label": "Gravedona"
   },
   {
    "lat": 45.9871,

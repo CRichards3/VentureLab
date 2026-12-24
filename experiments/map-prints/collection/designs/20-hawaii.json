@@ -10,11 +10,11 @@
  "comp": "relief",
  "palette": "tideline",
  "type": "cabin",
- "terrainId": "terrain:19.60000,-155.50000,90000",
+ "terrainId": "terrain:19.59000,-155.43000,118000",
  "tview": {
   "cx": 0,
   "cy": 0,
-  "span": 200000
+  "span": 214000
  },
  "spot": {
   "lat": 19.6,

@@ -16,6 +16,11 @@ export type Grid = ReturnType<typeof pageGrid>;
 export function blur(g: Grid, passes: number) {
   const { nx, ny } = g; let a = g.z; for (let p = 0; p < passes; p++) { const b = new Float64Array(a.length); for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const c = (x: number, y: number) => a[Math.max(0, Math.min(ny - 1, y)) * nx + Math.max(0, Math.min(nx - 1, x))]; b[j * nx + i] = (4 * c(i, j) + 2 * (c(i - 1, j) + c(i + 1, j) + c(i, j - 1) + c(i, j + 1)) + c(i - 1, j - 1) + c(i + 1, j - 1) + c(i - 1, j + 1) + c(i + 1, j + 1)) / 16; } a = b; } return { ...g, z: a };
 }
+/** Eases the corners of a straight-edged outline by at most r mm, so surveyed corners do not look cut at close range. */
+export function rounded(p: Path, r: number) {
+  const out = new Path(); let i = 0, ring: number[] = []; const flush = () => { const n = ring.length / 2; if (n < 4) { out.poly(ring); ring = []; return; } for (let a = 0; a < n; a++) { const q = (a + n - 1) % n, b = (a + 1) % n, x = ring[a * 2], y = ring[a * 2 + 1], ux = ring[q * 2] - x, uy = ring[q * 2 + 1] - y, vx = ring[b * 2] - x, vy = ring[b * 2 + 1] - y, U = Math.hypot(ux, uy) || 1, V = Math.hypot(vx, vy) || 1, s = Math.min(r, U * 0.45), t = Math.min(r, V * 0.45), ax = x + (ux / U) * s, ay = y + (uy / U) * s, bx = x + (vx / V) * t, by = y + (vy / V) * t; if (a) out.lineTo(ax, ay); else out.moveTo(ax, ay); out.curveTo(ax + (x - ax) * 0.667, ay + (y - ay) * 0.667, bx + (x - bx) * 0.667, by + (y - by) * 0.667, bx, by); } out.close(); ring = []; };
+  for (const o of p.ops) { if (o === 3) flush(); else { ring.push(p.xy[i], p.xy[i + 1]); i += 2; } } return out;
+}
 /** closed rings (page mm) of the region at or above each level */
 export function bands(g: Grid, levels: number[], minRing = 12) {
   const mk = contours().size([g.nx, g.ny]).smooth(true); return levels.map(v => {
@@ -24,8 +29,8 @@ export function bands(g: Grid, levels: number[], minRing = 12) {
   });
 }
 /** Nineteenth-century relief: short strokes running straight downhill, fatter where it is steeper, thinner where the light falls. */
-export function downhill(k: Kit, g: Grid, area: Box, mPerMm: number, blockedAt: (x: number, y: number) => boolean, o: { levels?: number; space?: number; maxLen?: number; weight?: number } = {}) {
-  const cell = g.cell; let lo = Infinity, hi = -Infinity; for (const v of g.z) { lo = Math.min(lo, v); hi = Math.max(hi, v); }
+export function downhill(k: Kit, g: Grid, area: Box, mPerMm: number, blockedAt: (x: number, y: number) => boolean, o: { levels?: number; space?: number; maxLen?: number; weight?: number; /** steepen the ground before drawing it, for gentle country at small scales */ exag?: number } = {}) {
+  const cell = g.cell; mPerMm /= o.exag ?? 1; let lo = Infinity, hi = -Infinity; for (const v of g.z) { lo = Math.min(lo, v); hi = Math.max(hi, v); }
   const zAt = (x: number, y: number) => { const a = Math.max(0, Math.min(g.nx - 1.001, (x - g.x0) / cell)), b = Math.max(0, Math.min(g.ny - 1.001, (y - g.y0) / cell)), i = a | 0, j = b | 0, u = a - i, v = b - j, q = j * g.nx + i; return (g.z[q] * (1 - u) + g.z[q + 1] * u) * (1 - v) + (g.z[q + g.nx] * (1 - u) + g.z[q + g.nx + 1] * u) * v; };
   const grad = (x: number, y: number): [number, number] => { const e = cell; return [(zAt(x + e, y) - zAt(x - e, y)) / (2 * e * mPerMm), (zAt(x, y + e) - zAt(x, y - e)) / (2 * e * mPerMm)]; };
   const raw = (hi - lo) / (o.levels ?? 34), step = raw < 10 ? Math.max(2, Math.round(raw)) : Math.round(raw / 10) * 10, levels: number[] = []; for (let v = Math.ceil(lo / step) * step; v < hi; v += step) levels.push(v);

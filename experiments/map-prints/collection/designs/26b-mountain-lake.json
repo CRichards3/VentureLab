@@ -1,0 +1,33 @@
+{
+ "size": "20x20",
+ "shape": "portrait",
+ "frame": "none",
+ "variant": "hills",
+ "hide": {},
+ "date": "",
+ "subtitle": "Lake McDonald, Montana",
+ "inscription": "Ruth and Desmond",
+ "comp": "ripple",
+ "palette": "pine",
+ "type": "survey",
+ "lakeId": "lake:48.58500,-113.92000,3000",
+ "lview": {
+  "cx": -4800,
+  "cy": -5800,
+  "span": 8500
+ },
+ "spot": {
+  "lat": 48.543,
+  "lon": -113.975
+ },
+ "markers": [
+  {
+   "lat": 48.543,
+   "lon": -113.975,
+   "style": "canoe",
+   "label": ""
+  }
+ ],
+ "title": "Paddle first, coffee after",
+ "unit": "mi"
+}

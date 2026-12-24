@@ -1,0 +1,196 @@
+[
+ {
+  "id": "winnipesaukee",
+  "design": "05-winnipesaukee",
+  "group": "Lakes and cabins",
+  "price": 29,
+  "name": "Lake Winnipesaukee",
+  "lead": "The lake your family knows by heart, with your house marked and your name underneath.",
+  "body": "Every cove and island is drawn from its real shoreline. The water is one strong flat color, so the shape reads from across a room. Tell us where the house or the dock is, and we mark it.",
+  "ask": [
+   "Address or dropped pin to mark",
+   "Family name and year",
+   "Main line, up to 40 characters",
+   "Color: slate, pine or sepia"
+  ],
+  "data": "osm+water"
+ },
+ {
+  "id": "squam",
+  "design": "26-squam",
+  "group": "Lakes and cabins",
+  "price": 29,
+  "name": "Squam Lake",
+  "lead": "Our end of the lake. Yours, too, once we have marked it.",
+  "body": "A square print that shows the coves you use rather than the whole lake. Your dock is marked, with two names and a year below.",
+  "ask": [
+   "Address or dropped pin to mark",
+   "Names and year",
+   "Main line, up to 40 characters",
+   "Color: sepia, slate or pine"
+  ],
+  "data": "osm+water"
+ },
+ {
+  "id": "ozarks",
+  "design": "22-ozarks",
+  "group": "Lakes and cabins",
+  "price": 29,
+  "name": "Lake of the Ozarks",
+  "lead": "All those miles of shoreline, and one of them is yours.",
+  "body": "The lake winds like nothing else on a map, so it fills a wall by itself. We mark your dock or cove and add the family name.",
+  "ask": [
+   "Address or dropped pin to mark",
+   "Family name",
+   "Main line, up to 40 characters",
+   "Color: pine, slate or sepia"
+  ],
+  "data": "osm+water"
+ },
+ {
+  "id": "moosehead",
+  "design": "05b-moosehead",
+  "group": "Lakes and cabins",
+  "price": 29,
+  "name": "Moosehead Lake",
+  "lead": "Last one in does dishes.",
+  "body": "Moosehead in deep green, islands left as bare paper, your camp marked. Use our line or write your own.",
+  "ask": [
+   "Address or dropped pin to mark",
+   "Family name and year",
+   "Main line, up to 40 characters",
+   "Color: pine, slate or sepia"
+  ],
+  "data": "osm+water"
+ },
+ {
+  "id": "tahoe",
+  "design": "25-tahoe",
+  "group": "Lakes and cabins",
+  "price": 29,
+  "name": "Lake Tahoe",
+  "lead": "The water stays cold. We stay late.",
+  "body": "The mountains around Tahoe are stacked as thin layers, like cut paper, with the lake lying flat at the bottom. Add your cabin name and a line of your own.",
+  "ask": [
+   "Cabin or family name",
+   "Main line, up to 40 characters",
+   "Color: slate, larch or redrock"
+  ],
+  "data": "usgs"
+ },
+ {
+  "id": "cape-cod",
+  "design": "23-cape-cod",
+  "group": "Lakes and cabins",
+  "price": 29,
+  "name": "Outer Cape Cod",
+  "lead": "Same week, every summer.",
+  "body": "The bare arm of the Cape with tide lines running out from the sand. We add the family name and mark the house you always rent.",
+  "ask": [
+   "Address or dropped pin to mark",
+   "Family name",
+   "Main line, up to 40 characters",
+   "Color: tideline, slate or apricot"
+  ],
+  "data": "osm+water"
+ },
+ {
+  "id": "mount-washington",
+  "design": "08-washington",
+  "group": "Mountains",
+  "price": 29,
+  "name": "Mount Washington",
+  "lead": "For the day you stood on top.",
+  "body": "Before contour lines, mapmakers drew mountains with thousands of short strokes that run downhill. This one is made the same way, from real survey heights. Add the date you got to the top.",
+  "ask": [
+   "Date of the climb",
+   "Name or names",
+   "Main line, up to 40 characters",
+   "Color: sepia or cyanotype"
+  ],
+  "data": "usgs"
+ },
+ {
+  "id": "corner",
+  "design": "18-this-corner",
+  "group": "Two people",
+  "price": 24,
+  "name": "It started on this corner",
+  "lead": "It started on this corner.",
+  "body": "Each line is the shortest walk back to one corner, and the closer it gets the brighter it burns. That corner is where you met. Give us the corner, the date and the names.",
+  "ask": [
+   "The corner or address",
+   "Names",
+   "Date",
+   "Main line, up to 40 characters",
+   "Color: gilt, oxblood or black and red"
+  ],
+  "data": "osm"
+ },
+ {
+  "id": "moon",
+  "design": "07-paris",
+  "group": "Two people",
+  "price": 24,
+  "name": "That night",
+  "lead": "The city as it was, under the moon you had.",
+  "body": "A dark city with the river running through it and light around the place you name. The moon in the corner is worked out for your date.",
+  "ask": [
+   "Place in the city",
+   "Date",
+   "Names",
+   "Main line, up to 40 characters"
+  ],
+  "data": "osm"
+ },
+ {
+  "id": "two-homes",
+  "design": "15-two-homes",
+  "group": "Two people",
+  "price": 24,
+  "name": "Yours, mine, ours",
+  "lead": "Yours, mine, ours.",
+  "body": "Three places printed over each other in clear inks: where each of you came from, and where you live now. Where they cross, a new color appears.",
+  "ask": [
+   "First place",
+   "Second place",
+   "Third place",
+   "Names and date",
+   "Main line, up to 40 characters"
+  ],
+  "data": "osm"
+ },
+ {
+  "id": "front-door",
+  "design": "03-savannah",
+  "group": "Homes",
+  "price": 24,
+  "name": "The front door is here",
+  "lead": "A picture of the neighborhood, with one house that matters.",
+  "body": "Every building within a short walk is drawn in dark ink and the rest of town fades back, with your home marked in clay. We draw the streets around you, not the whole city, so people find their own corner.",
+  "ask": [
+   "Home address",
+   "Name or names",
+   "Move-in date",
+   "Main line, up to 40 characters",
+   "Color: oat, pine or slate"
+  ],
+  "data": "osm"
+ },
+ {
+  "id": "three-addresses",
+  "design": "16-three-addresses",
+  "group": "Homes",
+  "price": 24,
+  "name": "Three addresses in",
+  "lead": "Three addresses in, still counting.",
+  "body": "Up to three homes on one sheet, joined by a single line in the order you lived in them. Good for a big move, a milestone birthday, or parents who raised you in more than one town.",
+  "ask": [
+   "Homes in order, with years",
+   "Family name",
+   "Main line, up to 40 characters",
+   "Color: heather, oat or slate"
+  ],
+  "data": "osm"
+ }
+]

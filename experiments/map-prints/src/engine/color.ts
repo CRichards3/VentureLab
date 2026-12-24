@@ -24,3 +24,6 @@ export const contrast = (a: string, b: string) => { const x = luminance(a), y = 
 export const best = (bg: string, ...c: string[]) => c.slice().sort((p, q) => contrast(bg, q) - contrast(bg, p))[0];
 /** first candidate that clears 4.5:1 on bg, else the best of them */
 export const readable = (bg: string, ...c: string[]) => c.find(x => contrast(bg, x) >= 4.5) ?? best(bg, ...c);
+
+/** The colour we want if it can be seen on this ground, otherwise the fallback. */
+export const wanted = (bg: string, want: string, or: string, min = 2.4) => (contrast(bg, want) >= min ? want : or);

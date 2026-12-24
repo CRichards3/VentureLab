@@ -1,0 +1,3438 @@
+{
+ "about": "Names, dates and family lines on these pieces are invented samples. Say so in any shop picture.",
+ "release": "2026-12-16.0",
+ "items": [
+  {
+   "id": "05-winnipesaukee",
+   "title": "Everyone knows the way",
+   "place": "Lake Winnipesaukee, New Hampshire",
+   "collection": "Lake & Cabin",
+   "occasion": "Family lake house, Father's Day",
+   "lead": true,
+   "secondVersionOf": null,
+   "composition": {
+    "id": "ripple",
+    "name": "Lake",
+    "look": "flat"
+   },
+   "palette": "slate",
+   "lettering": "letter",
+   "orientation": "portrait",
+   "masterSize": "18x24",
+   "sizes": [
+    {
+     "id": "5x7",
+     "label": "5 × 7 in"
+    },
+    {
+     "id": "8x10",
+     "label": "8 × 10 in"
+    },
+    {
+     "id": "A4",
+     "label": "A4"
+    },
+    {
+     "id": "11x14",
+     "label": "11 × 14 in"
+    },
+    {
+     "id": "12x16",
+     "label": "12 × 16 in"
+    },
+    {
+     "id": "A3",
+     "label": "A3"
+    },
+    {
+     "id": "16x20",
+     "label": "16 × 20 in"
+    },
+    {
+     "id": "A2",
+     "label": "A2"
+    },
+    {
+     "id": "18x24",
+     "label": "18 × 24 in"
+    },
+    {
+     "id": "50x70",
+     "label": "50 × 70 cm"
+    },
+    {
+     "id": "24x36",
+     "label": "24 × 36 in"
+    }
+   ],
+   "words": {
+    "subtitle": "Lake Winnipesaukee, New Hampshire",
+    "note": "The Alder family, since 1987",
+    "date": ""
+   },
+   "creditLine": "© OpenStreetMap contributors, Overture Maps Foundation. Data: ODbL, openstreetmap.org/copyright",
+   "licenceNote": "Print or flat picture: may be sold with the printed credit left on, by our reading of the ODbL (not legal advice). Vector file: own production use only until the ODbL question is settled.",
+   "vectorForSale": false,
+   "sources": {
+    "streets": null,
+    "lake": "OpenStreetMap, Overture Maps (ODbL)",
+    "terrain": null,
+    "outlines": null
+   },
+   "preview": "previews/05-winnipesaukee.jpg",
+   "previewPx": [
+    1050,
+    1400
+   ],
+   "detail": "previews/details/05-winnipesaukee.jpg",
+   "room": "previews/rooms/05-winnipesaukee.jpg",
+   "design": "designs/05-winnipesaukee.json",
+   "files": [
+    {
+     "format": "png",
+     "path": "print-files/05-winnipesaukee/05-winnipesaukee_18x24in_300dpi.png",
+     "bytes": 2159224,
+     "ok": true,
+     "widthPx": 5400,
+     "heightPx": 7200,
+     "dpi": 300,
+     "bleedMm": 0
+    },
+    {
+     "format": "pdf",
+     "path": "print-files/05-winnipesaukee/05-winnipesaukee_18x24in_bleed3.175mm.pdf",
+     "bytes": 677647,
+     "ok": true,
+     "trimMm": [
+      457.2,
+      609.6
+     ],
+     "pageMm": [
+      463.55,
+      615.95
+     ],
+     "bleedMm": 3.175
+    }
+   ],
+   "checksOk": true
+  },
+  {
+   "id": "05b-moosehead",
+   "title": "Last one in does dishes",
+   "place": "Moosehead Lake, Maine",
+   "collection": "Lake & Cabin",
+   "occasion": "Family cabin",
+   "lead": false,
+   "secondVersionOf": "05-winnipesaukee",
+   "composition": {
+    "id": "ripple",
+    "name": "Lake",
+    "look": "flat"
+   },
+   "palette": "pine",
+   "lettering": "letter",
+   "orientation": "portrait",
+   "masterSize": "18x24",
+   "sizes": [
+    {
+     "id": "5x7",
+     "label": "5 × 7 in"
+    },
+    {
+     "id": "8x10",
+     "label": "8 × 10 in"
+    },
+    {
+     "id": "A4",
+     "label": "A4"
+    },
+    {
+     "id": "11x14",
+     "label": "11 × 14 in"
+    },
+    {
+     "id": "12x16",
+     "label": "12 × 16 in"
+    },
+    {
+     "id": "A3",
+     "label": "A3"
+    },
+    {
+     "id": "16x20",
+     "label": "16 × 20 in"
+    },
+    {
+     "id": "A2",
+     "label": "A2"
+    },
+    {
+     "id": "18x24",
+     "label": "18 × 24 in"
+    },
+    {
+     "id": "50x70",
+     "label": "50 × 70 cm"
+    },
+    {
+     "id": "24x36",
+     "label": "24 × 36 in"
+    }
+   ],
+   "words": {
+    "subtitle": "Moosehead Lake, Maine",
+    "note": "The Castellanos cabin, since 2009",
+    "date": ""
+   },
+   "creditLine": "© OpenStreetMap contributors, Overture Maps Foundation. Data: ODbL, openstreetmap.org/copyright",
+   "licenceNote": "Print or flat picture: may be sold with the printed credit left on, by our reading of the ODbL (not legal advice). Vector file: own production use only until the ODbL question is settled.",
+   "vectorForSale": false,
+   "sources": {
+    "streets": null,
+    "lake": "OpenStreetMap, Overture Maps (ODbL)",
+    "terrain": null,
+    "outlines": null
+   },
+   "preview": "previews/05b-moosehead.jpg",
+   "previewPx": [
+    1050,
+    1400
+   ],
+   "detail": null,
+   "room": null,
+   "design": "designs/05b-moosehead.json",
+   "files": [
+    {
+     "format": "png",
+     "path": "print-files/05b-moosehead/05b-moosehead_18x24in_300dpi.png",
+     "bytes": 1987778,
+     "ok": true,
+     "widthPx": 5400,
+     "heightPx": 7200,
+     "dpi": 300,
+     "bleedMm": 0
+    },
+    {
+     "format": "pdf",
+     "path": "print-files/05b-moosehead/05b-moosehead_18x24in_bleed3.175mm.pdf",
+     "bytes": 696055,
+     "ok": true,
+     "trimMm": [
+      457.2,
+      609.6
+     ],
+     "pageMm": [
+      463.55,
+      615.95
+     ],
+     "bleedMm": 3.175
+    }
+   ],
+   "checksOk": true
+  },
+  {
+   "id": "26-squam",
+   "title": "Our end of the lake",
+   "place": "Squam Lake, New Hampshire",
+   "collection": "Lake & Cabin",
+   "occasion": "Cabin gift, memorial, new owner",
+   "lead": true,
+   "secondVersionOf": null,
+   "composition": {
+    "id": "ripple",
+    "name": "Lake",
+    "look": "hills"
+   },
+   "palette": "sepia",
+   "lettering": "survey",
+   "orientation": "square",
+   "masterSize": "20x20",
+   "sizes": [
+    {
+     "id": "8x8",
+     "label": "8 × 8 in"
+    },
+    {
+     "id": "12x12",
+     "label": "12 × 12 in"
+    },
+    {
+     "id": "30x30",
+     "label": "30 × 30 cm"
+    },
+    {
+     "id": "16x16",
+     "label": "16 × 16 in"
+    },
+    {
+     "id": "20x20",
+     "label": "20 × 20 in"
+    },
+    {
+     "id": "50x50",
+     "label": "50 × 50 cm"
+    }
+   ],
+   "words": {
+    "subtitle": "Squam Lake, New Hampshire",
+    "note": "June and Walt, since 1974",
+    "date": ""
+   },
+   "creditLine": "Terrain: 3DEP data courtesy of the U.S. Geological Survey. Via AWS Terrain Tiles  ·  © OpenStreetMap contributors, Overture Maps Foundation. Data: ODbL, openstreetmap.org/copyright",
+   "licenceNote": "Print or flat picture: may be sold with the printed credit left on, by our reading of the ODbL (not legal advice). Vector file: own production use only until the ODbL question is settled.",
+   "vectorForSale": false,
+   "sources": {
+    "streets": null,
+    "lake": "OpenStreetMap, Overture Maps (ODbL)",
+    "terrain": "Terrain: 3DEP data courtesy of the U.S. Geological Survey. Via AWS Terrain Tiles",
+    "outlines": null
+   },
+   "preview": "previews/26-squam.jpg",
+   "previewPx": [
+    1400,
+    1400
+   ],
+   "detail": "previews/details/26-squam.jpg",
+   "room": "previews/rooms/26-squam.jpg",
+   "design": "designs/26-squam.json",
+   "files": [
+    {
+     "format": "png",
+     "path": "print-files/26-squam/26-squam_20x20in_300dpi.png",
+     "bytes": 6573160,
+     "ok": true,
+     "widthPx": 6000,
+     "heightPx": 6000,
+     "dpi": 300,
+     "bleedMm": 0
+    },
+    {
+     "format": "pdf",
+     "path": "print-files/26-squam/26-squam_20x20in_bleed3.175mm.pdf",
+     "bytes": 619934,
+     "ok": true,
+     "trimMm": [
+      508,
+      508
+     ],
+     "pageMm": [
+      514.35,
+      514.35
+     ],
+     "bleedMm": 3.175
+    }
+   ],
+   "checksOk": true
+  },
+  {
+   "id": "26b-mountain-lake",
+   "title": "Paddle first, coffee after",
+   "place": "Lake McDonald, Montana",
+   "collection": "Lake & Cabin",
+   "occasion": "Couple, park trip",
+   "lead": false,
+   "secondVersionOf": "26-squam",
+   "composition": {
+    "id": "ripple",
+    "name": "Lake",
+    "look": "hills"
+   },
+   "palette": "pine",
+   "lettering": "survey",
+   "orientation": "square",
+   "masterSize": "20x20",
+   "sizes": [
+    {
+     "id": "8x8",
+     "label": "8 × 8 in"
+    },
+    {
+     "id": "12x12",
+     "label": "12 × 12 in"
+    },
+    {
+     "id": "30x30",
+     "label": "30 × 30 cm"
+    },
+    {
+     "id": "16x16",
+     "label": "16 × 16 in"
+    },
+    {
+     "id": "20x20",
+     "label": "20 × 20 in"
+    },
+    {
+     "id": "50x50",
+     "label": "50 × 50 cm"
+    }
+   ],
+   "words": {
+    "subtitle": "Lake McDonald, Montana",
+    "note": "Ruth and Desmond",
+    "date": ""
+   },
+   "creditLine": "Terrain: 3DEP data courtesy of the U.S. Geological Survey. Via AWS Terrain Tiles  ·  © OpenStreetMap contributors, Overture Maps Foundation. Data: ODbL, openstreetmap.org/copyright",
+   "licenceNote": "Print or flat picture: may be sold with the printed credit left on, by our reading of the ODbL (not legal advice). Vector file: own production use only until the ODbL question is settled.",
+   "vectorForSale": false,
+   "sources": {
+    "streets": null,
+    "lake": "OpenStreetMap, Overture Maps (ODbL)",
+    "terrain": "Terrain: 3DEP data courtesy of the U.S. Geological Survey. Via AWS Terrain Tiles",
+    "outlines": null
+   },
+   "preview": "previews/26b-mountain-lake.jpg",
+   "previewPx": [
+    1400,
+    1400
+   ],
+   "detail": null,
+   "room": null,
+   "design": "designs/26b-mountain-lake.json",
+   "files": [
+    {
+     "format": "png",
+     "path": "print-files/26b-mountain-lake/26b-mountain-lake_20x20in_300dpi.png",
+     "bytes": 12958505,
+     "ok": true,
+     "widthPx": 6000,
+     "heightPx": 6000,
+     "dpi": 300,
+     "bleedMm": 0
+    },
+    {
+     "format": "pdf",
+     "path": "print-files/26b-mountain-lake/26b-mountain-lake_20x20in_bleed3.175mm.pdf",
+     "bytes": 969374,
+     "ok": true,
+     "trimMm": [
+      508,
+      508
+     ],
+     "pageMm": [
+      514.35,
+      514.35
+     ],
+     "bleedMm": 3.175
+    }
+   ],
+   "checksOk": true
+  },
+  {
+   "id": "22-ozarks",
+   "title": "All those miles of shoreline",
+   "place": "Lake of the Ozarks, Missouri",
+   "collection": "Lake & Cabin",
+   "occasion": "Lake house closing gift",
+   "lead": true,
+   "secondVersionOf": null,
+   "composition": {
+    "id": "ripple",
+    "name": "Lake",
+    "look": "knockout"
+   },
+   "palette": "pine",
+   "lettering": "atelier",
+   "orientation": "landscape",
+   "masterSize": "18x24",
+   "sizes": [
+    {
+     "id": "5x7",
+     "label": "7 × 5 in"
+    },
+    {
+     "id": "8x10",
+     "label": "10 × 8 in"
+    },
+    {
+     "id": "A4",
+     "label": "A4"
+    },
+    {
+     "id": "11x14",
+     "label": "14 × 11 in"
+    },
+    {
+     "id": "12x16",
+     "label": "16 × 12 in"
+    },
+    {
+     "id": "A3",
+     "label": "A3"
+    },
+    {
+     "id": "16x20",
+     "label": "20 × 16 in"
+    },
+    {
+     "id": "A2",
+     "label": "A2"
+    },
+    {
+     "id": "18x24",
+     "label": "24 × 18 in"
+    },
+    {
+     "id": "50x70",
+     "label": "70 × 50 cm"
+    },
+    {
+     "id": "24x36",
+     "label": "36 × 24 in"
+    }
+   ],
+   "words": {
+    "subtitle": "Lake of the Ozarks, Missouri",
+    "note": "The Marlowe place",
+    "date": ""
+   },
+   "creditLine": "Terrain: 3DEP data courtesy of the U.S. Geological Survey. Via AWS Terrain Tiles  ·  © OpenStreetMap contributors, Overture Maps Foundation. Data: ODbL, openstreetmap.org/copyright",
+   "licenceNote": "Print or flat picture: may be sold with the printed credit left on, by our reading of the ODbL (not legal advice). Vector file: own production use only until the ODbL question is settled.",
+   "vectorForSale": false,
+   "sources": {
+    "streets": null,
+    "lake": "OpenStreetMap, Overture Maps (ODbL)",
+    "terrain": "Terrain: 3DEP data courtesy of the U.S. Geological Survey. Via AWS Terrain Tiles",
+    "outlines": null
+   },
+   "preview": "previews/22-ozarks.jpg",
+   "previewPx": [
+    1400,
+    1050
+   ],
+   "detail": "previews/details/22-ozarks.jpg",
+   "room": "previews/rooms/22-ozarks.jpg",
+   "design": "designs/22-ozarks.json",
+   "files": [
+    {
+     "format": "png",
+     "path": "print-files/22-ozarks/22-ozarks_24x18in_300dpi.png",
+     "bytes": 15566651,
+     "ok": true,
+     "widthPx": 7200,
+     "heightPx": 5400,
+     "dpi": 300,
+     "bleedMm": 0
+    },
+    {
+     "format": "pdf",
+     "path": "print-files/22-ozarks/22-ozarks_24x18in_bleed3.175mm.pdf",
+     "bytes": 3100010,
+     "ok": true,
+     "trimMm": [
+      609.6,
+      457.2
+     ],
+     "pageMm": [
+      615.95,
+      463.55
+     ],
+     "bleedMm": 3.175
+    }
+   ],
+   "checksOk": true
+  },
+  {
+   "id": "25-tahoe",
+   "title": "The water stays cold. We stay late.",
+   "place": "Lake Tahoe, California and Nevada",
+   "collection": "Lake & Cabin",
+   "occasion": "Family trips, second home",
+   "lead": true,
+   "secondVersionOf": null,
+   "composition": {
+    "id": "strata",
+    "name": "Strata",
+    "look": null
+   },
+   "palette": "slate",
+   "lettering": "poster",
+   "orientation": "portrait",
+   "masterSize": "18x24",
+   "sizes": [
+    {
+     "id": "5x7",
+     "label": "5 × 7 in"
+    },
+    {
+     "id": "8x10",
+     "label": "8 × 10 in"
+    },
+    {
+     "id": "A4",
+     "label": "A4"
+    },
+    {
+     "id": "11x14",
+     "label": "11 × 14 in"
+    },
+    {
+     "id": "12x16",
+     "label": "12 × 16 in"
+    },
+    {
+     "id": "A3",
+     "label": "A3"
+    },
+    {
+     "id": "16x20",
+     "label": "16 × 20 in"
+    },
+    {
+     "id": "A2",
+     "label": "A2"
+    },
+    {
+     "id": "18x24",
+     "label": "18 × 24 in"
+    },
+    {
+     "id": "50x70",
+     "label": "50 × 70 cm"
+    },
+    {
+     "id": "24x36",
+     "label": "24 × 36 in"
+    }
+   ],
+   "words": {
+    "subtitle": "Lake Tahoe",
+    "note": "The Brandt cabin",
+    "date": ""
+   },
+   "creditLine": "Terrain: 3DEP data courtesy of the U.S. Geological Survey. Via AWS Terrain Tiles  ·  © OpenStreetMap contributors, Overture Maps Foundation. Data: ODbL, openstreetmap.org/copyright",
+   "licenceNote": "Print or flat picture: may be sold with the printed credit left on, by our reading of the ODbL (not legal advice). Vector file: own production use only until the ODbL question is settled.",
+   "vectorForSale": false,
+   "sources": {
+    "streets": null,
+    "lake": "OpenStreetMap, Overture Maps (ODbL)",
+    "terrain": "Terrain: 3DEP data courtesy of the U.S. Geological Survey. Via AWS Terrain Tiles",
+    "outlines": null
+   },
+   "preview": "previews/25-tahoe.jpg",
+   "previewPx": [
+    1050,
+    1400
+   ],
+   "detail": "previews/details/25-tahoe.jpg",
+   "room": "previews/rooms/25-tahoe.jpg",
+   "design": "designs/25-tahoe.json",
+   "files": [
+    {
+     "format": "png",
+     "path": "print-files/25-tahoe/25-tahoe_18x24in_300dpi.png",
+     "bytes": 3685840,
+     "ok": true,
+     "widthPx": 5400,
+     "heightPx": 7200,
+     "dpi": 300,
+     "bleedMm": 0
+    },
+    {
+     "format": "pdf",
+     "path": "print-files/25-tahoe/25-tahoe_18x24in_bleed3.175mm.pdf",
+     "bytes": 732705,
+     "ok": true,
+     "trimMm": [
+      457.2,
+      609.6
+     ],
+     "pageMm": [
+      463.55,
+      615.95
+     ],
+     "bleedMm": 3.175
+    }
+   ],
+   "checksOk": true
+  },
+  {
+   "id": "13-smokies",
+   "title": "Ridge after ridge after ridge",
+   "place": "Great Smoky Mountains, Tennessee and North Carolina",
+   "collection": "Lake & Cabin",
+   "occasion": "Cabin gift, park trip",
+   "lead": false,
+   "secondVersionOf": null,
+   "composition": {
+    "id": "outlook",
+    "name": "Outlook",
+    "look": null
+   },
+   "palette": "fjord",
+   "lettering": "marquee",
+   "orientation": "landscape",
+   "masterSize": "18x24",
+   "sizes": [
+    {
+     "id": "5x7",
+     "label": "7 × 5 in"
+    },
+    {
+     "id": "8x10",
+     "label": "10 × 8 in"
+    },
+    {
+     "id": "A4",
+     "label": "A4"
+    },
+    {
+     "id": "11x14",
+     "label": "14 × 11 in"
+    },
+    {
+     "id": "12x16",
+     "label": "16 × 12 in"
+    },
+    {
+     "id": "A3",
+     "label": "A3"
+    },
+    {
+     "id": "16x20",
+     "label": "20 × 16 in"
+    },
+    {
+     "id": "A2",
+     "label": "A2"
+    },
+    {
+     "id": "18x24",
+     "label": "24 × 18 in"
+    },
+    {
+     "id": "50x70",
+     "label": "70 × 50 cm"
+    },
+    {
+     "id": "24x36",
+     "label": "36 × 24 in"
+    }
+   ],
+   "words": {
+    "subtitle": "Great Smoky Mountains",
+    "note": "",
+    "date": ""
+   },
+   "creditLine": "Terrain: 3DEP data courtesy of the U.S. Geological Survey. Via AWS Terrain Tiles",
+   "licenceNote": "No OpenStreetMap data. Keep the printed credit line. Vector file may be shared.",
+   "vectorForSale": true,
+   "sources": {
+    "streets": null,
+    "lake": null,
+    "terrain": "Terrain: 3DEP data courtesy of the U.S. Geological Survey. Via AWS Terrain Tiles",
+    "outlines": null
+   },
+   "preview": "previews/13-smokies.jpg",
+   "previewPx": [
+    1400,
+    1050
+   ],
+   "detail": "previews/details/13-smokies.jpg",
+   "room": null,
+   "design": "designs/13-smokies.json",
+   "files": [
+    {
+     "format": "png",
+     "path": "print-files/13-smokies/13-smokies_24x18in_300dpi.png",
+     "bytes": 672944,
+     "ok": true,
+     "widthPx": 7200,
+     "heightPx": 5400,
+     "dpi": 300,
+     "bleedMm": 0
+    },
+    {
+     "format": "pdf",
+     "path": "print-files/13-smokies/13-smokies_24x18in_bleed3.175mm.pdf",
+     "bytes": 146307,
+     "ok": true,
+     "trimMm": [
+      609.6,
+      457.2
+     ],
+     "pageMm": [
+      615.95,
+      463.55
+     ],
+     "bleedMm": 3.175
+    },
+    {
+     "format": "svg",
+     "path": "print-files/13-smokies/13-smokies_24x18in_bleed3.175mm.svg",
+     "bytes": 405489,
+     "ok": true,
+     "pageMm": [
+      615.95,
+      463.55
+     ],
+     "bleedMm": 3.175
+    }
+   ],
+   "checksOk": true
+  },
+  {
+   "id": "03-savannah",
+   "title": "The front door is here",
+   "place": "Savannah, Georgia",
+   "collection": "New Home",
+   "occasion": "New home, closing gift",
+   "lead": true,
+   "secondVersionOf": null,
+   "composition": {
+    "id": "doorstep",
+    "name": "Doorstep",
+    "look": null
+   },
+   "palette": "oat",
+   "lettering": "atelier",
+   "orientation": "portrait",
+   "masterSize": "18x24",
+   "sizes": [
+    {
+     "id": "5x7",
+     "label": "5 × 7 in"
+    },
+    {
+     "id": "8x10",
+     "label": "8 × 10 in"
+    },
+    {
+     "id": "A4",
+     "label": "A4"
+    },
+    {
+     "id": "11x14",
+     "label": "11 × 14 in"
+    },
+    {
+     "id": "12x16",
+     "label": "12 × 16 in"
+    },
+    {
+     "id": "A3",
+     "label": "A3"
+    },
+    {
+     "id": "16x20",
+     "label": "16 × 20 in"
+    },
+    {
+     "id": "A2",
+     "label": "A2"
+    },
+    {
+     "id": "18x24",
+     "label": "18 × 24 in"
+    },
+    {
+     "id": "50x70",
+     "label": "50 × 70 cm"
+    },
+    {
+     "id": "24x36",
+     "label": "24 × 36 in"
+    }
+   ],
+   "words": {
+    "subtitle": "East Jones Street, Savannah",
+    "note": "",
+    "date": "2026-03-14"
+   },
+   "creditLine": "© OpenStreetMap contributors, Overture Maps Foundation. Data: ODbL, openstreetmap.org/copyright",
+   "licenceNote": "Print or flat picture: may be sold with the printed credit left on, by our reading of the ODbL (not legal advice). Vector file: own production use only until the ODbL question is settled.",
+   "vectorForSale": false,
+   "sources": {
+    "streets": "OpenStreetMap, Overture Maps (ODbL)",
+    "lake": null,
+    "terrain": null,
+    "outlines": null
+   },
+   "preview": "previews/03-savannah.jpg",
+   "previewPx": [
+    1050,
+    1400
+   ],
+   "detail": "previews/details/03-savannah.jpg",
+   "room": "previews/rooms/03-savannah.jpg",
+   "design": "designs/03-savannah.json",
+   "files": [
+    {
+     "format": "png",
+     "path": "print-files/03-savannah/03-savannah_18x24in_300dpi.png",
+     "bytes": 4696065,
+     "ok": true,
+     "widthPx": 5400,
+     "heightPx": 7200,
+     "dpi": 300,
+     "bleedMm": 0
+    },
+    {
+     "format": "pdf",
+     "path": "print-files/03-savannah/03-savannah_18x24in_bleed3.175mm.pdf",
+     "bytes": 201113,
+     "ok": true,
+     "trimMm": [
+      457.2,
+      609.6
+     ],
+     "pageMm": [
+      463.55,
+      615.95
+     ],
+     "bleedMm": 3.175
+    }
+   ],
+   "checksOk": true
+  },
+  {
+   "id": "03b-portland",
+   "title": "First night, no furniture",
+   "place": "Portland, Oregon",
+   "collection": "New Home",
+   "occasion": "First home together",
+   "lead": false,
+   "secondVersionOf": "03-savannah",
+   "composition": {
+    "id": "doorstep",
+    "name": "Doorstep",
+    "look": null
+   },
+   "palette": "oat",
+   "lettering": "atelier",
+   "orientation": "portrait",
+   "masterSize": "18x24",
+   "sizes": [
+    {
+     "id": "5x7",
+     "label": "5 × 7 in"
+    },
+    {
+     "id": "8x10",
+     "label": "8 × 10 in"
+    },
+    {
+     "id": "A4",
+     "label": "A4"
+    },
+    {
+     "id": "11x14",
+     "label": "11 × 14 in"
+    },
+    {
+     "id": "12x16",
+     "label": "12 × 16 in"
+    },
+    {
+     "id": "A3",
+     "label": "A3"
+    },
+    {
+     "id": "16x20",
+     "label": "16 × 20 in"
+    },
+    {
+     "id": "A2",
+     "label": "A2"
+    },
+    {
+     "id": "18x24",
+     "label": "18 × 24 in"
+    },
+    {
+     "id": "50x70",
+     "label": "50 × 70 cm"
+    },
+    {
+     "id": "24x36",
+     "label": "24 × 36 in"
+    }
+   ],
+   "words": {
+    "subtitle": "Hawthorne, Portland, Oregon",
+    "note": "Maya and Ezra",
+    "date": "2026-09-01"
+   },
+   "creditLine": "© OpenStreetMap contributors, Overture Maps Foundation. Data: ODbL, openstreetmap.org/copyright",
+   "licenceNote": "Print or flat picture: may be sold with the printed credit left on, by our reading of the ODbL (not legal advice). Vector file: own production use only until the ODbL question is settled.",
+   "vectorForSale": false,
+   "sources": {
+    "streets": "OpenStreetMap, Overture Maps (ODbL)",
+    "lake": null,
+    "terrain": null,
+    "outlines": null
+   },
+   "preview": "previews/03b-portland.jpg",
+   "previewPx": [
+    1050,
+    1400
+   ],
+   "detail": null,
+   "room": null,
+   "design": "designs/03b-portland.json",
+   "files": [
+    {
+     "format": "png",
+     "path": "print-files/03b-portland/03b-portland_18x24in_300dpi.png",
+     "bytes": 1705759,
+     "ok": true,
+     "widthPx": 5400,
+     "heightPx": 7200,
+     "dpi": 300,
+     "bleedMm": 0
+    },
+    {
+     "format": "pdf",
+     "path": "print-files/03b-portland/03b-portland_18x24in_bleed3.175mm.pdf",
+     "bytes": 211777,
+     "ok": true,
+     "trimMm": [
+      457.2,
+      609.6
+     ],
+     "pageMm": [
+      463.55,
+      615.95
+     ],
+     "bleedMm": 3.175
+    }
+   ],
+   "checksOk": true
+  },
+  {
+   "id": "04-denver",
+   "title": "Home, since Saturday",
+   "place": "Washington Park, Denver, Colorado",
+   "collection": "New Home",
+   "occasion": "New home",
+   "lead": false,
+   "secondVersionOf": null,
+   "composition": {
+    "id": "blockwork",
+    "name": "Blockwork",
+    "look": null
+   },
+   "palette": "oat",
+   "lettering": "letter",
+   "orientation": "portrait",
+   "masterSize": "18x24",
+   "sizes": [
+    {
+     "id": "5x7",
+     "label": "5 × 7 in"
+    },
+    {
+     "id": "8x10",
+     "label": "8 × 10 in"
+    },
+    {
+     "id": "A4",
+     "label": "A4"
+    },
+    {
+     "id": "11x14",
+     "label": "11 × 14 in"
+    },
+    {
+     "id": "12x16",
+     "label": "12 × 16 in"
+    },
+    {
+     "id": "A3",
+     "label": "A3"
+    },
+    {
+     "id": "16x20",
+     "label": "16 × 20 in"
+    },
+    {
+     "id": "A2",
+     "label": "A2"
+    },
+    {
+     "id": "18x24",
+     "label": "18 × 24 in"
+    },
+    {
+     "id": "50x70",
+     "label": "50 × 70 cm"
+    },
+    {
+     "id": "24x36",
+     "label": "24 × 36 in"
+    }
+   ],
+   "words": {
+    "subtitle": "Washington Park, Denver",
+    "note": "",
+    "date": "2026-06-06"
+   },
+   "creditLine": "© OpenStreetMap contributors, Overture Maps Foundation. Data: ODbL, openstreetmap.org/copyright",
+   "licenceNote": "Print or flat picture: may be sold with the printed credit left on, by our reading of the ODbL (not legal advice). Vector file: own production use only until the ODbL question is settled.",
+   "vectorForSale": false,
+   "sources": {
+    "streets": "OpenStreetMap, Overture Maps (ODbL)",
+    "lake": null,
+    "terrain": null,
+    "outlines": null
+   },
+   "preview": "previews/04-denver.jpg",
+   "previewPx": [
+    1050,
+    1400
+   ],
+   "detail": null,
+   "room": null,
+   "design": "designs/04-denver.json",
+   "files": [
+    {
+     "format": "png",
+     "path": "print-files/04-denver/04-denver_18x24in_300dpi.png",
+     "bytes": 960790,
+     "ok": true,
+     "widthPx": 5400,
+     "heightPx": 7200,
+     "dpi": 300,
+     "bleedMm": 0
+    },
+    {
+     "format": "pdf",
+     "path": "print-files/04-denver/04-denver_18x24in_bleed3.175mm.pdf",
+     "bytes": 90600,
+     "ok": true,
+     "trimMm": [
+      457.2,
+      609.6
+     ],
+     "pageMm": [
+      463.55,
+      615.95
+     ],
+     "bleedMm": 3.175
+    }
+   ],
+   "checksOk": true
+  },
+  {
+   "id": "18-this-corner",
+   "title": "It started on this corner",
+   "place": "San Francisco, California",
+   "collection": "Two of Us",
+   "occasion": "First date, Valentine's Day",
+   "lead": true,
+   "secondVersionOf": null,
+   "composition": {
+    "id": "homeward",
+    "name": "Every way home",
+    "look": null
+   },
+   "palette": "gilt",
+   "lettering": "letter",
+   "orientation": "square",
+   "masterSize": "20x20",
+   "sizes": [
+    {
+     "id": "8x8",
+     "label": "8 × 8 in"
+    },
+    {
+     "id": "12x12",
+     "label": "12 × 12 in"
+    },
+    {
+     "id": "30x30",
+     "label": "30 × 30 cm"
+    },
+    {
+     "id": "16x16",
+     "label": "16 × 16 in"
+    },
+    {
+     "id": "20x20",
+     "label": "20 × 20 in"
+    },
+    {
+     "id": "50x50",
+     "label": "50 × 50 cm"
+    }
+   ],
+   "words": {
+    "subtitle": "18th and Castro, San Francisco",
+    "note": "",
+    "date": "2021-02-13"
+   },
+   "creditLine": "© OpenStreetMap contributors, Overture Maps Foundation. Data: ODbL, openstreetmap.org/copyright",
+   "licenceNote": "Print or flat picture: may be sold with the printed credit left on, by our reading of the ODbL (not legal advice). Vector file: own production use only until the ODbL question is settled.",
+   "vectorForSale": false,
+   "sources": {
+    "streets": "OpenStreetMap, Overture Maps (ODbL)",
+    "lake": null,
+    "terrain": null,
+    "outlines": null
+   },
+   "preview": "previews/18-this-corner.jpg",
+   "previewPx": [
+    1400,
+    1400
+   ],
+   "detail": "previews/details/18-this-corner.jpg",
+   "room": "previews/rooms/18-this-corner.jpg",
+   "design": "designs/18-this-corner.json",
+   "files": [
+    {
+     "format": "png",
+     "path": "print-files/18-this-corner/18-this-corner_20x20in_300dpi.png",
+     "bytes": 2641725,
+     "ok": true,
+     "widthPx": 6000,
+     "heightPx": 6000,
+     "dpi": 300,
+     "bleedMm": 0
+    },
+    {
+     "format": "pdf",
+     "path": "print-files/18-this-corner/18-this-corner_20x20in_bleed3.175mm.pdf",
+     "bytes": 149269,
+     "ok": true,
+     "trimMm": [
+      508,
+      508
+     ],
+     "pageMm": [
+      514.35,
+      514.35
+     ],
+     "bleedMm": 3.175
+    }
+   ],
+   "checksOk": true
+  },
+  {
+   "id": "18b-this-corner",
+   "title": "You were early, I was lost",
+   "place": "West Village, New York",
+   "collection": "Two of Us",
+   "occasion": "First date, anniversary",
+   "lead": false,
+   "secondVersionOf": "18-this-corner",
+   "composition": {
+    "id": "homeward",
+    "name": "Every way home",
+    "look": null
+   },
+   "palette": "oxblood",
+   "lettering": "atelier",
+   "orientation": "square",
+   "masterSize": "20x20",
+   "sizes": [
+    {
+     "id": "8x8",
+     "label": "8 × 8 in"
+    },
+    {
+     "id": "12x12",
+     "label": "12 × 12 in"
+    },
+    {
+     "id": "30x30",
+     "label": "30 × 30 cm"
+    },
+    {
+     "id": "16x16",
+     "label": "16 × 16 in"
+    },
+    {
+     "id": "20x20",
+     "label": "20 × 20 in"
+    },
+    {
+     "id": "50x50",
+     "label": "50 × 50 cm"
+    }
+   ],
+   "words": {
+    "subtitle": "West Village, New York",
+    "note": "Lena & Cass",
+    "date": "2023-03-31"
+   },
+   "creditLine": "© OpenStreetMap contributors, Overture Maps Foundation. Data: ODbL, openstreetmap.org/copyright",
+   "licenceNote": "Print or flat picture: may be sold with the printed credit left on, by our reading of the ODbL (not legal advice). Vector file: own production use only until the ODbL question is settled.",
+   "vectorForSale": false,
+   "sources": {
+    "streets": "OpenStreetMap, Overture Maps (ODbL)",
+    "lake": null,
+    "terrain": null,
+    "outlines": null
+   },
+   "preview": "previews/18b-this-corner.jpg",
+   "previewPx": [
+    1400,
+    1400
+   ],
+   "detail": null,
+   "room": null,
+   "design": "designs/18b-this-corner.json",
+   "files": [
+    {
+     "format": "png",
+     "path": "print-files/18b-this-corner/18b-this-corner_20x20in_300dpi.png",
+     "bytes": 2670089,
+     "ok": true,
+     "widthPx": 6000,
+     "heightPx": 6000,
+     "dpi": 300,
+     "bleedMm": 0
+    },
+    {
+     "format": "pdf",
+     "path": "print-files/18b-this-corner/18b-this-corner_20x20in_bleed3.175mm.pdf",
+     "bytes": 116018,
+     "ok": true,
+     "trimMm": [
+      508,
+      508
+     ],
+     "pageMm": [
+      514.35,
+      514.35
+     ],
+     "bleedMm": 3.175
+    }
+   ],
+   "checksOk": true
+  },
+  {
+   "id": "16-three-addresses",
+   "title": "Three addresses in, still counting",
+   "place": "San Francisco, Paris and Barcelona",
+   "collection": "Two of Us",
+   "occasion": "First anniversary",
+   "lead": true,
+   "secondVersionOf": null,
+   "composition": {
+    "id": "throughline",
+    "name": "Throughline",
+    "look": null
+   },
+   "palette": "heather",
+   "lettering": "gazette",
+   "orientation": "portrait",
+   "masterSize": "18x24",
+   "sizes": [
+    {
+     "id": "5x7",
+     "label": "5 × 7 in"
+    },
+    {
+     "id": "8x10",
+     "label": "8 × 10 in"
+    },
+    {
+     "id": "A4",
+     "label": "A4"
+    },
+    {
+     "id": "11x14",
+     "label": "11 × 14 in"
+    },
+    {
+     "id": "12x16",
+     "label": "12 × 16 in"
+    },
+    {
+     "id": "A3",
+     "label": "A3"
+    },
+    {
+     "id": "16x20",
+     "label": "16 × 20 in"
+    },
+    {
+     "id": "A2",
+     "label": "A2"
+    },
+    {
+     "id": "18x24",
+     "label": "18 × 24 in"
+    },
+    {
+     "id": "50x70",
+     "label": "50 × 70 cm"
+    },
+    {
+     "id": "24x36",
+     "label": "24 × 36 in"
+    }
+   ],
+   "words": {
+    "subtitle": "",
+    "note": "",
+    "date": ""
+   },
+   "creditLine": "© OpenStreetMap contributors, Overture Maps Foundation. Data: ODbL, openstreetmap.org/copyright",
+   "licenceNote": "Print or flat picture: may be sold with the printed credit left on, by our reading of the ODbL (not legal advice). Vector file: own production use only until the ODbL question is settled.",
+   "vectorForSale": false,
+   "sources": {
+    "streets": "OpenStreetMap, Overture Maps (ODbL)",
+    "lake": null,
+    "terrain": null,
+    "outlines": null
+   },
+   "preview": "previews/16-three-addresses.jpg",
+   "previewPx": [
+    1050,
+    1400
+   ],
+   "detail": "previews/details/16-three-addresses.jpg",
+   "room": "previews/rooms/16-three-addresses.jpg",
+   "design": "designs/16-three-addresses.json",
+   "files": [
+    {
+     "format": "png",
+     "path": "print-files/16-three-addresses/16-three-addresses_18x24in_300dpi.png",
+     "bytes": 2206075,
+     "ok": true,
+     "widthPx": 5400,
+     "heightPx": 7200,
+     "dpi": 300,
+     "bleedMm": 0
+    },
+    {
+     "format": "pdf",
+     "path": "print-files/16-three-addresses/16-three-addresses_18x24in_bleed3.175mm.pdf",
+     "bytes": 690888,
+     "ok": true,
+     "trimMm": [
+      457.2,
+      609.6
+     ],
+     "pageMm": [
+      463.55,
+      615.95
+     ],
+     "bleedMm": 3.175
+    }
+   ],
+   "checksOk": true
+  },
+  {
+   "id": "16b-three-addresses",
+   "title": "Three keys, one ring",
+   "place": "Amsterdam, Chicago and Savannah",
+   "collection": "Two of Us",
+   "occasion": "Wedding, anniversary",
+   "lead": false,
+   "secondVersionOf": "16-three-addresses",
+   "composition": {
+    "id": "throughline",
+    "name": "Throughline",
+    "look": null
+   },
+   "palette": "slate",
+   "lettering": "letter",
+   "orientation": "portrait",
+   "masterSize": "18x24",
+   "sizes": [
+    {
+     "id": "5x7",
+     "label": "5 × 7 in"
+    },
+    {
+     "id": "8x10",
+     "label": "8 × 10 in"
+    },
+    {
+     "id": "A4",
+     "label": "A4"
+    },
+    {
+     "id": "11x14",
+     "label": "11 × 14 in"
+    },
+    {
+     "id": "12x16",
+     "label": "12 × 16 in"
+    },
+    {
+     "id": "A3",
+     "label": "A3"
+    },
+    {
+     "id": "16x20",
+     "label": "16 × 20 in"
+    },
+    {
+     "id": "A2",
+     "label": "A2"
+    },
+    {
+     "id": "18x24",
+     "label": "18 × 24 in"
+    },
+    {
+     "id": "50x70",
+     "label": "50 × 70 cm"
+    },
+    {
+     "id": "24x36",
+     "label": "24 × 36 in"
+    }
+   ],
+   "words": {
+    "subtitle": "",
+    "note": "",
+    "date": ""
+   },
+   "creditLine": "© OpenStreetMap contributors, Overture Maps Foundation. Data: ODbL, openstreetmap.org/copyright",
+   "licenceNote": "Print or flat picture: may be sold with the printed credit left on, by our reading of the ODbL (not legal advice). Vector file: own production use only until the ODbL question is settled.",
+   "vectorForSale": false,
+   "sources": {
+    "streets": "OpenStreetMap, Overture Maps (ODbL)",
+    "lake": null,
+    "terrain": null,
+    "outlines": null
+   },
+   "preview": "previews/16b-three-addresses.jpg",
+   "previewPx": [
+    1050,
+    1400
+   ],
+   "detail": null,
+   "room": null,
+   "design": "designs/16b-three-addresses.json",
+   "files": [
+    {
+     "format": "png",
+     "path": "print-files/16b-three-addresses/16b-three-addresses_18x24in_300dpi.png",
+     "bytes": 2709459,
+     "ok": true,
+     "widthPx": 5400,
+     "heightPx": 7200,
+     "dpi": 300,
+     "bleedMm": 0
+    },
+    {
+     "format": "pdf",
+     "path": "print-files/16b-three-addresses/16b-three-addresses_18x24in_bleed3.175mm.pdf",
+     "bytes": 518999,
+     "ok": true,
+     "trimMm": [
+      457.2,
+      609.6
+     ],
+     "pageMm": [
+      463.55,
+      615.95
+     ],
+     "bleedMm": 3.175
+    }
+   ],
+   "checksOk": true
+  },
+  {
+   "id": "15-two-homes",
+   "title": "Yours, mine, ours",
+   "place": "Savannah, New York and San Francisco",
+   "collection": "Two of Us",
+   "occasion": "Wedding",
+   "lead": true,
+   "secondVersionOf": null,
+   "composition": {
+    "id": "overlap",
+    "name": "Overlap",
+    "look": null
+   },
+   "palette": "pine",
+   "lettering": "atelier",
+   "orientation": "portrait",
+   "masterSize": "18x24",
+   "sizes": [
+    {
+     "id": "5x7",
+     "label": "5 × 7 in"
+    },
+    {
+     "id": "8x10",
+     "label": "8 × 10 in"
+    },
+    {
+     "id": "A4",
+     "label": "A4"
+    },
+    {
+     "id": "11x14",
+     "label": "11 × 14 in"
+    },
+    {
+     "id": "12x16",
+     "label": "12 × 16 in"
+    },
+    {
+     "id": "A3",
+     "label": "A3"
+    },
+    {
+     "id": "16x20",
+     "label": "16 × 20 in"
+    },
+    {
+     "id": "A2",
+     "label": "A2"
+    },
+    {
+     "id": "18x24",
+     "label": "18 × 24 in"
+    },
+    {
+     "id": "50x70",
+     "label": "50 × 70 cm"
+    },
+    {
+     "id": "24x36",
+     "label": "24 × 36 in"
+    }
+   ],
+   "words": {
+    "subtitle": "",
+    "note": "",
+    "date": "2025-05-24"
+   },
+   "creditLine": "© OpenStreetMap contributors, Overture Maps Foundation. Data: ODbL, openstreetmap.org/copyright",
+   "licenceNote": "Print or flat picture: may be sold with the printed credit left on, by our reading of the ODbL (not legal advice). Vector file: own production use only until the ODbL question is settled.",
+   "vectorForSale": false,
+   "sources": {
+    "streets": "OpenStreetMap, Overture Maps (ODbL)",
+    "lake": null,
+    "terrain": null,
+    "outlines": null
+   },
+   "preview": "previews/15-two-homes.jpg",
+   "previewPx": [
+    1050,
+    1400
+   ],
+   "detail": "previews/details/15-two-homes.jpg",
+   "room": "previews/rooms/15-two-homes.jpg",
+   "design": "designs/15-two-homes.json",
+   "files": [
+    {
+     "format": "png",
+     "path": "print-files/15-two-homes/15-two-homes_18x24in_300dpi.png",
+     "bytes": 3747277,
+     "ok": true,
+     "widthPx": 5400,
+     "heightPx": 7200,
+     "dpi": 300,
+     "bleedMm": 0
+    },
+    {
+     "format": "pdf",
+     "path": "print-files/15-two-homes/15-two-homes_18x24in_bleed3.175mm.pdf",
+     "bytes": 128241,
+     "ok": true,
+     "trimMm": [
+      457.2,
+      609.6
+     ],
+     "pageMm": [
+      463.55,
+      615.95
+     ],
+     "bleedMm": 3.175
+    }
+   ],
+   "checksOk": true
+  },
+  {
+   "id": "06-manhattan",
+   "title": "You said one drink",
+   "place": "Lower Manhattan, New York",
+   "collection": "Two of Us",
+   "occasion": "First date, engagement",
+   "lead": false,
+   "secondVersionOf": null,
+   "composition": {
+    "id": "lamplight",
+    "name": "Lamplight",
+    "look": null
+   },
+   "palette": "lamplight",
+   "lettering": "signal",
+   "orientation": "portrait",
+   "masterSize": "18x24",
+   "sizes": [
+    {
+     "id": "5x7",
+     "label": "5 × 7 in"
+    },
+    {
+     "id": "8x10",
+     "label": "8 × 10 in"
+    },
+    {
+     "id": "A4",
+     "label": "A4"
+    },
+    {
+     "id": "11x14",
+     "label": "11 × 14 in"
+    },
+    {
+     "id": "12x16",
+     "label": "12 × 16 in"
+    },
+    {
+     "id": "A3",
+     "label": "A3"
+    },
+    {
+     "id": "16x20",
+     "label": "16 × 20 in"
+    },
+    {
+     "id": "A2",
+     "label": "A2"
+    },
+    {
+     "id": "18x24",
+     "label": "18 × 24 in"
+    },
+    {
+     "id": "50x70",
+     "label": "50 × 70 cm"
+    },
+    {
+     "id": "24x36",
+     "label": "24 × 36 in"
+    }
+   ],
+   "words": {
+    "subtitle": "Lower Manhattan",
+    "note": "",
+    "date": "2022-11-04"
+   },
+   "creditLine": "© OpenStreetMap contributors, Overture Maps Foundation. Data: ODbL, openstreetmap.org/copyright",
+   "licenceNote": "Print or flat picture: may be sold with the printed credit left on, by our reading of the ODbL (not legal advice). Vector file: own production use only until the ODbL question is settled.",
+   "vectorForSale": false,
+   "sources": {
+    "streets": "OpenStreetMap, Overture Maps (ODbL)",
+    "lake": null,
+    "terrain": null,
+    "outlines": null
+   },
+   "preview": "previews/06-manhattan.jpg",
+   "previewPx": [
+    1050,
+    1400
+   ],
+   "detail": "previews/details/06-manhattan.jpg",
+   "room": null,
+   "design": "designs/06-manhattan.json",
+   "files": [
+    {
+     "format": "png",
+     "path": "print-files/06-manhattan/06-manhattan_18x24in_300dpi.png",
+     "bytes": 6274185,
+     "ok": true,
+     "widthPx": 5400,
+     "heightPx": 7200,
+     "dpi": 300,
+     "bleedMm": 0
+    },
+    {
+     "format": "pdf",
+     "path": "print-files/06-manhattan/06-manhattan_18x24in_bleed3.175mm.pdf",
+     "bytes": 432148,
+     "ok": true,
+     "trimMm": [
+      457.2,
+      609.6
+     ],
+     "pageMm": [
+      463.55,
+      615.95
+     ],
+     "bleedMm": 3.175
+    }
+   ],
+   "checksOk": true
+  },
+  {
+   "id": "07-paris",
+   "title": "We missed the last train home",
+   "place": "Paris, France",
+   "collection": "Two of Us",
+   "occasion": "Proposal, anniversary",
+   "lead": false,
+   "secondVersionOf": null,
+   "composition": {
+    "id": "nightflight",
+    "name": "Night flight",
+    "look": null
+   },
+   "palette": "loganberry",
+   "lettering": "marquee",
+   "orientation": "portrait",
+   "masterSize": "18x24",
+   "sizes": [
+    {
+     "id": "5x7",
+     "label": "5 × 7 in"
+    },
+    {
+     "id": "8x10",
+     "label": "8 × 10 in"
+    },
+    {
+     "id": "A4",
+     "label": "A4"
+    },
+    {
+     "id": "11x14",
+     "label": "11 × 14 in"
+    },
+    {
+     "id": "12x16",
+     "label": "12 × 16 in"
+    },
+    {
+     "id": "A3",
+     "label": "A3"
+    },
+    {
+     "id": "16x20",
+     "label": "16 × 20 in"
+    },
+    {
+     "id": "A2",
+     "label": "A2"
+    },
+    {
+     "id": "18x24",
+     "label": "18 × 24 in"
+    },
+    {
+     "id": "50x70",
+     "label": "50 × 70 cm"
+    },
+    {
+     "id": "24x36",
+     "label": "24 × 36 in"
+    }
+   ],
+   "words": {
+    "subtitle": "Pont Saint-Michel, Paris",
+    "note": "",
+    "date": "2022-10-08"
+   },
+   "creditLine": "© OpenStreetMap contributors, Overture Maps Foundation. Data: ODbL, openstreetmap.org/copyright",
+   "licenceNote": "Print or flat picture: may be sold with the printed credit left on, by our reading of the ODbL (not legal advice). Vector file: own production use only until the ODbL question is settled.",
+   "vectorForSale": false,
+   "sources": {
+    "streets": "OpenStreetMap, Overture Maps (ODbL)",
+    "lake": null,
+    "terrain": null,
+    "outlines": null
+   },
+   "preview": "previews/07-paris.jpg",
+   "previewPx": [
+    1050,
+    1400
+   ],
+   "detail": null,
+   "room": null,
+   "design": "designs/07-paris.json",
+   "files": [
+    {
+     "format": "png",
+     "path": "print-files/07-paris/07-paris_18x24in_300dpi.png",
+     "bytes": 5594592,
+     "ok": true,
+     "widthPx": 5400,
+     "heightPx": 7200,
+     "dpi": 300,
+     "bleedMm": 0
+    },
+    {
+     "format": "pdf",
+     "path": "print-files/07-paris/07-paris_18x24in_bleed3.175mm.pdf",
+     "bytes": 481292,
+     "ok": true,
+     "trimMm": [
+      457.2,
+      609.6
+     ],
+     "pageMm": [
+      463.55,
+      615.95
+     ],
+     "bleedMm": 3.175
+    }
+   ],
+   "checksOk": true
+  },
+  {
+   "id": "17-there-and-back",
+   "title": "There and back, married",
+   "place": "Austin, Lisbon and Kyoto",
+   "collection": "Two of Us",
+   "occasion": "Honeymoon",
+   "lead": false,
+   "secondVersionOf": null,
+   "composition": {
+    "id": "oneline",
+    "name": "One line",
+    "look": null
+   },
+   "palette": "allotment",
+   "lettering": "fairground",
+   "orientation": "landscape",
+   "masterSize": "18x24",
+   "sizes": [
+    {
+     "id": "5x7",
+     "label": "7 × 5 in"
+    },
+    {
+     "id": "8x10",
+     "label": "10 × 8 in"
+    },
+    {
+     "id": "A4",
+     "label": "A4"
+    },
+    {
+     "id": "11x14",
+     "label": "14 × 11 in"
+    },
+    {
+     "id": "12x16",
+     "label": "16 × 12 in"
+    },
+    {
+     "id": "A3",
+     "label": "A3"
+    },
+    {
+     "id": "16x20",
+     "label": "20 × 16 in"
+    },
+    {
+     "id": "A2",
+     "label": "A2"
+    },
+    {
+     "id": "18x24",
+     "label": "24 × 18 in"
+    },
+    {
+     "id": "50x70",
+     "label": "70 × 50 cm"
+    },
+    {
+     "id": "24x36",
+     "label": "36 × 24 in"
+    }
+   ],
+   "words": {
+    "subtitle": "Priya & Sam",
+    "note": "",
+    "date": "2025-11-08"
+   },
+   "creditLine": "Outlines: Natural Earth",
+   "licenceNote": "No OpenStreetMap data. Keep the printed credit line. Vector file may be shared.",
+   "vectorForSale": true,
+   "sources": {
+    "streets": null,
+    "lake": null,
+    "terrain": null,
+    "outlines": "Natural Earth (public domain)"
+   },
+   "preview": "previews/17-there-and-back.jpg",
+   "previewPx": [
+    1400,
+    1050
+   ],
+   "detail": null,
+   "room": null,
+   "design": "designs/17-there-and-back.json",
+   "files": [
+    {
+     "format": "png",
+     "path": "print-files/17-there-and-back/17-there-and-back_24x18in_300dpi.png",
+     "bytes": 4036360,
+     "ok": true,
+     "widthPx": 7200,
+     "heightPx": 5400,
+     "dpi": 300,
+     "bleedMm": 0
+    },
+    {
+     "format": "pdf",
+     "path": "print-files/17-there-and-back/17-there-and-back_24x18in_bleed3.175mm.pdf",
+     "bytes": 1145432,
+     "ok": true,
+     "trimMm": [
+      609.6,
+      457.2
+     ],
+     "pageMm": [
+      615.95,
+      463.55
+     ],
+     "bleedMm": 3.175
+    },
+    {
+     "format": "svg",
+     "path": "print-files/17-there-and-back/17-there-and-back_24x18in_bleed3.175mm.svg",
+     "bytes": 2810074,
+     "ok": true,
+     "pageMm": [
+      615.95,
+      463.55
+     ],
+     "bleedMm": 3.175
+    }
+   ],
+   "checksOk": true
+  },
+  {
+   "id": "12-zion",
+   "title": "Red walls, cold river",
+   "place": "Zion Canyon, Utah",
+   "collection": "High Ground",
+   "occasion": "Hike, park trip",
+   "lead": false,
+   "secondVersionOf": null,
+   "composition": {
+    "id": "strata",
+    "name": "Strata",
+    "look": null
+   },
+   "palette": "redrock",
+   "lettering": "poster",
+   "orientation": "portrait",
+   "masterSize": "18x24",
+   "sizes": [
+    {
+     "id": "5x7",
+     "label": "5 × 7 in"
+    },
+    {
+     "id": "8x10",
+     "label": "8 × 10 in"
+    },
+    {
+     "id": "A4",
+     "label": "A4"
+    },
+    {
+     "id": "11x14",
+     "label": "11 × 14 in"
+    },
+    {
+     "id": "12x16",
+     "label": "12 × 16 in"
+    },
+    {
+     "id": "A3",
+     "label": "A3"
+    },
+    {
+     "id": "16x20",
+     "label": "16 × 20 in"
+    },
+    {
+     "id": "A2",
+     "label": "A2"
+    },
+    {
+     "id": "18x24",
+     "label": "18 × 24 in"
+    },
+    {
+     "id": "50x70",
+     "label": "50 × 70 cm"
+    }
+   ],
+   "words": {
+    "subtitle": "Zion Canyon, Utah",
+    "note": "",
+    "date": "2025-10-02"
+   },
+   "creditLine": "Terrain: 3DEP data courtesy of the U.S. Geological Survey. Via AWS Terrain Tiles  ·  © OpenStreetMap contributors, Overture Maps Foundation. Data: ODbL, openstreetmap.org/copyright",
+   "licenceNote": "Print or flat picture: may be sold with the printed credit left on, by our reading of the ODbL (not legal advice). Vector file: own production use only until the ODbL question is settled.",
+   "vectorForSale": false,
+   "sources": {
+    "streets": null,
+    "lake": "OpenStreetMap, Overture Maps (ODbL)",
+    "terrain": "Terrain: 3DEP data courtesy of the U.S. Geological Survey. Via AWS Terrain Tiles",
+    "outlines": null
+   },
+   "preview": "previews/12-zion.jpg",
+   "previewPx": [
+    1050,
+    1400
+   ],
+   "detail": "previews/details/12-zion.jpg",
+   "room": null,
+   "design": "designs/12-zion.json",
+   "files": [
+    {
+     "format": "png",
+     "path": "print-files/12-zion/12-zion_18x24in_300dpi.png",
+     "bytes": 5626882,
+     "ok": true,
+     "widthPx": 5400,
+     "heightPx": 7200,
+     "dpi": 300,
+     "bleedMm": 0
+    },
+    {
+     "format": "pdf",
+     "path": "print-files/12-zion/12-zion_18x24in_bleed3.175mm.pdf",
+     "bytes": 1080899,
+     "ok": true,
+     "trimMm": [
+      457.2,
+      609.6
+     ],
+     "pageMm": [
+      463.55,
+      615.95
+     ],
+     "bleedMm": 3.175
+    }
+   ],
+   "checksOk": true
+  },
+  {
+   "id": "14-grand-canyon",
+   "title": "Down, then up",
+   "place": "Grand Canyon, Arizona",
+   "collection": "High Ground",
+   "occasion": "Hike finished",
+   "lead": false,
+   "secondVersionOf": null,
+   "composition": {
+    "id": "strata",
+    "name": "Strata",
+    "look": null
+   },
+   "palette": "larch",
+   "lettering": "poster",
+   "orientation": "portrait",
+   "masterSize": "18x24",
+   "sizes": [
+    {
+     "id": "5x7",
+     "label": "5 × 7 in"
+    },
+    {
+     "id": "8x10",
+     "label": "8 × 10 in"
+    },
+    {
+     "id": "A4",
+     "label": "A4"
+    },
+    {
+     "id": "11x14",
+     "label": "11 × 14 in"
+    },
+    {
+     "id": "12x16",
+     "label": "12 × 16 in"
+    },
+    {
+     "id": "A3",
+     "label": "A3"
+    },
+    {
+     "id": "16x20",
+     "label": "16 × 20 in"
+    },
+    {
+     "id": "A2",
+     "label": "A2"
+    },
+    {
+     "id": "18x24",
+     "label": "18 × 24 in"
+    },
+    {
+     "id": "50x70",
+     "label": "50 × 70 cm"
+    },
+    {
+     "id": "24x36",
+     "label": "24 × 36 in"
+    }
+   ],
+   "words": {
+    "subtitle": "Grand Canyon, Arizona",
+    "note": "",
+    "date": "2026-04-18"
+   },
+   "creditLine": "Terrain: 3DEP data courtesy of the U.S. Geological Survey. Via AWS Terrain Tiles  ·  © OpenStreetMap contributors, Overture Maps Foundation. Data: ODbL, openstreetmap.org/copyright  ·  Sample route: invented, not a real recording or course",
+   "licenceNote": "Print or flat picture: may be sold with the printed credit left on, by our reading of the ODbL (not legal advice). Vector file: own production use only until the ODbL question is settled.",
+   "vectorForSale": false,
+   "sources": {
+    "streets": null,
+    "lake": "OpenStreetMap, Overture Maps (ODbL)",
+    "terrain": "Terrain: 3DEP data courtesy of the U.S. Geological Survey. Via AWS Terrain Tiles",
+    "outlines": null
+   },
+   "preview": "previews/14-grand-canyon.jpg",
+   "previewPx": [
+    1050,
+    1400
+   ],
+   "detail": null,
+   "room": null,
+   "design": "designs/14-grand-canyon.json",
+   "files": [
+    {
+     "format": "png",
+     "path": "print-files/14-grand-canyon/14-grand-canyon_18x24in_300dpi.png",
+     "bytes": 5278478,
+     "ok": true,
+     "widthPx": 5400,
+     "heightPx": 7200,
+     "dpi": 300,
+     "bleedMm": 0
+    },
+    {
+     "format": "pdf",
+     "path": "print-files/14-grand-canyon/14-grand-canyon_18x24in_bleed3.175mm.pdf",
+     "bytes": 1126055,
+     "ok": true,
+     "trimMm": [
+      457.2,
+      609.6
+     ],
+     "pageMm": [
+      463.55,
+      615.95
+     ],
+     "bleedMm": 3.175
+    }
+   ],
+   "checksOk": true
+  },
+  {
+   "id": "08-washington",
+   "title": "Above the trees",
+   "place": "Mount Washington, New Hampshire",
+   "collection": "High Ground",
+   "occasion": "Summit, retirement",
+   "lead": false,
+   "secondVersionOf": null,
+   "composition": {
+    "id": "hachure",
+    "name": "Hachure",
+    "look": null
+   },
+   "palette": "sepia",
+   "lettering": "almanac",
+   "orientation": "portrait",
+   "masterSize": "18x24",
+   "sizes": [
+    {
+     "id": "5x7",
+     "label": "5 × 7 in"
+    },
+    {
+     "id": "8x10",
+     "label": "8 × 10 in"
+    },
+    {
+     "id": "A4",
+     "label": "A4"
+    },
+    {
+     "id": "11x14",
+     "label": "11 × 14 in"
+    },
+    {
+     "id": "12x16",
+     "label": "12 × 16 in"
+    },
+    {
+     "id": "A3",
+     "label": "A3"
+    },
+    {
+     "id": "16x20",
+     "label": "16 × 20 in"
+    },
+    {
+     "id": "A2",
+     "label": "A2"
+    },
+    {
+     "id": "18x24",
+     "label": "18 × 24 in"
+    },
+    {
+     "id": "50x70",
+     "label": "50 × 70 cm"
+    },
+    {
+     "id": "24x36",
+     "label": "24 × 36 in"
+    }
+   ],
+   "words": {
+    "subtitle": "Mount Washington, New Hampshire",
+    "note": "6,288 feet",
+    "date": "2025-07-19"
+   },
+   "creditLine": "Terrain: 3DEP data courtesy of the U.S. Geological Survey. Via AWS Terrain Tiles  ·  © OpenStreetMap contributors, Overture Maps Foundation. Data: ODbL, openstreetmap.org/copyright",
+   "licenceNote": "Print or flat picture: may be sold with the printed credit left on, by our reading of the ODbL (not legal advice). Vector file: own production use only until the ODbL question is settled.",
+   "vectorForSale": false,
+   "sources": {
+    "streets": null,
+    "lake": "OpenStreetMap, Overture Maps (ODbL)",
+    "terrain": "Terrain: 3DEP data courtesy of the U.S. Geological Survey. Via AWS Terrain Tiles",
+    "outlines": null
+   },
+   "preview": "previews/08-washington.jpg",
+   "previewPx": [
+    1050,
+    1400
+   ],
+   "detail": "previews/details/08-washington.jpg",
+   "room": null,
+   "design": "designs/08-washington.json",
+   "files": [
+    {
+     "format": "png",
+     "path": "print-files/08-washington/08-washington_18x24in_300dpi.png",
+     "bytes": 21182748,
+     "ok": true,
+     "widthPx": 5400,
+     "heightPx": 7200,
+     "dpi": 300,
+     "bleedMm": 0
+    },
+    {
+     "format": "pdf",
+     "path": "print-files/08-washington/08-washington_18x24in_bleed3.175mm.pdf",
+     "bytes": 1909058,
+     "ok": true,
+     "trimMm": [
+      457.2,
+      609.6
+     ],
+     "pageMm": [
+      463.55,
+      615.95
+     ],
+     "bleedMm": 3.175
+    }
+   ],
+   "checksOk": true
+  },
+  {
+   "id": "21-rainier",
+   "title": "Fourteen thousand feet of weather",
+   "place": "Mount Rainier, Washington",
+   "collection": "High Ground",
+   "occasion": "Milestone birthday, summit",
+   "lead": false,
+   "secondVersionOf": null,
+   "composition": {
+    "id": "hachure",
+    "name": "Hachure",
+    "look": null
+   },
+   "palette": "cyanotype",
+   "lettering": "survey",
+   "orientation": "portrait",
+   "masterSize": "24x36",
+   "sizes": [
+    {
+     "id": "5x7",
+     "label": "5 × 7 in"
+    },
+    {
+     "id": "8x10",
+     "label": "8 × 10 in"
+    },
+    {
+     "id": "A4",
+     "label": "A4"
+    },
+    {
+     "id": "11x14",
+     "label": "11 × 14 in"
+    },
+    {
+     "id": "12x16",
+     "label": "12 × 16 in"
+    },
+    {
+     "id": "A3",
+     "label": "A3"
+    },
+    {
+     "id": "16x20",
+     "label": "16 × 20 in"
+    },
+    {
+     "id": "A2",
+     "label": "A2"
+    },
+    {
+     "id": "18x24",
+     "label": "18 × 24 in"
+    },
+    {
+     "id": "50x70",
+     "label": "50 × 70 cm"
+    },
+    {
+     "id": "24x36",
+     "label": "24 × 36 in"
+    }
+   ],
+   "words": {
+    "subtitle": "Mount Rainier, Washington",
+    "note": "",
+    "date": ""
+   },
+   "creditLine": "Terrain: 3DEP data courtesy of the U.S. Geological Survey. Via AWS Terrain Tiles  ·  © OpenStreetMap contributors, Overture Maps Foundation. Data: ODbL, openstreetmap.org/copyright",
+   "licenceNote": "Print or flat picture: may be sold with the printed credit left on, by our reading of the ODbL (not legal advice). Vector file: own production use only until the ODbL question is settled.",
+   "vectorForSale": false,
+   "sources": {
+    "streets": null,
+    "lake": "OpenStreetMap, Overture Maps (ODbL)",
+    "terrain": "Terrain: 3DEP data courtesy of the U.S. Geological Survey. Via AWS Terrain Tiles",
+    "outlines": null
+   },
+   "preview": "previews/21-rainier.jpg",
+   "previewPx": [
+    933,
+    1400
+   ],
+   "detail": "previews/details/21-rainier.jpg",
+   "room": null,
+   "design": "designs/21-rainier.json",
+   "files": [
+    {
+     "format": "png",
+     "path": "print-files/21-rainier/21-rainier_24x36in_300dpi.png",
+     "bytes": 27233574,
+     "ok": true,
+     "widthPx": 7200,
+     "heightPx": 10800,
+     "dpi": 300,
+     "bleedMm": 0
+    },
+    {
+     "format": "pdf",
+     "path": "print-files/21-rainier/21-rainier_24x36in_bleed3.175mm.pdf",
+     "bytes": 1568702,
+     "ok": true,
+     "trimMm": [
+      609.6,
+      914.4
+     ],
+     "pageMm": [
+      615.95,
+      920.75
+     ],
+     "bleedMm": 3.175
+    }
+   ],
+   "checksOk": true
+  },
+  {
+   "id": "23-cape-cod",
+   "title": "Same week, every summer",
+   "place": "Outer Cape Cod, Massachusetts",
+   "collection": "Coast",
+   "occasion": "Beach house, family summers",
+   "lead": false,
+   "secondVersionOf": null,
+   "composition": {
+    "id": "tideline",
+    "name": "Tideline",
+    "look": null
+   },
+   "palette": "tideline",
+   "lettering": "cabin",
+   "orientation": "portrait",
+   "masterSize": "18x24",
+   "sizes": [
+    {
+     "id": "5x7",
+     "label": "5 × 7 in"
+    },
+    {
+     "id": "8x10",
+     "label": "8 × 10 in"
+    },
+    {
+     "id": "A4",
+     "label": "A4"
+    },
+    {
+     "id": "11x14",
+     "label": "11 × 14 in"
+    },
+    {
+     "id": "12x16",
+     "label": "12 × 16 in"
+    },
+    {
+     "id": "A3",
+     "label": "A3"
+    },
+    {
+     "id": "16x20",
+     "label": "16 × 20 in"
+    },
+    {
+     "id": "A2",
+     "label": "A2"
+    },
+    {
+     "id": "18x24",
+     "label": "18 × 24 in"
+    },
+    {
+     "id": "50x70",
+     "label": "50 × 70 cm"
+    },
+    {
+     "id": "24x36",
+     "label": "24 × 36 in"
+    }
+   ],
+   "words": {
+    "subtitle": "Outer Cape Cod, Massachusetts",
+    "note": "The Okafor-Lunds",
+    "date": ""
+   },
+   "creditLine": "© OpenStreetMap contributors, Overture Maps Foundation. Data: ODbL, openstreetmap.org/copyright",
+   "licenceNote": "Print or flat picture: may be sold with the printed credit left on, by our reading of the ODbL (not legal advice). Vector file: own production use only until the ODbL question is settled.",
+   "vectorForSale": false,
+   "sources": {
+    "streets": "OpenStreetMap, Overture Maps (ODbL)",
+    "lake": null,
+    "terrain": null,
+    "outlines": null
+   },
+   "preview": "previews/23-cape-cod.jpg",
+   "previewPx": [
+    1050,
+    1400
+   ],
+   "detail": null,
+   "room": null,
+   "design": "designs/23-cape-cod.json",
+   "files": [
+    {
+     "format": "png",
+     "path": "print-files/23-cape-cod/23-cape-cod_18x24in_300dpi.png",
+     "bytes": 1991272,
+     "ok": true,
+     "widthPx": 5400,
+     "heightPx": 7200,
+     "dpi": 300,
+     "bleedMm": 0
+    },
+    {
+     "format": "pdf",
+     "path": "print-files/23-cape-cod/23-cape-cod_18x24in_bleed3.175mm.pdf",
+     "bytes": 528233,
+     "ok": true,
+     "trimMm": [
+      457.2,
+      609.6
+     ],
+     "pageMm": [
+      463.55,
+      615.95
+     ],
+     "bleedMm": 3.175
+    }
+   ],
+   "checksOk": true
+  },
+  {
+   "id": "24-key-west",
+   "title": "End of the road, start of the evening",
+   "place": "Key West, Florida",
+   "collection": "Coast",
+   "occasion": "Beach wedding, second home",
+   "lead": false,
+   "secondVersionOf": null,
+   "composition": {
+    "id": "tideline",
+    "name": "Tideline",
+    "look": null
+   },
+   "palette": "apricot",
+   "lettering": "marquee",
+   "orientation": "landscape",
+   "masterSize": "18x24",
+   "sizes": [
+    {
+     "id": "5x7",
+     "label": "7 × 5 in"
+    },
+    {
+     "id": "8x10",
+     "label": "10 × 8 in"
+    },
+    {
+     "id": "A4",
+     "label": "A4"
+    },
+    {
+     "id": "11x14",
+     "label": "14 × 11 in"
+    },
+    {
+     "id": "12x16",
+     "label": "16 × 12 in"
+    },
+    {
+     "id": "A3",
+     "label": "A3"
+    },
+    {
+     "id": "16x20",
+     "label": "20 × 16 in"
+    },
+    {
+     "id": "A2",
+     "label": "A2"
+    },
+    {
+     "id": "18x24",
+     "label": "24 × 18 in"
+    },
+    {
+     "id": "50x70",
+     "label": "70 × 50 cm"
+    },
+    {
+     "id": "24x36",
+     "label": "36 × 24 in"
+    }
+   ],
+   "words": {
+    "subtitle": "Key West, Florida",
+    "note": "",
+    "date": ""
+   },
+   "creditLine": "© OpenStreetMap contributors, Overture Maps Foundation. Data: ODbL, openstreetmap.org/copyright",
+   "licenceNote": "Print or flat picture: may be sold with the printed credit left on, by our reading of the ODbL (not legal advice). Vector file: own production use only until the ODbL question is settled.",
+   "vectorForSale": false,
+   "sources": {
+    "streets": "OpenStreetMap, Overture Maps (ODbL)",
+    "lake": null,
+    "terrain": null,
+    "outlines": null
+   },
+   "preview": "previews/24-key-west.jpg",
+   "previewPx": [
+    1400,
+    1050
+   ],
+   "detail": null,
+   "room": null,
+   "design": "designs/24-key-west.json",
+   "files": [
+    {
+     "format": "png",
+     "path": "print-files/24-key-west/24-key-west_24x18in_300dpi.png",
+     "bytes": 2987349,
+     "ok": true,
+     "widthPx": 7200,
+     "heightPx": 5400,
+     "dpi": 300,
+     "bleedMm": 0
+    },
+    {
+     "format": "pdf",
+     "path": "print-files/24-key-west/24-key-west_24x18in_bleed3.175mm.pdf",
+     "bytes": 416795,
+     "ok": true,
+     "trimMm": [
+      609.6,
+      457.2
+     ],
+     "pageMm": [
+      615.95,
+      463.55
+     ],
+     "bleedMm": 3.175
+    }
+   ],
+   "checksOk": true
+  },
+  {
+   "id": "19-como",
+   "title": "The slow boat to dinner",
+   "place": "Lake Como, Italy",
+   "collection": "Coast",
+   "occasion": "Honeymoon, wedding abroad",
+   "lead": false,
+   "secondVersionOf": null,
+   "composition": {
+    "id": "ferry",
+    "name": "Late ferry",
+    "look": null
+   },
+   "palette": "apricot",
+   "lettering": "marquee",
+   "orientation": "portrait",
+   "masterSize": "24x36",
+   "sizes": [
+    {
+     "id": "5x7",
+     "label": "5 × 7 in"
+    },
+    {
+     "id": "8x10",
+     "label": "8 × 10 in"
+    },
+    {
+     "id": "A4",
+     "label": "A4"
+    },
+    {
+     "id": "11x14",
+     "label": "11 × 14 in"
+    },
+    {
+     "id": "12x16",
+     "label": "12 × 16 in"
+    },
+    {
+     "id": "A3",
+     "label": "A3"
+    },
+    {
+     "id": "16x20",
+     "label": "16 × 20 in"
+    },
+    {
+     "id": "A2",
+     "label": "A2"
+    },
+    {
+     "id": "18x24",
+     "label": "18 × 24 in"
+    },
+    {
+     "id": "50x70",
+     "label": "50 × 70 cm"
+    },
+    {
+     "id": "24x36",
+     "label": "24 × 36 in"
+    }
+   ],
+   "words": {
+    "subtitle": "Lago di Como, Italy",
+    "note": "",
+    "date": ""
+   },
+   "creditLine": "Terrain: Produced using Copernicus data and information funded by the European Union - EU-DEM layers. Via AWS Terrain Tiles  ·  © OpenStreetMap contributors, Overture Maps Foundation. Data: ODbL, openstreetmap.org/copyright",
+   "licenceNote": "Print or flat picture: may be sold with the printed credit left on, by our reading of the ODbL (not legal advice). Vector file: own production use only until the ODbL question is settled.",
+   "vectorForSale": false,
+   "sources": {
+    "streets": null,
+    "lake": "OpenStreetMap, Overture Maps (ODbL)",
+    "terrain": "Terrain: Produced using Copernicus data and information funded by the European Union - EU-DEM layers. Via AWS Terrain Tiles",
+    "outlines": null
+   },
+   "preview": "previews/19-como.jpg",
+   "previewPx": [
+    933,
+    1400
+   ],
+   "detail": null,
+   "room": null,
+   "design": "designs/19-como.json",
+   "files": [
+    {
+     "format": "png",
+     "path": "print-files/19-como/19-como_24x36in_300dpi.png",
+     "bytes": 4073500,
+     "ok": true,
+     "widthPx": 7200,
+     "heightPx": 10800,
+     "dpi": 300,
+     "bleedMm": 0
+    },
+    {
+     "format": "pdf",
+     "path": "print-files/19-como/19-como_24x36in_bleed3.175mm.pdf",
+     "bytes": 503967,
+     "ok": true,
+     "trimMm": [
+      609.6,
+      914.4
+     ],
+     "pageMm": [
+      615.95,
+      920.75
+     ],
+     "bleedMm": 3.175
+    }
+   ],
+   "checksOk": true
+  },
+  {
+   "id": "20-hawaii",
+   "title": "Snow up there, sand down here",
+   "place": "Island of Hawaiʻi",
+   "collection": "Coast",
+   "occasion": "Honeymoon",
+   "lead": false,
+   "secondVersionOf": null,
+   "composition": {
+    "id": "relief",
+    "name": "Lightfall",
+    "look": null
+   },
+   "palette": "tideline",
+   "lettering": "cabin",
+   "orientation": "square",
+   "masterSize": "20x20",
+   "sizes": [
+    {
+     "id": "8x8",
+     "label": "8 × 8 in"
+    },
+    {
+     "id": "12x12",
+     "label": "12 × 12 in"
+    },
+    {
+     "id": "30x30",
+     "label": "30 × 30 cm"
+    },
+    {
+     "id": "16x16",
+     "label": "16 × 16 in"
+    },
+    {
+     "id": "20x20",
+     "label": "20 × 20 in"
+    },
+    {
+     "id": "50x50",
+     "label": "50 × 50 cm"
+    }
+   ],
+   "words": {
+    "subtitle": "Island of Hawaiʻi",
+    "note": "",
+    "date": ""
+   },
+   "creditLine": "Terrain: SRTM and GMTED2010 data courtesy of the U.S. Geological Survey; ETOPO1: U.S. National Oceanic and Atmospheric Administration. Via AWS Terrain Tiles  ·  © OpenStreetMap contributors, Overture Maps Foundation. Data: ODbL, openstreetmap.org/copyright",
+   "licenceNote": "Print or flat picture: may be sold with the printed credit left on, by our reading of the ODbL (not legal advice). Vector file: own production use only until the ODbL question is settled.",
+   "vectorForSale": false,
+   "sources": {
+    "streets": null,
+    "lake": "OpenStreetMap, Overture Maps (ODbL)",
+    "terrain": "Terrain: SRTM and GMTED2010 data courtesy of the U.S. Geological Survey; ETOPO1: U.S. National Oceanic and Atmospheric Administration. Via AWS Terrain Tiles",
+    "outlines": null
+   },
+   "preview": "previews/20-hawaii.jpg",
+   "previewPx": [
+    1400,
+    1400
+   ],
+   "detail": "previews/details/20-hawaii.jpg",
+   "room": null,
+   "design": "designs/20-hawaii.json",
+   "files": [
+    {
+     "format": "png",
+     "path": "print-files/20-hawaii/20-hawaii_20x20in_300dpi.png",
+     "bytes": 2921370,
+     "ok": true,
+     "widthPx": 6000,
+     "heightPx": 6000,
+     "dpi": 300,
+     "bleedMm": 0
+    },
+    {
+     "format": "pdf",
+     "path": "print-files/20-hawaii/20-hawaii_20x20in_bleed3.175mm.pdf",
+     "bytes": 283284,
+     "ok": true,
+     "trimMm": [
+      508,
+      508
+     ],
+     "pageMm": [
+      514.35,
+      514.35
+     ],
+     "bleedMm": 3.175
+    }
+   ],
+   "checksOk": true
+  },
+  {
+   "id": "09-charleston",
+   "title": "Between two rivers",
+   "place": "Charleston, South Carolina",
+   "collection": "Towns",
+   "occasion": "Wedding, hometown",
+   "lead": false,
+   "secondVersionOf": null,
+   "composition": {
+    "id": "surveyor",
+    "name": "Surveyor",
+    "look": null
+   },
+   "palette": "sepia",
+   "lettering": "almanac",
+   "orientation": "portrait",
+   "masterSize": "18x24",
+   "sizes": [
+    {
+     "id": "5x7",
+     "label": "5 × 7 in"
+    },
+    {
+     "id": "8x10",
+     "label": "8 × 10 in"
+    },
+    {
+     "id": "A4",
+     "label": "A4"
+    },
+    {
+     "id": "11x14",
+     "label": "11 × 14 in"
+    },
+    {
+     "id": "12x16",
+     "label": "12 × 16 in"
+    },
+    {
+     "id": "A3",
+     "label": "A3"
+    },
+    {
+     "id": "16x20",
+     "label": "16 × 20 in"
+    },
+    {
+     "id": "A2",
+     "label": "A2"
+    },
+    {
+     "id": "18x24",
+     "label": "18 × 24 in"
+    },
+    {
+     "id": "50x70",
+     "label": "50 × 70 cm"
+    },
+    {
+     "id": "24x36",
+     "label": "24 × 36 in"
+    }
+   ],
+   "words": {
+    "subtitle": "Charleston, South Carolina",
+    "note": "Ada & Winslow",
+    "date": "2025-10-11"
+   },
+   "creditLine": "© OpenStreetMap contributors, Overture Maps Foundation. Data: ODbL, openstreetmap.org/copyright",
+   "licenceNote": "Print or flat picture: may be sold with the printed credit left on, by our reading of the ODbL (not legal advice). Vector file: own production use only until the ODbL question is settled.",
+   "vectorForSale": false,
+   "sources": {
+    "streets": "OpenStreetMap, Overture Maps (ODbL)",
+    "lake": null,
+    "terrain": null,
+    "outlines": null
+   },
+   "preview": "previews/09-charleston.jpg",
+   "previewPx": [
+    1050,
+    1400
+   ],
+   "detail": "previews/details/09-charleston.jpg",
+   "room": null,
+   "design": "designs/09-charleston.json",
+   "files": [
+    {
+     "format": "png",
+     "path": "print-files/09-charleston/09-charleston_18x24in_300dpi.png",
+     "bytes": 15724362,
+     "ok": true,
+     "widthPx": 5400,
+     "heightPx": 7200,
+     "dpi": 300,
+     "bleedMm": 0
+    },
+    {
+     "format": "pdf",
+     "path": "print-files/09-charleston/09-charleston_18x24in_bleed3.175mm.pdf",
+     "bytes": 1419000,
+     "ok": true,
+     "trimMm": [
+      457.2,
+      609.6
+     ],
+     "pageMm": [
+      463.55,
+      615.95
+     ],
+     "bleedMm": 3.175
+    }
+   ],
+   "checksOk": true
+  },
+  {
+   "id": "10-barcelona",
+   "title": "Nora & Theo",
+   "place": "Barcelona, Spain",
+   "collection": "Towns",
+   "occasion": "Trip memory, wedding",
+   "lead": false,
+   "secondVersionOf": null,
+   "composition": {
+    "id": "blockwork",
+    "name": "Blockwork",
+    "look": null
+   },
+   "palette": "lido",
+   "lettering": "depot",
+   "orientation": "portrait",
+   "masterSize": "18x24",
+   "sizes": [
+    {
+     "id": "5x7",
+     "label": "5 × 7 in"
+    },
+    {
+     "id": "8x10",
+     "label": "8 × 10 in"
+    },
+    {
+     "id": "A4",
+     "label": "A4"
+    },
+    {
+     "id": "11x14",
+     "label": "11 × 14 in"
+    },
+    {
+     "id": "12x16",
+     "label": "12 × 16 in"
+    },
+    {
+     "id": "A3",
+     "label": "A3"
+    },
+    {
+     "id": "16x20",
+     "label": "16 × 20 in"
+    },
+    {
+     "id": "A2",
+     "label": "A2"
+    },
+    {
+     "id": "18x24",
+     "label": "18 × 24 in"
+    },
+    {
+     "id": "50x70",
+     "label": "50 × 70 cm"
+    },
+    {
+     "id": "24x36",
+     "label": "24 × 36 in"
+    }
+   ],
+   "words": {
+    "subtitle": "Barcelona, Catalonia",
+    "note": "",
+    "date": "2024-09-21"
+   },
+   "creditLine": "© OpenStreetMap contributors, Overture Maps Foundation. Data: ODbL, openstreetmap.org/copyright",
+   "licenceNote": "Print or flat picture: may be sold with the printed credit left on, by our reading of the ODbL (not legal advice). Vector file: own production use only until the ODbL question is settled.",
+   "vectorForSale": false,
+   "sources": {
+    "streets": "OpenStreetMap, Overture Maps (ODbL)",
+    "lake": null,
+    "terrain": null,
+    "outlines": null
+   },
+   "preview": "previews/10-barcelona.jpg",
+   "previewPx": [
+    1050,
+    1400
+   ],
+   "detail": null,
+   "room": null,
+   "design": "designs/10-barcelona.json",
+   "files": [
+    {
+     "format": "png",
+     "path": "print-files/10-barcelona/10-barcelona_18x24in_300dpi.png",
+     "bytes": 4632641,
+     "ok": true,
+     "widthPx": 5400,
+     "heightPx": 7200,
+     "dpi": 300,
+     "bleedMm": 0
+    },
+    {
+     "format": "pdf",
+     "path": "print-files/10-barcelona/10-barcelona_18x24in_bleed3.175mm.pdf",
+     "bytes": 162251,
+     "ok": true,
+     "trimMm": [
+      457.2,
+      609.6
+     ],
+     "pageMm": [
+      463.55,
+      615.95
+     ],
+     "bleedMm": 3.175
+    }
+   ],
+   "checksOk": true
+  },
+  {
+   "id": "11-new-orleans",
+   "title": "Loud streets, slow river",
+   "place": "New Orleans, Louisiana",
+   "collection": "Towns",
+   "occasion": "Hometown, wedding",
+   "lead": false,
+   "secondVersionOf": null,
+   "composition": {
+    "id": "blockwork",
+    "name": "Blockwork",
+    "look": null
+   },
+   "palette": "loganberry",
+   "lettering": "fairground",
+   "orientation": "landscape",
+   "masterSize": "18x24",
+   "sizes": [
+    {
+     "id": "5x7",
+     "label": "7 × 5 in"
+    },
+    {
+     "id": "8x10",
+     "label": "10 × 8 in"
+    },
+    {
+     "id": "A4",
+     "label": "A4"
+    },
+    {
+     "id": "11x14",
+     "label": "14 × 11 in"
+    },
+    {
+     "id": "12x16",
+     "label": "16 × 12 in"
+    },
+    {
+     "id": "A3",
+     "label": "A3"
+    },
+    {
+     "id": "16x20",
+     "label": "20 × 16 in"
+    },
+    {
+     "id": "A2",
+     "label": "A2"
+    },
+    {
+     "id": "18x24",
+     "label": "24 × 18 in"
+    },
+    {
+     "id": "50x70",
+     "label": "70 × 50 cm"
+    },
+    {
+     "id": "24x36",
+     "label": "36 × 24 in"
+    }
+   ],
+   "words": {
+    "subtitle": "New Orleans, Louisiana",
+    "note": "",
+    "date": ""
+   },
+   "creditLine": "© OpenStreetMap contributors, Overture Maps Foundation. Data: ODbL, openstreetmap.org/copyright",
+   "licenceNote": "Print or flat picture: may be sold with the printed credit left on, by our reading of the ODbL (not legal advice). Vector file: own production use only until the ODbL question is settled.",
+   "vectorForSale": false,
+   "sources": {
+    "streets": "OpenStreetMap, Overture Maps (ODbL)",
+    "lake": null,
+    "terrain": null,
+    "outlines": null
+   },
+   "preview": "previews/11-new-orleans.jpg",
+   "previewPx": [
+    1400,
+    1050
+   ],
+   "detail": null,
+   "room": null,
+   "design": "designs/11-new-orleans.json",
+   "files": [
+    {
+     "format": "png",
+     "path": "print-files/11-new-orleans/11-new-orleans_24x18in_300dpi.png",
+     "bytes": 7868834,
+     "ok": true,
+     "widthPx": 7200,
+     "heightPx": 5400,
+     "dpi": 300,
+     "bleedMm": 0
+    },
+    {
+     "format": "pdf",
+     "path": "print-files/11-new-orleans/11-new-orleans_24x18in_bleed3.175mm.pdf",
+     "bytes": 517336,
+     "ok": true,
+     "trimMm": [
+      609.6,
+      457.2
+     ],
+     "pageMm": [
+      615.95,
+      463.55
+     ],
+     "bleedMm": 3.175
+    }
+   ],
+   "checksOk": true
+  },
+  {
+   "id": "02-boston",
+   "title": "Crooked, and ours",
+   "place": "Boston, Massachusetts",
+   "collection": "Towns",
+   "occasion": "Graduation, first flat",
+   "lead": false,
+   "secondVersionOf": null,
+   "composition": {
+    "id": "fineline",
+    "name": "Fine line",
+    "look": "streets"
+   },
+   "palette": "proof",
+   "lettering": "gazette",
+   "orientation": "square",
+   "masterSize": "20x20",
+   "sizes": [
+    {
+     "id": "8x8",
+     "label": "8 × 8 in"
+    },
+    {
+     "id": "12x12",
+     "label": "12 × 12 in"
+    },
+    {
+     "id": "30x30",
+     "label": "30 × 30 cm"
+    },
+    {
+     "id": "16x16",
+     "label": "16 × 16 in"
+    },
+    {
+     "id": "20x20",
+     "label": "20 × 20 in"
+    },
+    {
+     "id": "50x50",
+     "label": "50 × 50 cm"
+    }
+   ],
+   "words": {
+    "subtitle": "Boston, Massachusetts",
+    "note": "",
+    "date": "2026-05-16"
+   },
+   "creditLine": "© OpenStreetMap contributors, Overture Maps Foundation. Data: ODbL, openstreetmap.org/copyright",
+   "licenceNote": "Print or flat picture: may be sold with the printed credit left on, by our reading of the ODbL (not legal advice). Vector file: own production use only until the ODbL question is settled.",
+   "vectorForSale": false,
+   "sources": {
+    "streets": "OpenStreetMap, Overture Maps (ODbL)",
+    "lake": null,
+    "terrain": null,
+    "outlines": null
+   },
+   "preview": "previews/02-boston.jpg",
+   "previewPx": [
+    1400,
+    1400
+   ],
+   "detail": null,
+   "room": null,
+   "design": "designs/02-boston.json",
+   "files": [
+    {
+     "format": "png",
+     "path": "print-files/02-boston/02-boston_20x20in_300dpi.png",
+     "bytes": 5070948,
+     "ok": true,
+     "widthPx": 6000,
+     "heightPx": 6000,
+     "dpi": 300,
+     "bleedMm": 0
+    },
+    {
+     "format": "pdf",
+     "path": "print-files/02-boston/02-boston_20x20in_bleed3.175mm.pdf",
+     "bytes": 180367,
+     "ok": true,
+     "trimMm": [
+      508,
+      508
+     ],
+     "pageMm": [
+      514.35,
+      514.35
+     ],
+     "bleedMm": 3.175
+    }
+   ],
+   "checksOk": true
+  },
+  {
+   "id": "01-chicago",
+   "title": "Every corner of it",
+   "place": "Chicago, Illinois",
+   "collection": "Towns",
+   "occasion": "Hometown, moving away",
+   "lead": false,
+   "secondVersionOf": null,
+   "composition": {
+    "id": "fineline",
+    "name": "Fine line",
+    "look": "corners"
+   },
+   "palette": "proof",
+   "lettering": "gazette",
+   "orientation": "portrait",
+   "masterSize": "18x24",
+   "sizes": [
+    {
+     "id": "5x7",
+     "label": "5 × 7 in"
+    },
+    {
+     "id": "8x10",
+     "label": "8 × 10 in"
+    },
+    {
+     "id": "A4",
+     "label": "A4"
+    },
+    {
+     "id": "11x14",
+     "label": "11 × 14 in"
+    },
+    {
+     "id": "12x16",
+     "label": "12 × 16 in"
+    },
+    {
+     "id": "A3",
+     "label": "A3"
+    },
+    {
+     "id": "16x20",
+     "label": "16 × 20 in"
+    },
+    {
+     "id": "A2",
+     "label": "A2"
+    },
+    {
+     "id": "18x24",
+     "label": "18 × 24 in"
+    },
+    {
+     "id": "50x70",
+     "label": "50 × 70 cm"
+    },
+    {
+     "id": "24x36",
+     "label": "24 × 36 in"
+    }
+   ],
+   "words": {
+    "subtitle": "Chicago, Illinois",
+    "note": "",
+    "date": ""
+   },
+   "creditLine": "© OpenStreetMap contributors, Overture Maps Foundation. Data: ODbL, openstreetmap.org/copyright",
+   "licenceNote": "Print or flat picture: may be sold with the printed credit left on, by our reading of the ODbL (not legal advice). Vector file: own production use only until the ODbL question is settled.",
+   "vectorForSale": false,
+   "sources": {
+    "streets": "OpenStreetMap, Overture Maps (ODbL)",
+    "lake": null,
+    "terrain": null,
+    "outlines": null
+   },
+   "preview": "previews/01-chicago.jpg",
+   "previewPx": [
+    1050,
+    1400
+   ],
+   "detail": null,
+   "room": null,
+   "design": "designs/01-chicago.json",
+   "files": [
+    {
+     "format": "png",
+     "path": "print-files/01-chicago/01-chicago_18x24in_300dpi.png",
+     "bytes": 2041674,
+     "ok": true,
+     "widthPx": 5400,
+     "heightPx": 7200,
+     "dpi": 300,
+     "bleedMm": 0
+    },
+    {
+     "format": "pdf",
+     "path": "print-files/01-chicago/01-chicago_18x24in_bleed3.175mm.pdf",
+     "bytes": 152912,
+     "ok": true,
+     "trimMm": [
+      457.2,
+      609.6
+     ],
+     "pageMm": [
+      463.55,
+      615.95
+     ],
+     "bleedMm": 3.175
+    }
+   ],
+   "checksOk": true
+  }
+ ]
+}

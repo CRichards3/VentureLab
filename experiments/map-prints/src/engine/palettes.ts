@@ -122,7 +122,7 @@ export const PALETTES: Palette[] = [
     tiles: ['#24586A', '#4F8791', '#93B8B8', '#CFE0DB', '#F2C14E', '#E0592E'], water: '#BAD3D8', park: '#B5CBB4',
     trio: ['#93B8B8', '#EFA081', '#1C4957'],
     night: { sky: '#93B8B8', haze: '#CFE0DB', ground: '#376A75', water: '#28545F', lights: ['#FBFCF9', '#9CC4C4', '#FFC27A'], moon: '#FFFFFF' } }),
-  p({ id: 'apricot', name: 'Late ferry', note: 'Apricot sky, teal water, oleander', mood: 'bright', lake: '#0F5D66',
+  p({ id: 'apricot', name: 'Late ferry', note: 'Apricot sky, teal water, oleander', mood: 'bright', lake: '#0F5D66', sea: ['#C3E2D6', '#8CC8BF', '#55A6A2', '#2B8185', '#0F5D66'],
     paper: '#FCEBD3', ink: '#123C48', accent: '#D93F4C', pop: '#F6A85B',
     ramp: ['#123C48', '#2C6F6B', '#7FA17B', '#E3B66B', '#F2935A', '#FBDDB4'],
     tiles: ['#0F5D66', '#4C9088', '#A7C4A0', '#F6C48C', '#F08A5D', '#D93F4C'], water: '#9CCBC6', park: '#C5CF97',

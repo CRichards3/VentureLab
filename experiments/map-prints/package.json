@@ -1,13 +1,20 @@
 {
   "name": "hachure",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build && node scripts/copy-preview.mjs",
+    "build": "tsc --noEmit && vite build && npm run engine && npm run build:shop && node scripts/copy-preview.mjs",
     "test": "vitest run",
-    "smoke": "node tests/smoke.cjs"
+    "smoke": "node tests/smoke.cjs",
+    "engine": "vite build --config vite.node.config.ts",
+    "start": "node scripts/serve.mjs",
+    "make": "node scripts/make.mjs",
+    "collection": "node scripts/collection.mjs",
+    "checks": "node scripts/checks.mjs",
+    "build:shop": "vite build -c vite.shop.config.ts",
+    "smoke:shop": "node tests/smoke-shop.cjs"
   },
   "dependencies": {
     "@fontsource/archivo-black": "5.3.1",

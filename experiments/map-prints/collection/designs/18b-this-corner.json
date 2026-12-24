@@ -1,0 +1,32 @@
+{
+ "size": "20x20",
+ "shape": "portrait",
+ "frame": "none",
+ "variant": "",
+ "hide": {},
+ "date": "2023-03-31",
+ "subtitle": "West Village, New York",
+ "inscription": "Lena & Cass",
+ "comp": "homeward",
+ "palette": "oxblood",
+ "type": "atelier",
+ "placeId": "place:40.73470,-74.00270,3500",
+ "spot": {
+  "lat": 40.7347,
+  "lon": -74.0027
+ },
+ "markers": [
+  {
+   "lat": 40.7347,
+   "lon": -74.0027,
+   "style": "dot",
+   "label": ""
+  }
+ ],
+ "view": {
+  "cx": 0,
+  "cy": 0,
+  "span": 3300
+ },
+ "title": "You were early, I was lost"
+}

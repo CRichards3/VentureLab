@@ -1,5 +1,7 @@
 # Business view: Hachure
 
+> **Older version, kept for the record.** It describes the first, route-poster plan. The current plan and research, led by lakes and cabins, are in `../../commercial-validation/hachure/`.
+
 ## Verdict
 
 **Park it as a software business. It may work as a small print shop**, if one cheap test shows that people pay for these drawings when free route posters exist. The prints are good; the market does not obviously need another map-poster maker.

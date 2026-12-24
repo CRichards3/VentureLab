@@ -1,5 +1,5 @@
-// prints checks for every composition × size × palette × type
-import { createServer } from 'vite'; const v = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom', logLevel: 'error' });
-const R = await v.ssrLoadModule('/src/node-render.ts'), C = await v.ssrLoadModule('/src/engine/checks.ts'), U = await v.ssrLoadModule('/src/engine/units.ts'), T = await v.ssrLoadModule('/src/engine/types.ts'); let bad = 0, n = 0;
-for (const id of R.ids) for (const s of U.SIZES) for (const t of T.TYPESETS) { const c = C.printChecks(R.render(id, { size: s.id, type: t.id }).scene); n++; if (!c.ok) { bad++; console.log(id, s.id, t.id, c.lines.filter(l => !l.ok).map(l => l.label + ': ' + l.value).join('; ')); } }
-console.log(n, 'combinations,', bad, 'with a failed check'); await v.close();
+// Print checks for every drawing × size × lettering, on the built-in samples. usage: npm run checks -- [--ends] [drawing …]     --ends: only the smallest and largest sheets
+import { E } from './engine.mjs'; E.loadFonts(); const ends = process.argv.includes('--ends'), want = process.argv.slice(2).filter(a => !a.startsWith('--')), service = E.openService('.cache', { offline: true }); let bad = 0, n = 0;
+for (const c of E.COMPS) { if (want.length && !want.includes(c.id)) continue; for (const z of ends ? E.SIZES.filter(z => ['5x7', '24x36'].includes(z.id)) : E.SIZES) for (const shape of z.w === z.h ? ['square'] : ['portrait', 'landscape']) for (const t of E.TYPESETS) {
+  const { design, sample } = E.showDesign(c.id, { size: z.id, shape, type: t.id }), { scene } = await E.drawDesign(design, await E.routeFor({ sample }, '.'), service), k = E.printChecks(scene); n++; if (!k.ok) { bad++; console.log(c.id, z.id, shape, t.id, k.lines.filter(l => !l.ok).map(l => `${l.label}: ${l.value}`).join('; ')); } } }
+console.log(`${n} combinations, ${bad} with a failed check`);

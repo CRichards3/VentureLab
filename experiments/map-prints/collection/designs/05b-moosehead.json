@@ -1,0 +1,28 @@
+{
+ "size": "18x24",
+ "shape": "portrait",
+ "frame": "none",
+ "variant": "flat",
+ "hide": {},
+ "date": "",
+ "subtitle": "Moosehead Lake, Maine",
+ "inscription": "The Castellanos cabin, since 2009",
+ "comp": "ripple",
+ "palette": "pine",
+ "type": "letter",
+ "lakeId": "lake:45.63000,-69.65000,4000",
+ "spot": {
+  "lat": 45.4597,
+  "lon": -69.5911
+ },
+ "markers": [
+  {
+   "lat": 45.4597,
+   "lon": -69.5911,
+   "style": "house",
+   "label": ""
+  }
+ ],
+ "title": "Last one in does dishes",
+ "unit": "mi"
+}

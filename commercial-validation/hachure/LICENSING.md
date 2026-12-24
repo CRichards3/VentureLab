@@ -183,7 +183,7 @@ One hour with someone who knows open data and trademarks should cover it. In ord
 
 ---
 
-## 6. The shop, the rooms and the listing pictures (added 24 December 2026)
+## 9. The shop, the rooms and the listing pictures (added 24 December 2026)
 
 | Thing | Whose it is | Can it be used commercially | What to do |
 |---|---|---|---|

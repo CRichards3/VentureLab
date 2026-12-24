@@ -1,5 +1,7 @@
 # Research: Hachure (map and route prints)
 
+> **Older version, kept for the record.** It describes the first, route-poster plan. The current plan and research, led by lakes and cabins, are in `../../commercial-validation/hachure/`.
+
 **Read this first.** I could read web *search results* only, not most pages. Every line below is what a search result said on 2026-12-24. Open the source before relying on it. Tags: `[vendor]`, `[third-party]`, `[competitor-authored]`, `[estimate]`.
 
 ## What it means

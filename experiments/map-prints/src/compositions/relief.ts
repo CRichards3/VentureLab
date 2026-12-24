@@ -9,7 +9,7 @@ import { bands, blur, pageGrid, routeLine, routeOnTerrain } from './terrainkit';
 
 /** Contours lit from the north-west: bright and thin where they face the light, dark and thick where they turn away. After Tanaka Kitirō, 1950. */
 export function relief(d: Design, route: RouteInput | null) {
-  const k = new Kit(d), { W, H, S, p, m } = k, t = loadTerrain(d.terrainId), tall = H > W * 1.15, sea = t.min < 3, R = route && d.showRoute && routeOnTerrain(t, route) ? route : null, foot = H - S * (tall ? 0.27 : 0.2), cy = sea ? foot * 0.52 : foot / 2;
+  const k = new Kit(d), { W, H, S, p, m } = k, t = loadTerrain(d.terrainId), tall = H > W * 1.15, sea = t.min < 3, R = route && d.showRoute && routeOnTerrain(t, route) ? route : null, foot = H - S * (tall ? 0.27 : 0.2), cy = sea ? foot * 0.515 : foot / 2;
   const F = flat(clampView(d.tview, t, W, H, cy / H), S, W / 2, cy), page: Box = { x0: -6, y0: -6, x1: W + 6, y1: H + 6 }, cell = Math.max(0.62 * k.k, 0.5), g = blur(pageGrid(t, F, page, cell), 2), world = F.world(page), field = sea ? p.accent : ramp(p.ramp, 0); k.background = field;
   let lo = Infinity, hi = -Infinity; g.z.forEach((v, i) => { if (Math.floor(i / g.nx) * cell + g.y0 > foot && !sea) return; lo = Math.min(lo, v); hi = Math.max(hi, v); }); if (sea) lo = 0; const raw = (hi - lo) / 30, step = [5, 10, 20, 25, 40, 50, 75, 100, 125, 150, 200, 250].find(v => v >= raw) ?? 300, levels: number[] = []; for (let v = sea ? step * 0.12 : Math.ceil(lo / step) * step; v < hi; v += step) levels.push(v);
   const n = levels.length, col = (i: number) => ramp(p.ramp, ((i + 0.6) / n) ** 0.92), zs = bands(g, levels, 8), water = polygons(t.water, F.f, world), key = k.lw(0.18);

@@ -1,7 +1,7 @@
 import { loadPlace } from '../data/places';
 import { buildingsNear } from '../data/buildings';
 import { localFrame } from '../engine/geo';
-import { best, mix, readable } from '../engine/color';
+import { mix, readable, wanted } from '../engine/color';
 import { bounds, inPolygon } from '../engine/graph';
 import type { Design, RouteInput } from './design';
 import { addRing, clampView, fill, flat, fmtDate, Kit, Path, polygons, stroke, STREET_M, polylines, type Box } from './kit';
@@ -21,7 +21,7 @@ export function doorstep(d: Design, route: RouteInput | null = null) {
   for (let c = 5; c >= 0; c--) { const q = polylines(place.streets[c], F.f, world); if (!q.empty) k.push(stroke(q, lane, Math.max(k.lw(0.4), STREET_M[c] * F.s * 0.52))); }
   k.push(fill(outside, quiet, { evenodd: true }), fill(inside, p.ink, { evenodd: true }));
   if (route && d.showRoute) k.push(...routeLine(k, route, place, F, p.paper, p.accent, 1.6));
-  const [X, Y] = F.f(sx, sy), hot = best(p.paper, p.accent, p.ink), ring = new Path().ellipse(X, Y, walk * F.s); k.push(stroke(ring, hot, k.lw(0.55), { dash: [k.lw(0.02), k.lw(2.1)] }));
+  const [X, Y] = F.f(sx, sy), hot = wanted(p.paper, p.accent, p.ink), ring = new Path().ellipse(X, Y, walk * F.s); k.push(stroke(ring, hot, k.lw(0.55), { dash: [k.lw(0.02), k.lw(2.1)] }));
   if (d.markers.some(q => q.style !== 'none')) k.push(stroke(door, p.paper, k.lw(2.2)), fill(door, hot, { evenodd: true })); else k.push(fill(door, p.ink, { evenodd: true }));
   k.push(fill(new Path().rect(-8, foot, W + 16, H - foot + 8), p.paper)); k.markers(q => F.f(...at(q)), { halo: p.paper, ink: p.ink, accent: hot, core: p.paper, area: { x0: 0, y0: 0, x1: W, y1: foot }, scale: 1.05 });
   const soft = readable(p.paper, mix(p.ink, p.paper, 0.25), p.ink), walkN = Math.round(walk / 80), rows = [k.words(d.subtitle, d.inscription), k.words(fmtDate(d.date), k.coords(spot))];

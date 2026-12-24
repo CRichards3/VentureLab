@@ -1,6 +1,6 @@
 import { loadPlace } from '../data/places';
 import { localFrame } from '../engine/geo';
-import { best, readable, mix } from '../engine/color';
+import { luminance, readable, mix, wanted } from '../engine/color';
 import type { Design } from './design';
 import { clampView, featureBox, flat, fmtDate, group, hits, Kit, Path, fill, stroke, polygons, polylines, STREET_M, type Box } from './kit';
 import type { SceneNode } from '../engine/scene';
@@ -9,7 +9,7 @@ import type { Place } from '../data/places';
 const W0 = (b: Box) => b.x1 - b.x0;
 /** Every city block as a solid tile. Colour comes from the bearing the block is built on, its distance from the spot, or its size. */
 export function blockTiles(k: Kit, place: Place, d: Design, F: ReturnType<typeof flat>, page: Box, ground: string, o: { water?: string; park?: string; tiles?: string[]; gap?: number; streets?: string } = {}): SceneNode[] {
-  const within = F.world(page), tiles = o.tiles ?? k.p.tiles, n = tiles.length, bins = tiles.map(() => new Path());
+  const within = F.world(page), own = o.tiles ?? k.p.tiles, tiles = d.colourBy === 'distance' && k.p.mood === 'quiet' ? own.slice().sort((a, b) => luminance(a) - luminance(b)) : own, n = tiles.length, bins = tiles.map(() => new Path());
   const [sx, sy] = localFrame(place).fwd(d.spot), reach = (W0(page) / F.s) * 0.62;
   // the bearing that covers most ground in this view takes the first colour; colourShift lets you turn the wheel
   const area = new Float64Array(n * 3); place.blocks.forEach((b, i) => { const q = featureBox(b); if (hits(q, within)) area[Math.floor((place.bearing[i] / 90) * n * 3) % (n * 3)] += (q.x1 - q.x0) * (q.y1 - q.y0); });
@@ -33,16 +33,16 @@ export function blockwork(d: Design) {
   const k = new Kit(d), { W, H, S, p, m } = k, place = loadPlace(d.placeId), ground = p.paper; k.background = ground;
   const bleedBox: Box = { x0: -6, y0: -6, x1: W + 6, y1: H + 6 };
   const coords = k.coords(d.spot), side = H < W * 1.15, when = fmtDate(d.date);
-  const mark = (F: ReturnType<typeof flat>, into: SceneNode[], area: Box) => k.markers(q => F.f(...localFrame(place).fwd(q)), { halo: ground, ink: p.ink, accent: best(ground, p.accent, p.ink), core: ground, area, into });
+  const mark = (F: ReturnType<typeof flat>, into: SceneNode[], area: Box) => k.markers(q => F.f(...localFrame(place).fwd(q)), { halo: ground, ink: p.ink, accent: wanted(ground, p.accent, p.ink), core: ground, area, into });
   let F: ReturnType<typeof flat>;
   if (d.crop === 'bleed') {
     F = flat(clampView(d.view, place, W, H, 0.42), S, W / 2, H * 0.42); const art = blockTiles(k, place, d, F, bleedBox, ground); k.push(...art);
     // a sign plate that grows out of the corner like one more block
     const maxW = S * (side ? 0.72 : 0.78), probe = k.titleBlock(d.title, p.ink, m, 0, maxW - m * 1.9, H * 0.2, { max: S * 0.2, maxLines: 2 }, []), cap = probe.bottom, rows = [d.subtitle, [when, coords].filter(Boolean).join('   ')].filter(Boolean);
-    const em = k.bs(4.4), hPlate = m * 0.9 + cap + rows.length * em * 1.45 + em * 0.35 + m * 0.35 + k.bs(2.2) * 2.6 + m * 0.35, y0 = H - hPlate; const marks: SceneNode[] = []; mark(F, marks, { x0: 0, y0: 0, x1: W, y1: y0 }); k.push(...marks);
+    const em = k.bs(4.4), hPlate = m * 0.9 + cap + rows.length * em * 1.45 + em * 1.25 + m * 0.35 + k.bs(2.2) * 2.6 + m * 0.35, y0 = H - hPlate; const marks: SceneNode[] = []; mark(F, marks, { x0: 0, y0: 0, x1: W, y1: y0 }); k.push(...marks);
     k.push(fill(new Path().rect(-8, y0, maxW + 8, hPlate + 8), ground));
     let y = k.titleBlock(d.title, p.ink, m, y0 + m * 0.9, maxW - m * 1.9, H * 0.2, { max: S * 0.2, maxLines: 2 }).bottom;
-    rows.forEach((r, i) => { y += em * (i ? 1.4 : 1.5); k.body(r, i ? mix(p.ink, ground, 0.12) : p.ink, m, y, 4.4, { width: maxW - m * 1.9, font: i ? k.t.figures : k.t.body }); });
+    rows.forEach((r, i) => { y += em * (i ? 1.4 : 2.35); k.body(r, i ? mix(p.ink, ground, 0.12) : p.ink, m, y, 4.4, { width: maxW - m * 1.9, font: i ? k.t.figures : k.t.body }); });
     k.credit(['osm'], readable(ground, mix(p.ink, ground, 0.25), p.ink), m, H - m * 0.55, { width: maxW - m * 1.7 });
   } else {
     const shape = new Path(); let area: Box, cy: number;

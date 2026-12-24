@@ -45,7 +45,7 @@ export function decodeTerrain(b: Uint8Array): Terrain {
 }
 
 export function encodeLake(l: Lake): Uint8Array {
-  const q = Math.max(0.5, l.hx / 60000), g = Math.max(1, l.reach / 12000), w = new Writer(); writeLayer(w, [l.shape], q); writeLayer(w, l.others, g); l.roads.forEach(r => { const o = near(r, l.reach / 12); writeLayer(w, o.map(i => r[i]), g); });
+  const q = Math.max(0.5, l.hx / 60000), g = Math.max(1, l.reach / 12000), w = new Writer(); writeLayer(w, [l.shape], q); writeLayer(w, l.others, g);
   const { id, name, lat, lon, hx, hy, reach, area, shore, islands, sources, release } = l; return pack('lake', { q, g, id, name, lat, lon, hx, hy, reach, area, shore, islands, sources, release }, w);
 }
-export function decodeLake(b: Uint8Array): Lake { const { h, r } = unpack(b, 'lake'), shape = readLayer(r, h.q).features[0], others = readLayer(r, h.g).features, roads = [0, 1, 2, 3, 4, 5].map(() => readLayer(r, h.g).features); const { kind, v, q, g, ...m } = h; void kind; void v; void q; void g; return { ...m, shape, others, roads }; }
+export function decodeLake(b: Uint8Array): Lake { const { h, r } = unpack(b, 'lake'), shape = readLayer(r, h.q).features[0], others = readLayer(r, h.g).features; const { kind, v, q, g, ...m } = h; void kind; void v; void q; void g; return { ...m, shape, others }; }

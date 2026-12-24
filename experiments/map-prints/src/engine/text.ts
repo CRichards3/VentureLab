@@ -9,7 +9,10 @@ const store = new Map<FontKey, Font[]>();
 export function registerFont(key: FontKey, files: ArrayBuffer[]) { store.set(key, files.map(b => parseFont(b))); }
 export const fontReady = (k: FontKey) => store.has(k);
 
-const pick = (key: FontKey, ch: string): { f: Font; g: any } | null => {
+/** near-identical letterforms, for marks few typefaces carry: the Hawaiian ʻokina, Māori and Turkish variants, typographic hyphens */
+const ALIKE: Record<string, string> = { 'ʻ': '‘', 'ʼ': '’', 'ʾ': '’', 'ʿ': '‘', '‐': '-', '‑': '-', '−': '–', '′': "'", '″': '"' };
+const pick = (key: FontKey, ch: string): { f: Font; g: any } | null => find(key, ch) ?? (ALIKE[ch] ? find(key, ALIKE[ch]) : null);
+const find = (key: FontKey, ch: string): { f: Font; g: any } | null => {
   for (const f of store.get(key) ?? []) { const i = f.charToGlyphIndex(ch); if (i > 0) return { f, g: f.glyphs.get(i) }; }
   return null;
 };

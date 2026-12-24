@@ -3,7 +3,7 @@ import { fromDataUri, type Feature } from './bin';
 import { decodeLake } from './codec';
 import { NeedsData, parseRef } from './need';
 /** One whole lake, however many tiles it crosses. Metres around lat/lon, y north. */
-export interface Lake extends LL { id: string; name: string; /** half size of the lake's own box */ hx: number; hy: number; /** half side of the square the roads and other water cover */ reach: number; /** shore first, then every island */ shape: Feature; area: number; /** length of shore, islands included */ shore: number; islands: number; others: Feature[]; roads: Feature[][]; sources: string[]; release: string }
+export interface Lake extends LL { id: string; name: string; /** half size of the lake's own box */ hx: number; hy: number; /** half side of the square the other water covers */ reach: number; /** shore first, then every island */ shape: Feature; area: number; /** length of shore, islands included */ shore: number; islands: number; others: Feature[]; sources: string[]; release: string }
 export interface LakeMeta extends LL { id: string; name: string; region: string; spot: LL }
 const files = import.meta.glob('./lakes/*.bin', { query: '?inline', import: 'default', eager: true }) as Record<string, string>;
 /** built into the page; `spot` is an open point on the shore, there only so a sample has somewhere to point */

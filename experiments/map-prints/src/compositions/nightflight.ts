@@ -28,7 +28,7 @@ export function nightflight(d: Design) {
   // coarse water everywhere, then the core box again with the detailed outlines
   const core = [Float64Array.from([-place.hx, -place.hy, place.hx, -place.hy, place.hx, place.hy, -place.hx, place.hy])];
   k.push(fill(area(place.waterRing), N.water, { evenodd: true }), fill(area([core]), N.ground), fill(area(place.water), N.water, { evenodd: true }));
-  const widths = [0.2, 0.27, 0.36, 0.48, 0.64, 0.85, 1.12, 1.5, 2, 2.6].map(w => w * k.k), dots = [0, 1, 2].map(() => widths.map(() => new Path())), trails = [0, 1].map(() => widths.map(() => new Path()));
+  const widths = [0.2, 0.27, 0.36, 0.48, 0.64, 0.85, 1.12, 1.5, 2, 2.6].map(w => k.lw(w)), dots = [0, 1, 2].map(() => widths.map(() => new Path())), trails = [0, 1].map(() => widths.map(() => new Path()));
   const bin = (w: number) => { let i = 0; while (i < widths.length - 1 && widths[i + 1] <= w) i++; return i; };
   const step = [13, 15, 18, 20, 23, 18], rad = [1.3, 1.35, 1.15, 1.0, 0.74, 0.72], tone = [0, 0, 0, 1, 1, 2]; let count = 0;
   const run = (line: Float64Array, cls: number) => {

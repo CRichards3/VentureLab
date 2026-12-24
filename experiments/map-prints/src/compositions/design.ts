@@ -6,9 +6,9 @@ import type { City } from '../data/world';
 export type CompId =
   | 'blockwork' | 'nightflight' | 'curtain' | 'strata' | 'hachure' | 'overlap' | 'oneline' | 'lettered' | 'kilometres'
   | 'fineline' | 'ripple' | 'homeward' | 'throughline' | 'doorstep' | 'lamplight' | 'surveyor' | 'tideline' | 'relief' | 'outlook' | 'ferry';
-export interface MapView { /** offset of the view centre from the dataset centre, m */ cx: number; cy: number; /** metres across the sheet; 0 = fit the subject */ span: number }
+export interface MapView { /** offset of the view centre from the dataset centre, m */ cx: number; cy: number; /** metres across the short side of the sheet; 0 = fit the subject */ span: number; /** measure cx, cy from the design's spot instead (lakes, whose centre is not known until they are fetched) */ on?: 'spot' }
 export interface Trio { placeId: string; label: string; spot?: LL; /** shown beside the label where the drawing has room */ date?: string }
-export type MarkerStyle = 'dot' | 'ring' | 'heart' | 'house' | 'dock' | 'cross' | 'none';
+export type MarkerStyle = 'dot' | 'ring' | 'heart' | 'house' | 'dock' | 'canoe' | 'cross' | 'none';
 export interface Marker extends LL { style: MarkerStyle; label: string }
 export type FrameId = 'none' | 'hairline' | 'double' | 'mat' | 'neatline';
 export type Line = 'title' | 'subtitle' | 'date' | 'note' | 'coords';

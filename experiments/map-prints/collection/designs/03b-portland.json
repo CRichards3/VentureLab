@@ -1,0 +1,32 @@
+{
+ "size": "18x24",
+ "shape": "portrait",
+ "frame": "none",
+ "variant": "",
+ "hide": {},
+ "date": "2026-09-01",
+ "subtitle": "Hawthorne, Portland, Oregon",
+ "inscription": "Maya and Ezra",
+ "comp": "doorstep",
+ "palette": "oat",
+ "type": "atelier",
+ "placeId": "place:45.50880,-122.63520,2500",
+ "spot": {
+  "lat": 45.5088,
+  "lon": -122.6352
+ },
+ "markers": [
+  {
+   "lat": 45.5088,
+   "lon": -122.6352,
+   "style": "house",
+   "label": ""
+  }
+ ],
+ "view": {
+  "cx": 0,
+  "cy": 0,
+  "span": 1500
+ },
+ "title": "First night, no furniture"
+}

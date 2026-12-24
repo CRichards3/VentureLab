@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { Design } from '../compositions/design';
 import { drawScene } from '../engine/canvas';
 import type { Scene } from '../engine/scene';
-import { sizeById } from '../engine/units';
+import { sheet } from '../engine/units';
 import { cachedScene, designKey, enqueue, sceneFor, type LoadedRoute } from './studio';
 
 /** Paint a finished scene into a canvas at the size it is shown. crop = part of the sheet in mm, for close-ups. */
@@ -12,7 +12,7 @@ export function paint(cv: HTMLCanvasElement, scene: Scene, cssW: number, o: { bl
 }
 /** A real render, drawn when it first comes near the screen. */
 export function Render({ design, route, alt, crop, className, eager }: { design: Design; route: LoadedRoute | null | (() => LoadedRoute | null); alt: string; crop?: { x: number; y: number; w: number; h: number }; className?: string; eager?: boolean }) {
-  const ref = useRef<HTMLCanvasElement>(null), [state, setState] = useState<'wait' | 'done' | 'fail'>('wait'), size = sizeById(design.size), ratio = crop ? crop.w / crop.h : size.w / size.h; const key = designKey(design, typeof route === 'function' ? null : route);
+  const ref = useRef<HTMLCanvasElement>(null), [state, setState] = useState<'wait' | 'done' | 'fail'>('wait'), size = sheet(design.size, design.shape), ratio = crop ? crop.w / crop.h : size.w / size.h; const key = designKey(design, typeof route === 'function' ? null : route);
   useEffect(() => {
     const cv = ref.current!; let dead = false, started = false; const go = () => { if (started) return; started = true; const r = typeof route === 'function' ? null : route; const work = () => { const rr = typeof route === 'function' ? route() : r; const sc = sceneFor(design, rr); paint(cv, sc, cv.clientWidth || 300, { crop }); return true; };
       const fast = cachedScene(design, r); (fast ? Promise.resolve().then(work) : enqueue(work, () => dead)).then(v => { if (!dead && v) setState('done'); }).catch(e => { console.warn(e); if (!dead) setState('fail'); }); };

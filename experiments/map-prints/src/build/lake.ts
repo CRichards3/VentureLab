@@ -1,9 +1,8 @@
 import type { LL } from '../engine/geo';
-import type { Feature } from '../data/bin';
 import type { Lake } from '../data/lakes';
 import { refId } from '../data/need';
-import { bounds, inPolygon, ringArea, simplify, simplifyRing } from '../engine/graph';
-import { combine, datasets, features, frameAt, healEdges, STREET_CLASS, type Frame, type Raw } from './place';
+import { bounds, inPolygon, ringArea, simplifyRing } from '../engine/graph';
+import { combine, datasets, features, frameAt, type Frame, type Raw } from './place';
 import { WORLD, zoomFor, type Bounds, type TileStore } from './tiles';
 
 const LAKE = new Set(['lake', 'reservoir', 'water', 'pond', 'basin', 'lagoon', 'oxbow']);
@@ -32,10 +31,9 @@ export async function buildLake(store: TileStore, q: LL & { radius: number }): P
   const z = Math.max(9, zoomFor(world, 13, 13)), raw = await follow(store, id, { x0: (world.x0 + world.x1) / 2, x1: (world.x0 + world.x1) / 2, y0: (world.y0 + world.y1) / 2, y1: (world.y0 + world.y1) / 2 }, z, F).then(async r => (r.length ? r : follow(store, id, world, z, F)));
   const path = (r: number[]) => { const o = []; for (let i = 0; i < r.length; i += 2) o.push({ x: r[i], y: r[i + 1] }); return o; }, polys = combine('union', raw.flatMap(r => r.lines.map(path))).sort((a, b) => Math.abs(ringArea(b[0])) - Math.abs(ringArea(a[0]))), tol = 0.8 * 2 ** (13 - z) * 2, minI = 120 / F.u ** 2;
   const main = polys[0].filter((r, i) => !i || Math.abs(ringArea(r)) > minI), shape = main.map(r => F.toMetres(simplifyRing(r, tol))), b = bounds(shape[0]), len = (r: ArrayLike<number>) => { let s = 0; for (let i = 0; i < r.length; i += 2) { const j = (i + 2) % r.length; s += Math.hypot(r[j] - r[i], r[j + 1] - r[i + 1]); } return s; };
-  // ---- a little of what lies around it: other water, and the roads people arrive by
-  const hx = Math.max(-b[0], b[2]), hy = Math.max(-b[1], b[3]), reach = Math.max(hx, hy) * 1.6, box = F.box(reach, reach), zo = Math.max(8, zoomFor(box, 7, 13)), zs = Math.max(8, zoomFor(box, 7, 14)), used = new Set<string>(); datasets(raw, used);
-  const [wat, seg] = await Promise.all([features(store, 'base', 'water', zo, box, F, (p, t) => p.id !== id && ((t === 3 && !['human_made', 'spring', 'physical', 'wastewater'].includes(p.subtype)) || (t === 2 && p.class === 'river'))), features(store, 'transportation', 'segment', zs, box, F, (p, t) => t === 2 && p.subtype === 'road' && p.class in STREET_CLASS && STREET_CLASS[p.class] < 5)]); datasets(wat, used); datasets(seg, used); healEdges(seg, zs, F);
-  const tO = Math.max(2, (reach / F.u) / 4000), others = combine('union', wat.filter(r => r.type === 3).flatMap(r => r.lines.map(path))).filter(p => Math.abs(ringArea(p[0])) * F.u ** 2 > (reach / 250) ** 2).map(p => p.map(r => F.toMetres(simplifyRing(r, tO)))).filter(p => p[0].length > 5);
-  const roads: Feature[][] = [[], [], [], [], [], []]; for (const r of seg) for (const l of r.lines) { const s = simplify(l, tO); if (s.length > 3) roads[STREET_CLASS[r.p.class]].push([F.toMetres(s)]); }
-  return { id: refId('lake', q), name: String(hit.p['@name'] ?? ''), lat: mid.lat, lon: mid.lon, hx, hy, reach, shape, area: shape.reduce((a, r) => a + ringArea(r), 0), shore: shape.reduce((a, r) => a + len(r), 0), islands: shape.length - 1, others, roads, sources: [...used].sort(), release: await store.release() };
+  // ---- a little of what lies around it
+  const hx = Math.max(-b[0], b[2]), hy = Math.max(-b[1], b[3]), reach = Math.max(hx, hy) * 1.6, box = F.box(reach, reach), zo = Math.max(8, zoomFor(box, 13, 13)), used = new Set<string>(); datasets(raw, used);
+  const wat = await features(store, 'base', 'water', zo, box, F, (p, t) => p.id !== id && ((t === 3 && !['human_made', 'spring', 'physical', 'wastewater'].includes(p.subtype)) || (t === 2 && p.class === 'river'))); datasets(wat, used);
+  const tO = Math.max(2, (reach / F.u) / 11000), others = combine('union', wat.filter(r => r.type === 3).flatMap(r => r.lines.map(path))).filter(p => Math.abs(ringArea(p[0])) * F.u ** 2 > (reach / 250) ** 2).map(p => p.map(r => F.toMetres(simplifyRing(r, tO)))).filter(p => p[0].length > 5);
+  return { id: refId('lake', q), name: String(hit.p['@name'] ?? ''), lat: mid.lat, lon: mid.lon, hx, hy, reach, shape, area: shape.reduce((a, r) => a + ringArea(r), 0), shore: shape.reduce((a, r) => a + len(r), 0), islands: shape.length - 1, others, sources: [...used].sort(), release: await store.release() };
 }

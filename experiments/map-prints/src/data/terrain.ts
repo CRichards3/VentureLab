@@ -23,8 +23,8 @@ export function loadTerrain(id: string): Terrain {
 }
 /** Any terrain already in memory (or built in) that covers `reach` metres around a point; otherwise asks for one, a little larger than needed. */
 export function terrainNear(at: LL, reach: number): Terrain {
-  const covers = (t: Pick<TerrainMeta, 'lat' | 'lon' | 'hx' | 'hy'>) => { const [x, y] = localFrame(t).fwd(at); return Math.abs(x) + reach <= t.hx * 1.01 && Math.abs(y) + reach <= t.hy * 1.01; }; let best: Terrain | undefined; for (const t of cache.values()) if (covers(t) && (!best || t.hx < best.hx)) best = t; if (best && best.hx < reach * 4) return best;
-  const m = TERRAINS.find(t => covers(t) && t.hx < reach * 4); if (m) return loadTerrain(m.id); const q = reach < 8000 ? 500 : 1000; throw new NeedsData({ kind: 'terrain', lat: +at.lat.toFixed(4), lon: +at.lon.toFixed(4), radius: Math.ceil((reach * 1.15) / q) * q });
+  const covers = (t: Pick<TerrainMeta, 'lat' | 'lon' | 'hx' | 'hy'>) => { const [x, y] = localFrame(t).fwd(at); return Math.abs(x) + reach <= t.hx * 1.01 && Math.abs(y) + reach <= t.hy * 1.01; }; let best: Terrain | undefined; for (const t of cache.values()) if (covers(t) && (!best || t.hx < best.hx)) best = t; if (best && (best.hx < reach * 4 || best.hx < 4000)) return best;
+  const m = TERRAINS.find(t => covers(t) && t.hx < reach * 4); if (m) return loadTerrain(m.id); const q = reach < 8000 ? 500 : 1000; throw new NeedsData({ kind: 'terrain', lat: +at.lat.toFixed(4), lon: +at.lon.toFixed(4), radius: Math.max(1500, Math.ceil((reach * 1.15) / q) * q) });
 }
 /** Catmull-Rom sample at local metres (x east, y north) */
 export function elevationAt(t: Terrain, x: number, y: number) {

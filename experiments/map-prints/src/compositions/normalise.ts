@@ -5,9 +5,9 @@ import { COMPS } from './index';
 import { MAX_MARKERS, type Design, type FrameId, type Line, type MapView, type Marker, type MarkerStyle } from './design';
 import { BASE } from './presets';
 
-const STYLES: MarkerStyle[] = ['dot', 'ring', 'heart', 'house', 'dock', 'cross', 'none'], FRAME_IDS: FrameId[] = ['none', 'hairline', 'double', 'mat', 'neatline'], LINES: Line[] = ['title', 'subtitle', 'date', 'note', 'coords'];
+const STYLES: MarkerStyle[] = ['dot', 'ring', 'heart', 'house', 'dock', 'canoe', 'cross', 'none'], FRAME_IDS: FrameId[] = ['none', 'hairline', 'double', 'mat', 'neatline'], LINES: Line[] = ['title', 'subtitle', 'date', 'note', 'coords'];
 const num = (v: unknown, lo: number, hi: number, or: number) => { const n = Number(v); return v !== null && v !== '' && Number.isFinite(n) ? Math.max(lo, Math.min(hi, n)) : or; }, str = (v: unknown, max: number, or: string) => (typeof v === 'string' ? [...v.normalize('NFC').replace(/[\p{Cc}\p{Cf}]/gu, ' ')].slice(0, max).join('') : or), pick = <T,>(v: unknown, of: readonly T[], or: T) => (of.includes(v as T) ? (v as T) : or);
-const point = (v: any, or: { lat: number; lon: number }) => ({ lat: num(v?.lat, -85, 85, or.lat), lon: num(v?.lon, -180, 180, or.lon) }), view = (v: any, or: MapView): MapView => ({ cx: num(v?.cx, -300000, 300000, or.cx), cy: num(v?.cy, -300000, 300000, or.cy), span: num(v?.span, 0, 400000, or.span) });
+const point = (v: any, or: { lat: number; lon: number }) => ({ lat: num(v?.lat, -85, 85, or.lat), lon: num(v?.lon, -180, 180, or.lon) }), view = (v: any, or: MapView): MapView => ({ cx: num(v?.cx, -300000, 300000, or.cx), cy: num(v?.cy, -300000, 300000, or.cy), span: num(v?.span, 0, 400000, or.span), ...(v?.on === 'spot' ? { on: 'spot' as const } : {}) });
 /** Makes any object safe to draw: unknown values fall back, numbers are kept in range, text is trimmed to length. Also reads designs saved by the first version. */
 export function normaliseDesign(raw: Partial<Design> | Record<string, any>, base: Design = BASE): Design {
   const r = (raw && typeof raw === 'object' ? raw : {}) as Record<string, any>, size = pick(r.size, SIZES.map(s => s.id), base.size), sq = isSquare(SIZES.find(s => s.id === size)!), spot = point(r.spot, base.spot), comp = pick(r.comp, COMPS.map(c => c.id), base.comp);

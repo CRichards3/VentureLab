@@ -14,7 +14,7 @@ export function legRotation(a: LL, b: LL): [number, number, number] {
  *  alternate direction, so one unbroken line runs through the whole trip. After Ogilby's road strips of 1675. */
 export function oneline(d: Design) {
   const k = new Kit(d), { W, H, S, p, m } = k, stops = d.stops, legs = stops.slice(1).map((b, i) => ({ a: stops[i], b, d: haversine(stops[i], b) })), N = legs.length; k.background = p.paper; if (N < 1) throw new Error('Add at least two stops.');
-  const { land, borders } = loadWorld(), top = 0, bot = H > W * 1.15 ? H * 0.825 : H - S * 0.225, sw = W / N, turn = Math.min(sw * 0.5, S * 0.1), y0 = top + turn + S * 0.06, y1 = bot - turn - S * 0.047, len = y1 - y0; const T = p.tiles, pairs = [[T[5], T[3]], [T[2], T[0]], [T[3], T[5]], [T[0], T[2]], [T[4], T[2]], [T[1], T[5]]]; const line = new Path(), lw = k.lw(2.1);
+  const { land, borders } = loadWorld(), top = 0, bot = H > W * 1.15 ? H * 0.825 : H - S * 0.21, sw = W / N, turn = Math.min(sw * 0.5, S * 0.1), y0 = top + turn + S * 0.06, y1 = bot - turn - S * 0.047, len = y1 - y0; const T = p.tiles, pairs = [[T[5], T[3]], [T[2], T[0]], [T[3], T[5]], [T[0], T[2]], [T[4], T[2]], [T[1], T[5]]]; const line = new Path(), lw = k.lw(2.1);
   const landOn = (c: string, want: string) => (contrast(c, want) > 1.6 ? want : [p.tiles[3], p.pop, p.ink, p.paper].find(x => contrast(x, c) > 1.8) ?? p.paper); const labels: (() => void)[] = [];
   legs.forEach((L, i) => {
     const up = i % 2 === 0, x = i * sw, cx = x + sw / 2, ang = Math.max(1e-6, L.d / 6371008.8), sc = len / ang; const sea = pairs[i % 6][0], ground = landOn(sea, pairs[i % 6][1]);

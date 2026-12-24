@@ -1,0 +1,44 @@
+{
+ "size": "18x24",
+ "shape": "portrait",
+ "frame": "none",
+ "variant": "",
+ "hide": {},
+ "date": "",
+ "subtitle": "",
+ "inscription": "",
+ "comp": "throughline",
+ "palette": "slate",
+ "type": "letter",
+ "view": {
+  "cx": 0,
+  "cy": 0,
+  "span": 2400
+ },
+ "markers": [
+  {
+   "lat": 0,
+   "lon": 0,
+   "style": "dot",
+   "label": ""
+  }
+ ],
+ "title": "Three keys, one ring",
+ "trio": [
+  {
+   "placeId": "amsterdam",
+   "label": "Met, Amsterdam",
+   "date": "2018-02-03"
+  },
+  {
+   "placeId": "place:41.91000,-87.67760,3000",
+   "label": "Moved in, Chicago",
+   "date": "2020-08-15"
+  },
+  {
+   "placeId": "savannah",
+   "label": "Married, Savannah",
+   "date": "2024-04-06"
+  }
+ ]
+}
