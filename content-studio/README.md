@@ -1,5 +1,31 @@
 # Content studio
 
+Two faceless video channels, and the tools that make their films. Vertical, 1080 × 1920, 30 frames a second.
+
+**Start with [`VIDEO_STUDIO_MORNING_BRIEFING.md`](VIDEO_STUDIO_MORNING_BRIEFING.md).**
+
+| Read | For |
+|---|---|
+| [`docs/STUDIO.md`](docs/STUDIO.md) | Setting up a Mac, the commands, making a new film, tools and licences |
+| [`docs/NARRATION.md`](docs/NARRATION.md) | Recording and adding your voice |
+| [`docs/BACKLOG.md`](docs/BACKLOG.md) | 60 film ideas, in order |
+| [`docs/CREATIVE_AUDIT.md`](docs/CREATIVE_AUDIT.md) | What was wrong with the first films and what changed |
+| [`docs/CREATIVE_RESEARCH.md`](docs/CREATIVE_RESEARCH.md), `docs/facts/` | Research and sources |
+| `episodes/<name>/` | Script, scene, sources and publishing text for one film |
+| `workbook/` | The $9 break-even workbook, how it is built and its tests |
+
+```bash
+npm ci
+npm run studio -- list
+npm run studio -- all coffee
+```
+
+---
+
+# The first films (kept as they were)
+
+The five films below came first and use the older 2D renderer in `src/engine`. Both pilots have since been remade in `episodes/`.
+
 A small code-based renderer for vertical (1080×1920, 30 fps) explainers. Every film is a pure function of time, so the preview and the export are identical.
 All geometry, motion and type is original. No generative video, stock footage, music or synthetic voice.
 

@@ -9,7 +9,7 @@ export const episode: Episode = {
   // `say` is what the narrator reads. `show` is the caption, when it should look different. Keep under 3.5 words a second.
   lines: [
     { at: .1, to: 2.9, say: 'Say something surprising in the first two seconds.' },
-    { at: 3.2, to: 5.4, say: 'It costs ten dollars, and four are left.', show: `It costs $${PRICE}, and $${LEFT} is left.` },
+    { at: 3.2, to: 5.4, say: 'It costs ten dollars. Four are left.', show: `It costs $${PRICE}. $${LEFT} is left.` },
     { at: 5.6, to: 7.8, say: 'End on something people want to answer.' },
   ],
   beats: [
@@ -20,6 +20,10 @@ export const episode: Episode = {
   cues() { const c: Cue[] = [{ t: T.drop, kind: 'cup', gain: 1 }, { t: T.cost, kind: 'ding', gain: .6 }]; return c; },
   music: { root: 45, mood: 'warm', bpm: 96, swell: [[0, .6], [8, .7]] },
   stills: [.3, 1.5, 4, 7],
-  thumbs: [{ id: 'main', t: 1.5, text: ['Two words', 'max'], why: 'Replace me.' }],
+  thumbs: [ // three, each a different idea. At most 13 letters a line
+    { id: 'object', t: 1.5, text: ['Two words', 'max'], why: 'Replace me.' },
+    { id: 'turn', t: 4.5, text: ['Another', 'idea'], why: 'Replace me.' },
+    { id: 'question', t: 7, text: ['Ask one', 'thing?'], why: 'Replace me.' },
+  ],
   sources: [],
 };
