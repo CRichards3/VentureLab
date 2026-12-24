@@ -1,5 +1,6 @@
 """Writes model.xlsx: every number that drives the plan is one yellow cell on the first sheet. Nothing here is a result. No order has been taken."""
 import pathlib
+from openpyxl.worksheet.properties import PageSetupProperties
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 F = 'Arial'; IN = PatternFill('solid', fgColor='FFF2C2'); HD = PatternFill('solid', fgColor='17181B'); wb = Workbook()
@@ -53,5 +54,6 @@ for i, (n, s1, s2, s3, nc, w) in enumerate(T, 5):
 for c, w in zip('ABCDEFGHIJKL', (20, 9, 9, 9, 11, 11, 13, 10, 10, 10, 20, 62)): t.column_dimensions[c].width = w
 t.row_dimensions[4].height = 45
 put(t, 11, ['New customers a month are guesses for a business that already has some repeat buyers. Early months will be mostly selling.']); 
-for s in wb: s.sheet_view.showGridLines = False
+for s in wb: s.sheet_view.showGridLines = False; s.page_setup.orientation = 'landscape'; s.page_setup.fitToWidth = 1; s.page_setup.fitToHeight = 0; s.sheet_properties.pageSetUpPr = PageSetupProperties(fitToPage=True)
+t.merge_cells('A11:L11'); m.merge_cells('A13:J13')
 wb.save(pathlib.Path(__file__).parent / 'model.xlsx')
