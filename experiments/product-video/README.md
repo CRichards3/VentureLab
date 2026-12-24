@@ -1,5 +1,7 @@
 # Specreel
 
+> **This is the first version, kept as it was.** The rebuilt engine, app, portfolio and website are in [`specreel/`](../../specreel/README.md).
+
 Vertical (1080 × 1920) product ads made from a seller's own photos and spec sheet. No generative video: the product pixels are the seller's, and every claim on screen is tied to a fact they typed or a note they signed. If a line says something the facts do not, the project is not "Ready to export".
 
 Working prototype. No accounts, no payments, no server. The three products (Ostrel flask, Pellam lamp, Karsk pack) are invented.

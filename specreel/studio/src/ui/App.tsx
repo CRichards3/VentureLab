@@ -6,9 +6,9 @@ import { Details } from './Details';
 import { ExportDialog } from './Export';
 import { slug } from './export';
 import { LookPanel } from './Look';
-import { Photos } from './Photos';
+import { Photos, queue } from './Photos';
 import { Stage, type StageApi } from './Stage';
-import { act, blank, forget, parse, save, saved, title, uid, useStore, type Saved } from './store';
+import { act, blank, customerBrief, forget, parse, save, saved, title, uid, useStore, type Saved } from './store';
 import { Words } from './Words';
 const TABS = ['Photos', 'Details', 'Look', 'Scenes', 'Checks'] as const; type Tab = (typeof TABS)[number];
 interface Sample { id: string; name: string; direction: string; photo: string }
@@ -24,15 +24,15 @@ export function App() {
     <main><div className="side"><div className="tabs" role="tablist" aria-label="Steps" ref={tabs} onKeyDown={(e) => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; const i = (TABS.indexOf(tab) + d + TABS.length) % TABS.length; setTab(TABS[i]); (tabs.current!.children[i] as HTMLElement).focus(); }}>{TABS.map((t) => <button key={t} role="tab" id={'t-' + t} aria-selected={tab === t} aria-controls="panel" tabIndex={tab === t ? 0 : -1} onClick={() => setTab(t)}>{t}{t === 'Checks' && left > 0 && <em aria-label={`${left} open`}>{left}</em>}</button>)}</div>
       <div className="panel" role="tabpanel" id="panel" aria-labelledby={'t-' + tab} key={tab + p.id}>{tab === 'Photos' ? <Photos /> : tab === 'Details' ? <Details /> : tab === 'Look' ? <LookPanel /> : tab === 'Scenes' ? <Words go={(i) => stage.current?.go(i)} /> : <Checks />}{p.demo && <p className="demo">{p.demo}</p>}</div></div>
       <Stage ref={stage} hold={!!dlg} /></main>
-    {dlg === 'open' && <OpenDialog onClose={() => setDlg('')} />}{dlg === 'export' && <ExportDialog onClose={() => setDlg('')} checks={() => { setDlg(''); setTab('Checks'); }} />}
+    {dlg === 'open' && <OpenDialog onClose={() => setDlg('')} onBrief={() => setTab('Photos')} />}{dlg === 'export' && <ExportDialog onClose={() => setDlg('')} checks={() => { setDlg(''); setTab('Checks'); }} />}
   </div>;
 }
-function OpenDialog({ onClose }: { onClose: () => void }) {
+function OpenDialog({ onClose, onBrief }: { onClose: () => void; onBrief: () => void }) {
   const cur = useStore((s) => s.p.id), [list, setList] = useState<Saved[] | null>(null), [samples, setSamples] = useState<Sample[]>([]), [err, setErr] = useState(''), [busy, setBusy] = useState(''), [ask, setAsk] = useState<string | null>(null), inp = useRef<HTMLInputElement>(null);
   const load = () => saved().then(setList).catch(() => setList([])); useEffect(() => { save().then(load); fetch('/api/samples').then((r) => r.json()).then(setSamples).catch(() => {}); }, []);
   const sample = async (id: string) => { setBusy(id); setErr(''); try { const base = '/api/samples/' + id + '/', j = await (await fetch(base + 'project.json')).json(); for (const x of j.photos) { const r = await fetch(base + x.src); if (!r.ok) throw new Error('A sample photo is missing.'); x.src = await read(await r.blob()); } await save(); act.open(parse(JSON.stringify({ ...j, id: uid() }))); onClose(); } catch (e) { setErr((e as Error).message); setBusy(''); } };
   return <Dialog title="Open" onClose={onClose} wide>
-    <div className="openrow"><button className="btn main" onClick={async () => { await save(); act.open(blank()); onClose(); }}>New ad</button><button className="btn" onClick={() => inp.current!.click()}>Open a file</button><input ref={inp} id="projectfile" className="sr" tabIndex={-1} aria-label="Choose a project file" type="file" accept=".json,application/json" onChange={async (e) => { const f = e.target.files![0]; e.target.value = ''; if (!f) return; try { const q = parse(await f.text()); await save(); act.open(q); onClose(); } catch (x) { setErr((x as Error).message); } }} /></div>{err && <p className="hint warn" role="alert">{err}</p>}
+    <div className="openrow"><button className="btn main" onClick={async () => { await save(); act.open(blank()); onClose(); }}>New ad</button><button className="btn" onClick={() => inp.current!.click()}>Open a file</button><input ref={inp} id="projectfile" className="sr" tabIndex={-1} aria-label="Choose a project file" type="file" accept=".json,application/json" onChange={async (e) => { const f = e.target.files![0]; e.target.value = ''; if (!f) return; try { const t = await f.text(), c = customerBrief(t); await save(); if (c) { queue(await Promise.all(c.photos.map(async (x) => { const b = await (await fetch(x.src)).blob(); return new File([b], x.name + '.' + (b.type.split('/')[1] || 'jpg'), { type: b.type }); }))); act.open(c.project); onClose(); onBrief(); } else { act.open(parse(t)); onClose(); } } catch (x) { setErr((x as Error).message); } }} /></div>{err && <p className="hint warn" role="alert">{err}</p>}
     {!!list?.length && <><h3>In this browser</h3><ul className="files">{list.map((l) => <li key={l.id}><button className="link" onClick={async () => { await save(); act.open(l.project); onClose(); }}>{l.name}</button><span>{l.id === cur ? 'Open now' : new Date(l.at).toLocaleString()}</span>{l.id !== cur && (ask === l.id ? <button className="btn" onClick={() => forget(l.id).then(load)}>Delete for good</button> : <button className="link" aria-label={'Delete ' + l.name} onClick={() => setAsk(l.id)}>Delete</button>)}</li>)}</ul></>}
     {!!samples.length && <><h3>Samples</h3><p className="hint">Invented brands and prices. Every sample opens as a normal project you can take apart.</p><div className="samples">{samples.map((s) => <button key={s.id} disabled={!!busy} onClick={() => sample(s.id)}><span className="check"><img src={`/api/samples/${s.id}/${s.photo}`} alt="" loading="lazy" /></span><b>{busy === s.id ? 'Opening' : s.name}</b><small>{s.direction[0].toUpperCase() + s.direction.slice(1)}</small></button>)}</div></>}
   </Dialog>;

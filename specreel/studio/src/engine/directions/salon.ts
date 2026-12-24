@@ -170,6 +170,6 @@ export const salon: Direction = {
     const bg = lch(0.15, C * 0.42, H), cloth = lch(p.dark ? 0.4 : 0.36, C, H), floor = lch(0.3, C * 0.45, H), ink = lch(0.955, 0.014, 85), metal = look.accent ? apart(look.accent, cloth, 4.6) : apart(warm ? lch(0.83, 0.085, 84) : lch(0.87, 0.022, H), cloth, 4.6);
     void L0; void contrast; return { bg, bg2: cloth, cloth, floor, shade: lch(0.3, C * 0.5, H), ink, soft: mix(ink, cloth, 0.2), accent: metal, accent2: mix(metal, '#ffffff', 0.12), onAccent: inkOn(metal, bg), lamp: warm ? '#ffe9c8' : '#eef1ff', flash: warm ? '#fff6e2' : '#ffffff' };
   },
-  transition: (i, a, b, th) => (b.type === 'offer' ? dark(1, '#000000') : b.type === 'detail' || b.type === 'lifestyle' || a.type === 'lifestyle' ? leak(th.accent, th.flash, i % 2 ? 1 : -1, 0.95) : i % 3 === 2 ? Tr.dissolve(0.8) : curtain(i % 2 ? 1 : -1, '#000000', 1)),
+  transition: (i, a, b, th) => (b.type === 'offer' ? dark(0.6, '#000000') : b.type === 'detail' || b.type === 'lifestyle' || a.type === 'lifestyle' ? leak(th.accent, th.flash, i % 2 ? 1 : -1, 0.95) : i % 3 === 2 ? Tr.dissolve(0.8) : curtain(i % 2 ? 1 : -1, '#000000', 1)),
 };
 void inset;

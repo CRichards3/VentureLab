@@ -107,7 +107,7 @@ Scores 1 (poor) to 5 (good). These are our judgement.
 
 - Cold email averages about a 3.43% reply rate `[search][vendor]` https://instantly.ai/cold-email-benchmark-report-2026. **Fifty generic emails would bring about two replies.** Fifty prospects is only enough if each message carries something made for that brand.
 - Make 10 samples from public product photos and send them privately, with the owner's approval of every message. Read `LICENSING.md` first: do not publish them.
-- **Pass:** 3 paid orders at $149 from the first 50 brands, and one repeat order within 30 days.
+- **Pass:** 3 paid orders at $149 from the first 50 brands is a clear yes, and 1 is on track (the base case in `../business/model.xlsx` expects about 0.75). One repeat order within 30 days matters more than either.
 - **Stop:** no paid order after 100 personalised approaches, or most replies say "Meta does this for me".
 
 ## Verdict

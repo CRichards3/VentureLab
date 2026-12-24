@@ -18,8 +18,8 @@
     "sub": "Side buckles",
     "pin": {
      "photoId": "karsk-ochre",
-     "x": 0.17,
-     "y": 0.3
+     "x": 0.96,
+     "y": 0.195
     }
    },
    {
@@ -28,8 +28,8 @@
     "sub": "Shell",
     "pin": {
      "photoId": "karsk-ochre",
-     "x": 0.62,
-     "y": 0.2
+     "x": 0.22,
+     "y": 0.4
     }
    },
    {
@@ -96,11 +96,11 @@
   },
   {
    "id": "karsk-macro",
-   "name": "420D ripstop nylon",
+   "name": "Contrast cinch cord",
    "src": "photos/karsk-macro.webp",
    "cutout": false,
    "role": "detail",
-   "label": "420D ripstop nylon"
+   "label": "Contrast cinch cord"
   }
  ],
  "look": {

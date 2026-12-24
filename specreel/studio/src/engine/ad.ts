@@ -24,7 +24,7 @@ export class Ad {
   private constructor(readonly project: Project, all: Map<string, Shot>, logo: HTMLImageElement | null) {
     this.f = frameFor(project.look.format); this.dir = directions[project.look.direction]; const hero = all.get(project.photos.find((p) => p.role === 'hero')?.id ?? '') ?? [...all.values()][0]; this.palette = hero.palette; this.th = this.dir.theme(hero.palette, project.look);
     this.spans = spans(project.scenes, this.dir.bpm); this.dur = this.spans.reduce((s, x) => s + x.dur, 0); this.frames = Math.max(1, Math.round(this.dur * FPS));
-    this.spans.forEach((span, i) => { const kit = new Kit(this.f, span.scene, project, all, this.th, span.dur, 60 / this.dir.bpm, rng(project.look.seed * 31 + i * 7 + 3), i, logo), run = this.dir.scene(kit); this.built.push({ span, kit, run, trans: i ? this.dir.transition(i, this.spans[i - 1].scene, span.scene, this.th) : null }); });
+    this.spans.forEach((span, i) => { const kit = new Kit(this.f, span.scene, project, all, this.th, span.dur + (i ? 0 : this.dir.lead), 60 / this.dir.bpm, rng(project.look.seed * 31 + i * 7 + 3), i, logo), run = this.dir.scene(kit); this.built.push({ span, kit, run, trans: i ? this.dir.transition(i, this.spans[i - 1].scene, span.scene, this.th) : null }); });
     const g = canvas(256, 256), x = g.getContext('2d')!, d = x.createImageData(256, 256), r = rng(5); for (let i = 0; i < 65536; i++) { const v = 128 + (r() + r() - 1) * 90; d.data[i * 4] = d.data[i * 4 + 1] = d.data[i * 4 + 2] = v; d.data[i * 4 + 3] = 255; } x.putImageData(d, 0, 0); this.grain = g;
   }
   static async load(project: Project): Promise<Ad> {
@@ -36,7 +36,7 @@ export class Ad {
   /** Moments with fast movement, where averaging several sub-frames gives real motion blur. */
   busy(t: number) { const i = this.at(t), s = this.spans[i], l = t - s.start, tr = this.built[i].trans; return l < Math.max(0.55, tr?.dur ?? 0) || (i === this.spans.length - 1 ? false : s.dur - l < 0.12); }
   private one(b: Built, t: number, out: HTMLCanvasElement, w: number, h: number) {
-    const r = renderer(), size = r.getSize(new T.Vector2()); if (size.x !== w || size.y !== h) r.setSize(w, h, false); if (out.width !== w || out.height !== h) { out.width = w; out.height = h; } const c = out.getContext('2d', { alpha: false })!, k = w / this.f.W; const local = t - b.span.start;
+    const r = renderer(), size = r.getSize(new T.Vector2()); if (size.x !== w || size.y !== h) r.setSize(w, h, false); if (out.width !== w || out.height !== h) { out.width = w; out.height = h; } const c = out.getContext('2d', { alpha: false })!, k = w / this.f.W; const local = t - b.span.start + (b === this.built[0] ? this.dir.lead : 0);
     b.run.gl(local); const cam = b.kit.cam; if (!b.kit.scene3.background) b.kit.scene3.background = new T.Color(this.th.bg);
     c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
     if (b.run.back) { cam.layers.set(0); r.setClearColor(0, 1); r.render(b.kit.scene3, cam); c.drawImage(r.domElement, 0, 0); c.save(); c.scale(k, k); b.run.back(c, local); c.restore(); const bg = b.kit.scene3.background; b.kit.scene3.background = null; cam.layers.set(PRODUCT_LAYER); r.setClearColor(0, 0); const sh = r.shadowMap.autoUpdate; r.shadowMap.autoUpdate = false; r.render(b.kit.scene3, cam); r.shadowMap.autoUpdate = sh; c.drawImage(r.domElement, 0, 0); b.kit.scene3.background = bg; cam.layers.enableAll(); }

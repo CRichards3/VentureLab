@@ -1,0 +1,25 @@
+// NODE_PATH=$(npm root -g) node shots.cjs <folder> : opens www/index.html from disk, takes screenshots, and checks layout, links, the player, the directions and the order form.
+const { chromium } = require('playwright'), { mkdirSync, readFileSync, existsSync } = require('fs'), { join, resolve } = require('path'), { pathToFileURL } = require('url');
+(async () => {
+  const out = resolve(process.argv[2] || 'shots'), scale = +process.env.DPR || 1, www = join(__dirname, 'www'), url = pathToFileURL(join(www, 'index.html')).href, bad = [], ok = (n, c, x = '') => { console.log((c ? 'ok   ' : 'FAIL ') + n + (x ? '  ' + x : '')); if (!c) bad.push(n); };
+  mkdirSync(out, { recursive: true }); const b = await chromium.launch();
+  await Promise.all([['desk', 1440, 900], ['tab', 820, 1100], ['phone', 390, 844]].map(async ([n, width, height]) => {
+    const c = await b.newContext({ viewport: { width, height }, deviceScaleFactor: scale, acceptDownloads: true, hasTouch: n === 'phone' }), p = await c.newPage(), errs = [], net = []; p.on('pageerror', (e) => errs.push(e.message)); p.on('request', (r) => /^https?:/.test(r.url()) && net.push(r.url())); p.on('requestfailed', (r) => !/ERR_ABORTED/.test(r.failure()?.errorText) && errs.push('missing ' + r.url().split('/www/')[1]));
+    await p.goto(url); await p.waitForTimeout(1200); await p.screenshot({ path: join(out, n + '-top.png') });
+    ok(n + ': nothing wider than the page', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), await p.evaluate(() => document.documentElement.scrollWidth + ' of ' + innerWidth));
+    for (const id of ['work', 'before', 'directions', 'how', 'price', 'questions', 'start']) { await p.evaluate((id) => document.getElementById(id).scrollIntoView({ behavior: 'instant' }), id); await p.waitForTimeout(350); await p.screenshot({ path: join(out, `${n}-${id}.png`) }); }
+    const small = await p.evaluate(() => [...document.querySelectorAll('a.btn,button,summary,input:not([type=range]),select')].filter((e) => e.offsetParent && !e.closest('dialog')).filter((e) => { const r = e.getBoundingClientRect(); return r.height < 40 && e.type !== 'checkbox' && e.type !== 'file'; }).map((e) => e.textContent.slice(0, 20))); ok(n + ': controls are big enough to tap', !small.length, small.join());
+    if (n === 'desk') {
+      const r = await p.locator('#directions button', { hasText: 'Datum' }); await r.click(); ok('direction changes the picture', (await p.getAttribute('#dirimg', 'src')).includes('datum')); await p.keyboard.press('ArrowRight'); ok('arrow keys move between directions', !(await p.getAttribute('#dirimg', 'src')).includes('datum'));
+      const refs = await p.evaluate(() => [...document.querySelectorAll('[src],[href],[data-src],[poster]')].flatMap((e) => ['src', 'href', 'data-src', 'poster'].map((a) => e.getAttribute(a))).filter((x) => x && !/^(#|https?:|mailto:)/.test(x))); const lost = [...new Set(refs)].filter((x) => !existsSync(join(www, x))); ok('every file the page names exists', !lost.length, lost.join(' '));
+      ok('every #link lands somewhere', await p.evaluate(() => [...document.querySelectorAll('a[href^="#"]')].every((a) => document.querySelector(a.getAttribute('href')))));
+    }
+    await p.locator('.tile[data-id=radio]').click(); await p.waitForTimeout(700); await p.screenshot({ path: join(out, n + '-player.png') }); await p.keyboard.press('Escape'); ok(n + ': player closes', !(await p.locator('#player').getAttribute('open')));
+    await p.locator('#brief button[type=submit]').click(); ok(n + ': empty form is refused', /Please fill in/.test(await p.textContent('#err')));
+    for (const [k, v] of Object.entries({ who: 'Test Person', email: 'test@example.com', brand: 'Testco', name: 'Test Lamp', price: '$40', url: 'https://www.testco.example/lamp', f1: 'Holds 750 ml', s1: 'Measured', notes: 'Never say unbreakable' })) await p.fill(`#brief [name=${k}]`, v);
+    await p.setInputFiles('#pics', join(__dirname, '../studio/tests/fixtures/plain.jpg')); await p.waitForSelector('#thumbs img'); await p.check('[name=rights]'); await p.locator('#brief button[type=submit]').click(); await p.waitForTimeout(500); await p.screenshot({ path: join(out, n + '-done.png') });
+    const [d] = await Promise.all([p.waitForEvent('download'), p.click('#savefile')]), f = JSON.parse(readFileSync(await d.path())); if (n === 'desk') await d.saveAs(join(out, 'brief.specreel.json')); ok(n + ': brief file holds the photo and facts', f.photos[0].src.startsWith('data:image') && f.brief.points[0].text === 'Holds 750 ml' && f.customer.facts[0].includes('Measured'), d.suggestedFilename()); ok(n + ': says so when no address is set', await p.isVisible('#noinbox') || (await p.getAttribute('#mail', 'href')).startsWith('mailto:'));
+    ok(n + ': no script errors or missing files', !errs.length, errs.slice(0, 4).join(' | ')); ok(n + ': no outside requests', !net.length, net[0] || ''); await c.close();
+  }));
+  await b.close(); console.log(bad.length ? bad.length + ' failed' : 'all passed'); process.exit(bad.length ? 1 : 0);
+})();

@@ -33,6 +33,12 @@ export function parse(t: string): Project {
   if (j.photos.some((x: any) => typeof x?.src !== 'string' || !x.src.startsWith('data:image/'))) throw new Error('This project points at photos in a folder. Open the version saved from the studio, or start it from Samples.');
   if (!(j.look?.direction in DIRS) || !(j.look?.format in FRAME)) throw new Error('This project uses a style or shape this version does not have.'); const b = blank(); return { ...b, ...j, id: j.id || b.id, brief: { ...b.brief, ...j.brief, points: (j.brief.points ?? []).map((x: any) => ({ ...x, id: x.id || uid() })), specs: (j.brief.specs ?? []).map((x: any) => ({ ...x, id: x.id || uid() })) }, look: { ...b.look, ...j.look }, scenes: Array.isArray(j.scenes) ? j.scenes : [] };
 }
+/** A brief made by the website's order form: the customer's words go in the fields, their notes and sources in the description, and their photos are handed back to be cut out here. */
+export function customerBrief(t: string): { project: Project; photos: { name: string; src: string }[] } | null {
+  const p = parse(t) as Project & { customer?: any }, c = p.customer; if (!c) return null; const line = (k: string, v: unknown) => (typeof v === 'string' && v.trim() ? `${k}: ${v.trim()}` : ''), { customer: _, ...rest } = p;
+  const notes = [line('From', [c.name, c.email].filter(Boolean).join(', ')), line('Wants', c.offer), line('Page', c.page), ...(Array.isArray(c.facts) ? c.facts.map((f: unknown) => line('Fact', f)) : []), line('Notes', c.notes)].filter(Boolean).join('\n');
+  return { project: { ...rest, photos: [], scenes: [], edited: false, brief: { ...p.brief, description: notes } }, photos: p.photos.map((x) => ({ name: x.name || 'photo', src: x.src })) };
+}
 // --- autosave ---
 const db = () => new Promise<IDBDatabase>((ok, no) => { const r = indexedDB.open('specreel', 1); r.onupgradeneeded = () => r.result.createObjectStore('p', { keyPath: 'id' }); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
 const run = async <X,>(m: IDBTransactionMode, f: (o: IDBObjectStore) => IDBRequest<X>): Promise<X> => { const d = await db(); try { return await new Promise<X>((ok, no) => { const t = d.transaction('p', m), r = f(t.objectStore('p')); t.oncomplete = () => ok(r.result); t.onerror = t.onabort = () => no(t.error); }); } finally { d.close(); } };

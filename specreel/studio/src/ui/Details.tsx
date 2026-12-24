@@ -2,10 +2,10 @@ import { useState } from 'react';
 import type { Point } from '../engine/types';
 import { act, uid, useStore } from './store';
 import { Dialog, Field, Section } from './bits';
-import { Spot } from './Photos';
+import { Spot, useOff } from './Photos';
 import { extract, type Found } from './extract';
 export function Details() {
-  const p = useStore((s) => s.p), b = p.brief, [pin, setPin] = useState<string | null>(null), [found, setFound] = useState<Found | null>(null), P = b.points.find((x) => x.id === pin);
+  const p = useStore((s) => s.p), b = p.brief, [pin, setPin] = useState<string | null>(null), [found, setFound] = useState<Found | null>(null), P = b.points.find((x) => x.id === pin), off = useOff(P?.pin && (p.photos.find((q) => q.id === P.pin!.photoId) ?? p.photos[0])?.src, P?.pin);
   const pt = (id: string, x: Partial<Point>, tag: string) => act.brief({ points: b.points.map((q) => (q.id === id ? { ...q, ...x } : q)) }, tag + id), sp = (id: string, x: object, tag: string) => act.brief({ specs: b.specs.map((q) => (q.id === id ? { ...q, ...x } : q)) }, tag + id);
   const swap = <X,>(l: X[], i: number, d: number) => { const a = [...l], [x] = a.splice(i, 1); a.splice(i + d, 0, x); return a; };
   return <>
@@ -30,6 +30,6 @@ export function Details() {
       <Field label="Offer line (optional)" value={b.offer ?? ''} on={(offer) => act.brief({ offer })} ph="Free returns for 60 days" max={44} />
       <div className="two"><Field label="Button" value={b.cta} on={(cta) => act.brief({ cta })} max={22} /><Field label="Web address" value={b.url ?? ''} on={(url) => act.brief({ url })} ph="yourshop.com" max={34} /></div>
     </Section>
-    {P?.pin && <Dialog title="Place the pin" onClose={() => setPin(null)} wide><p>Click where “{P.text || 'this point'}” is on the product.</p><div className="pickrow">{p.photos.filter((q) => q.cutout).map((q, i) => <button key={q.id} className={q.id === P.pin!.photoId ? 'pick on' : 'pick'} aria-label={'Use photo ' + (i + 1)} aria-pressed={q.id === P.pin!.photoId} onClick={() => pt(P.id, { pin: { photoId: q.id, x: 0.5, y: 0.5 } }, '')}><img src={q.src} alt="" /></button>)}</div><Spot src={(p.photos.find((q) => q.id === P.pin!.photoId) ?? p.photos[0]).src} at={P.pin} on={(a) => pt(P.id, { pin: { ...a, photoId: P.pin!.photoId } }, 'pin')} /><footer><button className="btn" onClick={() => { pt(P.id, { pin: undefined }, ''); setPin(null); }}>Remove pin</button><button className="btn main" onClick={() => setPin(null)}>Done</button></footer></Dialog>}
+    {P?.pin && <Dialog title="Place the pin" onClose={() => setPin(null)} wide><p>Click where “{P.text || 'this point'}” is on the product.</p><div className="pickrow">{p.photos.filter((q) => q.cutout).map((q, i) => <button key={q.id} className={q.id === P.pin!.photoId ? 'pick on' : 'pick'} aria-label={'Use photo ' + (i + 1)} aria-pressed={q.id === P.pin!.photoId} onClick={() => pt(P.id, { pin: { photoId: q.id, x: 0.5, y: 0.5 } }, '')}><img src={q.src} alt="" /></button>)}</div><Spot src={(p.photos.find((q) => q.id === P.pin!.photoId) ?? p.photos[0]).src} at={P.pin} on={(a) => pt(P.id, { pin: { ...a, photoId: P.pin!.photoId } }, 'pin')} /><p className="offpin" role="status">{off ? 'This spot is beside the product, so the line would point at nothing. Click on the product itself.' : ''}</p><footer><button className="btn" onClick={() => { pt(P.id, { pin: undefined }, ''); setPin(null); }}>Remove pin</button><button className="btn main" onClick={() => setPin(null)}>Done</button></footer></Dialog>}
   </>;
 }

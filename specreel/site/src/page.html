@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Specreel | Your product photos, made into ads</title>
+<meta name="description" content="Send the product photos you already have. Get a finished 15-second ad in two days for $149. Your product is never redrawn.">
+<meta property="og:title" content="Your product photos, made into ads"><meta property="og:description" content="A finished 15-second ad from the photos you already have. Two days, $149."><meta property="og:image" content="media/og.jpg">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to the work</a>
+<header class="top"><a class="logo" href="#top" aria-label="Specreel, top of page">{{logo}}</a><nav aria-label="Page"><a href="#work">Work</a><a href="#before">Before and after</a><a href="#price">Price</a><a href="#questions">Questions</a></nav><a class="btn" href="#start">Start an ad</a></header>
+<main id="top">
+
+<section class="hero" aria-labelledby="h1">
+  <div class="say"><h1 id="h1">Your product photos, made into ads.</h1><p class="lead">Send the photos you already have and agree a one-page brief. Two days later you get a finished 15-second ad for $149. No filming, and your product is never redrawn.</p><p class="acts"><a class="btn big" href="#start">Start an ad</a><a class="more" href="#work">See the work</a></p></div>
+  <div class="show"><figure class="print"><img src="media/src/{{hero}}-0.jpg" alt="Plain shop photo of a blue running shoe on white" width="900" height="900"><figcaption>The photo</figcaption></figure><figure class="ad"><video id="herovid" src="media/{{hero}}-9x16.mp4" poster="media/{{hero}}-9x16.webp" muted playsinline preload="auto" aria-label="Finished ad for an invented running shoe, Ruvo Tempo"></video><figcaption>The ad</figcaption></figure></div>
+  <div class="tapewrap"><div class="tape" id="tape"><div class="ticks" aria-hidden="true"></div><i class="head" aria-hidden="true"></i><input type="range" min="0" max="12" step="0.03" value="0" aria-label="Move through the ad"><button id="pp" class="pp">Pause</button></div></div>
+</section>
+
+<section class="work" id="work" aria-labelledby="h-work">
+  <div class="intro"><h2 id="h-work">Fifteen products, eight ways to show them</h2><p>These brands, prices and offers are invented, so we could show the range before we have customers to name. Twelve of the ads start from ordinary shop photos and three from our own 3D pictures. Pick one to play it with sound.</p></div>
+  <div class="wall">{{wall}}</div>
+</section>
+
+<section class="before" id="before" aria-labelledby="h-before">
+  <div class="intro"><h2 id="h-before">What we were given, and what came back</h2><p>Nothing else went in: these photos, a few facts and a price.</p></div>
+  {{cases}}
+</section>
+
+<section class="dirs" id="directions" aria-labelledby="h-dirs">
+  <div class="dirtext"><h2 id="h-dirs">One lamp, eight directions</h2><p>Same photo, same facts. The direction decides the light, the type, the pace and the sound. Your brand colours go into any of them.</p><div class="pick" role="radiogroup" aria-label="Direction">{{dirbtns}}</div></div>
+  <div class="dirpic"><img id="dirimg" src="media/dir/salon.webp" width="864" height="1080" alt="The lamp in the Salon direction"><p id="dirline" aria-live="polite">Dark room, single spotlight, serif. Suits pens, watches, leather, spirits.</p></div>
+</section>
+
+<section class="how" id="how" aria-labelledby="h-how">
+  <div class="intro"><h2 id="h-how">Two days from agreed brief to finished ad</h2></div>
+  <ol><li><h3>You send photos and facts</h3><p>Two to six photos and the few things worth knowing. If a photo will not work, you hear that before you pay.</p></li><li><h3>We agree the brief</h3><p>One page: which direction, which facts, what it opens on. The 48 hours start when you have said yes and paid.</p></li><li><h3>You check every line</h3><p>You get a sheet with each line on screen and where it comes from. Nothing goes in that you did not tell us.</p></li><li><h3>You get the files</h3><p>MP4s in each shape, with and without sound, and a still from every scene. One round of changes is included.</p></li></ol>
+</section>
+
+<section class="price" id="price" aria-labelledby="h-price">
+  <div class="intro"><h2 id="h-price">Flat prices</h2><p>No subscription and no credits. If the first version does not match the brief we agreed, you get all of it back.</p></div>
+  <div class="offers">
+    <article><h3>One ad</h3><p class="amt">$149</p><ul><li>One product, 15 seconds</li><li>9:16 and 4:5</li><li>Two alternative opening lines</li><li>A still from every scene</li><li>One round of changes</li></ul><a class="btn dark" href="#start" data-offer="One ad, $149">Start with one</a></article>
+    <article><h3>Full set</h3><p class="amt">$249</p><ul><li>Everything in One ad</li><li>All four shapes: 9:16, 4:5, 1:1, 16:9</li><li>A second creative direction to test against the first</li></ul><a class="btn dark" href="#start" data-offer="Full set, $249">Start a full set</a></article>
+    <article><h3>Agency pack</h3><p class="amt">$595 <small>for five</small></p><ul><li>Five ads, for any of your clients</li><li>Our name appears nowhere</li><li>Use them within six months</li></ul><a class="btn dark" href="#start" data-offer="Agency pack, $595">Ask about a pack</a></article>
+  </div>
+</section>
+
+<section class="fit" aria-labelledby="h-fit">
+  <h2 id="h-fit">Is it right for you?</h2>
+  <div><h3>Works well</h3><ul><li>Solid things with a clear shape: lamps, bags, bottles, pans, tools, keyboards</li><li>Products with facts worth showing: weight, size, run time, material</li><li>Brands already running still-photo ads who want something to test beside them</li></ul></div>
+  <div><h3>Look elsewhere</h3><ul><li>Clothes and jewellery that need a person wearing them</li><li>Anything that has to be shown in use, if you have no photo of that</li><li>Supplements, medical products and weapons</li><li>Supplier photos you do not have the rights to</li></ul></div>
+</section>
+
+<section class="faq" id="questions" aria-labelledby="h-faq"><h2 id="h-faq">Questions</h2><div>
+<details><summary>Will my product look the same?</summary><p>Yes. What moves on screen is your own photo with its background removed. We light it and move the camera around it. We do not generate a new picture of it, so labels, buttons and stitching stay exactly as you photographed them.</p></details>
+<details><summary>Do you use AI?</summary><p>In one place. A small model finds the edge of your product so the background can be removed, and a person checks the result. The sets, type, movement and sound are designed and drawn by our own software. No part of your product is generated.</p></details>
+<details><summary>Will it sell more than my still photos?</summary><p>We cannot promise that, and published studies disagree. Some find that a good still wins more often. That is why every order comes with stills from the same design. Run both with the same budget and keep the winner.</p></details>
+<details><summary>Meta and Google make videos for free. Why pay?</summary><p>If theirs works for you, use it. Ours is for brands that want to decide how the product looks, check every word, and own the file. One practical point: Google Ads makes automatic videos for Performance Max and App campaigns that have none, and stops for that campaign once you upload your own.</p></details>
+<details><summary>What photos do you need?</summary><p>At least one sharp photo of the whole product, 1500 pixels or more on its longest side. Plain backgrounds are easiest. Two more angles, a close-up and one photo of it in use make a better ad. Glass, chrome and fur are hard to cut out, so ask first.</p></details>
+<details><summary>What about music?</summary><p>Each ad has a soundtrack made for it by our software. There are no samples in it and nothing to license. You also get a silent copy, so you can add a track inside TikTok or Instagram.</p></details>
+<details><summary>What if I want changes?</summary><p>One round is included: wording, order, colours, timing. Our mistakes are always fixed free. A second round is $35. A different product or direction is a new order.</p></details>
+<details><summary>Who owns the ad?</summary><p>You do. Use the finished files anywhere, for as long as you like. We show it in our portfolio only if you say so.</p></details>
+</div></section>
+
+<section class="start" id="start" aria-labelledby="h-start">
+  <div class="intro"><h2 id="h-start">Start an ad</h2><p>Fill this in and it makes one brief file, photos included. You then send it by email. Nothing leaves your computer until you press send, and there is nothing to pay yet.</p></div>
+  <form id="brief" novalidate>
+    <fieldset><legend>You</legend><label>Your name<input name="who" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Business<input name="brand" autocomplete="organization" required></label></fieldset>
+    <fieldset><legend>The product</legend><label>Product name, as it should appear<input name="name" required></label><label>Link to its page<input name="url" type="url" placeholder="https://"></label><label>Price<input name="price" placeholder="$48"></label><label>What do you want?<select name="offer"><option>One ad, $149</option><option>Full set, $249</option><option>Agency pack, $595</option><option>Not sure yet</option></select></label></fieldset>
+    <fieldset class="wide"><legend>Facts worth showing</legend><p>Short lines. If a line has a number, tell us how it was measured.</p><div class="fact"><label>Fact<input name="f1" placeholder="Solid brass counterweight"></label><label>Where it comes from<input name="s1" placeholder="Our own drawing"></label></div><div class="fact"><label>Fact<input name="f2" placeholder="Holds 750 ml"></label><label>Where it comes from<input name="s2" placeholder="Measured to the brim"></label></div><div class="fact"><label>Fact<input name="f3"></label><label>Where it comes from<input name="s3"></label></div></fieldset>
+    <fieldset class="wide"><legend>Photos</legend><p>Two to six, as large as you have. The first one should show the whole product.</p><label class="file"><span class="btn">Choose photos</span><input id="pics" type="file" accept="image/*" multiple></label><ul id="thumbs" aria-live="polite"></ul></fieldset>
+    <fieldset class="wide"><legend>Direction</legend><label>Which one do you like?<select name="direction">{{diropts}}</select></label><label>Anything else, including things we must not say<textarea name="notes" rows="3"></textarea></label></fieldset>
+    <label class="tick"><input type="checkbox" name="rights" required><span>I own these photos or have permission to adapt them and use them in ads, and the facts above are true.</span></label>
+    <p id="err" class="err" role="alert"></p><button class="btn big" type="submit">Make my brief</button>
+  </form>
+  <div id="done" class="done" hidden tabindex="-1"><h3>Your brief is ready</h3><ol><li><p>Save the file. It holds your photos and everything you typed.</p><button class="btn dark" id="savefile">Save brief file</button></li><li><p>Email it to us. We reply with a yes, or with what is missing.</p><a class="btn dark" id="mail" href="#start">Open the email</a><p id="noinbox" class="err" hidden>This copy of the site has no email address yet, so there is nowhere to send it. The owner sets one in config.js.</p></li></ol><button class="more" id="again">Change something</button></div>
+</section>
+</main>
+<footer><div>{{logo}}<p>Short ads from the product photos you already have.</p></div><p>All brands and offers shown here are invented. Twelve ads use photos from Amazon Berkeley Objects, (c) Amazon.com, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, with backgrounds removed. <a href="credits.html">Full picture credits</a></p></footer>
+<dialog id="player" aria-labelledby="pt"><div class="pv"><video controls playsinline></video></div><div class="pi"><button class="x" aria-label="Close">✕</button><h2 id="pt"></h2><p class="pd"></p><h3>Made from</h3><div class="ps"></div><h3>Facts supplied</h3><ul class="pf"></ul><p class="pc"></p></div></dialog>
+<script src="config.js"></script><script src="work.js"></script><script src="site.js"></script>
+</body></html>

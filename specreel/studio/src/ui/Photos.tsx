@@ -22,8 +22,11 @@ export async function addFiles(files: File[], job: (f: (j: Job[]) => Job[]) => v
     } catch (e) { fail((e as Error).message); }
   }
 }
+/** Photos from a customer's brief file. They wait here until the Photos step shows, then go through the same steps as any upload. */
+let inbox: File[] = []; export const queue = (f: File[]) => { inbox = f; };
 export function Photos() {
   const p = useStore((s) => s.p), [jobs, setJobs] = useState<Job[]>([]), [over, setOver] = useState(false), [edit, setEdit] = useState<string | null>(null), [cmp, setCmp] = useState<string | null>(null), [focal, setFocal] = useState<string | null>(null), [busy, setBusy] = useState<string | null>(null), [model, setModel] = useState<string | null | undefined>(undefined), inp = useRef<HTMLInputElement>(null);
+  useEffect(() => { const l = inbox; inbox = []; if (l.length) addFiles(l, setJobs); }, []);
   useEffect(() => { fetch('/api/model').then((r) => r.json()).then((j) => setModel(j.model ? j.label : null)).catch(() => setModel(null)); }, []);
   useEffect(() => { const f = (e: ClipboardEvent) => { const l = [...(e.clipboardData?.files ?? [])]; if (l.length) addFiles(l, setJobs); }; addEventListener('paste', f); return () => removeEventListener('paste', f); }, []);
   const toggle = async (x: Photo) => { if (x.cutout) { if (x.original) act.photo(x.id, { cutout: false, src: x.original, role: x.role === 'hero' ? 'hero' : 'lifestyle' }); return; } setBusy(x.id); try { const r = await cutout(x.original ?? x.src); warnings = { ...warnings, [x.id]: r.warnings }; if (r.method === 'none') return; act.photo(x.id, { cutout: true, src: r.src, original: r.original, role: x.role === 'hero' ? 'hero' : 'angle' }); } catch (e) { warnings = { ...warnings, [x.id]: [(e as Error).message] }; } finally { setBusy(null); } };
@@ -54,4 +57,10 @@ export function Photos() {
 export function Spot({ src, at, on }: { src: string; at?: { x: number; y: number }; on: (p: { x: number; y: number }) => void }) {
   const c = (v: number) => Math.min(1, Math.max(0, +v.toFixed(3)));
   return <div className="spotwrap"><div className="spot" role="application" tabIndex={0} aria-label={'Place the point. Arrow keys move it.' + (at ? ` Now at ${Math.round(at.x * 100)}% across, ${Math.round(at.y * 100)}% down.` : '')} onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); on({ x: c((e.clientX - r.left) / r.width), y: c((e.clientY - r.top) / r.height) }); }} onKeyDown={(e) => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!d) return; e.preventDefault(); const a = at ?? { x: 0.5, y: 0.5 }; on({ x: c(a.x + d[0] * 0.02), y: c(a.y + d[1] * 0.02) }); }}><img src={src} alt="" draggable={false} />{at && <i style={{ left: at.x * 100 + '%', top: at.y * 100 + '%' }} />}</div></div>;
+}
+/** True when the point lands on a see-through part of the cut-out, so a pointer would point at nothing. */
+export function useOff(src?: string, at?: { x: number; y: number }) {
+  const [off, set] = useState(false);
+  useEffect(() => { if (!src || !at) { set(false); return; } let on = true; const im = new Image(); im.onload = () => { const k = Math.min(1, 700 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas'); c.width = Math.max(1, im.naturalWidth * k); c.height = Math.max(1, im.naturalHeight * k); const x = c.getContext('2d', { willReadFrequently: true })!; x.drawImage(im, 0, 0, c.width, c.height); const a = x.getImageData(Math.min(c.width - 1, Math.floor(at.x * c.width)), Math.min(c.height - 1, Math.floor(at.y * c.height)), 1, 1).data[3]; if (on) set(a < 128); }; im.src = src; return () => { on = false; }; }, [src, at?.x, at?.y]);
+  return off;
 }
