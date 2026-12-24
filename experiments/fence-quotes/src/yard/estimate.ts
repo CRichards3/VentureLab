@@ -91,7 +91,7 @@ export const describeStyle = (e: Pick<Estimate, 'style' | 'spec'>) => `${e.style
 /** Money shown the way the yard chose. */
 export function priceText(s: Supplier, cents: number, money: (c: number, w?: boolean) => string): string {
   if (s.settings.priceMode === 'hidden') return 'Price on request';
-  if (s.settings.priceMode === 'exact') return money(cents, true);
+  if (s.settings.priceMode === 'exact') return money(Math.round(cents / 100) * 100, true);
   const r = (c: number) => Math.round(c / 1000) * 1000, p = s.settings.rangePct / 100;
   return `${money(r(cents * (1 - p)), true)} to ${money(r(cents * (1 + p)), true)}`;
 }

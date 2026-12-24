@@ -1,11 +1,44 @@
 # Postline
 
+Two apps share one calculation engine:
+
+- **Yard planner** (`dist/yard.html`): a fence supply yard puts it on its own website. Homeowners draw a fence and send the yard a parts list in its own SKUs. **This is the version being tested commercially.** Sales material is in `../../commercial-validation/postline/`.
+- **Contractor tool** (`dist/index.html`): the earlier version, for writing proposals on site. Described from "Contractor tool" down.
+
+## Yard planner
+
+**On a Mac:** double-click `Start Postline.command`. It opens the planner in your browser. It needs Node 22 or newer from nodejs.org. If macOS blocks it the first time, right-click the file and choose Open.
+
+**Or in Terminal:** `npm ci`, `npm run build`, `npm start`, then open http://localhost:4180.
+
+**Without installing anything:** open `dist/yard.html`. Everything works, but requests and prices stay in that browser.
+
+| Try | Where |
+|---|---|
+| Three invented yards, each with its own look, stock and rules | Start page |
+| Draw a fence, add gates, save the list as PDF or CSV, send it | Any yard |
+| Read requests, change prices, rules, colors and logo | "Yard desk" for that yard |
+| See it inside a website, and copy the two lines that put it there | Yard desk, "Put it on your site" |
+
+How quantities are worked out, with a job checked by hand: `CALCULATIONS.md`.
+
+**What is real:** the drawing, the quantities, documents, price import, request desk and embed code. The server checks every request again and works out the numbers itself.
+
+**What is not:**
+- The three yards, their prices and their customers are invented and labeled as samples.
+- **Nothing is emailed.** The server writes each request as a draft `.eml` file in `data/outbox/`.
+- One password opens every yard's desk. Selling to more than one yard needs separate logins, a hosted server, backups and a privacy notice first.
+- No live link to a till system, no payments, no stock levels, no address or satellite map.
+- Tested in Chromium at laptop and phone sizes. Not tried in Safari, Firefox or on a real phone.
+
+## Contractor tool
+
 From site visit to a fence proposal ready to sign, on a phone, with no signal. For fence contractors running one to three crews.
 Draw the line, get posts, materials and hours counted off it, set your margin, hand over a PDF.
 
 "Postline" is a working name. Two web searches found no fence product or trademark using it. That is not a legal clearance.
 
-## Run it
+### Run it
 
 Open `dist/index.html` by double-clicking it. It is one file and works offline.
 
@@ -13,8 +46,8 @@ Open `dist/index.html` by double-clicking it. It is one file and works offline.
 npm ci
 npm run dev       # development server
 npm test          # unit and property tests
-npm run build     # typecheck, then dist/index.html (about 1.2 MB)
-npm run smoke     # drives the built file in a browser; build first
+npm run build     # typecheck, then both apps and the server's engine
+npm run smoke     # drives both built apps in a browser; build first
 npm run samples   # rebuilds the sample jobs and PDFs in fixtures/
 ```
 
@@ -41,7 +74,7 @@ Ready-made output is in `fixtures/`: three sample jobs, each as a job file, a pr
 
 ## Code map
 
-`src/engine` arithmetic with no UI. `src/pdf` the two documents. `src/ui` screens. `tests/unit`, `tests/smoke.cjs`.
+`src/engine` arithmetic with no UI. `src/yard` the yard planner. `server` its local server and embed script. `src/pdf` the two documents. `src/ui` screens. `tests/unit`, `tests/yard`, `tests/smoke.cjs`, `tests/smoke-yard.cjs`.
 
 ## Incomplete / mocked
 
@@ -59,7 +92,7 @@ Ready-made output is in `fixtures/`: three sample jobs, each as a job file, a pr
 
 ## Licenses
 
-In the shipped file: React and React DOM (MIT), jsPDF (MIT) with its helpers @babel/runtime, fflate, fast-png and iobuffer (MIT) and pako (MIT and Zlib), Sofia Sans Extra Condensed and Sofia Sans Semi Condensed via Fontsource (OFL-1.1).
+In the shipped file: React and React DOM (MIT), jsPDF (MIT) with its helpers @babel/runtime, fflate, fast-png and iobuffer (MIT) and pako (MIT and Zlib), Sofia Sans Extra Condensed and Sofia Sans Semi Condensed via Fontsource (OFL-1.1). The yard planner adds Zilla Slab, Archivo, Big Shoulders and Public Sans (OFL-1.1).
 Build and test only: Vite (MIT), @vitejs/plugin-react (MIT), vite-plugin-singlefile (MIT), Vitest (MIT), fast-check (MIT), TypeScript (Apache-2.0), @types packages (MIT).
 
 One license in the build tools falls outside the project's MIT/ISC/BSD/Apache/OFL list: Lightning CSS (MPL-2.0), which Vite pulls in. It runs at build time and none of its code is in the shipped file.

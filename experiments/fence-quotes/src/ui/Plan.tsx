@@ -136,7 +136,7 @@ export function Plan({ site, layout, mode = 'move', snap = true, selected = null
       {!still && onChange && site.runs.map(r => r.points.map((p, i) => { const q = P(p); return <circle key={r.id + i} cx={q.x} cy={q.y} r={13} className={'grip' + (r === active && mode === 'draw' && i === r.points.length - 1 ? ' tip' : '')} />; }))}
       {tip && <g className="ghost"><line x1={tip.a.x} y1={tip.a.y} x2={tip.b.x} y2={tip.b.y} /><Txt p={{ x: tip.b.x + 14, y: tip.b.y - 16 }} t={fmtFt(tip.L)} cls="len" anchor="start" /></g>}
       {mark && <circle cx={P(mark).x} cy={P(mark).y} r={7} className="mark" />}
-      {!mini && !(still && size.w < 420) && <g transform={`translate(14 ${size.h - 16})`}><rect y={-5} width={(bar * view.k) / 2} height={5} className="b1" /><rect x={(bar * view.k) / 2} y={-5} width={(bar * view.k) / 2} height={5} className="b2" /><text x={bar * view.k + 7} y={0} className="lbl note" fontSize={13}>{num(bar)} ft</text></g>}
+      {!mini && !(still && size.w < 420) && <g className="scale" transform={`translate(14 ${size.h - 16})`}><rect y={-5} width={(bar * view.k) / 2} height={5} className="b1" /><rect x={(bar * view.k) / 2} y={-5} width={(bar * view.k) / 2} height={5} className="b2" /><text x={bar * view.k + 7} y={0} className="lbl note" fontSize={13}>{num(bar)} ft</text></g>}
     </svg>
     {!still && <div className="zoom"><button type="button" onClick={() => zoom(1.3)} aria-label="Zoom in">+</button><button type="button" onClick={() => zoom(1 / 1.3)} aria-label="Zoom out">−</button><button type="button" onClick={fit}>Fit</button></div>}
   </div>;

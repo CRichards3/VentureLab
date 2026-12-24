@@ -1,5 +1,7 @@
 # Business case
 
+> **Update, December 2026.** This page is about selling to contractors. The current test sells to supply yards instead: see `../../commercial-validation/postline/sales/PRICING.md` and `MARKET_RESEARCH.md` beside it.
+
 **View: unproven, leaning no as a stand-alone subscription.** The product does real work, but the market is crowded and we have no evidence of a contractor wanting it. Spend under $100 finding out before writing more code. Sources for market figures are in `RESEARCH.md`.
 
 ## Who and what
