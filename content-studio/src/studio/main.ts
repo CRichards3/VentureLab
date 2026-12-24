@@ -28,7 +28,8 @@ async function boot() {
       text.forEach((s, i) => { const st = { font: B.font, weight: shop ? 800 : 900, stretch: shop ? 'condensed' : 'semi-condensed', size: 330, color: i && i === text.length - 1 ? B.accent : '#fff', shadow: .5 }, size = Math.min(330, 330 * 900 / hud.width(s, st)); y += size * .82; hud.text(s, 90, y, { ...st, size }); y += 34; });
       return { img: c.toDataURL('image/png').split(',')[1], boxes: hud.boxes };
     },
-    setLines: (l: Line[]) => { voice = l; }, info: () => stage.gl.info.render, gpu: () => { const g = stage.gl.getContext(), x = g.getExtension('WEBGL_debug_renderer_info'); return x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : '?'; },
+    setLines: (l: Line[]) => { voice = l; }, /** Triangles drawn for one pass, shadows included. Above about two million a frame gets slow without a graphics chip. */
+    tris: (t: number, v = 'main') => { const i = stage.gl.info; i.autoReset = false; i.reset(); stage.render(t, e.fps, x => shoot.pose(x, v), 1); const n = i.render.triangles; i.autoReset = true; return n; }, gpu: () => { const g = stage.gl.getContext(), x = g.getExtension('WEBGL_debug_renderer_info'); return x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : '?'; },
   } });
   if (q.has('capture')) return;
   document.title = e.title; const bar = document.createElement('div'); bar.className = 'bar'; const btn = document.createElement('button'), r = document.createElement('input'), out = document.createElement('output'), cap = document.createElement('input'), sel = document.createElement('select');

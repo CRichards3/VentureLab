@@ -70,14 +70,14 @@ const pick = <T,>(a: T[], n: number) => a[Math.floor(hash(n) * a.length)];
 export const randomHuman = (n: number, o: Body = {}) => human({ h: 1.58 + .28 * hash(n + 5), shirt: pick(SHIRTS, n * 3 + 1), legs: pick(TROUSERS, n * 5 + 2), skin: pick(SKINS, n * 7 + 3), hair: pick(HAIRS, n * 11 + 4), walk: (hash(n * 13) - .3) * 1.1, long: hash(n * 17) > .4, ...(hash(n * 19) > .75 ? { bag: pick(SHIRTS, n * 23) } : {}), ...o });
 
 /* ---------- street ---------- */
-export function car(color: C = '#b9382c'): { body: THREE.Mesh; glass: THREE.Mesh; group: THREE.Group } {
+export function car(color: C = '#b9382c', lite = false): { body: THREE.Mesh; glass: THREE.Mesh; group: THREE.Group } {
   // 4.5 m long hatchback: side profile extruded, then narrowed at the roof.
   const s = new THREE.Shape(); s.moveTo(-2.2, .32); s.lineTo(-2.24, .62); s.quadraticCurveTo(-2.22, .86, -1.95, .92); s.lineTo(-1.0, 1.0); s.quadraticCurveTo(-.35, 1.46, .1, 1.48); s.lineTo(1.1, 1.46); s.quadraticCurveTo(1.75, 1.36, 2.0, .98); s.quadraticCurveTo(2.24, .9, 2.24, .6); s.lineTo(2.2, .32); s.closePath();
-  const shell = new THREE.ExtrudeGeometry(s, { depth: 1.56, bevelEnabled: true, bevelThickness: .1, bevelSize: .06, bevelSegments: 3, curveSegments: 10 }); shell.translate(0, 0, -.78);
+  const shell = new THREE.ExtrudeGeometry(s, { depth: 1.56, bevelEnabled: true, bevelThickness: .1, bevelSize: .06, bevelSegments: lite ? 1 : 3, curveSegments: lite ? 4 : 10 }); shell.translate(0, 0, -.78);
   const pa = shell.attributes.position; for (let i = 0; i < pa.count; i++) { const y = pa.getY(i); if (y > .95) pa.setZ(i, pa.getZ(i) * (1 - (y - .95) * .34)); } shell.computeVertexNormals();
   const b = new Parts(); b.add(shell, color);
-  for (const x of [-1.38, 1.4]) for (const z of [-.8, .8]) { b.add(new THREE.CylinderGeometry(.33, .33, .22, 26), '#17181a', { x, y: .33, z, rx: Math.PI / 2 }); b.add(new THREE.CylinderGeometry(.2, .2, .235, 18), '#a9adb2', { x, y: .33, z, rx: Math.PI / 2 }); }
-  for (const z of [-.6, .6]) { b.box(.05, .13, .34, '#f4f0e2', { x: -2.27, y: .64, z }, .02); b.box(.05, .13, .3, '#8e1712', { x: 2.27, y: .68, z }, .02); } b.box(.06, .12, 1.3, '#1b1c1e', { x: -2.27, y: .38 }, .02);
+  for (const x of [-1.38, 1.4]) for (const z of [-.8, .8]) { b.add(new THREE.CylinderGeometry(.33, .33, .22, lite ? 10 : 26), '#17181a', { x, y: .33, z, rx: Math.PI / 2 }); b.add(new THREE.CylinderGeometry(.2, .2, .235, lite ? 8 : 18), '#a9adb2', { x, y: .33, z, rx: Math.PI / 2 }); }
+  for (const z of [-.6, .6]) { b.box(.05, .13, .34, '#f4f0e2', { x: -2.27, y: .64, z }, lite ? 0 : .02); b.box(.05, .13, .3, '#8e1712', { x: 2.27, y: .68, z }, lite ? 0 : .02); } b.box(.06, .12, 1.3, '#1b1c1e', { x: -2.27, y: .38 }, .02);
   const g = new Parts(), win = (pts: [number, number][], z: number) => { const w = new THREE.Shape(); pts.forEach((q, i) => (i ? w.lineTo(...q) : w.moveTo(...q))); const e = new THREE.ShapeGeometry(w); g.add(e, '#1a2329', { z, ry: 0 }); g.add(e, '#1a2329', { z: -z, ry: Math.PI, sx: -1 }); };
   // side glass sits just proud of the shell
   const side = (pts: [number, number][]) => { const w = new THREE.Shape(); pts.forEach((q, i) => (i ? w.lineTo(...q) : w.moveTo(...q))); for (const k of [1, -1]) { const e = new THREE.ExtrudeGeometry(w, { depth: .02, bevelEnabled: false }); const a = e.attributes.position; for (let i = 0; i < a.count; i++) { const y = a.getY(i); a.setZ(i, k * ((.88 + .012) * (1 - (y - .95) * .34) + a.getZ(i))); } e.computeVertexNormals(); g.add(e, '#1a2329'); } }; void win;
