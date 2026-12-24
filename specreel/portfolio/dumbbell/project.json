@@ -1,0 +1,66 @@
+{
+ "version": 2,
+ "id": "dumbbell",
+ "demo": "Speculative demo. Brand, price and offer are invented. Photos and measurements: Amazon Berkeley Objects, CC BY 4.0, credit Amazon.com; background removed.",
+ "brief": {
+  "description": "",
+  "cta": "Get yours",
+  "brand": "Stoutley",
+  "name": "Hex 55",
+  "tagline": "One solid piece of iron",
+  "price": "$59",
+  "was": "$72",
+  "offer": "This week only",
+  "url": "stoutley.example",
+  "points": [
+   {
+    "id": "p35",
+    "text": "Solid cast iron",
+    "sub": "",
+    "pin": {
+     "photoId": "0",
+     "x": 0.75,
+     "y": 0.3
+    }
+   },
+   {
+    "id": "p36",
+    "text": "Hex ends stop it rolling",
+    "sub": "",
+    "pin": {
+     "photoId": "0",
+     "x": 0.86,
+     "y": 0.75
+    }
+   },
+   {
+    "id": "p37",
+    "text": "1-year warranty"
+   }
+  ],
+  "specs": [
+   {
+    "id": "s38",
+    "label": "Each",
+    "value": "55 lb"
+   }
+  ]
+ },
+ "photos": [
+  {
+   "id": "0",
+   "name": "0",
+   "src": "photos/0.webp",
+   "cutout": true,
+   "role": "hero"
+  }
+ ],
+ "look": {
+  "format": "9:16",
+  "duration": 12,
+  "seed": 1,
+  "music": true,
+  "direction": "bulletin"
+ },
+ "scenes": []
+}

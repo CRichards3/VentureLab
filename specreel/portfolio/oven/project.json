@@ -62,6 +62,13 @@
    "src": "photos/0.webp",
    "cutout": true,
    "role": "hero"
+  },
+  {
+   "id": "1",
+   "name": "1",
+   "src": "photos/1.webp",
+   "cutout": true,
+   "role": "angle"
   }
  ],
  "look": {

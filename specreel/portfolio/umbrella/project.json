@@ -1,0 +1,69 @@
+{
+ "version": 2,
+ "id": "umbrella",
+ "demo": "Speculative demo. Brand, price and offer are invented. Photos and measurements: Amazon Berkeley Objects, CC BY 4.0, credit Amazon.com; background removed.",
+ "brief": {
+  "description": "",
+  "cta": "Shop now",
+  "brand": "Brolli",
+  "name": "Brolli Pop",
+  "tagline": "Opens with one button",
+  "price": "$22",
+  "url": "brolli.example",
+  "points": [
+   {
+    "id": "p39",
+    "text": "Opens and closes itself"
+   },
+   {
+    "id": "p40",
+    "text": "Wind vent helps it keep its shape",
+    "sub": "",
+    "pin": {
+     "photoId": "0",
+     "x": 0.7,
+     "y": 0.4
+    }
+   },
+   {
+    "id": "p41",
+    "text": "Soft-grip handle",
+    "sub": "",
+    "pin": {
+     "photoId": "0",
+     "x": 0.27,
+     "y": 0.87
+    }
+   }
+  ],
+  "specs": [
+   {
+    "id": "s42",
+    "label": "Closed",
+    "value": "11 inches"
+   },
+   {
+    "id": "s43",
+    "label": "Weight",
+    "value": "365 g"
+   }
+  ]
+ },
+ "photos": [
+  {
+   "id": "0",
+   "name": "0",
+   "src": "photos/0.webp",
+   "cutout": true,
+   "role": "hero"
+  }
+ ],
+ "look": {
+  "format": "9:16",
+  "duration": 12,
+  "seed": 1,
+  "music": true,
+  "direction": "parade"
+ },
+ "scenes": []
+}

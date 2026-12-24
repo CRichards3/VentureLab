@@ -1,0 +1,71 @@
+{
+ "version": 2,
+ "id": "pen",
+ "demo": "Speculative demo. Brand, price and offer are invented. Photos and measurements: Amazon Berkeley Objects, CC BY 4.0, credit Amazon.com; background removed.",
+ "brief": {
+  "description": "",
+  "cta": "Shop now",
+  "brand": "Quillon",
+  "name": "Quillon No. 5",
+  "tagline": "Slow down. Write it properly.",
+  "price": "$42",
+  "offer": "In a gift box",
+  "url": "quillon.example",
+  "points": [
+   {
+    "id": "p48",
+    "text": "Brass barrel, black finish",
+    "sub": "",
+    "pin": {
+     "photoId": "0",
+     "x": 0.4,
+     "y": 0.42
+    }
+   },
+   {
+    "id": "p49",
+    "text": "Medium nib, bolder lines",
+    "sub": "",
+    "pin": {
+     "photoId": "0",
+     "x": 0.93,
+     "y": 0.93
+    }
+   },
+   {
+    "id": "p50",
+    "text": "Refillable"
+   }
+  ],
+  "specs": [
+   {
+    "id": "s51",
+    "label": "Length",
+    "value": "5.5 inches"
+   },
+   {
+    "id": "s52",
+    "label": "Refills",
+    "value": "2",
+    "note": "Plus one cartridge"
+   }
+  ]
+ },
+ "photos": [
+  {
+   "id": "0",
+   "name": "0",
+   "src": "photos/0.webp",
+   "cutout": true,
+   "role": "hero"
+  }
+ ],
+ "look": {
+  "format": "9:16",
+  "duration": 15,
+  "seed": 1,
+  "music": true,
+  "direction": "salon"
+ },
+ "scenes": []
+}

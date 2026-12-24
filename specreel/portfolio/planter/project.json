@@ -1,0 +1,64 @@
+{
+ "version": 2,
+ "id": "planter",
+ "demo": "Speculative demo. Brand, price and offer are invented. Photos and measurements: Amazon Berkeley Objects, CC BY 4.0, credit Amazon.com; background removed.",
+ "brief": {
+  "description": "",
+  "cta": "Shop now",
+  "brand": "Sill & Co",
+  "name": "Frame Planter",
+  "tagline": "A small pot with good posture",
+  "price": "$19",
+  "url": "sill.example",
+  "points": [
+   {
+    "id": "p44",
+    "text": "Stoneware pot",
+    "sub": "",
+    "pin": {
+     "photoId": "0",
+     "x": 0.45,
+     "y": 0.4
+    }
+   },
+   {
+    "id": "p45",
+    "text": "Steel frame",
+    "sub": "",
+    "pin": {
+     "photoId": "0",
+     "x": 0.34,
+     "y": 0.8
+    }
+   },
+   {
+    "id": "p46",
+    "text": "Sized for succulents"
+   }
+  ],
+  "specs": [
+   {
+    "id": "s47",
+    "label": "Tall",
+    "value": "4.9 inches"
+   }
+  ]
+ },
+ "photos": [
+  {
+   "id": "0",
+   "name": "0",
+   "src": "photos/0.webp",
+   "cutout": true,
+   "role": "hero"
+  }
+ ],
+ "look": {
+  "format": "9:16",
+  "duration": 12,
+  "seed": 1,
+  "music": true,
+  "direction": "atelier"
+ },
+ "scenes": []
+}

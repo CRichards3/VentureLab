@@ -44,6 +44,8 @@ export interface Project {
   /** Set on our own samples: says what is invented and where the photos come from. */
   demo?: string;
   brief: Brief; photos: Photo[]; look: Look; scenes: Scene[];
+  /** Answers to the claim check, by flag. */
+  proof?: Record<string, string>;
 }
 export const FPS = 30;
 export const FRAME: Record<Format, { W: number; H: number }> = { '9:16': { W: 1080, H: 1920 }, '4:5': { W: 1080, H: 1350 }, '1:1': { W: 1080, H: 1080 }, '16:9': { W: 1920, H: 1080 } };

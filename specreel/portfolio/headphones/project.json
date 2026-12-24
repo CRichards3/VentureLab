@@ -1,0 +1,69 @@
+{
+ "version": 2,
+ "id": "headphones",
+ "demo": "Speculative demo. Brand, price and offer are invented. Photos and measurements: Amazon Berkeley Objects, CC BY 4.0, credit Amazon.com; background removed.",
+ "brief": {
+  "description": "",
+  "cta": "Shop now",
+  "brand": "Aurel",
+  "name": "Aurel On-Ear",
+  "tagline": "Quiet design, full sound",
+  "price": "$24",
+  "url": "aurel.example",
+  "points": [
+   {
+    "id": "p30",
+    "text": "Folds flat to pack",
+    "sub": "",
+    "pin": {
+     "photoId": "0",
+     "x": 0.62,
+     "y": 0.42
+    }
+   },
+   {
+    "id": "p31",
+    "text": "Soft on-ear pads",
+    "sub": "",
+    "pin": {
+     "photoId": "0",
+     "x": 0.22,
+     "y": 0.6
+    }
+   },
+   {
+    "id": "p32",
+    "text": "1.2 m cord, L-shaped plug"
+   }
+  ],
+  "specs": [
+   {
+    "id": "s33",
+    "label": "Weight",
+    "value": "106 g"
+   },
+   {
+    "id": "s34",
+    "label": "Lowest note",
+    "value": "12 Hz"
+   }
+  ]
+ },
+ "photos": [
+  {
+   "id": "0",
+   "name": "0",
+   "src": "photos/0.webp",
+   "cutout": true,
+   "role": "hero"
+  }
+ ],
+ "look": {
+  "format": "9:16",
+  "duration": 15,
+  "seed": 1,
+  "music": true,
+  "direction": "atelier"
+ },
+ "scenes": []
+}
