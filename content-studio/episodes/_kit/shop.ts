@@ -42,3 +42,10 @@ export function cafe(o: { name: string; w?: number; wall?: string; stripe?: stri
   const inside = [new THREE.PointLight(0xffb866, 0, 16, 1.3), new THREE.PointLight(0xffb866, 0, 16, 1.3)]; inside[0].position.set(-3.6, 4.2, -1.8); inside[1].position.set(3.6, 4.2, -1.8); g.add(...inside); let base = 0, ch = 0; const apply = () => { const e = base * (1 + ch * .5); inside.forEach(l => { l.intensity = 6 + 34 * e; }); (bulbs.material as THREE.MeshBasicMaterial).color.setRGB(.7 + 5 * e, .6 + 3.4 * e, .45 + 1.7 * e); sign.emissiveIntensity = .06 + 1.5 * e; };
   return { group: g, lights: k => { base = k; apply(); }, cheer: k => { ch = k; apply(); } };
 }
+/** The channel's till display: a dark panel with a label, one big number, and a small count on the right. */
+export function till(h: import('../../src/studio/hud.ts').Hud, o: { label: string; value: string; right?: string; unit?: string; color?: string; alpha?: number; pop?: number }) {
+  const a = o.alpha ?? 1; if (a <= 0) return; const c = h.c, z = 1 + .06 * (o.pop ?? 0), st = { font: B.font, weight: 800, stretch: 'condensed', shadow: .3 }; c.save(); c.translate(512, 390); c.scale(z, z); c.translate(-512, -390);
+  h.scrim(0, 700, '10,16,22', .34 * a); c.save(); c.globalAlpha = a * .88; c.fillStyle = '#0f1d18'; c.shadowColor = 'rgba(0,0,0,.45)'; c.shadowBlur = 30; c.beginPath(); c.roundRect(54, 262, 916, 252, 22); c.fill(); c.restore();
+  h.text(o.label, 84, 322, { ...st, size: 46, weight: 700, color: '#fdf6e6', alpha: a * .92, track: .04, fit: 850 }); h.text(o.value, 78, 474, { ...st, size: 178, fit: o.right ? 610 : 850, color: o.color ?? '#fdf6e6', alpha: a });
+  if (o.right) { h.text(o.right, 936, 440, { ...st, size: 118, fit: 220, align: 'right', color: '#fdf6e6', alpha: a }); if (o.unit) h.text(o.unit, 936, 492, { ...st, size: 46, weight: 700, align: 'right', color: '#fdf6e6', alpha: a * .92 }); } c.restore();
+}
