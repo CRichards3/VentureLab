@@ -18,7 +18,7 @@
     "sub": "",
     "pin": {
      "photoId": "0",
-     "x": 0.3,
+     "x": 0.37,
      "y": 0.95
     }
    },
@@ -64,6 +64,25 @@
    "src": "photos/0.webp",
    "cutout": true,
    "role": "hero"
+  },
+  {
+   "id": "5",
+   "name": "5",
+   "src": "photos/5.webp",
+   "cutout": true,
+   "role": "angle"
+  },
+  {
+   "id": "2",
+   "name": "Bring the orange one",
+   "src": "photos/2.webp",
+   "cutout": false,
+   "role": "lifestyle",
+   "label": "Bring the orange one",
+   "focal": {
+    "x": 0.62,
+    "y": 0.6
+   }
   }
  ],
  "look": {

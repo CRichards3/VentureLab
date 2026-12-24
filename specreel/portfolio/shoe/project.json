@@ -65,6 +65,20 @@
    "src": "photos/2.webp",
    "cutout": true,
    "role": "angle"
+  },
+  {
+   "id": "4",
+   "name": "4",
+   "src": "photos/4.webp",
+   "cutout": true,
+   "role": "angle"
+  },
+  {
+   "id": "5",
+   "name": "5",
+   "src": "photos/5.webp",
+   "cutout": true,
+   "role": "angle"
   }
  ],
  "look": {

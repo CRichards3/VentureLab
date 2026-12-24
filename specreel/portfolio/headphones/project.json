@@ -56,6 +56,32 @@
    "src": "photos/0.webp",
    "cutout": true,
    "role": "hero"
+  },
+  {
+   "id": "1",
+   "name": "1",
+   "src": "photos/1.webp",
+   "cutout": true,
+   "role": "angle"
+  },
+  {
+   "id": "3",
+   "name": "3",
+   "src": "photos/3.webp",
+   "cutout": true,
+   "role": "angle"
+  },
+  {
+   "id": "5",
+   "name": "Lives on your desk",
+   "src": "photos/5.webp",
+   "cutout": false,
+   "role": "lifestyle",
+   "label": "Lives on your desk",
+   "focal": {
+    "x": 0.5,
+    "y": 0.5
+   }
   }
  ],
  "look": {

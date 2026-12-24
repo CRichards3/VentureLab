@@ -57,6 +57,18 @@
    "src": "photos/0.webp",
    "cutout": true,
    "role": "hero"
+  },
+  {
+   "id": "1",
+   "name": "Antiqued brass finish",
+   "src": "photos/1.webp",
+   "cutout": false,
+   "role": "detail",
+   "label": "Antiqued brass finish",
+   "focal": {
+    "x": 0.45,
+    "y": 0.55
+   }
   }
  ],
  "look": {

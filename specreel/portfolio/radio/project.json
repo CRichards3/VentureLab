@@ -63,6 +63,38 @@
    "src": "photos/5.webp",
    "cutout": true,
    "role": "angle"
+  },
+  {
+   "id": "3",
+   "name": "Real knobs. Turn them.",
+   "src": "photos/3.webp",
+   "cutout": false,
+   "role": "detail",
+   "label": "Real knobs. Turn them.",
+   "focal": {
+    "x": 0.35,
+    "y": 0.6
+   }
+  },
+  {
+   "id": "6",
+   "name": "Pierced metal grille",
+   "src": "photos/6.webp",
+   "cutout": false,
+   "role": "detail",
+   "label": "Pierced metal grille"
+  },
+  {
+   "id": "4",
+   "name": "Made to be left out",
+   "src": "photos/4.webp",
+   "cutout": false,
+   "role": "lifestyle",
+   "label": "Made to be left out",
+   "focal": {
+    "x": 0.55,
+    "y": 0.62
+   }
   }
  ],
  "look": {

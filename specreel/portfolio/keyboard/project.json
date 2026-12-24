@@ -70,6 +70,26 @@
    "src": "photos/0.webp",
    "cutout": true,
    "role": "angle"
+  },
+  {
+   "id": "1",
+   "name": "RGB under every key",
+   "src": "photos/1.webp",
+   "cutout": false,
+   "role": "detail",
+   "label": "RGB under every key",
+   "focal": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  {
+   "id": "7",
+   "name": "Separate number pad",
+   "src": "photos/7.webp",
+   "cutout": false,
+   "role": "detail",
+   "label": "Separate number pad"
   }
  ],
  "look": {

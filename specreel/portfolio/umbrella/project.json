@@ -56,6 +56,27 @@
    "src": "photos/0.webp",
    "cutout": true,
    "role": "hero"
+  },
+  {
+   "id": "6",
+   "name": "6",
+   "src": "photos/6.webp",
+   "cutout": true,
+   "role": "angle"
+  },
+  {
+   "id": "3",
+   "name": "3",
+   "src": "photos/3.webp",
+   "cutout": true,
+   "role": "angle"
+  },
+  {
+   "id": "5",
+   "name": "5",
+   "src": "photos/5.webp",
+   "cutout": true,
+   "role": "angle"
   }
  ],
  "look": {
@@ -63,7 +84,7 @@
   "duration": 12,
   "seed": 1,
   "music": true,
-  "direction": "parade"
+  "direction": "kinetic"
  },
  "scenes": []
 }

@@ -20,6 +20,8 @@ export function block(text: string, face: Face, r: Rect, o: Opt): Block {
   const s = (face.upper ? text.toUpperCase() : text).trim(), f0 = { ...face, upper: false }, lead = face.lead ?? 1.05, min = Math.min(o.min ?? 26, o.max);
   const m = (t: string, f: { size: number }) => widthOf(t, f0, f.size);
   const fit = fitText(s, { family: face.family, weight: face.weight }, { maxW: r.w, maxH: r.h, max: o.max, min, lines: o.lines ?? 3, leading: lead }, m);
+  // one line of something short (a price, a unit, a button) is made smaller rather than cut
+  if (!fit.fits && (o.lines ?? 3) === 1 && s.length < 26) { let z = min; while (z > 14 && widthOf(s, f0, z) > r.w) z *= 0.96; if (widthOf(s, f0, z) <= r.w) Object.assign(fit, { size: z, lines: [s], fits: true }); }
   let ls = fit.lines;
   if (!fit.fits) { const n = Math.max(1, Math.min(o.lines ?? 3, Math.floor(r.h / (min * lead)) || 1)); ls = wrap(s, r.w, (t) => widthOf(t, f0, fit.size)).slice(0, n); ls = ls.map((l, i) => { const cut = i === n - 1 && fit.lines.length > n; let t = cut ? l + '…' : l; while (widthOf(t, f0, fit.size) > r.w && t.length > 2) t = t.replace(/.?…?$/, '').trimEnd() + '…'; return t; }); }
   const lh = fit.size * lead, h = ls.length * lh, w = Math.max(0, ...ls.map((l) => widthOf(l, f0, fit.size))), y0 = o.valign === 'bottom' ? r.y + r.h - h : o.valign === 'middle' ? r.y + (r.h - h) / 2 : r.y, a = o.align ?? 'left', asc = (lh - fit.size) / 2 + fit.size * (0.5 + (face.cap ?? 0.7) / 2);

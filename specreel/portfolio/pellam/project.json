@@ -92,7 +92,8 @@
   "duration": 15,
   "seed": 1,
   "music": true,
-  "direction": "circuit"
+  "direction": "circuit",
+  "accent": "#4f7dff"
  },
  "scenes": []
 }

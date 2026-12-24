@@ -51,6 +51,18 @@
    "src": "photos/0.webp",
    "cutout": true,
    "role": "hero"
+  },
+  {
+   "id": "4",
+   "name": "Just add a plant",
+   "src": "photos/4.webp",
+   "cutout": false,
+   "role": "lifestyle",
+   "label": "Just add a plant",
+   "focal": {
+    "x": 0.45,
+    "y": 0.55
+   }
   }
  ],
  "look": {

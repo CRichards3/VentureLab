@@ -64,11 +64,23 @@
    "role": "hero"
   },
   {
-   "id": "1",
-   "name": "1",
-   "src": "photos/1.webp",
+   "id": "2",
+   "name": "2",
+   "src": "photos/2.webp",
    "cutout": true,
    "role": "angle"
+  },
+  {
+   "id": "3",
+   "name": "From stove to table",
+   "src": "photos/3.webp",
+   "cutout": false,
+   "role": "lifestyle",
+   "label": "From stove to table",
+   "focal": {
+    "x": 0.55,
+    "y": 0.68
+   }
   }
  ],
  "look": {

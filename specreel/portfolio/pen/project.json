@@ -58,6 +58,25 @@
    "src": "photos/0.webp",
    "cutout": true,
    "role": "hero"
+  },
+  {
+   "id": "2",
+   "name": "2",
+   "src": "photos/2.webp",
+   "cutout": true,
+   "role": "angle"
+  },
+  {
+   "id": "5",
+   "name": "A medium nib, for bolder lines",
+   "src": "photos/5.webp",
+   "cutout": false,
+   "role": "detail",
+   "label": "A medium nib, for bolder lines",
+   "focal": {
+    "x": 0.55,
+    "y": 0.6
+   }
   }
  ],
  "look": {
@@ -65,7 +84,8 @@
   "duration": 15,
   "seed": 1,
   "music": true,
-  "direction": "salon"
+  "direction": "salon",
+  "primary": "#54162a"
  },
  "scenes": []
 }
