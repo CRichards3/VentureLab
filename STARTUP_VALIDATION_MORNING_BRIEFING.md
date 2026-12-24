@@ -230,6 +230,7 @@ If day 1 is a holiday, start on the first working day. Yards will not answer bet
 - Map data allows selling prints and pictures if the small credit line stays on. **Vector files are a grey area:** sell PNG and PDF, hold back SVG.
 - The practice shop contains map extracts. If you ever put it online, read `commercial-validation/hachure/LICENSING.md`, section 9.
 - Lakes under about 60 acres draw badly, and the finder can pick the lake next door. Look at every proof.
+- Three artworks need care before you sell them: Chicago and Boston are crowded, and Hawaii's lines show small beads close up. None is among the 12 listings.
 - The rooms are computer drawings. Etsy asks for at least one real, unedited photo. Print a copy, photograph it, and put that picture first.
 - The live map source is a public preview service that asks not to be used in production. I judge a few orders by hand to be reasonable; replace it before growing or putting the tool online.
 - The name has not been checked against trademarks.

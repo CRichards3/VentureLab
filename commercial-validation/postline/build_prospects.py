@@ -1,5 +1,6 @@
 import csv,collections
-OUT='/home/user/VentureLab/commercial-validation/postline/prospects.csv'
+import os
+OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'prospects.csv')
 R=[]
 NC='not seen in search; check the site'
 def p(name,web,city,st,reg,typ,sells,mats,tool,conf,opp,chan,curl,pitch,sc,why,src,chk,flags=''):
