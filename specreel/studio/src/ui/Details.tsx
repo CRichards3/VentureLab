@@ -1,0 +1,35 @@
+import { useState } from 'react';
+import type { Point } from '../engine/types';
+import { act, uid, useStore } from './store';
+import { Dialog, Field, Section } from './bits';
+import { Spot } from './Photos';
+import { extract, type Found } from './extract';
+export function Details() {
+  const p = useStore((s) => s.p), b = p.brief, [pin, setPin] = useState<string | null>(null), [found, setFound] = useState<Found | null>(null), P = b.points.find((x) => x.id === pin);
+  const pt = (id: string, x: Partial<Point>, tag: string) => act.brief({ points: b.points.map((q) => (q.id === id ? { ...q, ...x } : q)) }, tag + id), sp = (id: string, x: object, tag: string) => act.brief({ specs: b.specs.map((q) => (q.id === id ? { ...q, ...x } : q)) }, tag + id);
+  const swap = <X,>(l: X[], i: number, d: number) => { const a = [...l], [x] = a.splice(i, 1); a.splice(i + d, 0, x); return a; };
+  return <>
+    <Section title="Product">
+      <div className="two"><Field label="Brand" value={b.brand} on={(brand) => act.brief({ brand })} max={24} /><Field label="Product name" value={b.name} on={(name) => act.brief({ name })} max={26} /></div>
+      <Field label="One line about it" value={b.tagline} on={(tagline) => act.brief({ tagline })} ph="Opens with one button" max={48} />
+      <Field label="Description" value={b.description} on={(description) => act.brief({ description })} area={4} ph="Paste the text from your product page" hint="Not shown in the ad. It can be split into points and measurements below." />
+      <button className="btn" disabled={!b.description.trim()} onClick={() => setFound(extract(b.description))}>Find points and measurements</button>
+      {found && <div className="found" aria-live="polite">{!found.points.length && !found.specs.length ? <p>Nothing to pull out. This looks for bullet points and lines such as “Weight: 2 lb”.</p> : <><p>Copied word for word. Pick what belongs in the ad.</p><ul>{found.points.map((t) => <li key={t}><button className="chip" disabled={b.points.some((x) => x.text === t)} onClick={() => act.brief({ points: [...b.points.filter((x) => x.text), { id: uid(), text: t }] }, '')}>+ {t}</button></li>)}{found.specs.map((s) => <li key={s.label}><button className="chip" disabled={b.specs.some((x) => x.label === s.label)} onClick={() => act.brief({ specs: [...b.specs.filter((x) => x.value), { id: uid(), ...s }] }, '')}>+ {s.label}: {s.value}</button></li>)}</ul></>}<button className="link" onClick={() => setFound(null)}>Close</button></div>}
+    </Section>
+    <Section title="Selling points" aside={<button className="btn" onClick={() => act.brief({ points: [...b.points, { id: uid(), text: '' }] }, '')}>Add point</button>}>
+      {!b.points.length && <p className="hint">Two to four short lines. A pin draws a pointer from the line to that spot on your photo.</p>}
+      {b.points.map((x, i) => <div className="item" key={x.id}><div className="row"><input aria-label={'Point ' + (i + 1)} value={x.text} placeholder="Solid brass counterweight" onChange={(e) => pt(x.id, { text: e.target.value }, 'pt')} /><button className="icon" aria-label={'Move point ' + (i + 1) + ' up'} disabled={!i} onClick={() => act.brief({ points: swap(b.points, i, -1) }, '')}>↑</button><button className="icon" aria-label={'Remove point ' + (i + 1)} onClick={() => act.brief({ points: b.points.filter((q) => q.id !== x.id) }, '')}>✕</button></div><div className="row"><input aria-label={'Small print for point ' + (i + 1)} value={x.sub ?? ''} placeholder="Small second line (optional)" onChange={(e) => pt(x.id, { sub: e.target.value }, 'sub')} /><button className={x.pin ? 'btn on' : 'btn'} disabled={!p.photos.some((q) => q.cutout)} onClick={() => { if (!x.pin) pt(x.id, { pin: { photoId: (p.photos.find((q) => q.role === 'hero' && q.cutout) ?? p.photos.find((q) => q.cutout)!).id, x: 0.5, y: 0.5 } }, ''); setPin(x.id); }}>{x.pin ? 'Pinned' : 'Add pin'}</button></div></div>)}
+    </Section>
+    <Section title="Measurements" aside={<button className="btn" onClick={() => act.brief({ specs: [...b.specs, { id: uid(), label: '', value: '' }] }, '')}>Add number</button>}>
+      {!b.specs.length && <p className="hint">Start the value with the number, such as “24 hours”. It becomes a large figure on screen.</p>}
+      {b.specs.map((x, i) => <div className="item" key={x.id}><div className="row"><input aria-label={'Name of number ' + (i + 1)} value={x.label} placeholder="Keeps drinks cold" onChange={(e) => sp(x.id, { label: e.target.value }, 'sl')} /><input aria-label={'Value of number ' + (i + 1)} value={x.value} placeholder="24 hours" onChange={(e) => sp(x.id, { value: e.target.value }, 'sv')} /><button className="icon" aria-label={'Remove number ' + (i + 1)} onClick={() => act.brief({ specs: b.specs.filter((q) => q.id !== x.id) }, '')}>✕</button></div><input aria-label={'Conditions for number ' + (i + 1)} value={x.note ?? ''} placeholder="Conditions, such as: filled at 4 °C, room at 21 °C" onChange={(e) => sp(x.id, { note: e.target.value }, 'sn')} />{x.value && !/^[<>≈~±]?\s?\d/.test(x.value.trim()) && <p className="hint warn">Start with a number, or add this as a selling point instead.</p>}</div>)}
+      <div className="two"><Field label="Real width" value={b.size?.w ?? ''} on={(w) => act.brief({ size: { ...b.size, w } }, 'sw')} ph="11.8 in" /><Field label="Real height" value={b.size?.h ?? ''} on={(h) => act.brief({ size: { ...b.size, h } }, 'sh')} ph="16.5 in" /></div><p className="hint">Datum draws these as dimension lines around the product.</p>
+    </Section>
+    <Section title="Price and button">
+      <div className="two"><Field label="Price" value={b.price} on={(price) => act.brief({ price })} ph="$48" max={12} /><Field label="Old price (optional)" value={b.was ?? ''} on={(was) => act.brief({ was })} max={12} /></div>
+      <Field label="Offer line (optional)" value={b.offer ?? ''} on={(offer) => act.brief({ offer })} ph="Free returns for 60 days" max={44} />
+      <div className="two"><Field label="Button" value={b.cta} on={(cta) => act.brief({ cta })} max={22} /><Field label="Web address" value={b.url ?? ''} on={(url) => act.brief({ url })} ph="yourshop.com" max={34} /></div>
+    </Section>
+    {P?.pin && <Dialog title="Place the pin" onClose={() => setPin(null)} wide><p>Click where “{P.text || 'this point'}” is on the product.</p><div className="pickrow">{p.photos.filter((q) => q.cutout).map((q, i) => <button key={q.id} className={q.id === P.pin!.photoId ? 'pick on' : 'pick'} aria-label={'Use photo ' + (i + 1)} aria-pressed={q.id === P.pin!.photoId} onClick={() => pt(P.id, { pin: { photoId: q.id, x: 0.5, y: 0.5 } }, '')}><img src={q.src} alt="" /></button>)}</div><Spot src={(p.photos.find((q) => q.id === P.pin!.photoId) ?? p.photos[0]).src} at={P.pin} on={(a) => pt(P.id, { pin: { ...a, photoId: P.pin!.photoId } }, 'pin')} /><footer><button className="btn" onClick={() => { pt(P.id, { pin: undefined }, ''); setPin(null); }}>Remove pin</button><button className="btn main" onClick={() => setPin(null)}>Done</button></footer></Dialog>}
+  </>;
+}

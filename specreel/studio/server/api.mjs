@@ -1,7 +1,7 @@
 // The only two things the studio asks of its local server: which cutout model is installed, and a mask for a small copy of a photo.
 // Nothing is stored and nothing leaves this computer.
 import { fork } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { freemem, totalmem } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -18,6 +18,7 @@ function ask(k, rgb) {
   clearTimeout(idle); if (!child) { child = fork(join(here, 'worker.mjs')); child.on('message', (m) => { wait.get(m.id)?.(m); wait.delete(m.id); }); child.on('exit', () => { child = null; for (const f of wait.values()) f({ error: 'The cutout model stopped, most likely because the computer ran out of memory.' }); wait.clear(); }); }
   return new Promise((r) => { const id = ++seq; wait.set(id, (m) => { idle = setTimeout(() => child?.kill(), 45000); idle.unref?.(); r(m); }); child.send({ id, file: path(k), size: MODELS[k].size, rgb }); });
 }
+const PORT = join(root, '..', 'portfolio'), samples = () => (existsSync(PORT) ? readdirSync(PORT).filter((d) => existsSync(join(PORT, d, 'project.json'))) : []);
 let queue = Promise.resolve();
 const json = (res, code, o) => { res.writeHead(code, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(o)); };
 /** Returns true when it handled the request. */
@@ -30,5 +31,9 @@ export async function api(req, res) {
     const run = queue.then(() => ask(k, body.toString('base64'))); queue = run.catch(() => {}); let r = await run, used = k; if (r.error && k === 'best' && have('light')) { json(res, 409, { error: r.error, retry: 'light', size: MODELS.light.size }); process.env.SPECREEL_MODEL = 'light'; return true; }
     if (r.error) json(res, 500, { error: r.error }); else { res.writeHead(200, { 'Content-Type': 'application/octet-stream', 'X-Model': used }); res.end(Buffer.from(r.mask, 'base64')); } return true;
   }
+  // our own demo projects, when the portfolio folder sits next to the studio
+  if (u.pathname === '/api/samples') { json(res, 200, samples().map((id) => { const p = JSON.parse(readFileSync(join(PORT, id, 'project.json'), 'utf8')); return { id, name: p.brief.name, direction: p.look.direction, photo: p.photos[0].src }; })); return true; }
+  const m = u.pathname.match(/^\/api\/samples\/([a-z0-9-]+)\/(project\.json|photos\/[A-Za-z0-9_-]+\.(webp|jpg|png))$/);
+  if (m && samples().includes(m[1]) && existsSync(join(PORT, m[1], m[2]))) { res.writeHead(200, { 'Content-Type': m[3] ? 'image/' + m[3].replace('jpg', 'jpeg') : 'application/json' }); res.end(readFileSync(join(PORT, m[1], m[2]))); return true; }
   json(res, 404, { error: 'Unknown request' }); return true;
 }

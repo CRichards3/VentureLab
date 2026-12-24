@@ -44,6 +44,8 @@ export interface Project {
   /** Set on our own samples: says what is invented and where the photos come from. */
   demo?: string;
   brief: Brief; photos: Photo[]; look: Look; scenes: Scene[];
+  /** Scenes were changed by hand, so new details no longer rebuild them on their own. */
+  edited?: boolean;
   /** Answers to the claim check, by flag. */
   proof?: Record<string, string>;
 }
