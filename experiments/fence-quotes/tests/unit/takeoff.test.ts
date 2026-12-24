@@ -20,16 +20,16 @@ describe('hand-worked: 100 ft of 4 ft chain link, 10 ft bays, 4 ft gate in the m
   const r = runFrom([{ len: 60 }, { len: 40, turn: 90 }]), t = T(site([r], [gate(r.segments[0]!.id, 20, 4)]), 'cl-galv');
   // side 1: 20 | gate | 60-20-4.2396=35.76 ; side 2: 40. bays 2+4+4. line posts 1+3+3. terminals: 2 ends, 1 corner, 2 gate
   it('posts', () => { expect(q(t, 'cl-line-6')).toBe(7); expect(q(t, 'cl-term-6')).toBe(3); expect(q(t, 'cl-gate-6')).toBe(2); });
-  it('three pulls: 6 bars, 18 tension bands, 6 brace bands, 6 cups', () => { expect(q(t, 'cl-bar')).toBe(6); expect(q(t, 'cl-tband')).toBe(18); expect(q(t, 'cl-bband')).toBe(6); expect(q(t, 'cl-railend')).toBe(6); });
+  it('three pulls: 6 bars, 18 tension bands, 12 brace bands (top rail and bottom wire), 6 cups', () => { expect(q(t, 'cl-bar')).toBe(6); expect(q(t, 'cl-tband')).toBe(18); expect(q(t, 'cl-bband')).toBe(12); expect(q(t, 'cl-railend')).toBe(6); });
   it('caps: loop on line posts, dome on terminals', () => { expect(q(t, 'cl-loop')).toBe(7); expect(q(t, 'cl-dome')).toBe(5); });
-  it('95.8 ft + 3% = 2 rolls, 5 rails', () => { expect(q(t, 'cl-fabric-galv-4')).toBe(2); expect(q(t, 'cl-rail')).toBe(5); });
-  it('ties: 7 x 4 + 48 = 76, one bag', () => expect(q(t, 'cl-ties')).toBe(1));
+  it('95.8 ft = 2 rolls, 5 rails', () => { expect(q(t, 'cl-fabric-galv-4')).toBe(2); expect(q(t, 'cl-rail')).toBe(5); });
+  it('ties: 7 x 4 + 64 = 92, one bag', () => expect(q(t, 'cl-ties')).toBe(1));
 });
 describe('hand-worked: vinyl with a short bay and a double gate', () => {
   const r = runFrom([{ len: 60 }]), t = T(site([r], [gate(r.segments[0]!.id, 24, 10, 'double')]), 'vinyl-privacy');
   // 24 = 3 panels; gate 10'5"; rest 25'7" = 3 x 8 + 1'7" -> last two share 9'7"
   it('7 panels', () => expect(q(t, 'vy-panel-6')).toBe(7));
-  it('posts, caps, stiffeners', () => { expect(q(t, 'vy-post-8')).toBe(9); expect(q(t, 'vy-cap')).toBe(9); expect(q(t, 'vy-insert')).toBe(2); });
+  it('posts, caps, stiffeners', () => { expect(q(t, 'vy-post-9')).toBe(9); expect(q(t, 'vy-cap')).toBe(9); expect(q(t, 'vy-insert')).toBe(2); });
   it('gate parts for two leaves', () => { expect(q(t, 'vy-gate')).toBe(10); expect(q(t, 'gate-hinges')).toBe(2); expect(q(t, 'gate-latch')).toBe(1); expect(q(t, 'gate-drop')).toBe(1); });
   it('no bay under the minimum', () => expect(Math.min(...t.layout.stretches.flatMap(s => s.bays))).toBeGreaterThan(4));
 });

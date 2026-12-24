@@ -8,5 +8,5 @@ export default defineConfig({
   // jsPDF's optional HTML renderers are never used here, so they are left out of the file.
   resolve: { alias: { html2canvas: stub, dompurify: stub, canvg: stub } },
   build: { assetsInlineLimit: 100_000_000, chunkSizeWarningLimit: 4000 },
-  test: { include: ['tests/unit/**/*.test.ts'] },
+  test: { include: ['tests/unit/**/*.test.ts', 'tests/yard/**/*.test.ts'] },
 });

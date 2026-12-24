@@ -10,7 +10,7 @@ export interface Obstacle { id: string; x: number; y: number; kind: ObstacleKind
 export interface Background { dataUrl: string; w: number; h: number; ftPerPx: number; x: number; y: number; opacity: number; calibrated: boolean }
 export interface Site { runs: Run[]; gates: Gate[]; obstacles: Obstacle[]; background: Background | null; lengthBasis: 'ground' | 'level'; frostDepthIn: number }
 
-export type FenceKind = 'wood' | 'chainlink' | 'vinyl';
+export type FenceKind = 'wood' | 'chainlink' | 'vinyl' | 'aluminum' | 'woodpanel' | 'splitrail';
 export type WoodStyle = 'privacy' | 'board-on-board' | 'spaced';
 export interface FenceSpec {
   systemId: string; kind: FenceKind; heightFt: number; maxSpacingFt: number;
@@ -22,6 +22,23 @@ export interface FenceSpec {
   woodStyle: WoodStyle; species: 'pine' | 'cedar'; picketWidthIn: number; picketGapIn: number; overlapIn: number; rails: number; railStockFt: 8 | 16; capTrim: boolean;
   // chain link
   coating: 'galv' | 'black'; topRailStockFt: number;
+  /** Supplier orders: posts split by how they are routed or punched, and gates as whole leaves in the widths a yard stocks. */
+  orderDetail?: boolean;
+  // Rules that differ by maker. Left out, the engine uses the older general rule, so saved jobs keep their numbers.
+  /** Hole depth: baseIn, plus perFtIn for every foot of height above overFt. Never less than the frost depth. */
+  embed?: { baseIn: number; overFt: number; perFtIn: number };
+  /** How much of the post is in the ground when that is less than the hole depth (chain link). Frost still wins. */
+  postInGroundIn?: number;
+  /** Concrete stops this far below the surface. */
+  concreteTopIn?: number;
+  /** Hole width for chain link end and corner posts. */
+  termHoleDiaIn?: number;
+  /** How far one panel can angle to follow a slope, in inches of rise per bay. */
+  rackIn?: number;
+  /** Chain link: brace rail and truss rod at every terminal. Left out, they are added at 8 ft and over. */
+  brace?: boolean;
+  /** Pool job: order self-closing hinges and a pool latch in place of the standard parts. */
+  poolGate?: boolean;
 }
 export interface FenceOption { id: string; tier: string; title: string; blurb: string; enabled: boolean; spec: FenceSpec; qtyOverrides: Record<string, number> }
 
