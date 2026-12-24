@@ -26,7 +26,7 @@ Watch these now, with captions and sound: `content-studio/renders/`
 | Coffee | 55 s | [coffee.mp4](renders/coffee.mp4) | A shop starts each day in a $685 hole |
 | Gym | 45 s | [gym.mp4](renders/gym.mp4) | 7,260 members, 400 places |
 | Cinema | 46 s | [cinema.mp4](renders/cinema.mp4) | Popcorn is worth as much as the film |
-| Trillion | 79 s | [trillion.mp4](renders/trillion.mp4) | A million a day for 80 years leaves 97% |
+| Trillion | 64 s | [trillion.mp4](renders/trillion.mp4) | A million a day for 80 years leaves 97% |
 | Cloud | 48 s | [cloud.mp4](renders/cloud.mp4) | One cloud weighs as much as 250 cars |
 | Voyager | 57 s | [voyager.mp4](renders/voyager.mp4) | Hello takes a day to land |
 
