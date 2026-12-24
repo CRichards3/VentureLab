@@ -104,7 +104,7 @@ The fifteen upright films are in **`specreel-ads.zip`**. Six in other shapes are
 | Lofta backpack | Datum | Shop photos |
 | Karsk pack, Ostrel flask, Pellam lamp | Datum, Bulletin, Circuit | Our own 3D pictures, remade from your first three |
 
-**Before-and-after pictures** for the twelve photo-based products are in `specreel-ads.zip`. Photo credits are in `specreel/portfolio/CREDITS.md`. My critique of the first three ads is in `specreel/docs/CREATIVE_REVIEW.md`.
+**Before-and-after pictures** for the twelve photo-based products are in `specreel-ads.zip`. Photo credits are in `specreel/portfolio/CREDITS.md`. The photos are Amazon's own-brand products, so I painted its name off five of them. The credits say so. My critique of the first three ads is in `specreel/docs/CREATIVE_REVIEW.md`.
 
 ## 8. The website
 

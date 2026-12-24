@@ -13,7 +13,7 @@ writeFileSync(join(here, 'CREDITS.md'), `# Where the pictures come from
 
 From **Amazon Berkeley Objects** (c) 2021 Amazon.com, under [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/). Data set: https://amazon-berkeley-objects.s3.amazonaws.com/index.html. Credit for the images: Amazon.com. Credit for building the data set: Matthieu Guillaumin (Amazon.com), Thomas Dideriksen (Amazon.com), Kenan Deng (Amazon.com), Himanshu Arora (Amazon.com), Jasmine Collins (UC Berkeley) and Jitendra Malik (UC Berkeley).
 
-**Changes made:** backgrounds removed, photos resized and cropped, colours lit and animated. Measurements shown on screen come from the same data set's listing data, except where a brief marks a line as invented.
+**Changes made:** backgrounds removed, photos resized and cropped, colours lit and animated. A maker's name or mark printed on five products (Dutch oven, suitcase, pen, backpack, shoe) was painted out, in the small copies too, because the brands here are invented (\`remove-marks.py\`). Measurements shown on screen come from the same data set's listing data, except where a brief marks a line as invented.
 
 Amazon does not endorse Specreel. If you publish these ads, keep this credit somewhere people can find it.
 
