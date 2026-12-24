@@ -32,7 +32,7 @@ export function StepSystem({ p, update }: StepProps) {
         <Field id="f-assessment" label="Source water assessment" hint="When it was done and how to see it" value={s.assessment} onChange={set('assessment')} area /></div>
     </fieldset>
     <fieldset><legend>Lead</legend><div className="grid">
-      <Field id="f-leadEfforts" label="What you do to keep lead out of the water" hint="Corrosion control, sampling, replacing lines" value={s.leadEfforts} onChange={set('leadEfforts')} area />
-      <Field id="f-serviceLines" label="How to see the service line inventory" value={s.serviceLines} onChange={set('serviceLines')} area /></div></fieldset>
+      <Field id="f-leadEfforts" label="What you do to keep lead out of the water" hint="How often you sample taps, how you control corrosion, and any lines you replace" value={s.leadEfforts} onChange={set('leadEfforts')} area />
+      <Field id="f-serviceLines" label="How to see the service line inventory" hint="Say it has been prepared and how to see it. Add the web link if it is online" value={s.serviceLines} onChange={set('serviceLines')} area /></div></fieldset>
   </>;
 }

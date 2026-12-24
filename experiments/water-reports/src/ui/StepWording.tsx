@@ -1,23 +1,27 @@
 import type { StepProps } from './App';
 import { byId, limitFor } from '../engine/library';
-import { isResolved } from '../engine/blocks';
+import { blanks, isAltered, isResolved, isStale, wordingText } from '../engine/blocks';
 import { Field, Note, today } from './bits';
 
 export function StepWording({ p, update, ev, me, setMe }: StepProps) {
   const left = ev.wording.filter(b => !isResolved(p, b)).length;
   return <>
-    <p>The rule requires some exact wording. We could not check a full copy of it, so the report shows our own paraphrase until you paste the official text here. Each one is a to-do that holds the report at draft. Saved files keep the text, so next year you only check that it has not changed.</p>
+    <p>The rule sets some of the wording. It is already in your report, taken from the published text of 40 CFR Part 141. Read each piece, change it only where the rule allows, and mark it as checked. The report stays a draft until all of them are done.</p>
     <Field id="me" label="Your name or initials" hint="Recorded next to each item you check" value={me} onChange={setMe} />
-    <section><h2>Required wording {left ? `(${left} to paste)` : '(all done)'}</h2>
-      {ev.wording.map(b => { const o = p.official[b.key]; const done = isResolved(p, b); return <fieldset key={b.key} id={`w-${b.key}`} className={`word ${done ? 'done' : ''}`}><legend>{b.title}{done && <span> checked by {o.checkedBy}</span>}</legend>
+    <section><h2>Required wording {left ? `(${left} to check)` : '(all done)'}</h2>
+      {ev.wording.map(b => { const o = p.official[b.key]; const done = isResolved(p, b); const stale = isStale(p, b); const gap = blanks(wordingText(p, b)); const text = o?.text?.trim() ? o.text : b.text;
+        const save = (t: string, by: string) => update(x => { x.official[b.key] = { text: t, checkedBy: by, checkedOn: today(), basis: b.text }; });
+        return <fieldset key={b.key} id={`w-${b.key}`} className={`word ${done ? 'done' : ''}`}><legend>{b.title}{done && <span> checked by {o.checkedBy}</span>}</legend>
         <p>{b.why}</p>
-        <p className="para"><b>Our paraphrase, not official:</b> {b.paraphrase.replaceAll('{system}', p.system.name || 'Your water system').split('\n').join(' ')}</p>
-        <p className="hint">{b.prov.note} <a href={b.cite.url} target="_blank" rel="noreferrer">Open {b.cite.ref}</a>{b.cite.status === 'unverified' ? ' (section number not confirmed)' : ''}.{b.flexible ? ' Your state may approve other wording for this one.' : ''}</p>
-        <Field label={b.flexible ? 'Official or state-approved text' : 'Official text'} hint={me.trim() ? undefined : 'Add your name above first, so this can be marked as checked'} area rows={3} value={o?.text ?? ''} onChange={t => update(x => { x.official[b.key] = { text: t, checkedBy: me.trim() || o?.checkedBy || '', checkedOn: today() }; })} />
-        {o?.text && !done && <p className="err">{!o.checkedBy ? <>No name recorded. {me.trim() && <button type="button" onClick={() => update(x => { x.official[b.key].checkedBy = me.trim(); })}>Mark as checked by {me}</button>}</> : 'This is our paraphrase. Paste the wording from the rule itself.'}</p>}
+        <p className="hint">{b.note} <a href={b.cite.url} target="_blank" rel="noreferrer">Open {b.cite.ref}</a>.{b.flexible ? ' Other wording is allowed here, in most cases with your state’s approval.' : ''}</p>
+        <Field label={b.flexible ? 'Wording in your report' : 'Wording in your report. Do not change it'} area rows={Math.min(9, Math.max(3, Math.ceil(text.length / 90)))} value={text} onChange={t => save(t, '')} />
+        {stale && <p className="err">The standard text is different from the one this was checked against. <button type="button" onClick={() => save(b.text, '')}>Use the new text</button></p>}
+        {gap.length > 0 && <p className="err">Fill in {gap.length > 1 ? 'these blanks' : 'this blank'}: {gap.join(', ')}</p>}
+        {isAltered(p, b) && !stale && <p className="err">This no longer matches the rule. <button type="button" onClick={() => save(b.text, '')}>Put the rule’s wording back</button></p>}
+        {!done && gap.length === 0 && !isAltered(p, b) && !stale && <p className="row"><button type="button" className="btn" disabled={!me.trim()} onClick={() => save(text, me.trim())}>I checked this wording</button>{!me.trim() && <span className="hint">Add your name above first.</span>}</p>}
       </fieldset>; })}</section>
     <section id="values"><h2>Limits and sources to check</h2>
-      {ev.valuesToCheck.length ? <><p>These lines in the table include something we know only from general knowledge. Compare each with <a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-141/subpart-O" target="_blank" rel="noreferrer">Appendix A to Subpart O</a>, then tick it.</p>
+      {ev.valuesToCheck.length ? <><p>These lines have a limit that is not in the rule’s table, because it depends on your system. Check each against your permit or state letter and <a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-141/subpart-O" target="_blank" rel="noreferrer">Appendix A</a>, then tick it.</p>
         <ul className="vals">{ev.valuesToCheck.map(id => { const c = byId(id)!; const f = ev.findings.find(x => x.contaminantId === id)!; const u = (s: string) => (s === 'unverified' ? <em> not confirmed</em> : null); const done = !!p.valueChecks[id]?.by;
           return <li key={id} id={`val-${id}`}><label><input type="checkbox" checked={done} disabled={!me.trim() && !done} onChange={e => update(x => { if (e.target.checked) x.valueChecks[id] = { by: me.trim(), on: today() }; else delete x.valueChecks[id]; })} /><span><b>{c.name}</b> limit {limitFor(c, f.lastDate) ?? c.limitText}{u(c.limit.prov.status)}, goal {c.goal.value ?? 'none'}{u(c.goal.prov.status)}, source “{c.typicalSource.value}”{u(c.typicalSource.prov.status)}{done && <small> Checked by {p.valueChecks[id].by}</small>}</span></label></li>; })}</ul>{!me.trim() && <Note>Add your name at the top to tick these.</Note>}</> : <p>Nothing here for the results you have entered.</p>}</section>
   </>;

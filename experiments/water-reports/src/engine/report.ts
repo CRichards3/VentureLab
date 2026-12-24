@@ -57,9 +57,9 @@ export function render(p: Project, ev: Evaluation = evaluate(p), preview = false
   const blk = (id: string, title: string, reason: string, cite: Cite, html: string, w?: WordingBlock) => {
     if (!html) return '';
     const open = w && !isResolved(p, w);
-    why[id] = { title, why: reason, cite, provNote: w ? (open ? w.prov.note : `Official text pasted and checked by ${p.official[w.key].checkedBy}.`) : undefined, todo: open ? w!.key : undefined };
+    why[id] = { title, why: reason, cite, provNote: w ? (open ? w.note : `Checked by ${p.official[w.key].checkedBy}.`) : undefined, todo: open ? w!.key : undefined };
     order.push(id);
-    return `<div class="blk" data-block="${esc(id)}">${preview ? `<button type="button" class="why" data-why="${esc(id)}" aria-label="Why is this here? ${esc(title)}">Why is this here?</button>` : ''}${html}${open ? `<p class="todo">To do: this is our paraphrase. Replace it with the official text of ${esc(w!.cite.ref)}.</p>` : ''}</div>`;
+    return `<div class="blk" data-block="${esc(id)}">${preview ? `<button type="button" class="why" data-why="${esc(id)}" aria-label="Why is this here? ${esc(title)}">Why is this here?</button>` : ''}${html}${open ? `<p class="todo">To do: check this wording against ${esc(w!.cite.ref)} and put a name to it.</p>` : ''}</div>`;
   };
   const wb = (k: string, h: (t: string) => string) => { const b = W(k); return b ? blk(k, b.title, b.why, b.cite, h(paras(wordingText(p, b))), b) : ''; };
   const h = headline(p, fs); const final = isFinal(p, ev);
@@ -121,7 +121,7 @@ ${main.filter(f => (f.lraaAbove?.length ?? 0) > 1).map(f => `<p class="fine">${e
 
   const srcs = s.sources.filter(x => x.name.trim());
   const rest = [
-    table && blk('table', 'Table of detected contaminants', 'Every regulated contaminant that was detected has to be listed with its level, range, limit, goal and likely source. Limits come from the library in this tool; each carries a note of where it was confirmed.', CITES.table, table),
+    table && blk('table', 'Table of detected contaminants', 'Every regulated contaminant that was detected has to be listed with its level, range, limit, goal and likely source. Limits, goals and sources are the ones printed in Appendix A, July 1, 2024 edition.', CITES.table, table),
     lcTable && blk('leadcopper', 'Lead and copper table', 'Lead and copper are judged by the 90th percentile of tap samples, with the range and the number of sites above the action level.', CITES.leadTable, lcTable),
     nd.length ? blk('nd', 'Tested for and not found', 'Not required. Residents often ask, so it is included as one sentence.', CITES.table, `<p class="nd"><b>Tested for and not found:</b> ${esc(listText(nd.map(f => lower(byId(f.contaminantId)!.name))))}.</p>`) : '',
     otherIds.length ? blk('others', 'Other things people ask about', 'Not required. These have no federal health limit in this tool.', CITES.table, `<p class="nd"><b>Other things people ask about:</b> ${otherIds.map(id => { const rs = others.filter(r => r.contaminantId === id); const r = rs.reduce((a, b) => (b.value! > a.value! ? b : a)); return `${lower(unregById(id)!.name)} ${esc(r.rawValue)} ${esc(r.rawUnit)}`; }).join('; ')}.</p>`) : '',
@@ -169,22 +169,23 @@ html{background:#fff}body{margin:0}${REPORT_CSS}${pageCss(p, final)}</style></he
 
 /** Delivery and certification checklist. Always a draft: states have their own forms. */
 export function checklist(p: Project, fontUri = '', ev: Evaluation = evaluate(p)): string {
-  const y = p.year + 1, pop = p.system.population ?? 0; const c = (s: string, src: string, st: 'c' | 'u') => `<li><span class="box" aria-hidden="true"></span><div>${s}<small>${src}${st === 'u' ? '. Not confirmed, check it' : ''}</small></div></li>`;
+  const y = p.year + 1, pop = p.system.population ?? 0; const c = (s: string, src: string) => `<li><span class="box" aria-hidden="true"></span><div>${s}<small>${src}</small></div></li>`;
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Delivery and certification checklist (draft)</title><style>${fontUri ? `@font-face{font-family:Overpass;src:url(${fontUri}) format("woff2");font-weight:100 900}` : ''}body{margin:0}${REPORT_CSS}
 .mast{margin-bottom:22px}.ccr h2{margin:22px 0 6px}@media print{.ccr h2{margin:16px 0 4px}.ck li{padding:6px 0!important}.sig{margin-top:30px!important;break-inside:avoid}}.ck{list-style:none;padding:0;margin:0}.ck li{display:flex;gap:12px;padding:9px 0;border-top:1px solid #c9cdc9;break-inside:avoid}.box{flex:none;width:18px;height:18px;border:2px solid #17191b;margin-top:2px}.ck small{display:block;color:#4d5350;font-size:.86em}.sig{display:grid;grid-template-columns:1fr 1fr;gap:34px 28px;margin-top:44px}.sig p{border-top:1.5px solid #17191b;margin:0;padding-top:5px}${pageCss(p, false).replace(/DRAFT|SAMPLE DATA/, isSample(p) ? 'SAMPLE DATA' : 'DRAFT')}</style></head><body><article class="ccr" lang="en"><p class="flag">Draft checklist. Not an official form. Use your state’s certification form.</p>
 <header class="mast"><div><h1>${esc(p.system.name || 'Water system')}</h1><p>Delivery and certification checklist, ${p.year} report</p></div><p class="pws">Water system number<br><b>${esc(p.system.pwsid || '–')}</b></p></header>
 <h2>Before it goes out</h2><ul class="ck">
-${c(`The report has no open items in Plainwater (now: ${ev.openBlocks.length} to fix, ${ev.openReviews.length} to look at).`, 'Plainwater check', 'c')}
-${c('Limits, goals and required wording compared with the current rule text.', '40 CFR Part 141 Subpart O', 'c')}
-${c('State extras checked. Some states need more than the federal rule.', 'Your state drinking water office', 'c')}</ul>
+${c(`The report has no open items in Plainwater (now: ${ev.openBlocks.length} to fix, ${ev.openReviews.length} to look at).`, 'Plainwater check')}
+${c('Limits, goals and required wording compared with the current rule text.', '40 CFR Part 141 Subpart O')}
+${c('State extras checked. Some states need more than the federal rule.', 'Your state drinking water office')}</ul>
 <h2>Deliver it by July 1, ${y}</h2><ul class="ck">
-${pop >= 10000 ? c(`Second delivery planned by December 31, ${y}.`, '40 CFR 141.155(j)', 'c') : ''}
-${pop && pop < 10000 ? c('Sent directly to every customer, or a state waiver from mailing is in place and people have been told how to get the report.', '40 CFR 141.155(g): waivers are for systems serving fewer than 10,000', 'c') : c('Sent directly to every customer.', '40 CFR 141.155', 'c')}
-${p.system.delivery === 'electronic' ? c('Emailed or linked. The link opens the report itself, and paper copies are offered.', '40 CFR 141.155', 'u') : ''}
-${c('Good-faith effort made to reach people who drink the water but do not get a bill: tenants, workers, visitors.', '40 CFR 141.155', 'u')}
-${c('Copy sent to the state.', '40 CFR 141.155(c)', 'u')}
-${c('Copies kept on file for at least three years.', '40 CFR 141.155', 'u')}</ul>
+${pop >= 10000 ? c(`Second delivery planned by December 31, ${y}.`, '40 CFR 141.155(j)') : ''}
+${pop && pop < 10000 ? c('Sent directly to every customer, or a state waiver from mailing is in place and people have been told how to get the report.', `40 CFR 141.155(g): waivers are for systems serving fewer than 10,000${pop <= 500 ? '. At 500 people or fewer, a yearly notice that the report is available on request can be enough' : ''}`) : c('Sent directly to every customer.', '40 CFR 141.155')}
+${p.system.delivery === 'electronic' ? c('Emailed or linked. The link opens the report itself, the message says how to get a paper copy, and the page stays up for at least three years.', '40 CFR 141.155(a)(2) to (4)') : ''}
+${c('Good-faith effort made to reach people who drink the water but do not get a bill: tenants, workers, visitors.', '40 CFR 141.155(b)')}
+${c('Copy sent to the state.', '40 CFR 141.155(c)')}
+${pop >= 50000 ? c('Posted on a public website.', '40 CFR 141.155(f)') : ''}
+${c('Copies kept on file for at least three years.', '40 CFR 141.155(h)')}</ul>
 <h2>Certify within 10 days of the delivery deadline</h2><ul class="ck">
-${c(`Certification sent by July 11, ${y}: the report was delivered, and its figures match the compliance data already sent to the state.`, '40 CFR 141.155(c), 2024 revision', 'c')}</ul>
+${c(`Certification sent by July 11, ${y}: the report was delivered, and its figures match the compliance data already sent to the state.`, '40 CFR 141.155(c), 2024 revision')}</ul>
 <div class="sig"><p>Name and title</p><p>Date delivered and how</p><p>Signature</p><p>Date certification sent</p></div></article></body></html>`;
 }

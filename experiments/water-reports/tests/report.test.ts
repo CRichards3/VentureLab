@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { LIBRARY, byId, limitFor } from '../src/engine/library';
+import rule from '../src/engine/rule.json';
 import { convert } from '../src/engine/units';
 import { MESSY, emptyProject, importInto, loadProject, sampleClean, nextYear, sampleMessy, saveProject } from '../src/engine/project';
 import { ackText, checkPwsid, evaluate, isFinal, markFinal } from '../src/engine/checks';
 import { checklist, headline, render, standalone } from '../src/engine/report';
-import { isResolved } from '../src/engine/blocks';
+import { blanks, isResolved } from '../src/engine/blocks';
 import type { Project } from '../src/engine/types';
 
 const has = (p: Project, id: string) => evaluate(p).checks.some(c => c.id === id);
@@ -14,7 +15,7 @@ const withRows = (rows: string, base = emptyProject()) => importInto(base, 'Site
 function complete(p: Project): Project {
   const q = structuredClone(p); q.sample = false; q.results.forEach(r => { delete r.demo; }); q.system.pwsid = 'WY1234567';
   const e = evaluate(q);
-  for (const b of e.wording) q.official[b.key] = { text: `Official text for ${b.key}`, checkedBy: 'LE', checkedOn: '2027-05-01' };
+  for (const b of e.wording) q.official[b.key] = { text: b.text.replace('[INSERT APPLICABLE SAMPLING FREQUENCY]', 'every three months'), basis: b.text, checkedBy: 'LE', checkedOn: '2027-05-01' };
   for (const id of e.valuesToCheck) q.valueChecks[id] = { by: 'LE', on: '2027-05-01' };
   for (const c of e.checks) if (c.severity === 'review') q.acknowledged[c.id] = ackText(c);
   q.attestation = { by: 'Lee Example', on: '2027-05-01', tableCompared: true, stateRules: true };
@@ -24,13 +25,21 @@ function complete(p: Project): Project {
 describe('library provenance', () => {
   it('covers 25 to 40 regulated contaminants', () => { expect(LIBRARY.length).toBeGreaterThanOrEqual(25); expect(LIBRARY.length).toBeLessThanOrEqual(40); });
   it('every sourced field says where it came from; confirmed ones carry an official URL', () => {
-    for (const c of LIBRARY) for (const [k, f] of Object.entries({ limit: c.limit, goal: c.goal, src: c.typicalSource, health: c.healthParaphrase, trad: c.traditionalMgL, note: c.statusNote })) {
-      if (!f) continue; expect(['search-confirmed', 'unverified'], `${c.id}.${k}`).toContain(f.prov.status);
-      if (f.prov.status === 'search-confirmed') expect(f.prov.url, `${c.id}.${k}`).toMatch(/^https:\/\/(www\.)?(ecfr|epa|federalregister|govinfo)\.gov\/|^https:\/\/www\.law\.cornell\.edu\//);
+    for (const c of LIBRARY) for (const [k, f] of Object.entries({ limit: c.limit, goal: c.goal, src: c.typicalSource, health: c.health, trad: c.traditionalMgL, note: c.statusNote })) {
+      if (!f) continue; expect(['read', 'unverified'], `${c.id}.${k}`).toContain(f.prov.status);
+      if (f.prov.status === 'read') expect(f.prov.url, `${c.id}.${k}`).toMatch(/^https:\/\/www\.(ecfr|epa)\.gov\//);
       else expect(f.prov.note, `${c.id}.${k}`).toBeTruthy();
     }
   });
-  it('no health effects paraphrase is passed off as confirmed', () => { for (const c of LIBRARY) expect(c.healthParaphrase.prov.status).toBe('unverified'); });
+  it('every limit and goal matches the table in the rule', () => {
+    const n = (t: string) => Number(t.split('/').at(-1)!.replace(/[^\d.]/g, ''));
+    for (const c of LIBRARY) { const r = rule.appendix[c.id as keyof typeof rule.appendix]; expect(r, c.id).toBeTruthy();
+      if (c.limit.value !== null) expect(n(r.limit), `${c.id} limit`).toBe(c.limit.value); else expect(['ecoli', 'turbidity']).toContain(c.id);
+      if (c.goal.value !== null) expect(n(r.goal), `${c.id} goal`).toBe(c.goal.value); else expect(['N/A', '0'], c.id).toContain(r.goal === '' ? 'N/A' : r.goal);
+      expect(c.health.value).toBe(r.health); expect(c.health.value.length).toBeGreaterThan(60); }
+  });
+  it('the lead limit is the July 2024 one, and the next edition prints 10', () => { expect(rule.appendix.lead.limit).toBe('AL = 15'); expect(rule.appendixNext.lead.limit).toBe('AL = 10'); });
+  it('only turbidity still needs its limit looked up', () => expect(LIBRARY.filter(c => [c.limit, c.goal, c.typicalSource, c.health].some(f => f.prov.status === 'unverified')).map(c => c.id)).toEqual(['turbidity']));
   it('mg/L limit x conversion = report-unit limit', () => { for (const c of LIBRARY) if (c.traditionalMgL) expect(convert(c.traditionalMgL.value, 'mg/L', c.ccrUnit), c.id).toBeCloseTo(c.limit.value!, 6); });
   it('every generated block has a CFR section and a reason', () => { for (const p of [sampleClean(), sampleMessy()]) { const r = render(p, undefined, true); for (const id of r.blockOrder) { expect(r.why[id].cite.ref, id).toMatch(/40 CFR 141/); expect(r.why[id].why.length, id).toBeGreaterThan(20); expect(r.body).toContain(`data-why="${id}"`); } } });
 });
@@ -42,6 +51,9 @@ describe('triggers', () => {
   it('lead statement is always there', () => expect(evaluate(emptyProject()).wording.map(b => b.key)).toEqual(expect.arrayContaining(['lead', 'vulnerable', 'definitions', 'general', 'share'])));
   it('fluoride between 2 and 4', () => { expect(has(withRows('W,Fluoride,2.4,mg/L,3/1/26'), 'fluoride')).toBe(true); expect(has(withRows('W,Fluoride,1.9,mg/L,3/1/26'), 'fluoride')).toBe(false); });
   it('lead between the old and new action level', () => { expect(sev(sampleMessy(), 'lead2027')).toBe('review'); expect(has(sampleClean(), 'lead2027')).toBe(false); });
+  it('fills the year and level into the arsenic statement and leaves no blank', () => { const p = sampleMessy(); const b = evaluate(p).wording.find(b => b.key === 'arsenic')!; expect(b.text).toMatch(/found in 2026 was 7\.1 ppb/); expect(render(p).body).not.toMatch(/\[NAME OF|\[YEAR|MAX ARSENIC/); });
+  it('a report on 2027 uses the later lead statement and says so', () => { const p = emptyProject(2027); const b = evaluate(p).wording.find(b => b.key === 'lead')!; expect(b.text).toMatch(/^Lead can cause serious health effects in people of all ages/); expect(sev(p, 'edition')).toBe('review'); expect(evaluate(emptyProject()).wording.find(b => b.key === 'lead')!.text).toMatch(/especially for pregnant women and young children/); });
+  it('finds blanks', () => expect(blanks('a [INSERT X] b [name of system] c [1]')).toHaveLength(2));
   it('the summary wording is only required from the 2026 report', () => { const p = emptyProject(2025); expect(evaluate(p).wording.some(b => b.key === 'share')).toBe(false); expect(has(p, 'year')).toBe(true); });
 });
 
@@ -61,10 +73,12 @@ describe('final status', () => {
   it('sample data can never be final', () => { const p = complete(sampleClean()); p.sample = true; markFinal(p); expect(isFinal(p)).toBe(false); });
   it('opens when everything is done, and only then', () => { const p = complete(sampleClean()); markFinal(p); expect(evaluate(p).openBlocks).toEqual([]); expect(isFinal(p)).toBe(true); const h = standalone(p); expect(h).not.toMatch(/To do:|Draft\. Not checked|DRAFT/); });
   it.each<[string, (p: Project) => void]>([
-    ['one official text missing', p => { delete p.official.lead; }],
-    ['our paraphrase pasted back as official', p => { const b = evaluate(p).wording.find(w => w.key === 'lead')!; p.official.lead = { text: ` ${b.paraphrase} `, checkedBy: 'LE', checkedOn: '' }; }],
-    ['official text with no name against it', p => { p.official.lead.checkedBy = ' '; }],
-    ['an unverified limit not checked', p => { delete p.valueChecks.radium; }],
+    ['one required text not checked', p => { delete p.official.lead; }],
+    ['fixed wording altered', p => { p.official.vulnerable.text += ' Our water is great.'; }],
+    ['a blank left in flexible wording', p => { p.official.lead.text += ' [INSERT NAME]'; }],
+    ['the standard text changed since it was checked', p => { p.official.lead.basis = 'older text'; }],
+    ['wording with no name against it', p => { p.official.lead.checkedBy = ' '; }],
+    ['an unverified limit not checked', p => { p.results = importInto(p, 'Site,Analyte,Result,Units,Date\nPlant,Turbidity,0.2,NTU,3/1/26').project.results; }],
     ['no sign-off', p => { p.attestation.stateRules = false; }],
     ['a contact phone removed', p => { p.system.phone = ''; }],
     ['a question unanswered', p => { p.questions.crypto.answer = ''; }],

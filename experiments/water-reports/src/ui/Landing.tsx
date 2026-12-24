@@ -45,7 +45,7 @@ export function Landing() {
         <ul>{catches.map((c, i) => <li key={i}><code>{c.raw}</code><b>{c.got}</b><p>{c.why}</p></li>)}</ul></section>
       <section className="plain">
         <div><h2>It says why</h2><p>Every part of the report has a note giving the section of the federal rule that asks for it. Every average shows its working. Nothing is dropped without being listed.</p></div>
-        <div><h2>It will not let you send a half-finished one</h2><p>The rule requires some exact wording. Plainwater does not have a verified copy of it, so it shows its own paraphrase and a link. The report stays marked as a draft until you paste in the official text and sign off.</p></div>
+        <div><h2>It will not let you send a half-finished one</h2><p>The rule sets some exact wording. Plainwater puts it in, taken from the published rule, with a link to the section. The report stays marked as a draft until a named person has checked each piece and signed off.</p></div>
         <div><h2>It does not decide compliance</h2><p>This drafts a report. You and your state drinking water office decide whether it meets the rules. Some states ask for more than the federal rule does.</p></div>
         <div><h2>There are free ways to do this</h2><p>The EPA has a <a href={EPA_TOOL}>free report writer</a>, and some states and rural water associations will help or do it for you. If one of those already works for you, keep using it.</p></div>
       </section>

@@ -9,7 +9,7 @@ const target = (c: Check): string | undefined => {
   if (/^(over|al):/.test(c.id)) return `over-${c.id.split(':')[1]}`; if (c.id === 'ecoli') return 'over-ecoli'; if (c.id === 'turbidity') return 'f-turb'; if (c.id === 'no-results') return 'paste';
   return undefined;
 };
-const WHERE: Record<string, string> = { system: 'Your system', results: 'Lab results', events: 'Year’s events', wording: 'Official wording', checks: 'Checks', report: 'Finish' };
+const WHERE: Record<string, string> = { system: 'Your system', results: 'Lab results', events: 'Year’s events', wording: 'Required wording', checks: 'Checks', report: 'Finish' };
 
 export function StepChecks({ p, update, ev, go, me, setMe }: StepProps) {
   const item = (c: Check) => { const seen = p.acknowledged[c.id] === ackText(c); return <li key={c.id} className={`chk ${c.severity} ${seen ? 'seen' : ''}`}><div><h3>{c.title}</h3><p>{c.detail}{c.cite && <> <a href={c.cite.url} target="_blank" rel="noreferrer">{c.cite.ref}</a></>}</p></div>
@@ -22,7 +22,7 @@ export function StepChecks({ p, update, ev, go, me, setMe }: StepProps) {
     <p className="sum">{ev.canFinalise ? 'Nothing is left to fix. The report can be marked final.' : `${ev.openBlocks.length} to fix and ${ev.openReviews.length} to look at before this can be final.`}</p>
     <section><h2>Must be fixed</h2>{fix.length ? <ul className="chks">{fix.map(item)}</ul> : <p>Nothing here.</p>}</section>
     <section><h2>Needs a person to look</h2>{rev.length ? <ul className="chks">{rev.map(item)}</ul> : <p>Nothing here.</p>}</section>
-    <section><h2>Official wording and limits</h2>{word.length ? <><p>{word.filter(c => c.todo === 'wording').length} pieces of official text to paste and {word.filter(c => c.todo === 'value').length} limits to check.</p><button type="button" onClick={() => go('wording', target(word[0]))}>Go to Official wording</button></> : <p>All done.</p>}</section>
+    <section><h2>Required wording and limits</h2>{word.length ? <><p>{word.filter(c => c.todo === 'wording').length} pieces of required wording to check and {word.filter(c => c.todo === 'value').length} limits to check.</p><button type="button" onClick={() => go('wording', target(word[0]))}>Go to Required wording</button></> : <p>All done.</p>}</section>
     <section><h2>Sign off</h2><Field label="Name of the person signing off" value={a.by} onChange={v => { setA(t => { t.by = v; }); if (!me) setMe(v); }} />
       <label className="tick"><input type="checkbox" checked={a.tableCompared} onChange={e => setA(t => { t.tableCompared = e.target.checked; })} /> I compared every limit, goal and unit in the table with the current rule</label>
       <label className="tick"><input type="checkbox" checked={a.stateRules} onChange={e => setA(t => { t.stateRules = e.target.checked; })} /> I checked what my state asks for beyond the federal rule</label></section>

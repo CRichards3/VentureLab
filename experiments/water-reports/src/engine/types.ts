@@ -1,4 +1,5 @@
-export type ProvStatus = 'search-confirmed' | 'unverified';
+/** read: taken from, or compared with, the opened official page. unverified: not checked against one. */
+export type ProvStatus = 'read' | 'unverified';
 export interface Prov { status: ProvStatus; url?: string; note?: string }
 export interface Sourced<T> { value: T; prov: Prov }
 
@@ -29,8 +30,8 @@ export interface Contaminant {
   /** number of decimals the limit is stated to, used for rounding against the limit */
   limitDecimals: number;
   typicalSource: Sourced<string>;
-  /** our paraphrase, never the official text */
-  healthParaphrase: Sourced<string>;
+  /** Appendix A health effects language, word for word */
+  health: Sourced<string>;
   components?: string[];
   acute?: boolean;
   statusNote?: Sourced<string>;
@@ -90,7 +91,8 @@ export interface SystemProfile {
 export type YesNo = 'yes' | 'no' | '';
 export interface QuestionAnswer { answer: YesNo; text: string }
 
-export interface OfficialText { text: string; checkedBy: string; checkedOn: string }
+/** `basis` is the standard text at the time of checking. If that changes (another year, another level), it has to be checked again. */
+export interface OfficialText { text: string; checkedBy: string; checkedOn: string; basis?: string }
 
 export interface Project {
   format: 'plainwater-project'; version: 1;

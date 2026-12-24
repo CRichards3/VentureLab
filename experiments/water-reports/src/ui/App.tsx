@@ -16,7 +16,7 @@ export type Update = (fn: (p: Project) => void) => void;
 export interface StepProps { p: Project; update: Update; ev: ReturnType<typeof evaluate>; go: (s: Step, focusId?: string) => void; me: string; setMe: (s: string) => void; fontUri: string }
 
 const KEY = 'plainwater.project';
-const STEPS: [Step, string][] = [['system', 'Your system'], ['results', 'Lab results'], ['events', 'Year’s events'], ['wording', 'Official wording'], ['checks', 'Checks'], ['report', 'Finish']];
+const STEPS: [Step, string][] = [['system', 'Your system'], ['results', 'Lab results'], ['events', 'Year’s events'], ['wording', 'Required wording'], ['checks', 'Checks'], ['report', 'Finish']];
 const readOwn = (): Project | null => { try { const t = localStorage.getItem(KEY); return t ? loadProject(t) : null; } catch { return null; } };
 
 export function App({ source, fontUri }: { source: 'own' | 'larkmoor' | 'quarry-bend'; fontUri: string }) {
@@ -80,8 +80,8 @@ export function App({ source, fontUri }: { source: 'own' | 'larkmoor' | 'quarry-
     </div>
     <dialog ref={dlg} onClose={() => setWhy(null)} aria-labelledby="whyh" onClick={e => { if (e.target === dlg.current) dlg.current?.close(); }}>{why && <div>
       <h2 id="whyh">{why.title}</h2><p>{why.why}</p>
-      <p><b>Rule:</b> <a href={why.cite.url} target="_blank" rel="noreferrer">{why.cite.ref}</a>. {why.cite.status === 'search-confirmed' ? 'We saw this section described in official search results, not the full page.' : 'We have not confirmed this section number. Check it.'}</p>
+      <p><b>Rule:</b> <a href={why.cite.url} target="_blank" rel="noreferrer">{why.cite.ref}</a>. {why.cite.status === 'read' ? 'Read in the published rule on December 24, 2026.' : 'We have not confirmed this section number. Check it.'}</p>
       {why.provNote && <p><b>Wording:</b> {why.provNote}</p>}
-      <p className="row">{why.todo && <button type="button" className="btn" onClick={() => { const k = why.todo!; dlg.current?.close(); go('wording', `w-${k}`); }}>Paste the official text</button>}<button type="button" onClick={() => dlg.current?.close()}>Close</button></p></div>}</dialog>
+      <p className="row">{why.todo && <button type="button" className="btn" onClick={() => { const k = why.todo!; dlg.current?.close(); go('wording', `w-${k}`); }}>Check this wording</button>}<button type="button" onClick={() => dlg.current?.close()}>Close</button></p></div>}</dialog>
   </div>;
 }
