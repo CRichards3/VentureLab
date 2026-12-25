@@ -1,5 +1,5 @@
 Say hello to Voyager
-Main opening. 16 lines, 111 words, 57 seconds.
+Main opening. 16 lines, 114 words, 57 seconds.
 
 Read one line at a time. Leave a clear one-second gap between lines and do not hurry.
 You do not have to match the times: "studio.mjs voice" places each line for you.
@@ -48,7 +48,7 @@ If you stumble, stop, wait a second, and start the recording again.
      Nothing we’ve built has ever gone further.
 
 15.  [0:45.6 to 0:50.6]
-     But the nearest star is more than fifteen hundred times further still.
+     But the nearest star beyond the Sun is more than fifteen hundred times further still.
 
 16.  [0:51.6 to 0:55.4]
      So, if you only got one word, what would you send?

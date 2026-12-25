@@ -1,22 +1,22 @@
 1
-00:00:00,100 --> 00:00:02,171
-This cloud holds 1 million pounds
+00:00:00,100 --> 00:00:02,038
+This cloud holds 1 million pounds of
 
 2
-00:00:02,171 --> 00:00:02,900
-of water.
+00:00:02,038 --> 00:00:02,900
+water droplets.
 
 3
 00:00:03,300 --> 00:00:06,000
 So why is it still up there?
 
 4
-00:00:06,800 --> 00:00:09,413
+00:00:06,800 --> 00:00:09,313
 One this size holds more than 1 million
 
 5
-00:00:09,413 --> 00:00:10,600
-pounds of water.
+00:00:09,313 --> 00:00:10,600
+pounds of droplets.
 
 6
 00:00:11,000 --> 00:00:13,800
@@ -43,11 +43,11 @@ They fall less than half an inch
 a second.
 
 12
-00:00:22,000 --> 00:00:24,174
-And the air beneath them is rising,
+00:00:22,000 --> 00:00:24,073
+And the air around them can rise
 
 13
-00:00:24,174 --> 00:00:25,700
+00:00:24,073 --> 00:00:25,700
 hundreds of times faster.
 
 14
@@ -55,12 +55,12 @@ hundreds of times faster.
 Here’s the strange part.
 
 15
-00:00:28,100 --> 00:00:30,546
-The air in a cloud weighs 2,000 times
+00:00:28,100 --> 00:00:30,511
+The air in this cloud weighs 2,000 times
 
 16
-00:00:30,546 --> 00:00:32,000
-more than the water.
+00:00:30,511 --> 00:00:32,000
+more than the droplets.
 
 17
 00:00:32,500 --> 00:00:34,617

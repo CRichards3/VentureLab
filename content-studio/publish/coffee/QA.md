@@ -67,6 +67,7 @@ Run on 25 December 2026 with `node tools/verify.mjs coffee`. Every frame and sou
 Tested with a computer voice made only for this test. It is not in any delivered file.
 - All 20 lines were found and placed. The last one ends at 53.9 seconds. The film with the test voice decoded without errors, at -14.1 LUFS and a peak of -2.3 dBFS.
 - The recording's checksum was the same before and after.
+- Tested again with the same voice saved as 20 separate files, one a line. Every file was left unchanged, the last line ends at 53.9 seconds, and the film decoded without errors at -14.2 LUFS and a peak of -2.3 dBFS. It took 3 min 10 s on this 4-core Linux machine while another film was being drawn.
 - `tests/voice.test.ts` also checks that a recording inside the export folder is refused (including links to it), that a last line too long for the film stops the export and names line 20, and that earlier exports survive that stop.
 - All 113 tests pass (`npx vitest run`).
 

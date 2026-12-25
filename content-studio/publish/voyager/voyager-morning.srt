@@ -83,12 +83,12 @@ Nothing we’ve built has ever
 gone further.
 
 22
-00:00:45,600 --> 00:00:48,843
-But the nearest star is more than 1,500
+00:00:45,600 --> 00:00:48,199
+But the nearest star beyond the Sun is
 
 23
-00:00:48,843 --> 00:00:50,600
-times further still.
+00:00:48,199 --> 00:00:50,600
+more than 1,500 times further still.
 
 24
 00:00:51,600 --> 00:00:54,622

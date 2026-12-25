@@ -1,83 +1,87 @@
 1
-00:00:00,100 --> 00:00:03,400
-A cloud weighs as much as 250 cars.
+00:00:00,100 --> 00:00:02,609
+One cloud’s water droplets can outweigh
 
 2
+00:00:02,609 --> 00:00:03,400
+250 cars.
+
+3
 00:00:03,900 --> 00:00:06,200
 So why doesn’t it fall on you?
 
-3
-00:00:06,800 --> 00:00:09,413
+4
+00:00:06,800 --> 00:00:09,313
 One this size holds more than 1 million
 
-4
-00:00:09,413 --> 00:00:10,600
-pounds of water.
-
 5
+00:00:09,313 --> 00:00:10,600
+pounds of droplets.
+
+6
 00:00:11,000 --> 00:00:13,800
 Squeeze it all out, and you get a cube,
 
-6
+7
 00:00:13,800 --> 00:00:14,800
 26 feet tall.
 
-7
+8
 00:00:15,300 --> 00:00:17,389
 But up there, it’s broken into droplets,
 
-8
+9
 00:00:17,389 --> 00:00:18,500
 thinner than a hair.
 
-9
+10
 00:00:18,800 --> 00:00:20,952
 They fall less than half an inch
 
-10
+11
 00:00:20,952 --> 00:00:21,700
 a second.
 
-11
-00:00:22,000 --> 00:00:24,174
-And the air beneath them is rising,
-
 12
-00:00:24,174 --> 00:00:25,700
-hundreds of times faster.
+00:00:22,000 --> 00:00:24,073
+And the air around them can rise
 
 13
+00:00:24,073 --> 00:00:25,700
+hundreds of times faster.
+
+14
 00:00:26,000 --> 00:00:27,900
 Here’s the strange part.
 
-14
-00:00:28,100 --> 00:00:30,546
-The air in a cloud weighs 2,000 times
-
 15
-00:00:30,546 --> 00:00:32,000
-more than the water.
+00:00:28,100 --> 00:00:30,511
+The air in this cloud weighs 2,000 times
 
 16
+00:00:30,511 --> 00:00:32,000
+more than the droplets.
+
+17
 00:00:32,500 --> 00:00:34,617
 Rain out the entire cloud, and the
 
-17
+18
 00:00:34,617 --> 00:00:36,594
 ground gets a film thinner than a
 
-18
+19
 00:00:36,594 --> 00:00:37,400
 credit card.
 
-19
+20
 00:00:37,600 --> 00:00:39,200
 And a thunderstorm?
 
-20
+21
 00:00:39,500 --> 00:00:42,600
 A big one can hold 2,000 of these.
 
-21
+22
 00:00:43,300 --> 00:00:46,400
 So, what’s hanging over you right now?
