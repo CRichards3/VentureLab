@@ -1,0 +1,54 @@
+Say hello to Voyager
+Main opening. 16 lines, 111 words, 57 seconds.
+
+Read one line at a time. Leave a clear one-second gap between lines and do not hurry.
+You do not have to match the times: "studio.mjs voice" places each line for you.
+If you stumble, stop, wait a second, and start the recording again.
+
+ 1.  [0:00.1 to 0:02.8]
+     This spacecraft takes two days to answer hello.
+
+ 2.  [0:03.2 to 0:05.4]
+     Even at the speed of light.
+
+ 3.  [0:06.3 to 0:08.9]
+     So send one, at eight in the morning.
+
+ 4.  [0:09.2 to 0:10.9]
+     That was the Moon.
+
+ 5.  [0:11.4 to 0:13.2]
+     Mars, in four minutes.
+
+ 6.  [0:13.8 to 0:16.1]
+     Jupiter, in thirty-five.
+
+ 7.  [0:17.6 to 0:20.6]
+     And by lunchtime, you’ve passed the last planet.
+
+ 8.  [0:21.4 to 0:24.2]
+     After that, there’s nothing. For twenty hours.
+
+ 9.  [0:24.8 to 0:27.6]
+     You have dinner. You go to bed.
+
+10.  [0:28.2 to 0:31.0]
+     It’s still flying.
+
+11.  [0:31.6 to 0:34.4]
+     It lands at eight the next morning.
+
+12.  [0:35.2 to 0:38.4]
+     Then Voyager answers, with about the power of a fridge light.
+
+13.  [0:38.7 to 0:41.0]
+     And you wait another day.
+
+14.  [0:41.8 to 0:45.0]
+     Nothing we’ve built has ever gone further.
+
+15.  [0:45.6 to 0:50.6]
+     But the nearest star is more than fifteen hundred times further still.
+
+16.  [0:51.6 to 0:55.4]
+     So, if you only got one word, what would you send?
