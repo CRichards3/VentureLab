@@ -56,7 +56,7 @@ These copies are compressed to keep Git small. The full-quality files are in sev
 ### The seven archives
 | Archive | Size | What is inside |
 |---|---|---|
-| `Video-Studio-Essentials.zip` | 166 MB | All six review films, the workbook, this briefing, the guides, and every film's script, subtitles, thumbnails, sources and test results |
+| `Video-Studio-Essentials.zip` | 115 MB | All six review films, the workbook, this briefing, the guides, and every film's script, subtitles, thumbnails, sources and test results |
 | `coffee-publish-pack.zip` | 370 MB | Clean and captioned films, and two other openings. Also the workbook and the Mac checklist |
 | `gym-publish-pack.zip` | 294 MB | Clean and captioned films, and one other opening |
 | `cinema-publish-pack.zip` | 155 MB | The same, with one other opening |
