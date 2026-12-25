@@ -30,7 +30,7 @@ Watch these now, with captions and sound: `content-studio/renders/`
 | Cloud | 48 s | [cloud.mp4](renders/cloud.mp4) | One cloud weighs as much as 250 cars |
 | Voyager | 57 s | [voyager.mp4](renders/voyager.mp4) | Hello takes a day to land |
 
-These copies are compressed to keep Git small. The full-quality files, clean versions, other openings and thumbnails are in the ZIPs sent in the chat. To make them again: `npm run studio -- all coffee`.
+These copies are compressed to keep Git small. The chat has seven ZIPs: one with all six films plus the workbook and guides, and a full-quality kit for each film with the clean versions and other openings. Thumbnails, subtitles and scripts are also in [`publish/`](publish/). To make them again: `npm run studio -- all coffee`.
 
 ## 3. Before and after
 ![Coffee, before and now](docs/compare/coffee.jpg)

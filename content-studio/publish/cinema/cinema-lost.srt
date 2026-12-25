@@ -1,0 +1,71 @@
+1
+00:00:00,100 --> 00:00:02,700
+You just spent $20 at the cinema.
+
+2
+00:00:02,900 --> 00:00:04,700
+They lost money on you.
+
+3
+00:00:05,400 --> 00:00:07,774
+At the biggest US chain, a visitor
+
+4
+00:00:07,774 --> 00:00:09,400
+spends $12 on a ticket.
+
+5
+00:00:10,000 --> 00:00:13,400
+And $7.62 on snacks.
+
+6
+00:00:14,400 --> 00:00:16,627
+But almost half the ticket goes to
+
+7
+00:00:16,627 --> 00:00:18,200
+whoever made the movie.
+
+8
+00:00:18,800 --> 00:00:19,837
+The snacks?
+
+9
+00:00:19,837 --> 00:00:21,600
+They’re cheap to buy.
+
+10
+00:00:22,200 --> 00:00:24,526
+So what’s left is almost the same.
+
+11
+00:00:24,526 --> 00:00:26,696
+Your popcorn is worth as much as
+
+12
+00:00:26,696 --> 00:00:27,600
+your ticket.
+
+13
+00:00:28,400 --> 00:00:29,839
+Then come the bills:
+
+14
+00:00:29,839 --> 00:00:32,600
+the building, the staff, and the debt.
+
+15
+00:00:33,400 --> 00:00:36,847
+And in 2025, after all that, the chain
+
+16
+00:00:36,847 --> 00:00:39,600
+still lost $2.89 on every visitor.
+
+17
+00:00:40,400 --> 00:00:43,325
+So, would you still sneak in your
+
+18
+00:00:43,325 --> 00:00:44,400
+own snacks?
