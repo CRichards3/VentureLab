@@ -41,6 +41,6 @@ First choice: *"What's above you right now? Tell me the cloud and I'll guess the
 | fall | "This cloud holds a million pounds of water droplets. So why is it still up there?" | People who like science explainers |
 
 ## Before you post
-- [ ] Record and add the voice (`docs/NARRATION.md`)
+- [ ] Add the voice (`docs/NARRATION.md`). If it is synthetic, turn on the platform's AI label
 - [ ] Open the USGS page in `SOURCES.md`. The WMO page was checked on 25 December 2026
 - [ ] Listen once on a phone speaker

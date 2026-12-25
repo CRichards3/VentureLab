@@ -44,7 +44,7 @@ First choice: *"Honest answers only: how many times did you go last month?"*
 First two weeks of January, when people join gyms. It still works later.
 
 ## Before you post
-- [ ] Record and add the voice (`docs/NARRATION.md`)
+- [ ] Add the voice (`docs/NARRATION.md`). If it is synthetic, turn on the platform's AI label
 - [ ] Open the member count, club count and price at the source (`SOURCES.md`)
 - [ ] Keep "Not made with or approved by Planet Fitness". The film shows the name only once, in the small source line, and never the logo or colours
 - [ ] Listen once on a phone speaker

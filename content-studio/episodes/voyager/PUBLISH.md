@@ -40,7 +40,7 @@ First choice: *"One word, sent to Voyager. What is it?"*
 | morning | "Say hello now, and it lands this time tomorrow." | People who skip space videos |
 
 ## Before you post
-- [ ] Record and add the voice (`docs/NARRATION.md`)
+- [ ] Add the voice (`docs/NARRATION.md`). If it is synthetic, turn on the platform's AI label
 - [ ] **Check NASA's live distance that day.** Earth's orbit brings us a little nearer and further through the year, so the trip can dip just under 24 hours. The film is dated November 18, 2026 on screen for this reason
 - [ ] The NASA pages were checked on 25 December 2026. Look again for news before posting. The probe sent no usable data from 14 November to 8 December 2026
 - [ ] Listen once on a phone speaker

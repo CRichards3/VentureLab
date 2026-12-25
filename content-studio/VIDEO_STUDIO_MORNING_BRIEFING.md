@@ -106,6 +106,12 @@ These are opinions from looking at the pictures. No viewer has seen any of them.
 Voyager sixth. Check NASA's distance page that morning. Full plan: [`docs/PUBLISHING_STRATEGY.md`](docs/PUBLISHING_STRATEGY.md).
 
 ## 7. Adding your voice
+**With a synthetic voice** (the plan since 25 December 2026): export the timed script, make one WAV exactly that long, then add it. Nothing in the voice is moved, and it stops if the length or the script is wrong. Guide: [`docs/NARRATION.md`](docs/NARRATION.md).
+```bash
+npm run -s studio -- cues coffee --file ~/Desktop/coffee-cues.json
+npm run -s studio -- narrate coffee ~/Desktop/coffee-voice.wav --cues ~/Desktop/coffee-cues.json
+```
+**With your own recording:**
 ```bash
 cd content-studio && npm ci
 npm run studio -- script coffee              # read this aloud, one second between lines

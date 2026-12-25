@@ -43,6 +43,6 @@ If the interest line starts an argument: *"The $1.05 trillion is what the US gov
 | space | "Stack $1 trillion, and it passes the space station." | Space and science viewers |
 
 ## Before you post
-- [ ] Record and add the voice (`docs/NARRATION.md`)
+- [ ] Add the voice (`docs/NARRATION.md`). If it is synthetic, turn on the platform's AI label
 - [ ] The interest figure was checked in the Treasury's own statement on 25 December 2026. If someone quotes $1.14 or $1.36 trillion, `SOURCES.md` explains the difference
 - [ ] After September 2027, change the last line: it names the 2026 budget year

@@ -41,7 +41,7 @@ First choice: *"Be honest. What's the best thing you've ever sneaked into a cine
 | lost | "You just spent $19.71 at the cinema. They lost money on you." | People who think cinemas overcharge |
 
 ## Before you post
-- [ ] Record and add the voice (`docs/NARRATION.md`)
+- [ ] Add the voice (`docs/NARRATION.md`). If it is synthetic, turn on the platform's AI label
 - [ ] The six numbers were checked in AMC's own results on 25 December 2026. AMC's 2026 results are due around the end of February 2027. After that, say "in 2025" with care
 - [ ] Keep the line about one-off refinancing costs. Without it the ending is unfair
 - [ ] Listen once on a phone speaker

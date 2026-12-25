@@ -28,6 +28,8 @@ Node must be 22.18 or newer (`node --version`).
 | `npm run studio -- render coffee --draft` | A quick rough version |
 | `npm run studio -- all coffee` | Final picture, sound, captions, thumbnails, checks and a ZIP |
 | `node tools/verify.mjs coffee` | Reads the finished files back: decodes everything and compares the captions in the picture with the subtitle file |
+| `npm run -s studio -- cues coffee --file cues.json` | The timed script as JSON, for a voice tool |
+| `npm run studio -- narrate coffee voice.wav --cues cues.json` | The final film with one finished, pre-timed voice WAV. See `NARRATION.md` |
 | `npm run studio -- voice coffee my.m4a` | The final film with your voice. See `NARRATION.md` |
 
 A render can be stopped and started again. It keeps every finished 5-second section. Exports land in `out/<episode>/final/`. That folder is not in Git.
