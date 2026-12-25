@@ -1,13 +1,14 @@
 #!/usr/bin/env node
 /** Video studio. Run `node tools/studio.mjs help`. */
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { execFileSync, spawn, spawnSync } from 'node:child_process';
-import { open, root } from './browser.mjs'; import { cutOff, fitLines, recordingFiles } from './recording.mjs'; import { compose, wav } from './sound.mjs';
+import { open, root } from './browser.mjs'; import { cutOff, fitLines, recordingFiles } from './recording.mjs'; import { compose, wav } from './sound.mjs'; import { manifest, saveManifest } from './narration.mjs';
 const a = process.argv.slice(2), cmd = a[0] ?? 'help', id = a[1], opt = (k, d) => { const i = a.indexOf('--' + k); return i < 0 ? d : a[i + 1]; }, has = k => a.includes('--' + k), say = (...x) => console.log(...x), die = m => { console.error(m); process.exit(1); };
 const HELP = `Video studio
   node tools/studio.mjs list                         episodes and what is rendered
   node tools/studio.mjs new <id> [--channel shop-math|thousandfold]   start an episode from the template
   node tools/studio.mjs preview                      live preview in your browser
   node tools/studio.mjs script <id>                  print the narration sheet with timings
+  node tools/studio.mjs cues <id> [--v guess] [--file cues.json]   timed narration as JSON, for a voice tool
   node tools/studio.mjs storyboard <id>              one picture per beat, as a contact sheet
   node tools/studio.mjs render <id> [--draft]        picture for every opening (resumes if stopped)
   node tools/studio.mjs export <id>                  clean and captioned videos, sound, subtitles
@@ -98,5 +99,6 @@ async function qa() {
 async function pack() { const e = await mod(id), fin = O(id, 'final'); for (const f of ['PUBLISH.md', 'SOURCES.md']) { const s = path.join(root, 'episodes', id, f); if (fs.existsSync(s)) fs.copyFileSync(s, path.join(fin, f)); else say('note: no ' + f); } const z = path.resolve(O('..', 'out'), `${id}-publish-pack.zip`), zip = path.join(path.dirname(O(id)), `${id}-publish-pack.zip`); void z; fs.rmSync(zip, { force: true }); const r = spawnSync('zip', ['-q', '-r', '-1', zip, '.'], { cwd: fin, stdio: 'inherit' }); if (r.status) die('zip failed'); say('wrote', path.relative(process.cwd(), zip), (fs.statSync(zip).size / 1e6).toFixed(0) + ' MB', '·', e.title); }
 function create() { const ch = opt('channel', 'shop-math'); if (!/^[a-z0-9-]+$/.test(id ?? '')) die('Use a short lowercase name, for example: node tools/studio.mjs new laundromat'); const d = path.join(root, 'episodes', id); if (fs.existsSync(d)) die('That episode already exists.'); fs.cpSync(path.join(root, 'episodes/_template'), d, { recursive: true }); for (const f of fs.readdirSync(d)) { const p = path.join(d, f); fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replaceAll('__ID__', id).replaceAll('__CHANNEL__', ch)); } say(`Made episodes/${id}. Edit facts.ts, then episode.ts, then scene.ts. Preview: node tools/studio.mjs preview`); }
 async function list() { for (const d of fs.readdirSync(path.join(root, 'episodes')).filter(x => x[0] !== '_')) { const e = await mod(d), f = O(d, 'final', `${d}-captioned.mp4`); say(`${d.padEnd(12)} ${e.channel.padEnd(13)} ${String(e.duration).padStart(4)} s  ${fs.existsSync(f) ? 'exported' : 'not exported'}  ${e.title}`); } }
-const steps = { list, new: create, render, export: exportAll, voice, storyboard, thumbs, qa, package: pack, script: async () => { const e = await mod(id); say(sheet(e, opt('v', 'main'))); }, preview: () => spawnSync('npm', ['run', 'studio:dev'], { cwd: root, stdio: 'inherit', shell: process.platform === 'win32' }), all: async () => { await render(); await exportAll(); await thumbs(); await qa(); await pack(); } };
+async function cues() { const e = await mod(id); let m; try { m = manifest(e, opt('v', 'main')); if (has('file')) { if (!opt('file') || opt('file').startsWith('--')) throw Error('Give a file name after --file, for example: --file cues.json'); saveManifest(m, opt('file')); say(`wrote ${opt('file')}: ${m.episode}, ${m.variant}, ${m.cues.length} cues, ${m.duration} seconds, revision ${m.revision}`); } else say(JSON.stringify(m, null, 2)); } catch (x) { die(x.message); } }
+const steps = { list, cues, new: create, render, export: exportAll, voice, storyboard, thumbs, qa, package: pack, script: async () => { const e = await mod(id); say(sheet(e, opt('v', 'main'))); }, preview: () => spawnSync('npm', ['run', 'studio:dev'], { cwd: root, stdio: 'inherit', shell: process.platform === 'win32' }), all: async () => { await render(); await exportAll(); await thumbs(); await qa(); await pack(); } };
 if (!steps[cmd]) die(HELP); await steps[cmd]();
