@@ -38,8 +38,17 @@ Hold expansion. The two masters archives (`specreel-ads.zip`, `specreel-ads-othe
 
 - Independent checks covered six stream headers, 14 subtitle timelines and script files, 18 thumbnails and 102 passing Studio tests including recording protection. Excluded the full synthetic export test from this rerun. The seven replacement archives reported outside Git remain unverified.
 - **Creative review · 2026-12-25 22:17 UTC.** All six topics and the animation style received positive internal feedback. Keep the existing visual direction on both channels. Audience response remains untested. Keep the existing Coffee opening for the pilot and reserve the shorter option for a retention test.
-- **Next step** is one timed Coffee narration trial using the [Mac checklist](https://github.com/CRichards3/VentureLab/blob/89ba3d842e4b2d3b32ee658ab0f5a671a4501ace/content-studio/docs/MAC_CHECKLIST.md). Check phone audio and whether owner time stays under 30 minutes. Hold publication pending voice, human playback, source and rights checks. Gym membership and Cloud water content still need direct verification.
+- **Narration decision · 2026-12-25 22:24 UTC.** Use synthetic narrators exclusively. A private Coffee pilot pairs the Sound catalog voice Miles with 20 timed lines and the existing 55-second captioned Git cut. Listen on a phone before adopting the voice across Shop Math. Select a separate voice for Thousandfold. Preserve each approved voice and generation settings privately. Verify commercial rights and platform disclosures before release.
+- **Target workflow.** Research and check sources, draft script, render and mix, verify facts, captions and audio, then present the exact video and copy for explicit approval before publication. Track hands-on minutes per episode. No automated publishing enabled. Gym membership and Cloud water content still need direct verification.
 - **Instagram pilot** — trialled three local tools from [Instagram Agent Skill](https://github.com/Jakeschincariol/instagram-agent-skill). Use timing and caption previews as editorial checks. No installation or account connection. Coffee's current reveal ends at 4.3 seconds. Test “Two hundred coffees sold. Still losing money.” at about 2.5 seconds if needed. The hook score changed 13 points with number formatting alone. After approved release, evaluate three-second retention, sends per reach, workbook clicks and sales at seven days. Keep results separate by channel.
+
+## Ready to send · dispatch unconfirmed
+
+Use existing owners, branches and bases in the table. Preserve newer work. Return a commit, test evidence and open risks. The manager owns shared files.
+
+1. **VL-03-QA** · Postline gate fix and regression tests above. Limit edits to the estimator and its previews.
+2. **VL-01-AI** · Studio only. Export versioned narration cues for all six, import one timed WAV without moving captions, test input preservation, mismatched revisions, timing and soundtrack levels with a local fixture. No voice generation.
+3. **VL-02-QA** · Specreel scope above. Run one rights-cleared photo through download, compare frames, verify MP4 playback and time manual steps. Flag simulated stages.
 
 ## Resume on the next push or delivery
 
