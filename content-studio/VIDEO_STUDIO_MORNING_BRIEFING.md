@@ -5,7 +5,7 @@ Six films, three for each channel, each waiting for your voice. **Updated 25 Dec
 | | |
 |---|---|
 | Coffee pilot, voice command and workbook | commit `dea3f59` |
-| Other five films, sources and test results | **in progress:** scripts and sources are fixed, the pictures are being redrawn. Until this line names a commit, the five review films and their `publish/` files are the old versions |
+| Other five films, sources and test results | commit `b6f2d31` |
 | Review copies | [`renders/`](renders/) |
 | Scripts, subtitles, thumbnails and test results | [`publish/`](publish/), one folder a film |
 | Sources, rights and open questions | `episodes/<film>/SOURCES.md` |
@@ -20,7 +20,7 @@ Six films, three for each channel, each waiting for your voice. **Updated 25 Dec
 | Film | Before | Now |
 |---|---|---|
 | Coffee | "take home five thousand" | $5,000 a month **before tax** needs 323 a day. Price and card terms opened at Toast and Square. The other costs are marked as assumed |
-| Gym | "you'd need eighteen gyms" | 18 full gyms still leave 60 people waiting, and you see them. The 400 is marked as illustrative. Nothing says the same people never go |
+| Gym | "you'd need eighteen gyms" | 18 full gyms still leave 60 people waiting, and you see them. The 400 is marked as illustrative. The average day now shows 22%, not 21%. Nothing says the same people never go |
 | Cinema | Snacks, and a $2.89 loss | Food and drink throughout. The loss is **$2.88**: the old figure divided by a rounded number of visitors. $6.28 stays; $6.27 comes from multiplying rounded figures |
 | Trillion | Interest "Source: CBO" | US Treasury, net interest $1.05 trillion, fiscal 2026. The 97% is unchanged |
 | Cloud | "a cloud weighs" | The water droplets in a cloud one kilometre each way. The air *can* rise 7 to 16 feet a second |
@@ -56,13 +56,13 @@ These copies are compressed to keep Git small. The full-quality files are in sev
 ### The seven archives
 | Archive | Size | What is inside |
 |---|---|---|
-| `Video-Studio-Essentials.zip` | not final yet | All six review films, the workbook, this briefing, the guides, and every film's script, subtitles, thumbnails, sources and test results |
-| `coffee-publish-pack.zip` | not final yet | Clean and captioned films, and two other openings. Also the workbook and the Mac checklist |
-| `gym-publish-pack.zip` | not final yet | Clean and captioned films, and one other opening |
-| `cinema-publish-pack.zip` | not final yet | The same, with one other opening |
-| `trillion-publish-pack.zip` | not final yet | The same, with two other openings |
-| `cloud-publish-pack.zip` | not final yet | The same, with one other opening |
-| `voyager-publish-pack.zip` | not final yet | The same, with one other opening |
+| `Video-Studio-Essentials.zip` | 166 MB | All six review films, the workbook, this briefing, the guides, and every film's script, subtitles, thumbnails, sources and test results |
+| `coffee-publish-pack.zip` | 370 MB | Clean and captioned films, and two other openings. Also the workbook and the Mac checklist |
+| `gym-publish-pack.zip` | 294 MB | Clean and captioned films, and one other opening |
+| `cinema-publish-pack.zip` | 155 MB | The same, with one other opening |
+| `trillion-publish-pack.zip` | 324 MB | The same, with two other openings |
+| `cloud-publish-pack.zip` | 116 MB | The same, with one other opening |
+| `voyager-publish-pack.zip` | 168 MB | The same, with one other opening |
 
 Each film's archive also holds its soundtracks, subtitles, scripts, thumbnails, `PUBLISH.md`, `SOURCES.md` and `QA.md`. These replace the seven sent on 25 December before the review. Delete the old ones: their numbers are out of date. Checksums are in the chat.
 
@@ -111,7 +111,7 @@ cd content-studio && npm ci
 npm run studio -- script coffee              # read this aloud, one second between lines
 npm run studio -- voice coffee ~/Desktop/coffee.m4a
 ```
-It finds each line, fits it to the picture, lowers the music under you and times the captions to your voice. I tested the new version with one recording, using a robot voice that is not in the files. An earlier version was also tested with one file a line. If the film has not been drawn on your Mac, first copy `coffee-clean-silent.mp4` from the ZIP into `content-studio/out/coffee/final/`. Guide: [`docs/NARRATION.md`](docs/NARRATION.md).
+It finds each line, fits it to the picture, lowers the music under you and times the captions to your voice. I tested it both ways, with one recording and with one file a line, using a robot voice that is not in the files. If the film has not been drawn on your Mac, first copy `coffee-clean-silent.mp4` from the ZIP into `content-studio/out/coffee/final/`. Guide: [`docs/NARRATION.md`](docs/NARRATION.md).
 
 ## 8. Making the next film
 ```bash
