@@ -7,7 +7,7 @@ import type { Shoot } from '../../src/studio/scene.ts';
 import type { Stage } from '../../src/studio/stage.ts';
 import { till } from '../_kit/shop.ts';
 import { T } from './episode.ts';
-import { ALONE, GAP, GYMS, LINE_MILES, MEMBERS, MONTH, PRICE, ROOM, WAITING } from './facts.ts';
+import { ALONE, DAILY, GAP, GYMS, LINE_MILES, MEMBERS, MONTH, PRICE, ROOM, WAITING } from './facts.ts';
 
 /* Metres. The gym is 43 m square (20,000 sq ft) with its front at +z. Every member is one figure. */
 const B = BRAND['shop-math'], W = 43.1, N = MEMBERS, ROWN = 98, ROWD = 1.07, LOT = 28, GX = 49, GZ = 49, ORANGE = '#ef6a2e';
@@ -42,7 +42,7 @@ export default function make(stage: Stage): Shoot {
   for (let i = 0; i < N; i++) { const c = new THREE.Color(pal[Math.floor(hash(i * 3 + 1) * 8)]).offsetHSL(0, 0, (hash(i * 5) - .5) * .08), s = new THREE.Color(SKINS[Math.floor(hash(i * 7 + 2) * SKINS.length)]); const j = slotOf[i]; if (where[i]) { bh.setColorAt(j, c); hh.setColorAt(j, s); } else { bl.setColorAt(j, c); hl.setColorAt(j, s); } } void SHIRTS;
   /** Where the people who do not fit stand: in front of the last row of gyms. */
   const WAIT = { x: 0, z: 5 * GZ + W / 2 + 13 };
-  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e3 = new THREE.Euler(), p3 = new THREE.Vector3(), s3 = new THREE.Vector3(), GONE = new THREE.Matrix4().makeScale(0, 0, 0), stays = (i: number) => hash(i * 11 + 4) < .215;
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e3 = new THREE.Euler(), p3 = new THREE.Vector3(), s3 = new THREE.Vector3(), GONE = new THREE.Matrix4().makeScale(0, 0, 0), stays = (i: number) => hash(i * 11 + 4) < DAILY;
   function crowd(t: number, still: boolean) {
     for (let i = 0; i < N; i++) {
       const first = i < ROOM; let x: number, z: number, ry: number, y = 0, s = 1; const [ix, iz] = inside(i, i), h1 = hash(i * 13);
@@ -102,7 +102,7 @@ export default function make(stage: Stage): Shoot {
     if (t < T.line + .3) { till(h, { label: 'ROOM FOR, AT ONCE', value: '400', alpha: prog(t, T.in + .5, T.in + .7) * (1 - prog(t, T.line + .1, T.line + .3)), color: B.accent }); note('Illustrative: 20,000 sq ft, at 50 sq ft a person', inOut(t, T.in + 1, T.line + .2)); return; }
     if (t < T.build + .2) { const k = smooth(prog(t, T.line + .3, T.line + 2.7)); till(h, { label: 'LENGTH OF THE LINE', value: `${(LINE_MILES * k).toFixed(1)} miles`, alpha: prog(t, T.line + .3, T.line + .5) * (1 - prog(t, T.build, T.build + .2)) }); note('6,860 people, two feet apart', inOut(t, T.line + 1, T.build + .1)); return; }
     if (t < T.home - .3) { const n = 1 + gyms.filter((_, i) => i && t > T.build + .2 + i * .10).length; const w = t > T.build + 2.3; till(h, { label: w ? `${GYMS} GYMS, ${(GYMS * ROOM).toLocaleString('en-US')} PEOPLE INSIDE` : 'GYMS, WITH 400 IN EACH', value: w ? `${WAITING} waiting` : String(n), color: w ? B.loss : undefined, pop: w ? 1 - spring(t, T.build + 2.3, .4) : 0, alpha: prog(t, T.build + .2, T.build + .4) * (1 - prog(t, T.home - .5, T.home - .3)) }); return; }
-    if (t < T.pay - .1) { const k = prog(t, T.home + .1, T.homeEnd); till(h, { label: 'GOING ON AN AVERAGE DAY', value: `${Math.round(lerp(100, 21, k))}%`, alpha: prog(t, T.home - .3, T.home - .1) * (1 - prog(t, T.pay - .3, T.pay - .1)), color: k >= 1 ? B.loss : undefined }); note('US average, all gyms: 78.5 days a year each', inOut(t, T.home + .5, T.pay - .2)); return; }
+    if (t < T.pay - .1) { const k = prog(t, T.home + .1, T.homeEnd); till(h, { label: 'GOING ON AN AVERAGE DAY', value: `${Math.round(lerp(100, DAILY * 100, k))}%`, alpha: prog(t, T.home - .3, T.home - .1) * (1 - prog(t, T.pay - .3, T.pay - .1)), color: k >= 1 ? B.loss : undefined }); note('US average, all gyms: 78.5 days a year each', inOut(t, T.home + .5, T.pay - .2)); return; }
     if (t < T.back + .1) { const a = prog(t, T.pay + .1, T.pay + .3) * (1 - prog(t, T.back - .1, T.back + .1)), who = t < T.only ? 7260 : Math.round(lerp(7260, 400, clamp01((t - T.only - .1) / .8))), done = t >= T.refillEnd && t < T.back; const val = t > T.payEnd - .4 && t < T.only || done ? MONTH : paid * PRICE; till(h, { label: done ? 'SAME MONEY. $272 EACH.' : 'MONEY IN, A MONTH', value: usd(val), right: who.toLocaleString('en-US'), unit: 'members', alpha: a, color: t > T.only && !done ? B.loss : B.gain, pop: done ? 1 - spring(t, T.refillEnd, .4) : 0 }); note('If everyone has the $15 plan. One coin is $15.', inOut(t, T.pay + 1, T.only)); }
   }
   return { pose, overlay, samples: 8 };

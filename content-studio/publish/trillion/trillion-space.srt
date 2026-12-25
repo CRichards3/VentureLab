@@ -95,9 +95,9 @@ million a day,
 you’d have had to start in 712 BC.
 
 25
-00:00:58,400 --> 00:01:01,036
-In 2026, the US government paid more
+00:00:58,400 --> 00:01:00,823
+In fiscal 2026, the US government paid
 
 26
-00:01:01,036 --> 00:01:03,200
-than that, just in interest.
+00:01:00,823 --> 00:01:03,200
+more than $1 trillion in net interest.

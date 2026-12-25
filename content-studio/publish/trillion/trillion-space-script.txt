@@ -1,5 +1,5 @@
 A million dollars a day, for 80 years
-Opening: Past the space station. 18 lines, 150 words, 64 seconds.
+Opening: Past the space station. 18 lines, 152 words, 64 seconds.
 
 Read one line at a time. Leave a clear one-second gap between lines and do not hurry.
 You do not have to match the times: "studio.mjs voice" places each line for you.
@@ -57,4 +57,4 @@ If you stumble, stop, wait a second, and start the recording again.
      you’d have had to start in seven hundred and twelve BC.
 
 18.  [0:58.4 to 1:03.2]
-     In twenty twenty-six, the US government paid more than that, just in interest.
+     In fiscal twenty twenty-six, the US government paid more than a trillion in net interest.

@@ -31,7 +31,7 @@ describe('trillion: every number shown or spoken', () => {
   it('712 BC', () => { const y = Math.floor(2026.98 - T.YEARS); expect(1 - y).toBe(T.START_BC); });
 });
 describe('the other films: every number shown or spoken', () => {
-  it('gym', () => { expect(G.ROOM).toBe(400); expect(G.GYMS).toBe(18); expect(G.WAITING).toBe(60); expect(G.MEMBERS_ALL / G.CLUBS).toBeCloseTo(7258.6, 1); expect(G.MONTH).toBe(108_900); expect(Math.floor(G.ALONE)).toBe(272); expect(G.LINE_MILES).toBeCloseTo(2.6, 1); });
+  it('gym', () => { expect(G.ROOM).toBe(400); expect(G.GYMS).toBe(18); expect(G.WAITING).toBe(60); expect(G.MEMBERS_ALL / G.CLUBS).toBeCloseTo(7258.6, 1); expect(G.MONTH).toBe(108_900); expect(Math.floor(G.ALONE)).toBe(272); expect(Math.round(G.DAILY * 100)).toBe(22); expect(G.LINE_MILES).toBeCloseTo(2.6, 1); });
   it('cinema, from the raw company figures', () => { expect(Ci.TICKET_CHECK).toBe(Ci.TICKET); expect(Ci.SNACKS_CHECK).toBe(Ci.SNACKS); expect(Ci.LEFT_T).toBe(6.28); expect(Ci.LEFT_S).toBe(6.13); expect(Ci.LOSS_EACH).toBe(2.88); expect(Math.round(12.09 * .519 * 100) / 100).toBe(6.27); });
   it('cloud', () => { expect(Cl.CARS).toBeGreaterThan(250); expect(Cl.LB).toBeGreaterThan(1e6); expect(Cl.CUBE / .3048).toBeCloseTo(26, 0); expect(Cl.AIR).toBeGreaterThan(2000); expect(Cl.UP[0] / .012).toBeGreaterThan(150); expect(Cl.STORM).toBe(2000); });
   it('voyager', () => { expect(V.MILES_BN).toBeCloseTo(16.1, 1); expect(V.STAR_DAYS).toBeGreaterThan(1500); });
