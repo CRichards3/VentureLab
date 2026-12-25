@@ -15,49 +15,53 @@ Everyone else would make a line over 2
 miles long.
 
 5
-00:00:11,000 --> 00:00:13,700
-To fit them all, you’d need 18 gyms.
+00:00:11,000 --> 00:00:12,735
+18 gyms would still leave 60
 
 6
-00:00:14,300 --> 00:00:16,807
-But on an average day, 4 in 5 gym
+00:00:12,735 --> 00:00:13,700
+people waiting.
 
 7
-00:00:16,807 --> 00:00:18,000
-members don’t go.
+00:00:14,300 --> 00:00:16,876
+But on an average day, 4 in 5 US gym
 
 8
+00:00:16,876 --> 00:00:18,000
+members don’t go.
+
+9
 00:00:18,200 --> 00:00:19,500
 They still pay.
 
-9
+10
 00:00:19,900 --> 00:00:22,400
 $15 a month each.
 
-10
+11
 00:00:22,700 --> 00:00:26,400
 All together, that’s $109,000 a month.
 
-11
+12
 00:00:27,200 --> 00:00:30,000
 Now let in only the 400 who fit.
 
-12
+13
 00:00:30,400 --> 00:00:33,950
 To bring in the same money, each one
 
-13
+14
 00:00:33,950 --> 00:00:35,000
 pays $272.
 
-14
-00:00:36,000 --> 00:00:38,521
-So the people who don’t go are paying
-
 15
-00:00:38,521 --> 00:00:40,200
-for the people who do.
+00:00:36,000 --> 00:00:38,665
+So on any day, people who stay home help
 
 16
+00:00:38,665 --> 00:00:40,200
+pay for people who go.
+
+17
 00:00:41,200 --> 00:00:43,400
-Which one are you?
+Which one are you today?

@@ -15,7 +15,7 @@
 - 20,000 ÷ 50 = **400** people at once. **This is an illustration, and the film labels it one.** The rule is for sizing exits. It is not a posted limit, and real clubs have offices and changing rooms.
 - 18 gyms × 400 = 7,200. 7,260 − 7,200 = **60 people still waiting**. A nineteenth gym would be needed for them.
 - 6,860 people waiting × 2 ft = **2.6 miles**. The two feet is our assumption.
-- 78.5 ÷ 365 = 21.5% go on an average day, so about **four in five do not**.
+- 78.5 ÷ 365 = 21.5% go on an average day, shown as 22%, so about **four in five do not**.
 - 7,260 × $15 = **$108,900** a month, spoken as $109,000. ÷ 400 = **$272.25** each.
 
 ## What the film does not claim
