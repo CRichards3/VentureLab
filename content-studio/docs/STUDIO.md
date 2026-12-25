@@ -68,7 +68,7 @@ Shared parts:
 Rules that keep films repeatable: a scene depends only on the time it is given, never on the clock or `Math.random()`. Numbers on screen come from `facts.ts`, never typed twice.
 
 ## Checks
-`npm test` checks every script fits its slot at a natural pace, captions do not overlap, cues and thumbnails fall inside the film, and the sums in `facts.ts` agree with the words. `qa` then checks the finished files: size, frame rate, length, loudness, black or frozen stretches, text inside the safe area.
+`npm test` checks every script fits its slot at a natural pace, captions do not overlap, cues and thumbnails fall inside the film, and the sums in `facts.ts` agree with the words. `qa` then checks the finished files: size, frame rate, length, loudness, black or frozen stretches, text inside the safe area, captions covering labels. It cannot see signs drawn in the scene, so look at those yourself.
 
 Neither can tell you if a film is boring. Watch it.
 

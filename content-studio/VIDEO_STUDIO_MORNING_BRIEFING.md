@@ -52,8 +52,9 @@ These are opinions from looking at the pictures. No viewer has seen any of them.
 
 ## 5. Weaknesses that remain
 - **No voice.** Voice models could not be downloaded here, so these are not ready to post until you record.
-- **Sound was never heard.** Its loudness was measured, nothing more.
+- **Sound was never heard.** I measured it only. That caught a loud click the audio encoder had added to the gym film, now fixed, but it cannot tell you if the music is any good.
 - **Most sources were read in search results, not opened.** Each `SOURCES.md` lists what to open before you post.
+- Cloud and coffee each have a calm second or two. If viewers leave there, the platform's retention graph will show it.
 - Human figures are simple. Clouds and water look stylised beside the cups and cash.
 - No creator videos were watched during research, only written reports about them.
 - Drawing speed on a MacBook Air has not been measured.
