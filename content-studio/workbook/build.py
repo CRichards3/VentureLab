@@ -110,7 +110,7 @@ rule(['hours'], 'decimal', 'between', '0', '1000', 'Check the hours', 'Type hour
 rule(['item'], 'textLength', 'between', '1', '16', 'Keep it short', 'One word, up to 16 letters.')
 
 # ------------------------------------------------------------------ Answers
-an = sheet('Answers', 'Answers', None, [3, 44, 16, 16, 16, 16, 46, 3])
+an = sheet('Answers', 'Answers', None, [3, 44, 16, 16, 16, 18, 16, 46, 3])
 an['B3'] = f'="Showing: "&Inputs!$C$5&".  Change the shop on the Inputs page."'
 G = {}
 section(an, 5, 'What one sale leaves you', 4)
@@ -123,7 +123,8 @@ line(an, 7, 'Materials', f"=-{R['goods']}", USD2)
 line(an, 8, 'Card fee, to the nearest cent', f"=IF({R['price']}<=0,0,-ROUND({R['card']}*({R['price']}*{R['pct']}+{R['fix']}),2))", USD2, 'fee')
 line(an, 9, 'Other cost of one sale', f"=-{R['other']}", USD2)
 line(an, 10, 'Left from each sale', '=SUM(C6:C9)', USD2, 'left', True, 'This is what pays the bills.')
-section(an, 12, 'The numbers to beat', 5); head(an, 13, ['', 'Monthly bill', 'Sales a month', 'Sales a day', 'Today you are'])
+section(an, 12, 'The numbers to beat', 6); head(an, 13, ['', 'Monthly bill', 'Fewest sales a month', 'Daily target', 'Daily target × days open', 'Today you are']); an.row_dimensions[13].height = 30
+mb = lambda cost: f"=IF({G['left']}<=0,\"never\",ROUNDUP(ROUND({cost}/{G['left']},6),0))"      # the fewest whole sales that cover a month
 be = lambda cost: f"=IF({G['left']}<=0,\"never\",IF({R['days']}<=0,\"-\",ROUNDUP(ROUND({cost}/{R['days']}/{G['left']},6),0)))"
 W = f"{R['hours']}*{R['wage']}*{R['days']}"; RUN = f"({R['rent']}+{W}+{R['power']}+{R['repair']}+{R['misc']})"
 for r, label, cost, key, note in [
@@ -131,16 +132,17 @@ for r, label, cost, key, note in [
     (15, '2  Nobody is owed', f"{RUN}+{R['loan']}", 'be', 'Loan payments covered too. This is the break-even in the film.'),
     (16, '3  You get paid', f"{RUN}+{R['loan']}+{R['owner']}", 'own', 'Every bill, and the pay you asked for.')]:
     put(an, f'B{r}', label, font=F(12, True), bd=under); put(an, f'C{r}', '=' + cost, USD0, al=right, bd=under); G[key + 'm'] = f'Answers!$C${r}'
-    put(an, f'E{r}', be(f'C{r}'), INT, F(14, True, GREEN), CREAM, right, under); put(an, f'D{r}', f"=IF(ISNUMBER(E{r}),E{r}*{R['days']},E{r})", INT, al=right, bd=under)
-    put(an, f'F{r}', f'=IF(ISNUMBER(E{r}),{R["now"]}-E{r},"-")', '+#,##0.0" over";[Red]-#,##0.0" short";"level"', al=right, bd=under); put(an, f'G{r}', note, font=F(10, color=GREY), al=Alignment(wrap_text=True, vertical='center', indent=1, horizontal='left')); [setattr(an[f'{x}{r}'], 'alignment', Alignment(horizontal=None if x == 'B' else 'right', vertical='center')) for x in 'BCDEF']; an.row_dimensions[r].height = 30; G[key] = f'Answers!$E${r}'
+    put(an, f'E{r}', be(f'C{r}'), INT, F(14, True, GREEN), CREAM, right, under); put(an, f'D{r}', mb(f'C{r}'), INT, al=right, bd=under); put(an, f'F{r}', f"=IF(ISNUMBER(E{r}),E{r}*{R['days']},E{r})", INT, al=right, bd=under); G[key + 'n'] = f'Answers!$D${r}'; G[key + 'u'] = f'Answers!$F${r}'
+    put(an, f'G{r}', f'=IF(ISNUMBER(E{r}),{R["now"]}-E{r},"-")', '+#,##0.0" over";[Red]-#,##0.0" short";"level"', al=right, bd=under); put(an, f'H{r}', note, font=F(10, color=GREY), al=Alignment(wrap_text=True, vertical='center', indent=1, horizontal='left')); [setattr(an[f'{x}{r}'], 'alignment', Alignment(horizontal=None if x == 'B' else 'right', vertical='center')) for x in 'BCDEFG']; an.row_dimensions[r].height = 30; G[key] = f'Answers!$E${r}'
 put(an, 'B17', f"=IF({R['price']}<=0,\"Type in a price on the Inputs page to begin.\",IF({R['days']}<=0,\"Type in how many days a month you open.\",IF({G['left']}<=0,\"Each sale loses money. Selling more makes it worse: raise the price or cut the cost of a sale first.\",\"\")))", font=F(11, True, RED))
+put(an, 'B18', '“Fewest” is the least that covers the month. The daily target rounds up to a whole sale, so hitting it every open day sells a few more.', font=F(10, color=GREY))
 section(an, 19, 'A typical month at today’s sales', 4)
 line(an, 20, 'Money in', f"={R['price']}*{R['now']}*{R['days']}", USD0, 'rev', True)
 line(an, 21, 'Materials, card fees and other costs of each sale', f"=-({R['price']}-{G['left']})*{R['now']}*{R['days']}", USD0, 'var')
 line(an, 22, 'Rent, staff and running costs', f"=-{G['opm']}", USD0)
 line(an, 23, 'Left after running the shop', '=SUM(C20:C22)', USD0, 'oper', True, 'Operating profit: the shop itself, before loans.')
 line(an, 24, 'Loan and lease payments', f"=-{R['loan']}", USD0)
-line(an, 25, 'Left for you', '=C23+C24', USD0, 'you', True, 'What you could take home, before income tax.')
+line(an, 25, 'Left for you', '=C23+C24', USD0, 'you', True, 'What the shop could pay you, before income tax.')
 line(an, 26, 'Pay you want', f"=-{R['owner']}", USD0)
 line(an, 27, 'Left after paying you', '=C25+C26', USD0, 'profit', True, 'Real profit, before income tax.')
 section(an, 29, 'Which sale pays which bill, on a normal day', 5); head(an, 30, ['Bill', 'Cost a day', 'Sales it takes', 'Paid off by sale', ''])
@@ -246,13 +248,14 @@ no = sheet('Notes', 'Notes', 'What the words mean, where the example comes from,
 notes = [('#', 'Three finish lines, and why they are different'),
  ('Doors stay open', 'Sales cover rent, staff, power, insurance, repairs and the rest. Accountants call this operating break-even. A shop below this line loses money every day it opens.'),
  ('Nobody is owed', 'Sales also cover the loan and lease payments. The shop’s bank balance stops falling, but the owner has worked for nothing. This is the 260 in the film.'),
- ('You get paid', 'Sales cover every bill and the pay you asked for. In the film’s example that is 323 a day. Only money beyond this line is real profit.'),
+ ('You get paid', 'Sales cover every bill and the pay you asked for. In the film’s example that is 323 a day for $5,000 a month, before tax. Only money beyond this line is real profit.'),
  ('#', 'How the sums work'),
- ('Left from each sale', 'Price, minus materials, minus the card fee, minus any other cost of that sale. The card fee is rounded to the cent, because that is how it is charged.'),
+ ('Left from each sale', 'Price, minus materials, minus the card fee, minus any other cost of that sale. The card fee is rounded to the nearest cent on each sale: 25¢ in the example, where the exact sum is 24.85¢.'),
  ('Break-even sales', 'Monthly bills, divided by days open, divided by what each sale leaves, rounded up to a whole sale. You cannot sell part of a coffee.'),
+ ('Two monthly numbers', 'The fewest sales a month is the monthly bill divided by what each sale leaves, rounded up once. In the film’s example that is 7,788 coffees. The same target every day rounds up each day instead: 260 a day for 30 days is 7,800. Busy days can make up for quiet ones, so 7,788 is what the month really needs. 260 is what to aim for each day.'),
  ('Which sale pays which bill', 'Bills are stacked in a fixed order: rent, staff, power, insurance and repairs, the rest, the loan, you. The order is only a way to picture it. The total is the same in any order.'),
  ('#', 'The coffee shop example'),
- ('Published numbers', 'Price $3.79: the median US price of a regular coffee on Toast, October 2026. Card fee 2.6% plus 15¢: a published Square in-person rate. Both were read in search results, not on the companies’ own pages. Check them before you quote them.'),
+ ('Published numbers', 'Price $3.79: the median US price of a regular coffee on Toast, October 2026. (It was $3.80 in November.) Card fee 2.6% plus 15¢: Square’s in-person rate on its Free plan. Both were read on the companies’ own pages on 25 December 2026. They change, so check them before you quote them.'),
  ('Assumptions', 'Everything else in the coffee column is a round number chosen to be plausible for a small US café, not data from a real shop. The barber, food truck and bakery columns are entirely made up.'),
  ('#', 'What this leaves out'),
  ('Income tax', 'Every “left for you” figure is before income tax.'),

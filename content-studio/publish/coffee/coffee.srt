@@ -91,12 +91,12 @@ By $1.07.
 And the owner still hasn’t been paid.
 
 24
-00:00:44,200 --> 00:00:47,331
-To take home $5,000 a month, the shop
+00:00:44,200 --> 00:00:47,800
+Paying them $5,000 a month, before tax,
 
 25
-00:00:47,331 --> 00:00:48,900
-has to sell 323.
+00:00:47,800 --> 00:00:48,900
+takes 323.
 
 26
 00:00:49,200 --> 00:00:50,000

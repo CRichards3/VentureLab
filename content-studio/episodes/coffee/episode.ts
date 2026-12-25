@@ -36,7 +36,7 @@ export const episode: Episode = {
     { at: 36.4, to: 37.5, say: 'Number two-sixty.', show: 'Number 260.' },
     { at: 38.7, to: 41.3, say: 'Break-even. By one dollar and seven cents.', show: 'Break-even. By $1.07.' },
     { at: 41.9, to: 43.9, say: 'And the owner still hasn’t been paid.' },
-    { at: 44.2, to: 48.9, say: 'To take home five thousand a month, the shop has to sell three hundred and twenty-three.', show: 'To take home $5,000 a month, the shop has to sell 323.' },
+    { at: 44.2, to: 48.9, say: 'Paying them five thousand a month, before tax, takes three hundred and twenty-three.', show: 'Paying them $5,000 a month, before tax, takes 323.' },
     { at: 49.2, to: 50.8, say: 'Every day. All month.' },
     { at: 51.2, to: 54.7, say: 'So what would you change first: the price, or the hours?' },
   ],

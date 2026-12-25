@@ -9,9 +9,9 @@ Shop Math, episode 1. 55 seconds, 1080 × 1920, 30 fps.
 
 ## Descriptions
 **YouTube Shorts**
-> A regular coffee sells for $3.79. After beans, milk, the cup and the card fee, about $2.64 is left. So how many does a shop have to sell before it stops losing money? And how many before the owner gets paid?
+> A regular coffee sells for $3.79. After beans, milk, the cup and the card fee, about $2.64 is left. So how many does a shop have to sell before it stops losing money? And how many before the owner earns $5,000 a month, before tax?
 >
-> This is an example shop, not a real one. The price is Toast's October 2026 median and the card fee is Square's published in-person rate. Rent, wages and the other bills are assumptions. Real shops also sell food and bigger drinks, so many need fewer customers than this.
+> This is an example shop, not a real one. The price is Toast's median for a regular hot coffee in October 2026. The card fee is Square's in-person rate on its Free plan, 2.6% + 15¢, rounded to 25¢. Rent, wages, the owner's pay and the other bills are assumptions, for a shop open 30 days a month. Real shops also sell food and bigger drinks, so many need fewer customers than this.
 >
 > #smallbusiness #coffeeshop #breakeven
 
@@ -48,7 +48,7 @@ YouTube only lets you pick a frame for a Short in its app, so there the film's o
 Post one version per platform rather than three on one channel, and compare the share who stayed to watch. After two weeks, use the winner's first line as the pattern for the next films.
 
 ## Before you post
-- [ ] Record and add the voice (`docs/NARRATION.md`)
-- [ ] Open the Toast and Square pages in `SOURCES.md` and confirm $3.79 and 2.6% + 15¢ still stand
+- [ ] Record and add the voice (`docs/MAC_CHECKLIST.md`, one page)
+- [ ] Toast and Square were checked on 25 December 2026. If you post more than a month later, open both again (links in `SOURCES.md`)
 - [ ] Listen once on a phone speaker and once on headphones
 - [ ] Keep the line "Example shop" in the description

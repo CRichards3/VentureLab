@@ -1,6 +1,8 @@
 # Adding your voice
 
-About 10 minutes a film. The exports already have music and effects; they have no voice.
+In a hurry? Use the one-page [`MAC_CHECKLIST.md`](MAC_CHECKLIST.md).
+
+We expect about 10 minutes a film; nobody has timed it. The exports already have music and effects; they have no voice.
 
 ## 1. Print the script
 ```bash
@@ -30,12 +32,15 @@ npm run studio -- voice coffee ~/Desktop/coffee-lines
 ```
 The tool cleans the sound, moves each line to its place, tightens lines that run a little long, lowers the music under your voice, sets the loudness and times the captions to your reading. For another opening add `--v guess`.
 
-It tells you if it found the wrong number of lines, or if one is too long to fit.
+It never changes your recording. It works in a new temporary folder, and it refuses a recording kept inside `out/`, because exports write over that folder.
+
+It stops, exports nothing and names the line if it finds the wrong number of lines, or if your voice would run past the end of the picture. A line that is only a little long moves the next one later, and it tells you which.
 
 ## 4. Check and publish
 The finished files are in `out/coffee/final/`: `coffee-VOICED-captioned.mp4`, `coffee-VOICED-clean.mp4` and `coffee-VOICED.srt`. Watch once on your phone with sound and once without.
 
 ## Notes
+- Keep recordings on your own computer. Git ignores sound files in this folder.
 - **Your own voice is the best choice**, and it is free. It also avoids having to label synthetic speech.
 - If you use an AI voice, use one licensed for commercial work, never one that imitates a real person, and turn on the platform's AI label when it asks.
 - No voice has been added here. The free voice models could not be downloaded in the place these films were made.

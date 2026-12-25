@@ -1,5 +1,5 @@
 Coffee number 200, and still losing money
-Opening: The guess. 19 lines, 148 words, 55 seconds.
+Opening: The guess. 19 lines, 145 words, 55 seconds.
 
 Read one line at a time. Leave a clear one-second gap between lines and do not hurry.
 You do not have to match the times: "studio.mjs voice" places each line for you.
@@ -54,7 +54,7 @@ If you stumble, stop, wait a second, and start the recording again.
      And the owner still hasn’t been paid.
 
 17.  [0:44.2 to 0:48.9]
-     To take home five thousand a month, the shop has to sell three hundred and twenty-three.
+     Paying them five thousand a month, before tax, takes three hundred and twenty-three.
 
 18.  [0:49.2 to 0:50.8]
      Every day. All month.

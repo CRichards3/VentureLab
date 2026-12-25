@@ -39,7 +39,7 @@ Thirty for each channel, best first. **An idea's payoff is a hunch until its "Ch
 | 27 | The ice cream van | "This van has six good weekends to pay for a year." | A calendar melts; only a few sunny squares drop coins | We expect a handful of hot days to carry the year | Trade survey; pitch and permit costs | Workbook, food truck example | 1 |
 | 28 | A theme park's second gate | "You've paid. Now it starts." | A park map; every stop takes a coin | We expect spending inside to rival the ticket | A park operator's filing | Ad share | 3 |
 | 29 | The printer and the ink | "They'll almost give you the printer." | A cheap box with a very long cartridge tail | We expect ink to pass the printer's price in a year or two | Page yields and prices, dated | Ad share | 2 |
-| 30 | What the owner takes home | "Everyone here got paid. Except one." | A shop closes; each person leaves with a wage | ✔ In our example the owner is paid only after coffee 323 | Example shop; owner survey would help | Workbook, very strong | 1 |
+| 30 | What is left for the owner | "Everyone here got paid. Except one." | A shop closes; each person leaves with a wage | ✔ In our example the owner earns $5,000 a month before tax only after coffee 323 | Example shop; owner survey would help | Workbook, very strong | 1 |
 
 ## Thousandfold
 

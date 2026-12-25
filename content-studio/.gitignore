@@ -1,2 +1,15 @@
 dist-studio/
 out/
+
+# Voice recordings stay on your own computer. Finished films in renders/ carry their own sound
+recordings/
+*.m4a
+*.mp3
+*.aac
+*.aif
+*.aiff
+*.flac
+*.caf
+*.ogg
+*.opus
+*.wav

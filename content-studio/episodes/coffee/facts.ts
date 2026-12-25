@@ -1,8 +1,8 @@
-/** One example shop. PRICE and FEE come from published rates; the rest are assumptions inside the ranges in docs/facts/SHOP_MATH_FACTS.md. */
-export const PRICE = 3.79;                                   // VERIFIED (search): Toast median, regular coffee, October 2026
+/** One example shop. PRICE and FEE are published figures, read on the companies' own pages on 25 December 2026; the rest are assumptions inside the ranges in docs/facts/SHOP_MATH_FACTS.md. */
+export const PRICE = 3.79;                                   // VERIFIED (opened): Toast median, regular hot coffee, October 2026. November is 3.80
 export const GOODS = 0.90;                                   // IN RANGE: beans, milk, cup, lid, sleeve
-export const FEE_PCT = 0.026, FEE_FIXED = 0.15;              // VERIFIED (search): Square in-person rate
-export const FEE = Math.round((PRICE * FEE_PCT + FEE_FIXED) * 100) / 100;        // 0.25
+export const FEE_PCT = 0.026, FEE_FIXED = 0.15;              // VERIFIED (opened): Square Free plan, tap, dip or swipe
+export const FEE = Math.round((PRICE * FEE_PCT + FEE_FIXED) * 100) / 100;        // 0.25, from 0.2485. Rounding does not change 260 or 323
 export const LEFT = Math.round((PRICE - GOODS - FEE) * 100) / 100;               // 2.64
 export const DAYS = 30;                                      // HYPOTHETICAL: open every day of a 30-day month
 export const BILLS = [

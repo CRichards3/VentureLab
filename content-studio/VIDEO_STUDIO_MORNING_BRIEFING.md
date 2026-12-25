@@ -12,11 +12,11 @@ Six finished films, three for each channel, each waiting for your voice. Work is
 |---|---|
 | **Films** | Coffee and trillion rebuilt from nothing. Four new: gym, cinema, cloud, Voyager |
 | **For each film** | Clean and captioned video, two or three openings, soundtrack, timed script, subtitles, three thumbnails, three titles, text for each platform, pinned comments, sources |
-| **Workbook** | The $9 break-even workbook: 570 formulas, 224 checks against separate sums, no differences |
+| **Workbook** | The $9 break-even workbook: 573 formulas, 498 checks against separate sums, no differences |
 | **Studio** | New 3D film engine, sound maker, voice fitter, automatic checks and an episode template |
 | **Plans** | 30 more ideas for each channel, a publishing strategy and research notes |
 
-**The 247 or 248 question.** Neither was right. The old film charged too little for card payments. The answer is now one number a shop can use: **260 coffees a day to break even**, 247 of them before the loan, and 323 if the owner is to take home $5,000 a month.
+**The 247 or 248 question.** Neither was right. The old film charged too little for card payments. The answer is now one number a shop can use: **260 coffees a day to break even**, 247 of them before the loan, and 323 if the owner is to be paid $5,000 a month before tax. The month needs 7,788 coffees; hitting 260 every day for 30 days sells 7,800.
 
 ## 2. The films
 Watch these now, with captions and sound: `content-studio/renders/`
