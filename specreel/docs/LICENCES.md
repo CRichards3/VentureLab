@@ -18,6 +18,6 @@ Everything here may be used commercially. Two things need a visible credit or no
 
 **Do not add BRIA RMBG** as a cut-out model. Its free licence bars commercial use.
 
-`studio/tests/fixtures/*.jpg` are Amazon Berkeley Objects photos too, resized. The same credit applies.
+`studio/tests/fixtures/*.jpg` are Amazon Berkeley Objects photos too, resized and one cropped. All three show one product, item B075X2G512 (images `71d3mB4ACfL`, `71llAgvmwvL`, `A1pvy6fICaL`). `qa/VL-02/input.jpg` is `71d3mB4ACfL` as downloaded, unchanged. The same credit applies.
 
 The picture list, ad by ad, is in `portfolio/CREDITS.md`.
