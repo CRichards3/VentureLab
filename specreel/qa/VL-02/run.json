@@ -1,0 +1,183 @@
+{
+ "photo": "input.jpg",
+ "name": "Vintage Task Lamp",
+ "pasted": "Both arm and hood adjust, allowing you to point light just where you need it.\n• Metal with antiqued brass finish\n• 9-watt LED bulb included\n• Easy assembly\nHeight: 14 inches\nWeight: 5 pounds",
+ "offered": [
+  "+ Metal with antiqued brass finish",
+  "+ 9-watt LED bulb included",
+  "+ Easy assembly",
+  "+ Height: 14 inches",
+  "+ Weight: 5 pounds"
+ ],
+ "flags": [],
+ "server": [
+  "Specreel Studio: http://localhost:4691",
+  "Cutout model: best",
+  "Press Ctrl+C to stop."
+ ],
+ "browser": "159.0.8154.112",
+ "downloadName": "vintage-task-lamp-atelier-9x16.mp4",
+ "appSaid": [
+  "1080 × 1920, 15.0 s, 11.7 MB, OPUS sound",
+  "Sound was written as Opus because this browser has no AAC encoder. It plays in Chrome and VLC but not in QuickTime, and some ad platforms refuse it. Export from Chrome or Safari on a Mac, or use \"npm run render\", for AAC."
+ ],
+ "actions": 20,
+ "handsOnSecondsEstimated": 69.2,
+ "machineSecondsMeasured": 453.9,
+ "scriptErrors": [],
+ "outsideRequests": [],
+ "log": [
+  {
+   "at": 0.26,
+   "kind": "hands",
+   "what": "Click Add photos",
+   "estimate": 2.65,
+   "script": 0.1
+  },
+  {
+   "at": 0.36,
+   "kind": "hands",
+   "what": "Pick the photo in the file window (allowance)",
+   "estimate": 6,
+   "script": 0.01
+  },
+  {
+   "at": 0.37,
+   "kind": "machine",
+   "what": "Background removed and first preview drawn",
+   "seconds": 13.46
+  },
+  {
+   "at": 13.85,
+   "kind": "hands",
+   "what": "Look at the cutout (allowance)",
+   "estimate": 5,
+   "script": 0.04
+  },
+  {
+   "at": 13.89,
+   "kind": "hands",
+   "what": "Click Details",
+   "estimate": 2.65,
+   "script": 0.05
+  },
+  {
+   "at": 13.94,
+   "kind": "hands",
+   "what": "Type the product name",
+   "estimate": 6.86,
+   "script": 0.01
+  },
+  {
+   "at": 13.95,
+   "kind": "hands",
+   "what": "Paste the listing text (copied beforehand)",
+   "estimate": 3.61,
+   "script": 0.01
+  },
+  {
+   "at": 13.96,
+   "kind": "hands",
+   "what": "Click Find points",
+   "estimate": 2.65,
+   "script": 0.04
+  },
+  {
+   "at": 14.02,
+   "kind": "hands",
+   "what": "Click + Metal with antiqued brass finish",
+   "estimate": 2.65,
+   "script": 0.04
+  },
+  {
+   "at": 14.06,
+   "kind": "hands",
+   "what": "Click + 9-watt LED bulb included",
+   "estimate": 2.65,
+   "script": 0.03
+  },
+  {
+   "at": 14.09,
+   "kind": "hands",
+   "what": "Click + Easy assembly",
+   "estimate": 2.65,
+   "script": 0.03
+  },
+  {
+   "at": 14.12,
+   "kind": "hands",
+   "what": "Click + Height: 14 inches",
+   "estimate": 2.65,
+   "script": 0.03
+  },
+  {
+   "at": 14.15,
+   "kind": "hands",
+   "what": "Click + Weight: 5 pounds",
+   "estimate": 2.65,
+   "script": 0.04
+  },
+  {
+   "at": 14.23,
+   "kind": "hands",
+   "what": "Click Checks",
+   "estimate": 2.65,
+   "script": 0.04
+  },
+  {
+   "at": 14.27,
+   "kind": "hands",
+   "what": "Read the checks (allowance)",
+   "estimate": 8,
+   "script": 0.04
+  },
+  {
+   "at": 14.31,
+   "kind": "hands",
+   "what": "Click the photo-rights box",
+   "estimate": 2.65,
+   "script": 0.04
+  },
+  {
+   "at": 14.36,
+   "kind": "hands",
+   "what": "Click Export",
+   "estimate": 2.65,
+   "script": 0.39
+  },
+  {
+   "at": 14.75,
+   "kind": "hands",
+   "what": "Click Render MP4",
+   "estimate": 2.65,
+   "script": 0.7
+  },
+  {
+   "at": 15.45,
+   "kind": "machine",
+   "what": "Film drawn and packed, 1080p",
+   "seconds": 440.45
+  },
+  {
+   "at": 455.96,
+   "kind": "hands",
+   "what": "Click Save MP4",
+   "estimate": 2.65,
+   "script": 0.05
+  },
+  {
+   "at": 456.03,
+   "kind": "hands",
+   "what": "Click Close",
+   "estimate": 2.65,
+   "script": 0.04
+  },
+  {
+   "at": 456.07,
+   "kind": "hands",
+   "what": "Click Save file (keeps the project)",
+   "estimate": 2.65,
+   "script": 0.04
+  }
+ ]
+}

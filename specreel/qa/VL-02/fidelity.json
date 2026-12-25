@@ -1,0 +1,523 @@
+{
+ "decode": {
+  "clean": true,
+  "errors": "",
+  "streams": [
+   {
+    "codec_name": "h264",
+    "profile": "High",
+    "codec_type": "video",
+    "width": 1080,
+    "height": 1920,
+    "pix_fmt": "yuvj420p",
+    "r_frame_rate": "30/1",
+    "nb_read_frames": "450"
+   },
+   {
+    "codec_name": "opus",
+    "codec_type": "audio",
+    "sample_rate": "48000",
+    "channels": 2,
+    "r_frame_rate": "0/0",
+    "nb_read_frames": "751"
+   }
+  ],
+  "format": {
+   "duration": "15.013500",
+   "size": "11704337"
+  },
+  "frames": 450,
+  "evenly_spaced": true,
+  "sound": [
+   "mean_volume: -16.7 dB",
+   "max_volume: -1.5 dB"
+  ]
+ },
+ "cutout": {
+  "size": [
+   2000,
+   2000
+  ],
+  "mean_change_of_255": 1.5,
+  "p99_change": 5.3,
+  "product_kept_pct": 99.11,
+  "background_left_pct": 0.0
+ },
+ "frames": [
+  {
+   "t": 0.5,
+   "matches": 149,
+   "controls": {
+    "speaker-room.jpg": 0,
+    "speaker.jpg": 0,
+    "umbrella.jpg": 0
+   },
+   "points": 166,
+   "points_lost_pct": 29.4,
+   "shape_median_pct": 0.107,
+   "shape_p95_pct": 1.31,
+   "detail": 0.809,
+   "colour": 4.0,
+   "product_height_px": 947
+  },
+  {
+   "t": 1.0,
+   "matches": 171,
+   "controls": {
+    "speaker-room.jpg": 0,
+    "speaker.jpg": 0,
+    "umbrella.jpg": 0
+   },
+   "points": 154,
+   "points_lost_pct": 31.9,
+   "shape_median_pct": 0.101,
+   "shape_p95_pct": 0.819,
+   "detail": 0.726,
+   "colour": 4.6,
+   "product_height_px": 954
+  },
+  {
+   "t": 1.5,
+   "matches": 158,
+   "controls": {
+    "speaker-room.jpg": 0,
+    "speaker.jpg": 0,
+    "umbrella.jpg": 0
+   },
+   "points": 160,
+   "points_lost_pct": 33.6,
+   "shape_median_pct": 0.095,
+   "shape_p95_pct": 1.024,
+   "detail": 0.74,
+   "colour": 4.6,
+   "product_height_px": 960
+  },
+  {
+   "t": 2.0,
+   "matches": 115,
+   "controls": {
+    "speaker-room.jpg": 0,
+    "speaker.jpg": 0,
+    "umbrella.jpg": 0
+   },
+   "points": 165,
+   "points_lost_pct": 34.0,
+   "shape_median_pct": 0.094,
+   "shape_p95_pct": 0.845,
+   "detail": 0.813,
+   "colour": 4.0,
+   "product_height_px": 966
+  },
+  {
+   "t": 2.5,
+   "matches": 150,
+   "controls": {
+    "speaker-room.jpg": 0,
+    "speaker.jpg": 0,
+    "umbrella.jpg": 0
+   },
+   "points": 152,
+   "points_lost_pct": 30.3,
+   "shape_median_pct": 0.076,
+   "shape_p95_pct": 0.86,
+   "detail": 0.809,
+   "colour": 3.9,
+   "product_height_px": 972
+  },
+  {
+   "t": 3.0,
+   "matches": 106,
+   "controls": {
+    "speaker-room.jpg": 0,
+    "speaker.jpg": 0,
+    "umbrella.jpg": 0
+   },
+   "points": 150,
+   "points_lost_pct": 44.9,
+   "shape_median_pct": 0.079,
+   "shape_p95_pct": 0.803,
+   "detail": 0.78,
+   "colour": 5.8,
+   "product_height_px": 987
+  },
+  {
+   "t": 3.5,
+   "matches": 123,
+   "controls": {
+    "speaker-room.jpg": 0,
+    "speaker.jpg": 0,
+    "umbrella.jpg": 0
+   },
+   "points": 135,
+   "points_lost_pct": 40.8,
+   "shape_median_pct": 0.114,
+   "shape_p95_pct": 1.31,
+   "detail": 0.818,
+   "colour": 4.4,
+   "product_height_px": 822
+  },
+  {
+   "t": 4.0,
+   "matches": 102,
+   "controls": {
+    "speaker-room.jpg": 0,
+    "speaker.jpg": 0,
+    "umbrella.jpg": 0
+   },
+   "points": 115,
+   "points_lost_pct": 44.7,
+   "shape_median_pct": 0.159,
+   "shape_p95_pct": 2.053,
+   "detail": 0.797,
+   "colour": 5.3,
+   "product_height_px": 827
+  },
+  {
+   "t": 4.5,
+   "matches": 126,
+   "controls": {
+    "speaker-room.jpg": 0,
+    "speaker.jpg": 0,
+    "umbrella.jpg": 0
+   },
+   "points": 147,
+   "points_lost_pct": 42.4,
+   "shape_median_pct": 0.126,
+   "shape_p95_pct": 1.301,
+   "detail": 0.798,
+   "colour": 4.7,
+   "product_height_px": 831
+  },
+  {
+   "t": 5.0,
+   "matches": 148,
+   "controls": {
+    "speaker-room.jpg": 0,
+    "speaker.jpg": 0,
+    "umbrella.jpg": 0
+   },
+   "points": 137,
+   "points_lost_pct": 38.6,
+   "shape_median_pct": 0.082,
+   "shape_p95_pct": 1.603,
+   "detail": 0.816,
+   "colour": 4.2,
+   "product_height_px": 836
+  },
+  {
+   "t": 5.5,
+   "matches": 118,
+   "controls": {
+    "speaker-room.jpg": 0,
+    "speaker.jpg": 0,
+    "umbrella.jpg": 0
+   },
+   "points": 154,
+   "points_lost_pct": 36.1,
+   "shape_median_pct": 0.122,
+   "shape_p95_pct": 0.934,
+   "detail": 0.836,
+   "colour": 3.9,
+   "product_height_px": 841
+  },
+  {
+   "t": 6.0,
+   "matches": 113,
+   "controls": {
+    "speaker-room.jpg": 0,
+    "speaker.jpg": 0,
+    "umbrella.jpg": 0
+   },
+   "points": 138,
+   "points_lost_pct": 41.3,
+   "shape_median_pct": 0.096,
+   "shape_p95_pct": 0.819,
+   "detail": 0.824,
+   "colour": 4.1,
+   "product_height_px": 846
+  },
+  {
+   "t": 6.5,
+   "matches": 126,
+   "controls": {
+    "speaker-room.jpg": 0,
+    "speaker.jpg": 0,
+    "umbrella.jpg": 0
+   },
+   "points": 129,
+   "points_lost_pct": 38.6,
+   "shape_median_pct": 0.078,
+   "shape_p95_pct": 0.848,
+   "detail": 0.839,
+   "colour": 4.1,
+   "product_height_px": 851
+  },
+  {
+   "t": 7.0,
+   "matches": 22,
+   "controls": {
+    "speaker-room.jpg": 0,
+    "speaker.jpg": 0,
+    "umbrella.jpg": 0
+   },
+   "points": 96,
+   "points_lost_pct": 61.3,
+   "shape_median_pct": 0.253,
+   "shape_p95_pct": 0.916,
+   "detail": 0.718,
+   "colour": 5.7,
+   "product_height_px": 828
+  },
+  {
+   "t": 7.5,
+   "matches": 104,
+   "controls": {
+    "speaker-room.jpg": 0,
+    "speaker.jpg": 0,
+    "umbrella.jpg": 0
+   },
+   "points": 153,
+   "points_lost_pct": 32.6,
+   "shape_median_pct": 0.117,
+   "shape_p95_pct": 0.787,
+   "detail": 0.819,
+   "colour": 4.9,
+   "product_height_px": 832
+  },
+  {
+   "t": 8.0,
+   "matches": 91,
+   "controls": {
+    "speaker-room.jpg": 0,
+    "speaker.jpg": 0,
+    "umbrella.jpg": 0
+   },
+   "points": 141,
+   "points_lost_pct": 36.8,
+   "shape_median_pct": 0.109,
+   "shape_p95_pct": 0.726,
+   "detail": 0.825,
+   "colour": 4.4,
+   "product_height_px": 837
+  },
+  {
+   "t": 8.5,
+   "matches": 134,
+   "controls": {
+    "speaker-room.jpg": 0,
+    "speaker.jpg": 0,
+    "umbrella.jpg": 0
+   },
+   "points": 153,
+   "points_lost_pct": 32.9,
+   "shape_median_pct": 0.163,
+   "shape_p95_pct": 1.199,
+   "detail": 0.831,
+   "colour": 4.5,
+   "product_height_px": 842
+  },
+  {
+   "t": 9.0,
+   "matches": 69,
+   "controls": {
+    "speaker-room.jpg": 0,
+    "speaker.jpg": 0,
+    "umbrella.jpg": 6
+   },
+   "points": 157,
+   "points_lost_pct": 42.5,
+   "shape_median_pct": 0.119,
+   "shape_p95_pct": 0.917,
+   "detail": 0.814,
+   "colour": 5.0,
+   "product_height_px": 831
+  },
+  {
+   "t": 9.5,
+   "matches": 98,
+   "controls": {
+    "speaker-room.jpg": 0,
+    "speaker.jpg": 0,
+    "umbrella.jpg": 0
+   },
+   "points": 163,
+   "points_lost_pct": 36.3,
+   "shape_median_pct": 0.143,
+   "shape_p95_pct": 1.626,
+   "detail": 0.825,
+   "colour": 4.5,
+   "product_height_px": 830
+  },
+  {
+   "t": 10.0,
+   "matches": 80,
+   "controls": {
+    "speaker-room.jpg": 0,
+    "speaker.jpg": 0,
+    "umbrella.jpg": 5
+   },
+   "points": 150,
+   "points_lost_pct": 36.7,
+   "shape_median_pct": 0.116,
+   "shape_p95_pct": 1.269,
+   "detail": 0.826,
+   "colour": 4.4,
+   "product_height_px": 836
+  },
+  {
+   "t": 10.5,
+   "matches": 124,
+   "controls": {
+    "speaker-room.jpg": 0,
+    "speaker.jpg": 0,
+    "umbrella.jpg": 5
+   },
+   "points": 165,
+   "points_lost_pct": 31.8,
+   "shape_median_pct": 0.19,
+   "shape_p95_pct": 1.558,
+   "detail": 0.753,
+   "colour": 4.8,
+   "product_height_px": 840
+  },
+  {
+   "t": 11.0,
+   "matches": 111,
+   "controls": {
+    "speaker-room.jpg": 0,
+    "speaker.jpg": 0,
+    "umbrella.jpg": 0
+   },
+   "points": 157,
+   "points_lost_pct": 35.1,
+   "shape_median_pct": 0.09,
+   "shape_p95_pct": 0.761,
+   "detail": 0.832,
+   "colour": 4.1,
+   "product_height_px": 846
+  },
+  {
+   "t": 11.5,
+   "matches": 118,
+   "controls": {
+    "speaker-room.jpg": 0,
+    "speaker.jpg": 0,
+    "umbrella.jpg": 0
+   },
+   "points": 150,
+   "points_lost_pct": 36.7,
+   "shape_median_pct": 0.109,
+   "shape_p95_pct": 0.98,
+   "detail": 0.828,
+   "colour": 4.4,
+   "product_height_px": 850
+  },
+  {
+   "t": 12.0,
+   "matches": 24,
+   "controls": {
+    "speaker-room.jpg": 4,
+    "speaker.jpg": 0,
+    "umbrella.jpg": 0
+   },
+   "points": 115,
+   "points_lost_pct": 57.2,
+   "shape_median_pct": 0.24,
+   "shape_p95_pct": 0.782,
+   "detail": 0.737,
+   "colour": 5.4,
+   "product_height_px": 812
+  },
+  {
+   "t": 12.5,
+   "matches": 127,
+   "controls": {
+    "speaker-room.jpg": 0,
+    "speaker.jpg": 0,
+    "umbrella.jpg": 0
+   },
+   "points": 159,
+   "points_lost_pct": 38.4,
+   "shape_median_pct": 0.091,
+   "shape_p95_pct": 0.822,
+   "detail": 0.832,
+   "colour": 3.9,
+   "product_height_px": 811
+  },
+  {
+   "t": 13.0,
+   "matches": 115,
+   "controls": {
+    "speaker-room.jpg": 0,
+    "speaker.jpg": 0,
+    "umbrella.jpg": 0
+   },
+   "points": 144,
+   "points_lost_pct": 37.1,
+   "shape_median_pct": 0.092,
+   "shape_p95_pct": 0.798,
+   "detail": 0.824,
+   "colour": 4.5,
+   "product_height_px": 813
+  },
+  {
+   "t": 13.5,
+   "matches": 128,
+   "controls": {
+    "speaker-room.jpg": 0,
+    "speaker.jpg": 0,
+    "umbrella.jpg": 0
+   },
+   "points": 138,
+   "points_lost_pct": 32.7,
+   "shape_median_pct": 0.093,
+   "shape_p95_pct": 1.147,
+   "detail": 0.842,
+   "colour": 3.8,
+   "product_height_px": 817
+  },
+  {
+   "t": 14.0,
+   "matches": 94,
+   "controls": {
+    "speaker-room.jpg": 0,
+    "speaker.jpg": 0,
+    "umbrella.jpg": 5
+   },
+   "points": 149,
+   "points_lost_pct": 37.7,
+   "shape_median_pct": 0.086,
+   "shape_p95_pct": 0.669,
+   "detail": 0.841,
+   "colour": 3.9,
+   "product_height_px": 821
+  },
+  {
+   "t": 14.5,
+   "matches": 118,
+   "controls": {
+    "speaker-room.jpg": 0,
+    "speaker.jpg": 0,
+    "umbrella.jpg": 0
+   },
+   "points": 149,
+   "points_lost_pct": 31.3,
+   "shape_median_pct": 0.101,
+   "shape_p95_pct": 1.204,
+   "detail": 0.846,
+   "colour": 3.9,
+   "product_height_px": 824
+  }
+ ],
+ "summary": {
+  "sampled": 29,
+  "found": 29,
+  "least_matches": 22,
+  "best_control": 6,
+  "shape_median_pct_worst": 0.253,
+  "shape_p95_pct_worst": 2.053,
+  "detail_median": 0.819,
+  "detail_worst": 0.718,
+  "colour_median": 4.4
+ }
+}

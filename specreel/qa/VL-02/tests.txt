@@ -1,0 +1,79 @@
+
+> specreel-studio@2.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /home/user/VentureLab/specreel/studio
+
+
+ Test Files  4 passed (4)
+      Tests  37 passed (37)
+   Start at  22:35:23
+   Duration  15.94s (tests 99%, import 1%, transform 1%)
+
+exit 0
+
+=== npm run smoke
+
+> specreel-studio@2.0.0 smoke
+> node tests/smoke.cjs
+
+Specreel Studio: http://localhost:4690
+Cutout model: light
+Press Ctrl+C to stop.
+ok  nothing can be exported before there is a photo
+ok  a broken file is refused with a reason
+ok  three photos of the same lamp: main and angle cut out, room photo kept whole, small one warned about
+ok  the backdrop really is transparent
+ok  facts copied from a pasted description
+ok  pin placed, and a pin beside the product is pointed out
+ok  directions change the ad, and all eight previews are drawn from this product
+ok  shape and length
+ok  versions give different storyboards
+ok  unproven wording and an invented number are flagged
+ok  undo
+ok  playback
+ok  a stopped export says so and offers no file
+ok  MP4 is real: H.264 720x720, 175 frames, sound opus
+ok  still there after a reload
+ok  project file saved and opened again
+ok  brush changes the cutout
+ok  a customer's brief from the website opens, and its photo is cut out here
+ok  fits a 390 px phone
+ok  no errors, and no request left this computer
+exit 0
+
+=== site/shots.cjs
+ok   tab: nothing wider than the page  820 of 820
+ok   phone: nothing wider than the page  390 of 390
+ok   desk: nothing wider than the page  1440 of 1440
+ok   phone: controls are big enough to tap
+ok   tab: controls are big enough to tap
+ok   desk: controls are big enough to tap
+ok   direction changes the picture
+ok   arrow keys move between directions
+ok   every file the page names exists
+ok   every #link lands somewhere
+ok   phone: player closes
+ok   phone: empty form is refused
+ok   tab: player closes
+ok   tab: empty form is refused
+ok   desk: player closes
+ok   desk: empty form is refused
+ok   phone: the form gives way to the finished brief
+ok   phone: brief file holds the photo and facts  test-lamp-brief.specreel.json
+ok   phone: says so when no address is set
+ok   phone: no script errors or missing files
+ok   phone: no outside requests
+ok   tab: the form gives way to the finished brief
+ok   tab: brief file holds the photo and facts  test-lamp-brief.specreel.json
+ok   tab: says so when no address is set
+ok   tab: no script errors or missing files
+ok   tab: no outside requests
+ok   desk: the form gives way to the finished brief
+ok   desk: brief file holds the photo and facts  test-lamp-brief.specreel.json
+ok   desk: says so when no address is set
+ok   desk: no script errors or missing files
+ok   desk: no outside requests
+all passed
+exit 0
