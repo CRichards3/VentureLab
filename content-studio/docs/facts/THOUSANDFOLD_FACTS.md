@@ -35,7 +35,7 @@ NOAA, NASA, USGS, US Mint, FIFA and Guinness could not be opened from this sessi
 | Compact car | 182.5 in / 4.64 m (Toyota Corolla sedan) | https://www.edmunds.com/toyota/corolla/2026/features-specs | [search] | Kelley Blue Book says 182.3 in. Use "about 15 ft" |
 | Interior door | 80 in / 2.03 m | https://www.bobvila.com/articles/standard-size-for-doors | [search] | Trade guides, not a code |
 | Storey height | 3 m | none returned | [gap] | Assumption; label it |
-| US net interest, FY2026 | $1.05 trillion | https://news.bgov.com/bloomberg-government-news/us-interest-costs-hit-record-1-trillion-risking-debt-snowball | [search] | Year ended 30 Sep 2026; up from $970bn. CRFB rounds to $1.1tn: https://www.crfb.org/blogs/net-interest-totaled-11-trillion-2026. **Gross** interest was $1.36tn (Fortune): do not mix them |
+| US net interest, FY2026 | $1,051,754 million | https://fiscaldata.treasury.gov/static-data/published-reports/mts/MonthlyTreasuryStatement_202609.pdf | [read] | Opened 25 Dec 2026. Year ended 30 Sep 2026; $970,359 million the year before. **Gross** interest was $1,359,953 million. The Congressional Budget Office's "net interest on the public debt", about $1.14tn, is a wider measure [search]. Do not mix them |
 | Rome's founding | traditionally 21 Apr 753 BC | https://en.wikipedia.com/wiki/Rome/foundation | [search] | Varro's date. Tradition, not a proven event |
 | Rome about 712 BC | Numa's traditional reign 715 to 673 BC; Iron Age huts on the Palatine; early wall 730 to 720 BC | https://www.nationalgeographic.com/history/history-magazine/article/ancient-rome-founded-twins-romulus-remus-etruscans and the page above | [search] | Archaeologists disagree on what the finds mean |
 
@@ -64,8 +64,9 @@ $1M a day for 1,000,000 days is 2,737.9 years. Counting back from 24 Dec 2026 gi
 | Cumulus water density | about 0.5 g per m³ | https://www.usgs.gov/water-science-school/science/how-much-does-a-cloud-weigh | [search] | EarthDate prints "5 grams per cubic centimeter": a unit error, ignore it |
 | Average cumulus, 1 km x 1 km | about 1.1 million lb (500,000 kg) of water | https://www.usgs.gov/media/images/how-much-does-a-cloud-weigh | [search] | Assumes 1 km³ |
 | Older USGS figure | 1.003 billion kg / 2.211 billion lb | https://webarchive.library.unt.edu/web/20090305041759/http:/ga.water.usgs.gov/edu/watercycleatmosphere.html | [search] | Our reading: 1.003 kg per m³ is about the density of air, so this is the **whole cloud including its air**, not a rival water figure |
-| Droplet radius and fall speed | 5 to 10 microns; 60 to 120 ft an hour (0.5 to 1 cm/s) | https://www.scientificamerican.com/article/why-do-clouds-float-when/ | [search] | Which result gave this is not certain; check. Stokes' law gives 0.3 to 1.2 cm/s |
-| Updraft in small cumulus | about 2 to 5 m/s | https://cloudatlas.wmo.int/en/cumulus-humilis.html | [search] | WMO |
+| Droplet size | about 0.02 mm across | https://www.weather.gov/media/zhu/ZHU_Training_Page/clouds/cloud_precipitation/cloud_precipitation.pdf | [read] | National Weather Service training page, opened 25 Dec 2026 |
+| Fall speed at that size | 1.2 cm/s | https://geo.libretexts.org/Bookshelves/Meteorology_and_Climate_Science/Practical_Meteorology_(Stull)/07%3A_Precipitation_Processes/7.06%3A_Collision_and_Collection | [read] | Worked example, 10 micron radius |
+| Updraft in small cumulus | about 2 to 5 m/s "may be encountered" | https://cloudatlas.wmo.int/en/cumulus-humilis.html | [read] | WMO, opened 25 Dec 2026. An upper range. One radar study of small sea clouds found about 0.35 m/s on average |
 | Cumulus base height | 1,200 to 6,500 ft (370 to 2,000 m) | https://metoffice.gov.uk/learning/clouds/low-level-clouds/cumulus | [search] | About 1 km is a fair picture |
 | Cumulus size | "forced" fair-weather cumuli are typically under 300 m thick | https://armgov.stg.arm.gov/research/highlights/630 | [search] | **Conflict with the 1 km cube.** Small puffs are far lighter |
 | New US vehicle weight | 4,354 lb (model year 2024); 4,441 lb (2025, preliminary) | https://www.epa.gov/system/files/documents/2026-02/420r26001.pdf | [read] | EPA-420-R-26-001. **Includes 300 lb of load**, so about 4,054 lb empty |
@@ -155,14 +156,14 @@ Reserve: all Earth's water as one ball about 860 miles across, and all its lakes
 
 | Figure | Value | Source | Status |
 |---|---|---|---|
-| One light-day from Earth | 18 Nov 2026, 16.09 billion miles (25.9 billion km) | https://svs.gsfc.nasa.gov/15120 and https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/ | [search]; [calc] agrees |
-| Message time | about a day each way | same | [search] |
+| One light-day from Earth | 18 Nov 2026, about 16.1 billion miles (25.9 billion km) | https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/ and https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/ | [read] 25 Dec 2026 |
+| Message time | about a day each way on that date | same | [read] |
 | Transmitter | 22 W (JPL), 23 W (another JPL account), 20 W (some outlets) | https://www.jpl.nasa.gov/images/pia17047-voyager-signal-spotted-by-earth-radio-telescopes/ | [search] |
 | Watch-battery comparison, 160 bits a second | not confirmed | | Do not use |
 | Light time, planets in one line | Moon 1.28 s, Mars 4.4 min, Jupiter 35, Saturn 71, Neptune 242 | standard mean distances, not opened | [calc] |
-| Nearest star | 4.24 light-years, 1,549 light-days | standard value, not opened | [calc] |
+| Nearest star beyond the Sun | Proxima Centauri, about 4.24 light-years, 1,549 light-days | NASA light-day page, above | [read]; light-days [calc] |
 
 ## Open before publishing
 1. Pilot: FIFA pitch size and note thickness at source. Any use of the Karman line, Earth's radius, a 40 ft bus or a 3 m storey needs a source first.
-2. Cloud: open the USGS page, and name the source for droplet fall speed.
+2. Cloud: open the USGS page. It refused our automated visit.
 3. Ocean: open the NOAA depth, light and pressure pages; settle the sperm whale figure; check the category of the 137 m free dive.

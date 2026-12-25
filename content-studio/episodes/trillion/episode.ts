@@ -20,7 +20,7 @@ export const episode: Episode = {
     { at: 45.6, to: 49.0, say: 'A trillion passes the space station. And keeps going.' },
     { at: 50.4, to: 53.7, say: 'To finish spending it today, at a million a day,', show: 'To finish spending it today, at $1 million a day,' },
     { at: 53.8, to: 57.3, say: 'you’d have had to start in seven hundred and twelve BC.', show: 'you’d have had to start in 712 BC.' },
-    { at: 58.4, to: 63.2, say: 'In twenty twenty-six, the US government paid more than that, just in interest.', show: 'In 2026, the US government paid more than that, just in interest.' },
+    { at: 58.4, to: 63.2, say: 'In fiscal twenty twenty-six, the US government paid more than a trillion in net interest.', show: 'In fiscal 2026, the US government paid more than $1 trillion in net interest.' },
   ],
   beats: [
     { t0: 0, t1: 7.7, name: 'Eighty years', picture: 'The sun wheels over a growing city. A tower of cash loses less than one layer.' },

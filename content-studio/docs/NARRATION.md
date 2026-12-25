@@ -32,7 +32,7 @@ npm run studio -- voice coffee ~/Desktop/coffee-lines
 ```
 The tool cleans the sound, moves each line to its place, tightens lines that run a little long, lowers the music under your voice, sets the loudness and times the captions to your reading. For another opening add `--v guess`.
 
-It never changes your recording. It works in a new temporary folder, and it refuses a recording kept inside `out/`, because exports write over that folder.
+It never changes your recording. It works in a new temporary folder, and it refuses a recording kept inside that film's own `out/` folder, because exports write there.
 
 It stops, exports nothing and names the line if it finds the wrong number of lines, or if your voice would run past the end of the picture. A line that is only a little long moves the next one later, and it tells you which.
 

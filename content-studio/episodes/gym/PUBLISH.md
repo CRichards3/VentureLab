@@ -9,9 +9,9 @@ Shop Math, episode 2. 45 seconds, 1080 × 1920, 30 fps.
 
 ## Descriptions
 **YouTube Shorts**
-> An average Planet Fitness club has about 7,260 members and, by building-code math, room for about 400 at once. If only those 400 joined, each would have to pay $272 a month to bring in the same money.
+> An average Planet Fitness club has about 7,260 members. Take 400 as the most who fit at once, and even 18 gyms would leave 60 people waiting. If only 400 people joined, each would have to pay $272 a month to bring in the same money.
 >
-> Members per club is 21.5 million members divided by 2,962 clubs (September 2026). Attendance is the US average for all gyms, not this chain. The money assumes everyone has the $15 plan. Not made with or approved by Planet Fitness.
+> Members per club is 21.5 million members divided by 2,962 clubs (September 2026). The 400 is an illustration: 20,000 square feet at 50 square feet a person, not a posted limit. Attendance is the US average for all gyms, not this chain, and it is a different four in five each day. The money assumes everyone has the $15 plan. Not made with or approved by Planet Fitness.
 >
 > #gym #business #membership
 
@@ -21,7 +21,7 @@ Shop Math, episode 2. 45 seconds, 1080 × 1920, 30 fps.
 **Instagram Reels**
 > 7,260 members.
 > 400 places.
-> $15 only works because most people stay home.
+> $15 works because we don't all turn up at once.
 > #gym #smallbusiness #moneyfacts
 
 ## Pinned comment
@@ -32,7 +32,7 @@ First choice: *"Honest answers only: how many times did you go last month?"*
 |---|---|---|
 | `gym-thumbnail-1-line.jpg` | 7,260 paid / room for 400 | The mismatch in one picture. **Start here.** |
 | `gym-thumbnail-2-price.jpg` | $15 or $272? | Two prices for one thing. |
-| `gym-thumbnail-3-empty.jpg` | Everyone paid | Eighteen near-empty rooms. |
+| `gym-thumbnail-3-empty.jpg` | Everyone paid | Eighteen rooms on an average day. |
 
 ## Openings to test
 | Version | First line | Best guess at when it wins |

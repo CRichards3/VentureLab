@@ -3,8 +3,8 @@ export const MEMBERS_ALL = 21.5e6, CLUBS = 2962;             // SEARCH: Planet F
 export const MEMBERS = 7260;                                 // CALC: 21.5M / 2,962 = 7,259
 export const PRICE = 15;                                     // SEARCH: cheapest plan, "from $15" a month, December 2026
 export const AREA = 20000, PER_PERSON = 50;                  // SEARCH: typical club, sq ft; building-code allowance for exercise rooms, sq ft
-export const ROOM = AREA / PER_PERSON;                       // CALC: 400 people at once
-export const BUILDINGS = MEMBERS / ROOM;                     // CALC: 18.15
+export const ROOM = AREA / PER_PERSON;                       // ILLUSTRATIVE: 400 people at once. Not a posted limit
+export const GYMS = Math.floor(MEMBERS / ROOM), WAITING = MEMBERS - GYMS * ROOM;   // CALC: 18 full gyms hold 7,200 and leave 60
 export const DAYS_A_YEAR = 78.5, DAILY = DAYS_A_YEAR / 365;  // SEARCH: average US gym member, 2024, all gyms. 21.5% on an average day
 export const GAP = .61;                                      // ASSUMPTION: one person every two feet
 export const LINE_MILES = (MEMBERS - ROOM) * GAP / 1609.34;  // CALC: 2.6 miles

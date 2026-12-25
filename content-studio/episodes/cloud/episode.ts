@@ -4,15 +4,15 @@ export const T = { slip: 3.9, out: 6.5, squeeze: 11.0, cube: 13.2, micro: 15.2, 
 export const episode: Episode = {
   id: 'cloud', channel: 'thousandfold', title: 'What a cloud weighs', duration: T.end, fps: 30,
   lines: [
-    { at: .1, to: 3.4, say: 'A cloud weighs as much as two hundred and fifty cars.', show: 'A cloud weighs as much as 250 cars.' },
+    { at: .1, to: 3.4, say: 'One cloud’s water droplets can outweigh two hundred and fifty cars.', show: 'One cloud’s water droplets can outweigh 250 cars.' },
     { at: 3.9, to: 6.2, say: 'So why doesn’t it fall on you?' },
-    { at: 6.8, to: 10.6, say: 'One this size holds more than a million pounds of water.', show: 'One this size holds more than 1 million pounds of water.' },
+    { at: 6.8, to: 10.6, say: 'One this size holds more than a million pounds of droplets.', show: 'One this size holds more than 1 million pounds of droplets.' },
     { at: 11.0, to: 14.8, say: 'Squeeze it all out, and you get a cube, twenty-six feet tall.', show: 'Squeeze it all out, and you get a cube, 26 feet tall.' },
     { at: 15.3, to: 18.5, say: 'But up there, it’s broken into droplets, thinner than a hair.' },
     { at: 18.8, to: 21.7, say: 'They fall less than half an inch a second.' },
-    { at: 22.0, to: 25.7, say: 'And the air beneath them is rising, hundreds of times faster.' },
+    { at: 22.0, to: 25.7, say: 'And the air around them can rise hundreds of times faster.' },
     { at: 26.0, to: 27.9, say: 'Here’s the strange part.' },
-    { at: 28.1, to: 32.0, say: 'The air in a cloud weighs two thousand times more than the water.', show: 'The air in a cloud weighs 2,000 times more than the water.' },
+    { at: 28.1, to: 32.0, say: 'The air in this cloud weighs two thousand times more than the droplets.', show: 'The air in this cloud weighs 2,000 times more than the droplets.' },
     { at: 32.5, to: 37.4, say: 'Rain out the entire cloud, and the ground gets a film thinner than a credit card.' },
     { at: 37.6, to: 39.2, say: 'And a thunderstorm?' },
     { at: 39.5, to: 42.6, say: 'A big one can hold two thousand of these.', show: 'A big one can hold 2,000 of these.' },
@@ -29,7 +29,7 @@ export const episode: Episode = {
     { t0: 43, t1: 48.5, name: 'Look up', picture: 'Back on the street. The cloud overhead turns back into cars.' },
   ],
   openings: [
-    { id: 'fall', name: 'It should fall', hook: 'This cloud holds a million pounds of water.', until: 6.5, why: 'The cloud drops towards the street, stops, and floats back up. For viewers who like a plain question.', lines: [{ at: .1, to: 2.9, say: 'This cloud holds a million pounds of water.', show: 'This cloud holds 1 million pounds of water.' }, { at: 3.3, to: 6.0, say: 'So why is it still up there?' }] },
+    { id: 'fall', name: 'It should fall', hook: 'This cloud holds a million pounds of water droplets.', until: 6.5, why: 'The cloud drops towards the street, stops, and floats back up. For viewers who like a plain question.', lines: [{ at: .1, to: 2.9, say: 'This cloud holds a million pounds of water droplets.', show: 'This cloud holds 1 million pounds of water droplets.' }, { at: 3.3, to: 6.0, say: 'So why is it still up there?' }] },
   ],
   cues(v) {
     const c: Cue[] = v === 'main' ? [{ t: 0, kind: 'boom', gain: .5 }, { t: .3, kind: 'wind', len: 6, gain: .4 }, { t: T.slip, kind: 'fall', len: .5, gain: .7 }, { t: T.slip + .45, kind: 'thud', gain: .9 }, { t: T.slip + .5, kind: 'rustle', gain: .5, len: 1 }] : [{ t: 0, kind: 'wind', len: 7, gain: .5 }, { t: 0, kind: 'fall', len: 1.1, gain: .7 }, { t: 1.12, kind: 'boom', gain: .9 }, { t: 3.2, kind: 'whoosh', gain: .8 }];

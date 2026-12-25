@@ -18,7 +18,7 @@ export const episode: Episode = {
     { at: 35.2, to: 38.4, say: 'Then Voyager answers, with about the power of a fridge light.' },
     { at: 38.7, to: 41.0, say: 'And you wait another day.' },
     { at: 41.8, to: 45.0, say: 'Nothing we’ve built has ever gone further.' },
-    { at: 45.6, to: 50.6, say: 'But the nearest star is more than fifteen hundred times further still.', show: 'But the nearest star is more than 1,500 times further still.' },
+    { at: 45.6, to: 50.6, say: 'But the nearest star beyond the Sun is more than fifteen hundred times further still.', show: 'But the nearest star beyond the Sun is more than 1,500 times further still.' },
     { at: 51.6, to: 55.4, say: 'So, if you only got one word, what would you send?' },
   ],
   beats: [

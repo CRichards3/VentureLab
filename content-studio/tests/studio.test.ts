@@ -3,6 +3,10 @@ import * as C from '../episodes/coffee/facts.ts';
 import { episode as coffee, LAND } from '../episodes/coffee/episode.ts';
 import * as T from '../episodes/trillion/facts.ts';
 import { episode as trillion } from '../episodes/trillion/episode.ts';
+import * as Ci from '../episodes/cinema/facts.ts';
+import * as Cl from '../episodes/cloud/facts.ts';
+import * as G from '../episodes/gym/facts.ts';
+import * as V from '../episodes/voyager/facts.ts';
 import { chunks, linesFor, scriptIssues, srt, type Episode } from '../src/studio/episode.ts';
 import { follow, smooth, spring } from '../src/studio/motion.ts';
 
@@ -12,6 +16,8 @@ describe('coffee: every number shown or spoken', () => {
   it('bills', () => { expect(C.MONTH).toBe(20560); expect(C.DAY).toBeCloseTo(685.33, 2); expect(C.CUM).toEqual([57, 221, 232, 247, 260]); });
   it('break-even falls on cup 260, not before', () => { expect(C.balance(200)).toBeCloseTo(-157.33, 2); expect(C.balance(259)).toBeCloseTo(-1.57, 2); expect(C.balance(260)).toBeCloseTo(1.07, 2); });
   it('owner', () => expect(C.WITH_OWNER).toBe(323));
+  it('rounding the card fee does not change either answer', () => { const left = C.PRICE - C.GOODS - (C.PRICE * C.FEE_PCT + C.FEE_FIXED); expect(Math.ceil(C.DAY / left)).toBe(260); expect(Math.ceil((C.MONTH + C.OWNER) / C.DAYS / left)).toBe(323); });
+  it('the month needs 7,788, and 260 a day sells 7,800', () => { expect(Math.ceil(C.MONTH / C.LEFT)).toBe(7788); expect(C.BREAK_EVEN * C.DAYS).toBe(7800); });
   it('the wall is full exactly at break-even', () => expect(C.COLS * C.ROWS).toBe(C.BREAK_EVEN));
   it('cups land in order', () => { for (let i = 1; i < LAND.length; i++) expect(LAND[i]).toBeGreaterThanOrEqual(LAND[i - 1] - .16); });
   it('claims in the pinned comment', () => { const f = (p: number) => Math.ceil(C.DAY / (p - C.GOODS - Math.round((p * .026 + .15) * 100) / 100)); expect(f(3.94)).toBe(246); });
@@ -23,6 +29,12 @@ describe('trillion: every number shown or spoken', () => {
   it('field', () => { expect(T.onPitch(1e9) * 1000).toBeCloseTo(1.58, 2); expect(T.onPitch(1e9)).toBeGreaterThan(T.PENNY.t); expect(T.onPitch(1e12)).toBeCloseTo(1.58, 2); });
   it('stacks', () => { expect(T.stack(1e9)).toBeCloseTo(1092, 0); expect(T.stack(1e9)).toBeGreaterThan(T.BURJ); expect(T.stack(1e12)).toBeGreaterThan(T.ISS); });
   it('712 BC', () => { const y = Math.floor(2026.98 - T.YEARS); expect(1 - y).toBe(T.START_BC); });
+});
+describe('the other films: every number shown or spoken', () => {
+  it('gym', () => { expect(G.ROOM).toBe(400); expect(G.GYMS).toBe(18); expect(G.WAITING).toBe(60); expect(G.MEMBERS_ALL / G.CLUBS).toBeCloseTo(7258.6, 1); expect(G.MONTH).toBe(108_900); expect(Math.floor(G.ALONE)).toBe(272); expect(G.LINE_MILES).toBeCloseTo(2.6, 1); });
+  it('cinema, from the raw company figures', () => { expect(Ci.TICKET_CHECK).toBe(Ci.TICKET); expect(Ci.SNACKS_CHECK).toBe(Ci.SNACKS); expect(Ci.LEFT_T).toBe(6.28); expect(Ci.LEFT_S).toBe(6.13); expect(Ci.LOSS_EACH).toBe(2.88); expect(Math.round(12.09 * .519 * 100) / 100).toBe(6.27); });
+  it('cloud', () => { expect(Cl.CARS).toBeGreaterThan(250); expect(Cl.LB).toBeGreaterThan(1e6); expect(Cl.CUBE / .3048).toBeCloseTo(26, 0); expect(Cl.AIR).toBeGreaterThan(2000); expect(Cl.UP[0] / .012).toBeGreaterThan(150); expect(Cl.STORM).toBe(2000); });
+  it('voyager', () => { expect(V.MILES_BN).toBeCloseTo(16.1, 1); expect(V.STAR_DAYS).toBeGreaterThan(1500); });
 });
 describe.each(all.map(e => [e.id, e] as const))('%s', (_, e) => {
   const vs = ['main', ...e.openings.map(o => o.id)];

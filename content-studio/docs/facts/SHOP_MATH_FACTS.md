@@ -123,9 +123,9 @@ VERIFIED = matches a dated source (search level only). IN RANGE = our choice, in
 
 | Line | Now | Recommended | Label | Why |
 |---|---|---|---|---|
-| Price | $3.79 | **$3.79**, dated October 2026 | VERIFIED | November is $3.80; that moves the answer from 260 to 259 |
+| Price | $3.79 | **$3.79**, dated October 2026 | VERIFIED, opened 25 Dec 2026 | November is $3.80; that moves the answer from 260 to 259 |
 | Beans, milk, cup | $0.90 | **$0.90** | IN RANGE | $0.75 to $1.50 published; our parts sum to $0.62 to $0.75 before milk and waste |
-| Card fee | $0.11 | **$0.25** | VERIFIED rate | 2.6% + $0.15. **Must change** |
+| Card fee | $0.11 | **$0.25** | VERIFIED rate, opened 25 Dec 2026 | 2.6% + $0.15 on Square's Free plan |
 | Left per cup | $2.78 | **$2.64** | [calc] | |
 | Rent | $4,500 | **$4,500** | IN RANGE | Above the one "average" found ($3,500) |
 | Wages | $12,960 | **$12,960** | Rate IN RANGE, hours HYPOTHETICAL | Two people, 12 hours, 30 days, $18 loaded |
@@ -196,9 +196,9 @@ for n,x in [('rent',4500),('wages',12960),('power',900),('ins+repairs',1200),('e
 | Members vs capacity | 6,500 members, about 300 people at once | https://www.npr.org/sections/money/2014/12/30/373996649/why-we-sign-up-for-gym-memberships | Dec 2014 | [search] | Medium. Old |
 | Exercise-room occupant load | **50 gross sq ft per person** | https://lawfilesext.leg.wa.gov/Law/WACArchive/2024/htm/WAC%20%2051%20-%2054A%20CHAPTER/WAC%20%2051%20-%2054A-1004.htm | adopted 2024 | [search] | Strong. State adoption of IBC Table 1004.5; local rules vary |
 | Code load for 20,000 sq ft | **400 people** | 20,000 / 50 | | [calc] | Simplified: treats the whole club as exercise room. It sizes exits; it is not a posted limit |
-| Members per code place | about **18 to 1** | 7,260 / 400 | | [calc] | The clean modern version of NPR's 6,500 vs 300 |
+| Members per code place | about **18 to 1** | 7,260 / 400 | | [calc] | 18 full gyms hold 7,200 and leave 60 waiting |
 
-**Safest hook:** "About 7,260 members. Room for about 400." It uses current company totals plus building code and needs no no-show claim. At the national average (78.5 days a year) those members would make about 1,560 visits a day [calc], so the honest point is that visits spread over the day and many members rarely come. How rarely, at this chain today, was not found.
+**Safest hook:** "About 7,260 members. Room for about 400." It uses current company totals plus building code and needs no no-show claim. At the national average (78.5 days a year) those members would make about 1,560 visits a day [calc], so the honest point is that visits spread over the day and different people are missing each day. An average day does not show who never comes. How rarely, at this chain today, was not found.
 
 ---
 
@@ -206,19 +206,19 @@ for n,x in [('rent',4500),('wages',12960),('power',900),('ins+repairs',1200),('e
 
 | Figure (full year 2025) | AMC | Cinemark | How solid |
 |---|---|---|---|
-| Average ticket, whole company | **$12.09** | **$8.00** (US **$10.52**) | Strong for Cinemark, medium for AMC (press summaries) |
+| Average ticket, whole company | **$12.09** | **$8.00** (US **$10.52**) | Strong. AMC opened 25 Dec 2026 |
 | Food and drink per patron | **$7.62** | **$6.36** (US **$8.30**) | same |
-| Attendance | 219 million | 193.0 million | same |
-| Admissions revenue | $2,652.8M | $1,544.7M | AMC from a secondary site |
+| Attendance | 219.412 million | 193.0 million | same |
+| Admissions revenue | $2,652.8M | $1,544.7M | Strong. AMC opened |
 | Food and drink revenue | $1,671.3M | $1,227.2M | same |
 | Film cost | $1,275.2M | $877.0M (includes advertising) | Strong |
 | Food and drink cost | $327.0M | $240.5M | Strong |
 | **Film cost, share of tickets** | **48.1%**; US **51.2%** | **56.8%** [calc]; US about 58.0% [calc] | Medium |
 | **Goods cost, share of food sales** | **19.6%**; US **18.1%** | **19.6%** [calc]; US **18.9%** | Medium |
-| Left per patron, ticket after film | $6.28 [calc] | $3.46 [calc] | |
+| Left per patron, ticket after film | $6.28 [calc] from raw figures; $6.27 from the rounded $12.09 × 51.9% | $3.46 [calc] | |
 | Left per patron, food after goods | $6.13 [calc] | $5.11 [calc] | |
 
-All [search]. Sources:
+All Cinemark figures, and AMC's US percentages, are [search]. AMC's company totals are [read]: [Form 8-K, 23 February 2026](https://investor.amctheatres.com/sec-filings/all-sec-filings/content/0001411579-26-000018/0001411579-26-000018.pdf), opened 25 December 2026. Net loss $632.4M ÷ 219.412M = $2.88 a visitor (not $2.89, which came from dividing by 219M). Other sources, from search:
 - AMC 10-K, filed 23 Feb 2026: https://www.sec.gov/Archives/edgar/data/1411579/000141157926000016/amc-20251231x10k.htm
 - AMC per-patron figures: https://finance.yahoo.com/news/amc-entertainment-holdings-inc-q4-133000625.html (unattributed)
 - AMC revenue split and US percentages: https://filmgrail.com/blog/how-do-movie-theaters-make-money/ (unattributed)
@@ -244,7 +244,7 @@ Neither chain publishes a popcorn-only cost. Prefer the audited line: "Of every 
 
 ## Open the page before publishing
 
-1. AMC 10-K: consolidated and US percentages, and per-patron figures.
+1. AMC 10-K: US percentages. (Company totals were read in the 8-K; the SEC site refused our automated visit.)
 2. Cinemark 10-K: US film rental share (ours is derived).
 3. Planet Fitness FDD Item 19: revenue, wages and rent lines.
 4. Square fee page: 2.6% + $0.15.
