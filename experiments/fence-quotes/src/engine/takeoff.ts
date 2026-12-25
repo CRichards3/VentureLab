@@ -191,10 +191,11 @@ export function takeoff(site: Site, option: FenceOption, book: PriceBook, rates:
     if (sp.orderDetail) gateLeaves(); else push('Gates', 'cl-leaf', w, [`${plural(leaves.length, 'gate leaf', 'gate leaves')}, ${num(w)} ft of width in total.`]);
     if (sp.orderDetail && (sp.brace ?? sp.heightFt >= 8)) push('Fence', 'cl-brace', ends, ['One brace rail with a truss rod at each end of every pull of mesh, to stop the end posts leaning.']);
     if (sp.orderDetail && g > 25) { const rolls = Math.floor(g / 50 + 1e-9), over = g - rolls * 50; if (rolls > 0 && over > 0.05 && over / g < 0.03) issues.push({ level: 'warn', code: 'roll-over', message: `This fence is ${fmtFt(over)} longer than ${plural(rolls, 'whole roll')} of mesh, so the list has one more. Mesh stretches a little: ask the yard whether ${rolls} would do, or shorten the plan.` }); }
-    push('Gates', 'cl-gatehw', leaves.length, ['One hinge set per leaf.']);
   }
+  // One set of hinges per leaf, whatever the fence: a pool job swaps the standard set, it never adds to it.
   if (sp.poolGate) push('Gates', 'gate-hinges-self', leaves.length, ['One self-closing hinge pair per leaf, because this fence is around a pool.']);
-  else if (sp.kind !== 'chainlink') push('Gates', 'gate-hinges', leaves.length, ['One hinge pair per leaf.']);
+  else if (sp.kind === 'chainlink') push('Gates', 'cl-gatehw', leaves.length, ['One hinge set per leaf.']);
+  else push('Gates', 'gate-hinges', leaves.length, ['One hinge pair per leaf.']);
   push('Gates', sp.poolGate ? 'gate-latch-pool' : 'gate-latch', layout.gates.length, [sp.poolGate ? 'One self-latching pool latch per gate.' : 'One latch per gate.']);
   push('Gates', 'gate-drop', doubles, ['One drop rod per double gate, to hold the fixed leaf.']);
 

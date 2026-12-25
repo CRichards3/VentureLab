@@ -8,7 +8,7 @@
     "typecheck": "tsc --noEmit",
     "build": "tsc --noEmit && vite build && vite build -c vite.yard.config.ts && vite build -c vite.yard.config.ts --mode engine",
     "test": "vitest run",
-    "smoke": "node tests/smoke.cjs && node tests/smoke-yard.cjs",
+    "smoke": "node tests/smoke.cjs && node tests/smoke-yard.cjs && node tests/smoke-pool.cjs",
     "samples": "vitest run --config vitest.samples.config.ts",
     "dev:yard": "vite -c vite.yard.config.ts",
     "build:yard": "tsc --noEmit && vite build -c vite.yard.config.ts && vite build -c vite.yard.config.ts --mode engine",

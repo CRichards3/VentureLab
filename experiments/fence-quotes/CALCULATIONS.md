@@ -17,7 +17,7 @@ Rules come from makers' guides and industry specifications, read mostly as searc
 | **Panels** | One per bay. A bay narrower than a panel is a cut panel | Panel width |
 | **Chain link** | Mesh in whole 50 ft rolls. Top rail in 21 ft lengths, each losing 6 in where they join. One tension bar per end of each pull. Bands: one a foot of height, less one. Ties: one a foot of height on line posts, one every 18 in on the rail | Yes |
 | **Braces** | Chain link at 8 ft and over, or when the yard turns them on | Yes |
-| **Gates** | Opening comes out of the fence. Each side gets a gate post, unless it shares a corner post. Hinges and latch per leaf, with drop rod for doubles. Vinyl leaves are never stretched to fit | Hardware |
+| **Gates** | Opening comes out of the fence. Each side gets a gate post, unless it shares a corner post. One set of hinges per leaf and one latch per gate, with a drop rod for doubles. Around a pool, self-closing hinges and a pool latch replace the standard ones; they are never added to them. Vinyl leaves are never stretched to fit | Hardware |
 | **Fasteners** | Counted from rails and boards, in whole boxes | Box size comes from the list |
 | **Slope** | Lengths are along the ground. Boards are counted on level distance. Racked panels get a warning, then a stop, at the maker's limit | Limit |
 
