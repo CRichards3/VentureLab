@@ -28,6 +28,7 @@ export function drawCaption(h: Hud, list: Chunk[], t: number, s: CaptionStyle) {
   h.font(st); const sp = c.measureText(' ').width, wd = words.map(w => c.measureText(w.w).width), rows: number[][] = [[]]; let rw = 0; words.forEach((_, i) => { if (rw && rw + wd[i] > max) { rows.push([]); rw = 0; } rows[rows.length - 1].push(i); rw += wd[i] + sp; });
   const lh = s.size * 1.08, cx = (SAFE.left + SAFE.right) / 2, y0 = s.y - (rows.length - 1) * lh / 2; let hot = 0; words.forEach((w, i) => { if (t >= w.t) hot = i; });
   c.save(); c.globalAlpha = .4 + .6 * pop; const z = .94 + .06 * pop; c.translate(cx, s.y); c.scale(z, z); c.translate(-cx, -s.y);
+  const own = h.boxes.length;
   rows.forEach((r, ri) => { const tot = r.reduce((a, i) => a + wd[i], 0) + sp * (r.length - 1); let x = cx - tot / 2; const y = y0 + ri * lh; for (const i of r) { h.text(words[i].w, x, y, { ...st, color: i === hot ? s.hot : '#fff', stroke: 'rgba(12,14,18,.86)', strokeW: s.size * .2, shadow: .35, free: true }); x += wd[i] + sp; } });
-  c.restore(); h.boxes.push({ text: 'CAPTION ' + words.map(w => w.w).join(' '), x: cx - max / 2, y: y0 - s.size * .8, w: max, h: lh * rows.length, free: false });
+  c.restore(); h.boxes.length = own; h.boxes.push({ text: 'CAPTION ' + words.map(w => w.w).join(' '), x: cx - max / 2, y: y0 - s.size * .8, w: max, h: lh * rows.length, free: false });
 }

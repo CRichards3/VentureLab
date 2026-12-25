@@ -208,7 +208,7 @@ export default async function make(stage: Stage): Promise<Shoot> {
   function depthMark(h: Hud, k: number) { if (k > 0) ruler(h, [PX + 19.05, 0, EZ + .02], [PX + 19.05, onPitch(1e12), EZ + .02], k, '1.58 m', 1); }
   function spaceMarks(h: Hud, t: number, a: number) {
     const u = t - C.space, H = stack(1e12) * smooth(prog(u, .1, 2.9)); big(h, Math.round(Math.max(18e4, H) / 1000).toLocaleString('en-US') + ' km', 440, a * prog(u, .3, .6)); note(h, '$1 trillion, one stack of $100 bills', 512, a * prog(u, .5, .8));
-    const k1 = prog(u, 1.7, 2.1), [ix, iy] = stage.toScreen(KX + stage.lens.focus * .085, ISS / 1e4, 0); if (k1 > 0) { h.text('space station', ix, iy + 92, { align: 'center', ...head, size: 48, stretch: 'semi-condensed', alpha: k1, free: true }); h.text('400 km', ix, iy + 138, { align: 'center', ...sub, size: 40, alpha: k1, free: true }); }
+    const k1 = prog(u, 1.7, 2.1), [ix, iy] = stage.toScreen(KX + stage.lens.focus * .085, ISS / 1e4, 0); if (k1 > 0) { h.text('space station', ix, iy - 150, { align: 'center', ...head, size: 48, stretch: 'semi-condensed', alpha: k1, free: true }); h.text('400 km', ix, iy - 104, { align: 'center', ...sub, size: 40, alpha: k1, free: true }); }
     const k2 = prog(u, 3.0, 3.4), [tx, ty] = stage.toScreen(KX, stack(1e12) / 1e4, 0); if (k2 > 0) { h.text('1,092 km', tx + 40, ty + 34, { ...head, size: 58, stretch: 'semi-condensed', color: YELLOW, alpha: k2, free: true }); } h.text('Heights to scale. Widths and the station are not.', 86, 564, { ...sub, size: 34, alpha: prog(u, .9, 1.2) });
   }
   return { pose, overlay, samples: 8 };
