@@ -1,12 +1,12 @@
 # Venture Lab review board
 
-**Third review · 2026-12-25 06:23 UTC** · [Prior review](https://github.com/CRichards3/VentureLab/blob/8d50b69306025d3a9644016b1e747377f3d5aa6b/docs/venture-lab/STATUS.md) · Manager branch `codex/venture-manager` · [main base](https://github.com/CRichards3/VentureLab/commit/9a3eb9b1616ba7887fb915c6b57c514789928d81) `9a3eb9b` for all three.
+**Fourth review · 2026-12-25 14:51 UTC** · [Prior review](https://github.com/CRichards3/VentureLab/blob/5ca4b2bdea813dff0d4f032449e5f3c55b009254/docs/venture-lab/STATUS.md) · Manager branch `codex/venture-manager` · [main base](https://github.com/CRichards3/VentureLab/commit/9a3eb9b1616ba7887fb915c6b57c514789928d81) `9a3eb9b` for all three.
 
-Each owner is an existing Claude Code session. All three branches have delivered briefings and review artifacts. Only Video Studio advanced since the last review (nine commits). Git cannot confirm session termination or files delivered outside Git. No open PRs at review.
+Each owner is an existing Claude Code session. All three branches have delivered briefings and review artifacts. Only Video Studio advanced since the last review (seven commits). Git cannot confirm session termination or files delivered outside Git. No open PRs at review.
 
 | ID | Owner | Branch | Reviewed | Expected report |
 |---|---|---|---|---|
-| VL-01 | Video Studio | `claude/vigilant-dirac-4vhau9` | `3fe0c48` | `VIDEO_STUDIO_MORNING_BRIEFING.md` |
+| VL-01 | Video Studio | `claude/vigilant-dirac-4vhau9` | `89ba3d8` | `VIDEO_STUDIO_MORNING_BRIEFING.md` |
 | VL-02 | Specreel | `claude/awesome-ptolemy-benje4` | `3b93a3e` | `SPECREEL_MORNING_BRIEFING.md` |
 | VL-03 | Startup Validation | `claude/focused-dirac-8hrfna` | `fcdf2f3` | `STARTUP_VALIDATION_MORNING_BRIEFING.md` |
 
@@ -32,16 +32,13 @@ Scope covers `specreel/`, `experiments/product-video/` and the report. **Accept 
 
 Hold expansion. The two masters archives (`specreel-ads.zip`, `specreel-ads-other-shapes.zip`, 21 reported films) remain unverified. Repeat photo-to-download with the same product throughout. The current test mixes a lamp and speaker. Email configuration is blank. Verify credits, rights and Mac export before fulfillment. The $149 service model estimates $9/hour for a one-off order including acquisition. No merchant demand demonstrated by the 50 leads.
 
-### VL-01 · [Video Studio](https://github.com/CRichards3/VentureLab/blob/3fe0c4879286c5cded6c4cba6000cb03f7fa0bca/content-studio/VIDEO_STUDIO_MORNING_BRIEFING.md) · six review cuts delivered
+### VL-01 · [Video Studio](https://github.com/CRichards3/VentureLab/blob/89ba3d842e4b2d3b32ee658ab0f5a671a4501ace/content-studio/VIDEO_STUDIO_MORNING_BRIEFING.md) · revised six films delivered
 
-**Hold publication.** Cinema, Trillion, Cloud and Voyager join Coffee and Gym. The studio build and 87 tests passed. All six captioned cuts decoded in full with audio at 1080×1920, 30 fps. Checked timing for 14 subtitle files, matching script presence and 18 thumbnails. The seven reported archives with clean and alternate exports remain unverified. Narration, human listening, primary sources, rights and the under-30-minute Mac workflow remain open.
+**VL-01-QA returned. Use the revised files.** All six review MP4s changed. Coffee now labels owner pay before tax. The workbook distinguishes 7,788 monthly cups from 7,800 at 260 per day. Verified the example by recalculation. Gym leaves 60 people outside. Cinema reconciles the food and drink comparison. Trillion, Cloud and Voyager have updated sources or wording. Voice import now protects inputs and rejects an overlong ending.
 
-**VL-01-QA · ready to send.** Proposed owner is the existing Studio session on its branch at `3fe0c48`, limited to `content-studio/`. Correct Coffee first to test interest in the workbook. Deliver an updated review MP4, workbook, scripts, QA and briefing. Rerun studio tests and full decode. Check one narrated export on a phone and time the work before increasing volume. No new episodes.
-
-- Protect recordings. [Voice import](https://github.com/CRichards3/VentureLab/blob/3fe0c4879286c5cded6c4cba6000cb03f7fa0bca/content-studio/tools/studio.mjs#L64-L80) clears its scratch directory before reading input and can trim an overlong ending. Keep originals outside `out/`. Test input preservation and reject truncation.
-- Coffee shows the correct 260 cups for bills and 323/day with $5,000 monthly owner pay. Correct “take home” to “before tax.” In `workbook/Break-Even-Workbook.xlsx`, distinguish 7,788 monthly minimum cups from 7,800 at a steady daily target in Answers D14–D16. Retest with changed payroll and days.
-- Gym shows 7,260 members but claims 18 gyms at 400 places each would hold everyone. At 13 seconds use “Even 18 gyms would leave 60 people waiting.” Update the visual, captions and script. Label 400 as an assumption. Separate simultaneous capacity from daily attendance.
-- Cinema needs a food-and-drink comparison and reconciliation of $6.27 versus $6.28 against the filing. Check Trillion's fiscal data, specify water droplets in Cloud and date Voyager's signal time with NASA.
+- Independent checks covered six stream headers, 14 subtitle timelines and script files, 18 thumbnails and 102 passing Studio tests including recording protection. Excluded the full synthetic export test from this rerun. The seven replacement archives reported outside Git remain unverified.
+- **Next step** is a private Coffee viewing and one timed narration trial using the [Mac checklist](https://github.com/CRichards3/VentureLab/blob/89ba3d842e4b2d3b32ee658ab0f5a671a4501ace/content-studio/docs/MAC_CHECKLIST.md). Check phone audio and whether owner time stays under 30 minutes. Hold publication pending voice, human playback, source and rights checks. Gym membership and Cloud water content still need direct verification.
+- **Instagram pilot** — trialled three local tools from [Instagram Agent Skill](https://github.com/Jakeschincariol/instagram-agent-skill). Use timing and caption previews as editorial checks. No installation or account connection. Coffee's current reveal ends at 4.3 seconds. Test “Two hundred coffees sold. Still losing money.” at about 2.5 seconds if needed. The hook score changed 13 points with number formatting alone. After approved release, evaluate three-second retention, sends per reach, workbook clicks and sales at seven days. Keep results separate by channel.
 
 ## Resume on the next push or delivery
 
