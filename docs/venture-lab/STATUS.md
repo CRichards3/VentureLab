@@ -55,7 +55,11 @@ For production, pair the original cue file and full WAV with the corresponding c
 
 ## Batch 02 · private cuts · 2026-12-26 UTC
 
-All four new exports passed full decode and listening checks. All are vertical 1080 × 1920 at 30 fps with captions. Cloud (48.5 s, 13 cues) and Voyager (57 s, 16 cues) retain the Studio 4a15356 encoded picture tracks. The two original animated mysteries use a recurring character, bespoke scenes and separate effects. Review package, audio, scripts and private rebuild files remain outside Git. No account setup, scheduling or release authorized.
+All four new exports passed full decode and listening checks. All are vertical 1080 × 1920 at 30 fps with captions. Cloud (48.5 s, 13 cues) and Voyager (57 s, 16 cues) retain the Studio 4a15356 encoded picture tracks. The two original animated mysteries use a recurring character, bespoke scenes and separate effects. Review package, audio, scripts and private rebuild files remain outside Git. Scheduling and release remain unapproved.
+
+## Fiction profiles · registration pending
+
+The owner approved a name and authorized dedicated Instagram, YouTube and TikTok profiles. The private kit includes an avatar, logo, banner, watermark, three episode covers and profile copy. All three signup pages were inaccessible in the cloud browser. No handles verified or accounts created. Owner signup is the next step. Keep the name and candidate handles out of public Git until secured.
 
 ## Next work · proposed, not dispatched
 
