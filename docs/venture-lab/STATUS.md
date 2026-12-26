@@ -2,7 +2,7 @@
 
 **Follow-up review · 2026-12-26 UTC** · [Prior board](https://github.com/CRichards3/VentureLab/blob/9625c40/docs/venture-lab/STATUS.md) · Manager branch `codex/venture-manager` · [main base](https://github.com/CRichards3/VentureLab/commit/9a3eb9b1616ba7887fb915c6b57c514789928d81) `9a3eb9b` for all three.
 
-All three follow-up deliveries are in Git. No open pull requests at review. Session shutdown and work outside Git are unverified. No new assignments dispatched. Prepare a small audience test and customer interviews before expanding production.
+All three previous follow-up deliveries are in Git. The owner confirmed dispatch of the three [current Studio assignments](#active-studio-work). A push shows a checkpoint. Completion requires review of a specific commit. No open PRs at last check.
 
 | ID | Owner | Branch | Reviewed | Expected report |
 |---|---|---|---|---|
@@ -66,16 +66,32 @@ The owner approved a name and authorized dedicated Instagram, YouTube and TikTok
 - The owner selected opening B for episode 01 (SHA-256 prefix `41dec3b4d257f8d3`). Preserve A for comparison. Episodes 04 and 05 are rendered at 1080 × 1920, 30 fps, with narration, effects, captions and individual covers. Full decode, voice and sampled picture checks passed for 22 and 24 seconds respectively. Private checksums begin `c4bacdad3164b799` and `d39ce1e9dd43e135`. Owner liked both concepts. Cuts 02–05 need review. Account setup deferred by owner. No publication or scheduling approved.
 - **VL-01-SOURCES delivered.** Studio advanced from 4a15356 to 53a6f94 with three documentation files only. The worker identifies script and picture fixes. Hold Cloud and Voyager pending corrections, review and new exports. The instant answer is hypothetical. The cloud scenario requires qualified water content and a supported storm comparison. No independent verification of the external pages in this pass.
 
-## Next work · proposed, not dispatched
+## Active Studio work
 
-1. **Fiction.** Review four cuts. Start with the selected pilot. Test five self-contained releases and consider one connected pair, each with an independent payoff. Track equal-age completion, follows per thousand views, shares and production time. Keep private creative materials out of public Git.
-2. **Parallel Studio assignments** are prepared for three fresh Claude Code sessions at 53a6f94. Scope each to its own directory under `content-studio/experiments/`. No shared files, credentials, media exports, posting or merges. Return SHA, reproduction commands, tests and limitations. Confirm dispatch and new heads before review.
+All three sessions dispatched. Each owns only its directory under `content-studio/experiments/`. The shared Studio base is [53a6f94](https://github.com/CRichards3/VentureLab/commit/53a6f94a3f97177d6a8c698a60aa169714179db4). The Reviewed column marks the last inspected head. Read the decisions below for acceptance.
 
-| Task | Suggested branch | Directory | Acceptance |
-|---|---|---|---|
-| VL-02-QA | claude/vl02-short-qa | short-qa | Offline MP4, audio, captions and overlay checks with failure fixtures |
-| VL-01-RIG | claude/vl01-character | character-motion | Six-second motion proof, deterministic poses and foot drift checks |
-| VL-03-STORY | claude/vl03-story | story-room | Local beat sheets, continuity tests, six standalone and two paired examples |
+| Task | Branch | Base | Directory | Reviewed |
+|---|---|---|---|---|
+| VL-01-RIG | claude/vl01-character | 53a6f94 | character-motion | 329344f |
+| VL-02-QA | claude/vl02-short-qa | 53a6f94 | short-qa | pending |
+| VL-03-STORY | claude/vl03-story | 53a6f94 | story-room | pending |
+
+### Decisions and feedback
+
+- **VL-01-RIG** · [329344f](https://github.com/CRichards3/VentureLab/compare/53a6f94...329344f) · Accepted as an isolated prototype. All 23 paths in scope. Manager reran 47 tests successfully, measured 0.0046 px maximum painted drift over 604 samples and reviewed the contact sheet. Independently rendered and decoded all 180 frames at 1080 × 1920. Retain the skin interface. Check sleeve occlusion and hand contact with a production skin before integration. No further worker changes requested at this head.
+- **VL-02-QA** · Awaiting first visible push. Verify full decode, audio and timing failures, safe area evidence, skipped checks and input preservation using synthetic fixtures.
+- **VL-03-STORY** · Awaiting first visible push. Check six standalone and two paired examples, deterministic constraints and continuity errors. Judge the part-two stories independently.
+- **Fiction** · Review four cuts. Test five self-contained releases before deciding on a connected pair. Measure equal-age completion, follows per thousand views, shares and production time. Keep creative material private.
+
+### Git handoff
+
+The current prompts allow branch pushes. Those are sufficient. No need to change active tasks. Use the workflow below for future assignments with PR permission.
+
+1. Worker pushes an early checkpoint. Open one draft PR per task against the assigned parent branch. For this batch the parent is `claude/vigilant-dirac-4vhau9`, pinned at `53a6f94`. If it moves, compare to the recorded base and flag drift before integration. Keep worker commits on the assigned branch.
+2. Title the PR with the task ID. Keep the description current with scope, latest progress, open blockers, test commands and results, limitations and next action. Keep durable run instructions in the task README. If PR access is missing, use a short section there for handoff. No duplicate report or shared file edits.
+3. Manager runs `python3 docs/venture-lab/review.py` and checks [open PRs](https://github.com/CRichards3/VentureLab/pulls) at review time. Inspect each new SHA, test in isolation, record a decision here and, when authorized, leave actionable feedback in the PR. Include severity, path, reproduction, expected fix and retest. Use this board for branch-only reviews. No automatic polling or agent wake-up.
+4. Worker checks review threads, PR conversation and this board before resuming and before final handoff. Read without merging via `git fetch origin codex/venture-manager && git show FETCH_HEAD:docs/venture-lab/STATUS.md`. Reply with the fix SHA and test result or explain remaining disagreement. Push corrections to the same branch. Review each new SHA. Ready for review does not authorize merging.
+5. Keep public handoffs sanitized. No private links, credentials, customer data, private media or unreleased branding. Owner retains merge and release decisions.
 
 ### Other projects on hold
 
