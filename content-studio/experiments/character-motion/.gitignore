@@ -1,0 +1,10 @@
+# Renders, frame sequences and local environments stay out of the repository.
+out/
+frames/
+.venv/
+__pycache__/
+.pytest_cache/
+*.mp4
+*.png
+# The one image that is kept.
+!/contact-sheet.png
