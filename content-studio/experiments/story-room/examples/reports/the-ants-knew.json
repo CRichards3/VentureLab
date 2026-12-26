@@ -1,0 +1,764 @@
+{
+  "made_by": "story-room",
+  "id": "the-ants-knew",
+  "title": "The Ants Knew",
+  "pair": null,
+  "part": null,
+  "stage": "story",
+  "summary": {
+    "spoken_words": 26,
+    "estimated_runtime_seconds": 26.4,
+    "first_frame_action": "Ants march in single file across a white tablecloth towards a towering strawberry cake.",
+    "muted_viewing_clue": "Ants refuse a cake as big as a house and fight over a crumb.",
+    "payoff": "The cake is foam under icing. The only real slice was the judge's, and the ants had eyes for nothing but its crumb.",
+    "last_to_first_loop": {
+      "last_frame": "Ants stream off the judge's shoe and away across the white tablecloth.",
+      "why": "The marching ants are no longer scenery. They are walking away from a fake."
+    },
+    "required_props": [
+      {
+        "id": "ants",
+        "look": "One black dotted line that behaves like a single creature",
+        "beats": [
+          "hook",
+          "crumb",
+          "moustache"
+        ]
+      },
+      {
+        "id": "cake",
+        "look": "Three tiers, strawberries, one slice missing beside a little JUDGE flag",
+        "beats": [
+          "hook",
+          "crumb",
+          "squeak",
+          "foam"
+        ]
+      },
+      {
+        "id": "crumb",
+        "look": "One pink crumb on a plate",
+        "beats": [
+          "crumb"
+        ]
+      },
+      {
+        "id": "knife",
+        "look": "Long cake knife",
+        "beats": [
+          "choice",
+          "squeak"
+        ]
+      }
+    ],
+    "scenes": [
+      {
+        "id": "tent",
+        "look": "White tablecloth, bunting, sunlight through canvas",
+        "beats": [
+          "hook",
+          "crumb",
+          "choice",
+          "squeak",
+          "foam",
+          "moustache"
+        ],
+        "reuse": "Any fair, wedding or market story. Swap the table top."
+      }
+    ],
+    "production_effort": {
+      "points": 35,
+      "band": "medium",
+      "why": [
+        {
+          "what": "beats",
+          "count": 6,
+          "each": 1,
+          "points": 6
+        },
+        {
+          "what": "scenes to build",
+          "count": 1,
+          "each": 3,
+          "points": 3
+        },
+        {
+          "what": "characters on screen",
+          "count": 3,
+          "each": 2,
+          "points": 6
+        },
+        {
+          "what": "voices",
+          "count": 3,
+          "each": 1,
+          "points": 3
+        },
+        {
+          "what": "props",
+          "count": 4,
+          "each": 1,
+          "points": 4
+        },
+        {
+          "what": "prop changes to animate",
+          "count": 5,
+          "each": 1,
+          "points": 5
+        },
+        {
+          "what": "special: animal",
+          "count": 1,
+          "each": 3,
+          "points": 3
+        },
+        {
+          "what": "special: crowd",
+          "count": 1,
+          "each": 3,
+          "points": 3
+        },
+        {
+          "what": "special: particles",
+          "count": 1,
+          "each": 2,
+          "points": 2
+        }
+      ]
+    }
+  },
+  "measured": {
+    "spoken_words": 26,
+    "on_screen_words": 1,
+    "runtime": 26.4,
+    "runtime_fast_read": 26.4,
+    "runtime_slow_read": 26.4,
+    "speech": 10.0,
+    "no_speech": 16.4,
+    "talk_share": 0.38,
+    "pace": 2.6,
+    "beats": [
+      {
+        "beat": "hook",
+        "words": 5,
+        "speech": 1.92,
+        "talk": 2.37,
+        "picture": 3.8,
+        "reading": 0.0,
+        "seconds": 3.8,
+        "starts": 0.0
+      },
+      {
+        "beat": "crumb",
+        "words": 4,
+        "speech": 1.54,
+        "talk": 2.29,
+        "picture": 5,
+        "reading": 0.35,
+        "seconds": 5,
+        "starts": 3.8
+      },
+      {
+        "beat": "choice",
+        "words": 9,
+        "speech": 3.46,
+        "talk": 4.36,
+        "picture": 5,
+        "reading": 0.0,
+        "seconds": 5,
+        "starts": 8.8
+      },
+      {
+        "beat": "squeak",
+        "words": 0,
+        "speech": 0.0,
+        "talk": 0.0,
+        "picture": 4,
+        "reading": 0.0,
+        "seconds": 4,
+        "starts": 13.8
+      },
+      {
+        "beat": "foam",
+        "words": 6,
+        "speech": 2.31,
+        "talk": 3.06,
+        "picture": 4.8,
+        "reading": 0.0,
+        "seconds": 4.8,
+        "starts": 17.8
+      },
+      {
+        "beat": "moustache",
+        "words": 2,
+        "speech": 0.77,
+        "talk": 1.32,
+        "picture": 3.8,
+        "reading": 0.0,
+        "seconds": 3.8,
+        "starts": 22.6
+      }
+    ]
+  },
+  "clues_before_the_reveal": [
+    {
+      "fact": "Ants walk around the cake without touching it",
+      "seen_in": [
+        "hook"
+      ]
+    },
+    {
+      "fact": "The same ants swarm a real crumb",
+      "seen_in": [
+        "crumb"
+      ]
+    },
+    {
+      "fact": "The missing slice was the one flagged for the judge",
+      "seen_in": [
+        "crumb"
+      ]
+    }
+  ],
+  "continuity": {
+    "timeline": [
+      {
+        "at": 0,
+        "beat": "hook",
+        "scene": "tent",
+        "who": [
+          "champion"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 1,
+        "beat": "crumb",
+        "scene": "tent",
+        "who": [
+          "wren",
+          "champion"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 2,
+        "beat": "choice",
+        "scene": "tent",
+        "who": [
+          "wren",
+          "champion",
+          "judge"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 3,
+        "beat": "squeak",
+        "scene": "tent",
+        "who": [
+          "wren"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 4,
+        "beat": "foam",
+        "scene": "tent",
+        "who": [
+          "wren",
+          "champion"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 5,
+        "beat": "moustache",
+        "scene": "tent",
+        "who": [
+          "judge"
+        ],
+        "time_cue": ""
+      }
+    ],
+    "props": {
+      "ants": [
+        {
+          "at": 0,
+          "beat": "hook",
+          "is": "marching"
+        },
+        {
+          "at": 1,
+          "beat": "crumb",
+          "is": "marching",
+          "becomes": "swarming the crumb"
+        },
+        {
+          "at": 5,
+          "beat": "moustache",
+          "is": "swarming the crumb",
+          "becomes": "marching"
+        }
+      ],
+      "cake": [
+        {
+          "at": 0,
+          "beat": "hook",
+          "is": "one slice missing"
+        },
+        {
+          "at": 1,
+          "beat": "crumb",
+          "is": "one slice missing"
+        },
+        {
+          "at": 3,
+          "beat": "squeak",
+          "is": "one slice missing",
+          "becomes": "cut open"
+        },
+        {
+          "at": 4,
+          "beat": "foam",
+          "is": "cut open"
+        }
+      ],
+      "crumb": [
+        {
+          "at": 1,
+          "beat": "crumb",
+          "is": "on the plate"
+        }
+      ],
+      "knife": [
+        {
+          "at": 2,
+          "beat": "choice",
+          "is": "beside the cake",
+          "becomes": "in Wren's hand"
+        },
+        {
+          "at": 3,
+          "beat": "squeak",
+          "is": "in Wren's hand",
+          "becomes": "stuck in the cake"
+        }
+      ]
+    },
+    "known_from_the_start": {
+      "champion": [
+        "Everything left of the cake is foam under icing"
+      ],
+      "judge": [
+        "The judge ate the slice early"
+      ]
+    },
+    "learned": {
+      "wren": [
+        {
+          "at": 1,
+          "beat": "crumb",
+          "learns": "Ants walk around the cake without touching it"
+        },
+        {
+          "at": 1,
+          "beat": "crumb",
+          "learns": "The same ants swarm a real crumb"
+        },
+        {
+          "at": 4,
+          "beat": "foam",
+          "learns": "Everything left of the cake is foam under icing"
+        }
+      ]
+    },
+    "never_learns_the_reveal": [
+      {
+        "who": "judge",
+        "never_learns": "Everything left of the cake is foam under icing"
+      }
+    ]
+  },
+  "findings": [],
+  "opinions": [
+    {
+      "by": "The AI that wrote it (not an audience)",
+      "scores": {
+        "surprise": {
+          "score": 4,
+          "why": "The hunt for a thief hides the question of whether there was a cake at all."
+        },
+        "fair_clue": {
+          "score": 5,
+          "why": "The ants refuse the cake in the very first shot."
+        },
+        "feeling": {
+          "score": 3,
+          "why": "Funny, but nobody in it changes except by being caught."
+        },
+        "clear_muted": {
+          "score": 5,
+          "why": "Ants, knife, foam beads and a strawberry moustache need no words."
+        },
+        "second_watch": {
+          "score": 4,
+          "why": "The opening parade becomes the ants' verdict once you know."
+        }
+      }
+    }
+  ],
+  "review_prompts": [
+    "Show a friend only the first 4 seconds, with no sound. What do they want to know next? You want it to be about: The champion's giant strawberry cake has been robbed of one slice, and every ant in the tent walks straight past what is left.",
+    "Stop just before the reveal (foam). Can they guess it? If everyone can, the clue in hook, crumb is too loud. If nobody accepts it afterwards, it is too quiet.",
+    "Does the choice cost something you can see? Instead of searching for the thief, a child decides to cut the cake and share it.",
+    "Put the last frame (moustache) beside the first (hook). Do shape, direction of movement and light match?",
+    "Does it remind you of an existing film, book or series? The tool only compares drafts with each other."
+  ],
+  "story": {
+    "title": "The Ants Knew",
+    "premise": "The champion's giant strawberry cake has been robbed of one slice, and every ant in the tent walks straight past what is left.",
+    "visual_clue": "A line of ants splits around the cake like water round a rock, then swarms a single crumb.",
+    "choice": "Instead of searching for the thief, a child decides to cut the cake and share it.",
+    "consequence": "The knife squeaks, sticks, and white beads float out of the cake.",
+    "payoff": "The cake is foam under icing. The only real slice was the judge's, and the ants had eyes for nothing but its crumb.",
+    "id": "the-ants-knew",
+    "setting": "Cake tent at a village fair, hot afternoon",
+    "told_by": "Voices in the tent",
+    "shape": "evidence_first",
+    "first_frame": "Ants march in single file across a white tablecloth towards a towering strawberry cake.",
+    "muted_clue": "Ants refuse a cake as big as a house and fight over a crumb.",
+    "note": "",
+    "emotion": {
+      "from": "outrage",
+      "to": "glee"
+    },
+    "twist": {
+      "mechanism": "The victim is the cheat",
+      "how": "Everyone hunts for whoever robbed the champion. The theft matters only because it removed the one real slice."
+    },
+    "loop": {
+      "last_frame": "Ants stream off the judge's shoe and away across the white tablecloth.",
+      "why": "The marching ants are no longer scenery. They are walking away from a fake."
+    },
+    "facts": {
+      "ants-avoid-cake": "Ants walk around the cake without touching it",
+      "ants-want-crumb": "The same ants swarm a real crumb",
+      "slice-was-judges": "The missing slice was the one flagged for the judge",
+      "cake-is-foam": "Everything left of the cake is foam under icing",
+      "judge-ate-it": "The judge ate the slice early"
+    },
+    "cast": {
+      "champion": {
+        "name": "The champion",
+        "look": "Tall hat, sash crowded with old rosettes",
+        "knows": [
+          "cake-is-foam"
+        ]
+      },
+      "wren": {
+        "name": "Wren",
+        "look": "Small, sunhat too big, always crouching",
+        "knows": []
+      },
+      "judge": {
+        "name": "The judge",
+        "look": "Clipboard, magnificent white moustache",
+        "knows": [
+          "judge-ate-it"
+        ]
+      }
+    },
+    "props": {
+      "cake": {
+        "look": "Three tiers, strawberries, one slice missing beside a little JUDGE flag",
+        "start": "one slice missing"
+      },
+      "ants": {
+        "look": "One black dotted line that behaves like a single creature",
+        "start": "marching"
+      },
+      "crumb": {
+        "look": "One pink crumb on a plate",
+        "start": "on the plate"
+      },
+      "knife": {
+        "look": "Long cake knife",
+        "start": "beside the cake"
+      }
+    },
+    "scenes": {
+      "tent": {
+        "look": "White tablecloth, bunting, sunlight through canvas",
+        "reuse": "Any fair, wedding or market story. Swap the table top."
+      }
+    },
+    "beats": [
+      {
+        "id": "hook",
+        "action": "Close on ants marching to the cake. They part around it without a sniff. Behind them the champion's hands fly up.",
+        "role": "hook",
+        "time_cue": "",
+        "text": "",
+        "scene": "tent",
+        "at": 0,
+        "hold": 3.8,
+        "pause": 0.2,
+        "cast": [
+          "champion"
+        ],
+        "seen": [
+          "ants-avoid-cake"
+        ],
+        "heard": [],
+        "special": [
+          "animal"
+        ],
+        "say": [
+          {
+            "who": "champion",
+            "line": "Thief! Somebody stole a slice!",
+            "off": false
+          }
+        ],
+        "learns": {},
+        "uses": {},
+        "props": {
+          "ants": {
+            "is": "marching",
+            "becomes": "",
+            "offscreen": ""
+          },
+          "cake": {
+            "is": "one slice missing",
+            "becomes": "",
+            "offscreen": ""
+          }
+        }
+      },
+      {
+        "id": "crumb",
+        "action": "Low angle beside Wren. The line closes up behind the cake and mobs one pink crumb on a plate. Above, the champion jabs at the gap, where a little JUDGE flag still stands.",
+        "role": "clue",
+        "time_cue": "",
+        "text": "JUDGE",
+        "scene": "tent",
+        "at": 1,
+        "hold": 5,
+        "pause": 0.5,
+        "cast": [
+          "wren",
+          "champion"
+        ],
+        "seen": [
+          "ants-want-crumb",
+          "slice-was-judges"
+        ],
+        "heard": [],
+        "special": [
+          "animal"
+        ],
+        "say": [
+          {
+            "who": "champion",
+            "line": "The judge's own slice!",
+            "off": false
+          }
+        ],
+        "learns": {
+          "wren": [
+            "ants-avoid-cake",
+            "ants-want-crumb"
+          ]
+        },
+        "uses": {},
+        "props": {
+          "ants": {
+            "is": "marching",
+            "becomes": "swarming the crumb",
+            "offscreen": ""
+          },
+          "crumb": {
+            "is": "on the plate",
+            "becomes": "",
+            "offscreen": ""
+          },
+          "cake": {
+            "is": "one slice missing",
+            "becomes": "",
+            "offscreen": ""
+          }
+        }
+      },
+      {
+        "id": "choice",
+        "action": "Grown-ups turn out each other's pockets. Wren looks at the ants, then picks up the knife. The champion lunges across the table.",
+        "role": "choice",
+        "time_cue": "",
+        "text": "",
+        "scene": "tent",
+        "at": 2,
+        "hold": 5,
+        "pause": 0.4,
+        "cast": [
+          "wren",
+          "champion",
+          "judge"
+        ],
+        "seen": [],
+        "heard": [],
+        "special": [
+          "crowd"
+        ],
+        "say": [
+          {
+            "who": "wren",
+            "line": "Let's all have some, then.",
+            "off": false
+          },
+          {
+            "who": "champion",
+            "line": "No! Not the cake!",
+            "off": false
+          }
+        ],
+        "learns": {},
+        "uses": {
+          "wren": [
+            "ants-avoid-cake"
+          ],
+          "champion": [
+            "cake-is-foam"
+          ]
+        },
+        "props": {
+          "knife": {
+            "is": "beside the cake",
+            "becomes": "in Wren's hand",
+            "offscreen": ""
+          }
+        }
+      },
+      {
+        "id": "squeak",
+        "action": "The knife goes in with a squeak and stops. White beads puff out and drift down like snow. One lands on an ant. The ant shrugs it off.",
+        "role": "consequence",
+        "time_cue": "",
+        "text": "",
+        "scene": "tent",
+        "at": 3,
+        "hold": 4,
+        "pause": 0,
+        "cast": [
+          "wren"
+        ],
+        "seen": [],
+        "heard": [],
+        "special": [
+          "particles",
+          "animal"
+        ],
+        "say": [],
+        "learns": {},
+        "uses": {},
+        "props": {
+          "knife": {
+            "is": "in Wren's hand",
+            "becomes": "stuck in the cake",
+            "offscreen": ""
+          },
+          "cake": {
+            "is": "one slice missing",
+            "becomes": "cut open",
+            "offscreen": ""
+          }
+        }
+      },
+      {
+        "id": "foam",
+        "action": "Wren hauls out a wedge: a skin of icing on solid white foam. Beads settle on every rosette on the champion's sash.",
+        "role": "reveal",
+        "time_cue": "",
+        "text": "",
+        "scene": "tent",
+        "at": 4,
+        "hold": 4.8,
+        "pause": 0.5,
+        "cast": [
+          "wren",
+          "champion"
+        ],
+        "seen": [
+          "cake-is-foam"
+        ],
+        "heard": [],
+        "special": [
+          "particles"
+        ],
+        "say": [
+          {
+            "who": "wren",
+            "line": "There was only ever one slice.",
+            "off": false
+          }
+        ],
+        "learns": {
+          "wren": [
+            "cake-is-foam"
+          ]
+        },
+        "uses": {},
+        "props": {
+          "cake": {
+            "is": "cut open",
+            "becomes": "",
+            "offscreen": ""
+          }
+        }
+      },
+      {
+        "id": "moustache",
+        "action": "Everyone turns. The judge dabs strawberry from the moustache. The ants have found the judge's shoe, and file off across the cloth.",
+        "role": "tag",
+        "time_cue": "",
+        "text": "",
+        "scene": "tent",
+        "at": 5,
+        "hold": 3.8,
+        "pause": 0.3,
+        "cast": [
+          "judge"
+        ],
+        "seen": [
+          "judge-ate-it"
+        ],
+        "heard": [],
+        "special": [
+          "animal"
+        ],
+        "say": [
+          {
+            "who": "judge",
+            "line": "Delicious, though.",
+            "off": false
+          }
+        ],
+        "learns": {},
+        "uses": {},
+        "props": {
+          "ants": {
+            "is": "swarming the crumb",
+            "becomes": "marching",
+            "offscreen": ""
+          }
+        }
+      }
+    ],
+    "reveal": "cake-is-foam",
+    "reveal_needs": [
+      "ants-avoid-cake",
+      "ants-want-crumb",
+      "slice-was-judges"
+    ]
+  }
+}

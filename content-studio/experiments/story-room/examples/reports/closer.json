@@ -1,0 +1,953 @@
+{
+  "made_by": "story-room",
+  "id": "closer",
+  "title": "Closer",
+  "pair": "the-snowman-is-closer",
+  "part": 1,
+  "stage": "story",
+  "summary": {
+    "spoken_words": 10,
+    "estimated_runtime_seconds": 28.0,
+    "first_frame_action": "A hand rips a curtain open.",
+    "muted_viewing_clue": "The rolling pencil and the hut's ski-like runners. Same window, bigger snowman.",
+    "payoff": "Two long grooves run downhill to the hut's runners. The snowman never moved. The hut has been sliding towards it, as the pencil kept saying, and it stands at the edge of a crevasse.",
+    "last_to_first_loop": {
+      "last_frame": "She smiles at the snowman and pulls the curtain shut.",
+      "why": "When it is ripped open again, the snowman is far off and we know which of them is about to move."
+    },
+    "required_props": [
+      {
+        "id": "curtain",
+        "look": "Heavy striped curtain on rings",
+        "beats": [
+          "morning-one",
+          "morning-two",
+          "morning-three",
+          "mitten"
+        ]
+      },
+      {
+        "id": "snowman",
+        "look": "Human height, twig arms spread wide, one red mitten",
+        "beats": [
+          "morning-one",
+          "axe",
+          "morning-three",
+          "grooves"
+        ]
+      },
+      {
+        "id": "hut",
+        "look": "Small yellow-windowed hut on wooden runners, chimney smoking",
+        "beats": [
+          "morning-one",
+          "morning-two",
+          "morning-three",
+          "grooves"
+        ]
+      },
+      {
+        "id": "pencil",
+        "look": "Yellow pencil stub",
+        "beats": [
+          "pencil",
+          "morning-two"
+        ]
+      },
+      {
+        "id": "radio",
+        "look": "Radio with a coiled handset",
+        "beats": [
+          "axe"
+        ]
+      },
+      {
+        "id": "axe",
+        "look": "Ice axe with a striped handle",
+        "beats": [
+          "axe",
+          "morning-three"
+        ]
+      },
+      {
+        "id": "rope",
+        "look": "Old mooring rope, frayed end",
+        "beats": [
+          "mitten"
+        ]
+      },
+      {
+        "id": "peg-mitten",
+        "look": "The other red mitten",
+        "beats": [
+          "mitten"
+        ]
+      }
+    ],
+    "scenes": [
+      {
+        "id": "hut-inside",
+        "look": "Bunk, desk, one square window in the middle of frame",
+        "beats": [
+          "morning-one",
+          "pencil",
+          "morning-two",
+          "morning-three",
+          "mitten"
+        ],
+        "reuse": "Ship's cabin, sleeper train or lift. The square window is the whole set."
+      },
+      {
+        "id": "slope",
+        "look": "White glacier under a big sky, falling gently to one blue crack",
+        "beats": [
+          "axe",
+          "grooves"
+        ],
+        "reuse": "Any snow or desert journey. Day, dusk and fog are colour changes."
+      }
+    ],
+    "production_effort": {
+      "points": 35,
+      "band": "medium",
+      "why": [
+        {
+          "what": "beats",
+          "count": 7,
+          "each": 1,
+          "points": 7
+        },
+        {
+          "what": "scenes to build",
+          "count": 2,
+          "each": 3,
+          "points": 6
+        },
+        {
+          "what": "characters on screen",
+          "count": 1,
+          "each": 2,
+          "points": 2
+        },
+        {
+          "what": "voices",
+          "count": 1,
+          "each": 1,
+          "points": 1
+        },
+        {
+          "what": "props",
+          "count": 8,
+          "each": 1,
+          "points": 8
+        },
+        {
+          "what": "prop changes to animate",
+          "count": 9,
+          "each": 1,
+          "points": 9
+        },
+        {
+          "what": "special: cloth",
+          "count": 1,
+          "each": 2,
+          "points": 2
+        }
+      ]
+    }
+  },
+  "measured": {
+    "spoken_words": 10,
+    "on_screen_words": 0,
+    "runtime": 28.0,
+    "runtime_fast_read": 28.0,
+    "runtime_slow_read": 28.0,
+    "speech": 3.85,
+    "no_speech": 24.15,
+    "talk_share": 0.14,
+    "pace": 2.6,
+    "beats": [
+      {
+        "beat": "morning-one",
+        "words": 4,
+        "speech": 1.54,
+        "talk": 2.19,
+        "picture": 3.8,
+        "reading": 0.0,
+        "seconds": 3.8,
+        "starts": 0.0
+      },
+      {
+        "beat": "pencil",
+        "words": 0,
+        "speech": 0.0,
+        "talk": 0.0,
+        "picture": 3.8,
+        "reading": 0.0,
+        "seconds": 3.8,
+        "starts": 3.8
+      },
+      {
+        "beat": "morning-two",
+        "words": 1,
+        "speech": 0.38,
+        "talk": 1.03,
+        "picture": 3,
+        "reading": 0.0,
+        "seconds": 3,
+        "starts": 7.6
+      },
+      {
+        "beat": "axe",
+        "words": 0,
+        "speech": 0.0,
+        "talk": 0.0,
+        "picture": 4.8,
+        "reading": 0.0,
+        "seconds": 4.8,
+        "starts": 10.6
+      },
+      {
+        "beat": "morning-three",
+        "words": 0,
+        "speech": 0.0,
+        "talk": 0.0,
+        "picture": 2.8,
+        "reading": 0.0,
+        "seconds": 2.8,
+        "starts": 15.4
+      },
+      {
+        "beat": "grooves",
+        "words": 5,
+        "speech": 1.92,
+        "talk": 2.77,
+        "picture": 5.4,
+        "reading": 0.0,
+        "seconds": 5.4,
+        "starts": 18.2
+      },
+      {
+        "beat": "mitten",
+        "words": 0,
+        "speech": 0.0,
+        "talk": 0.0,
+        "picture": 4.4,
+        "reading": 0.0,
+        "seconds": 4.4,
+        "starts": 23.6
+      }
+    ]
+  },
+  "clues_before_the_reveal": [
+    {
+      "fact": "The snowman looks nearer each morning",
+      "seen_in": [
+        "morning-one",
+        "morning-two",
+        "morning-three"
+      ]
+    },
+    {
+      "fact": "The pencil rolls towards the window by itself",
+      "seen_in": [
+        "pencil",
+        "morning-two"
+      ]
+    },
+    {
+      "fact": "The hut stands on runners like skis",
+      "seen_in": [
+        "axe"
+      ]
+    }
+  ],
+  "continuity": {
+    "timeline": [
+      {
+        "at": 1000,
+        "beat": "morning-one",
+        "scene": "hut-inside",
+        "who": [
+          "operator"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 1002,
+        "beat": "pencil",
+        "scene": "hut-inside",
+        "who": [
+          "operator"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 2440,
+        "beat": "morning-two",
+        "scene": "hut-inside",
+        "who": [
+          "operator"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 3000,
+        "beat": "axe",
+        "scene": "slope",
+        "who": [
+          "operator"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 3880,
+        "beat": "morning-three",
+        "scene": "hut-inside",
+        "who": [
+          "operator"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 3882,
+        "beat": "grooves",
+        "scene": "slope",
+        "who": [
+          "operator"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 3886,
+        "beat": "mitten",
+        "scene": "hut-inside",
+        "who": [
+          "operator"
+        ],
+        "time_cue": ""
+      }
+    ],
+    "props": {
+      "curtain": [
+        {
+          "at": 1000,
+          "beat": "morning-one",
+          "is": "shut",
+          "becomes": "open"
+        },
+        {
+          "at": 2440,
+          "beat": "morning-two",
+          "is": "shut",
+          "becomes": "open",
+          "offscreen": "She closes it every night."
+        },
+        {
+          "at": 3880,
+          "beat": "morning-three",
+          "is": "shut",
+          "becomes": "open",
+          "offscreen": "She closes it every night."
+        },
+        {
+          "at": 3886,
+          "beat": "mitten",
+          "is": "open",
+          "becomes": "shut"
+        }
+      ],
+      "snowman": [
+        {
+          "at": 1000,
+          "beat": "morning-one",
+          "is": "finished"
+        },
+        {
+          "at": 3000,
+          "beat": "axe",
+          "is": "finished",
+          "becomes": "axed"
+        },
+        {
+          "at": 3880,
+          "beat": "morning-three",
+          "is": "axed"
+        },
+        {
+          "at": 3882,
+          "beat": "grooves",
+          "is": "axed"
+        }
+      ],
+      "hut": [
+        {
+          "at": 1000,
+          "beat": "morning-one",
+          "is": "far up the slope"
+        },
+        {
+          "at": 2440,
+          "beat": "morning-two",
+          "is": "halfway down",
+          "offscreen": "It slides overnight. That is the mystery."
+        },
+        {
+          "at": 3880,
+          "beat": "morning-three",
+          "is": "one stride from the crack",
+          "offscreen": "It slides overnight. That is the mystery."
+        },
+        {
+          "at": 3882,
+          "beat": "grooves",
+          "is": "one stride from the crack"
+        }
+      ],
+      "pencil": [
+        {
+          "at": 1002,
+          "beat": "pencil",
+          "is": "on the desk",
+          "becomes": "on the floor"
+        },
+        {
+          "at": 2440,
+          "beat": "morning-two",
+          "is": "on the desk",
+          "becomes": "on the floor",
+          "offscreen": "She keeps putting it back."
+        }
+      ],
+      "radio": [
+        {
+          "at": 3000,
+          "beat": "axe",
+          "is": "on the wall",
+          "becomes": "hanging by its cord"
+        }
+      ],
+      "axe": [
+        {
+          "at": 3000,
+          "beat": "axe",
+          "is": "on the hut wall",
+          "becomes": "in the snowman"
+        },
+        {
+          "at": 3880,
+          "beat": "morning-three",
+          "is": "in the snowman"
+        }
+      ],
+      "rope": [
+        {
+          "at": 3886,
+          "beat": "mitten",
+          "is": "tied to the peg"
+        }
+      ],
+      "peg-mitten": [
+        {
+          "at": 3886,
+          "beat": "mitten",
+          "is": "on the peg"
+        }
+      ]
+    },
+    "known_from_the_start": {},
+    "learned": {
+      "operator": [
+        {
+          "at": 1000,
+          "beat": "morning-one",
+          "learns": "The snowman looks nearer each morning"
+        },
+        {
+          "at": 3882,
+          "beat": "grooves",
+          "learns": "The hut is sliding down to the snowman, which marks a crevasse"
+        }
+      ]
+    },
+    "never_learns_the_reveal": []
+  },
+  "findings": [
+    {
+      "rule": "prop-offscreen",
+      "group": "continuity",
+      "level": "look",
+      "where": "morning-two",
+      "message": "morning-one left curtain \"open\", but here it is \"shut\". Reason given: She closes it every night.",
+      "do": "Will a viewer accept this without seeing it happen?"
+    },
+    {
+      "rule": "prop-offscreen",
+      "group": "continuity",
+      "level": "look",
+      "where": "morning-two",
+      "message": "pencil left pencil \"on the floor\", but here it is \"on the desk\". Reason given: She keeps putting it back.",
+      "do": "Will a viewer accept this without seeing it happen?"
+    },
+    {
+      "rule": "prop-offscreen",
+      "group": "continuity",
+      "level": "look",
+      "where": "morning-two",
+      "message": "morning-one left hut \"far up the slope\", but here it is \"halfway down\". Reason given: It slides overnight. That is the mystery.",
+      "do": "Will a viewer accept this without seeing it happen?"
+    },
+    {
+      "rule": "prop-offscreen",
+      "group": "continuity",
+      "level": "look",
+      "where": "morning-three",
+      "message": "morning-two left curtain \"open\", but here it is \"shut\". Reason given: She closes it every night.",
+      "do": "Will a viewer accept this without seeing it happen?"
+    },
+    {
+      "rule": "prop-offscreen",
+      "group": "continuity",
+      "level": "look",
+      "where": "morning-three",
+      "message": "morning-two left hut \"halfway down\", but here it is \"one stride from the crack\". Reason given: It slides overnight. That is the mystery.",
+      "do": "Will a viewer accept this without seeing it happen?"
+    }
+  ],
+  "opinions": [
+    {
+      "by": "The AI that wrote it (not an audience)",
+      "scores": {
+        "surprise": {
+          "score": 5,
+          "why": "Three identical shots train the eye on the wrong object."
+        },
+        "fair_clue": {
+          "score": 5,
+          "why": "The pencil rolls twice in plain view, and the runners are shown."
+        },
+        "feeling": {
+          "score": 4,
+          "why": "Fear turns to gratitude for the thing she attacked."
+        },
+        "clear_muted": {
+          "score": 5,
+          "why": "It has only ten spoken words, and the pictures carry every turn."
+        },
+        "second_watch": {
+          "score": 5,
+          "why": "The snowman's open arms change from a threat to a stop sign."
+        }
+      }
+    }
+  ],
+  "review_prompts": [
+    "Show a friend only the first 4 seconds, with no sound. What do they want to know next? You want it to be about: Every morning, the snowman outside a lonely weather hut stands closer to the window.",
+    "Stop just before the reveal (grooves). Can they guess it? If everyone can, the clue in morning-one, pencil, morning-two, axe, morning-three is too loud. If nobody accepts it afterwards, it is too quiet.",
+    "Does the choice cost something you can see? She puts down the radio, takes the axe, and goes out in the dark to attack it.",
+    "Put the last frame (mitten) beside the first (morning-one). Do shape, direction of movement and light match?",
+    "Does it remind you of an existing film, book or series? The tool only compares drafts with each other.",
+    "Something changes off screen before morning-two, morning-two, morning-two, morning-three, morning-three. Would a viewer accept it?",
+    "Show this episode to someone who has not seen the other. Do they ask what they missed?"
+  ],
+  "story": {
+    "title": "Closer",
+    "premise": "Every morning, the snowman outside a lonely weather hut stands closer to the window.",
+    "visual_clue": "Each time the curtain opens, a pencil rolls across the desk towards the snowman's side of the hut.",
+    "choice": "She puts down the radio, takes the axe, and goes out in the dark to attack it.",
+    "consequence": "In the morning its face fills the window, with her axe still in its chest.",
+    "payoff": "Two long grooves run downhill to the hut's runners. The snowman never moved. The hut has been sliding towards it, as the pencil kept saying, and it stands at the edge of a crevasse.",
+    "id": "closer",
+    "setting": "Weather hut on a glacier, seen from inside",
+    "told_by": "The operator, alone, in very few words",
+    "shape": "same_view",
+    "first_frame": "A hand rips a curtain open.",
+    "muted_clue": "The rolling pencil and the hut's ski-like runners. Same window, bigger snowman.",
+    "note": "",
+    "emotion": {
+      "from": "unease",
+      "to": "a cold laugh of relief"
+    },
+    "twist": {
+      "mechanism": "The watcher is the one moving",
+      "how": "Three identical window shots teach us to watch the snowman. The pencil rolling inside the room says to watch the floor."
+    },
+    "loop": {
+      "last_frame": "She smiles at the snowman and pulls the curtain shut.",
+      "why": "When it is ripped open again, the snowman is far off and we know which of them is about to move."
+    },
+    "facts": {
+      "axe-is-hers": "The hut operator put the axe in the snowman because it frightened her",
+      "surveyor-tied-hut": "A lone surveyor tied the hut to the ice and left his mitten to mark the peg",
+      "snowman-nearer": "The snowman looks nearer each morning",
+      "pencil-rolls": "The pencil rolls towards the window by itself",
+      "hut-on-runners": "The hut stands on runners like skis",
+      "hut-is-sliding": "The hut is sliding down to the snowman, which marks a crevasse"
+    },
+    "cast": {
+      "operator": {
+        "name": "The operator",
+        "look": "Striped jumper, headset, one braid",
+        "knows": []
+      },
+      "surveyor": {
+        "name": "The surveyor",
+        "look": "Frosted beard, red mittens, short skis",
+        "knows": []
+      }
+    },
+    "props": {
+      "snowman": {
+        "look": "Human height, twig arms spread wide, one red mitten",
+        "start": "finished"
+      },
+      "hut": {
+        "look": "Small yellow-windowed hut on wooden runners, chimney smoking",
+        "start": "far up the slope"
+      },
+      "rope": {
+        "look": "Old mooring rope, frayed end",
+        "start": "loose behind the hut"
+      },
+      "axe": {
+        "look": "Ice axe with a striped handle",
+        "start": "on the hut wall"
+      },
+      "peg-mitten": {
+        "look": "The other red mitten",
+        "start": "on the surveyor's hand"
+      },
+      "curtain": {
+        "look": "Heavy striped curtain on rings",
+        "start": "shut"
+      },
+      "pencil": {
+        "look": "Yellow pencil stub",
+        "start": "on the desk"
+      },
+      "radio": {
+        "look": "Radio with a coiled handset",
+        "start": "on the wall"
+      }
+    },
+    "scenes": {
+      "slope": {
+        "look": "White glacier under a big sky, falling gently to one blue crack",
+        "reuse": "Any snow or desert journey. Day, dusk and fog are colour changes."
+      },
+      "hut-inside": {
+        "look": "Bunk, desk, one square window in the middle of frame",
+        "reuse": "Ship's cabin, sleeper train or lift. The square window is the whole set."
+      }
+    },
+    "beats": [
+      {
+        "id": "morning-one",
+        "action": "A curtain is ripped open. Endless white. Far off, a snowman with its arms spread. She counts on her fingers who else lives here. One finger.",
+        "role": "hook",
+        "time_cue": "",
+        "text": "",
+        "scene": "hut-inside",
+        "at": 1000,
+        "hold": 3.8,
+        "pause": 0.4,
+        "cast": [
+          "operator"
+        ],
+        "seen": [
+          "snowman-nearer"
+        ],
+        "heard": [],
+        "special": [],
+        "say": [
+          {
+            "who": "operator",
+            "line": "That wasn't there yesterday.",
+            "off": false
+          }
+        ],
+        "learns": {
+          "operator": [
+            "snowman-nearer"
+          ]
+        },
+        "uses": {},
+        "props": {
+          "curtain": {
+            "is": "shut",
+            "becomes": "open",
+            "offscreen": ""
+          },
+          "snowman": {
+            "is": "finished",
+            "becomes": "",
+            "offscreen": ""
+          },
+          "hut": {
+            "is": "far up the slope",
+            "becomes": "",
+            "offscreen": ""
+          }
+        }
+      },
+      {
+        "id": "pencil",
+        "action": "She turns to her log. Behind her the pencil rolls the length of the desk to the window side and drops. She puts it back without looking.",
+        "role": "clue",
+        "time_cue": "",
+        "text": "",
+        "scene": "hut-inside",
+        "at": 1002,
+        "hold": 3.8,
+        "pause": 0,
+        "cast": [
+          "operator"
+        ],
+        "seen": [
+          "pencil-rolls"
+        ],
+        "heard": [],
+        "special": [],
+        "say": [],
+        "learns": {},
+        "uses": {},
+        "props": {
+          "pencil": {
+            "is": "on the desk",
+            "becomes": "on the floor",
+            "offscreen": ""
+          }
+        }
+      },
+      {
+        "id": "morning-two",
+        "action": "Same shot. The curtain is ripped open. The snowman is twice the size. The pencil rolls, faster.",
+        "role": "clue",
+        "time_cue": "",
+        "text": "",
+        "scene": "hut-inside",
+        "at": 2440,
+        "hold": 3,
+        "pause": 0.4,
+        "cast": [
+          "operator"
+        ],
+        "seen": [
+          "snowman-nearer",
+          "pencil-rolls"
+        ],
+        "heard": [],
+        "special": [],
+        "say": [
+          {
+            "who": "operator",
+            "line": "No.",
+            "off": false
+          }
+        ],
+        "learns": {},
+        "uses": {},
+        "props": {
+          "curtain": {
+            "is": "shut",
+            "becomes": "open",
+            "offscreen": "She closes it every night."
+          },
+          "pencil": {
+            "is": "on the desk",
+            "becomes": "on the floor",
+            "offscreen": "She keeps putting it back."
+          },
+          "hut": {
+            "is": "halfway down",
+            "becomes": "",
+            "offscreen": "It slides overnight. That is the mystery."
+          }
+        }
+      },
+      {
+        "id": "axe",
+        "action": "Night. Radio handset in one hand, axe in the other. She drops the handset, jumps down past the hut's long wooden runners, charges, and swings. The axe sticks. She runs.",
+        "role": "choice",
+        "time_cue": "",
+        "text": "",
+        "scene": "slope",
+        "at": 3000,
+        "hold": 4.8,
+        "pause": 0,
+        "cast": [
+          "operator"
+        ],
+        "seen": [
+          "hut-on-runners",
+          "axe-is-hers"
+        ],
+        "heard": [],
+        "special": [],
+        "say": [],
+        "learns": {},
+        "uses": {
+          "operator": [
+            "snowman-nearer"
+          ]
+        },
+        "props": {
+          "radio": {
+            "is": "on the wall",
+            "becomes": "hanging by its cord",
+            "offscreen": ""
+          },
+          "axe": {
+            "is": "on the hut wall",
+            "becomes": "in the snowman",
+            "offscreen": ""
+          },
+          "snowman": {
+            "is": "finished",
+            "becomes": "axed",
+            "offscreen": ""
+          }
+        }
+      },
+      {
+        "id": "morning-three",
+        "action": "Same shot. The curtain is ripped open. Its face fills the glass in silence, arms spread, her axe in its chest.",
+        "role": "consequence",
+        "time_cue": "",
+        "text": "",
+        "scene": "hut-inside",
+        "at": 3880,
+        "hold": 2.8,
+        "pause": 0,
+        "cast": [
+          "operator"
+        ],
+        "seen": [
+          "snowman-nearer"
+        ],
+        "heard": [],
+        "special": [],
+        "say": [],
+        "learns": {},
+        "uses": {},
+        "props": {
+          "curtain": {
+            "is": "shut",
+            "becomes": "open",
+            "offscreen": "She closes it every night."
+          },
+          "snowman": {
+            "is": "axed",
+            "becomes": "",
+            "offscreen": ""
+          },
+          "axe": {
+            "is": "in the snowman",
+            "becomes": "",
+            "offscreen": ""
+          },
+          "hut": {
+            "is": "one stride from the crack",
+            "becomes": "",
+            "offscreen": "It slides overnight. That is the mystery."
+          }
+        }
+      },
+      {
+        "id": "grooves",
+        "action": "She backs out of the far door and stops. The camera rises. Two long grooves run all the way down the slope to the hut's runners. The snowman stands where it always stood, arms out, at the lip of a blue crevasse.",
+        "role": "reveal",
+        "time_cue": "",
+        "text": "",
+        "scene": "slope",
+        "at": 3882,
+        "hold": 5.4,
+        "pause": 0.6,
+        "cast": [
+          "operator"
+        ],
+        "seen": [
+          "hut-is-sliding"
+        ],
+        "heard": [],
+        "special": [],
+        "say": [
+          {
+            "who": "operator",
+            "line": "It never moved. I did.",
+            "off": false
+          }
+        ],
+        "learns": {
+          "operator": [
+            "hut-is-sliding"
+          ]
+        },
+        "uses": {},
+        "props": {
+          "snowman": {
+            "is": "axed",
+            "becomes": "",
+            "offscreen": ""
+          },
+          "hut": {
+            "is": "one stride from the crack",
+            "becomes": "",
+            "offscreen": ""
+          }
+        }
+      },
+      {
+        "id": "mitten",
+        "action": "Through the open door behind her: the hut's old rope, pulled tight to a peg in the ice. On the peg, a red mitten. It matches the snowman's. She looks at it for a long time, smiles, and draws the curtain.",
+        "role": "tag",
+        "time_cue": "",
+        "text": "",
+        "scene": "hut-inside",
+        "at": 3886,
+        "hold": 4.4,
+        "pause": 0,
+        "cast": [
+          "operator"
+        ],
+        "seen": [],
+        "heard": [],
+        "special": [
+          "cloth"
+        ],
+        "say": [],
+        "learns": {},
+        "uses": {
+          "operator": [
+            "hut-is-sliding"
+          ]
+        },
+        "props": {
+          "rope": {
+            "is": "tied to the peg",
+            "becomes": "",
+            "offscreen": ""
+          },
+          "peg-mitten": {
+            "is": "on the peg",
+            "becomes": "",
+            "offscreen": ""
+          },
+          "curtain": {
+            "is": "open",
+            "becomes": "shut",
+            "offscreen": ""
+          }
+        }
+      }
+    ],
+    "reveal": "hut-is-sliding",
+    "reveal_needs": [
+      "snowman-nearer",
+      "pencil-rolls",
+      "hut-on-runners"
+    ],
+    "pair": "the-snowman-is-closer",
+    "part": 1
+  }
+}

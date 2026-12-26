@@ -1,0 +1,834 @@
+{
+  "made_by": "story-room",
+  "id": "the-extra-hand",
+  "title": "The Extra Hand",
+  "pair": null,
+  "part": null,
+  "stage": "story",
+  "summary": {
+    "spoken_words": 22,
+    "estimated_runtime_seconds": 28.0,
+    "first_frame_action": "A cotton swab wipes brown varnish off a painted hand gripping a man's shoulder.",
+    "muted_viewing_clue": "Two clean hands in his lap. A third, inky, on his shoulder. A brass plate that says INVENTOR.",
+    "payoff": "A woman stands behind him, inky pen in her other hand, her drawings pinned all round her. The hand was hers, and so was the invention.",
+    "last_to_first_loop": {
+      "last_frame": "A fresh swab touches another painted hand, on another man's shoulder.",
+      "why": "The first frame is no longer one odd painting. It is one of many."
+    },
+    "required_props": [
+      {
+        "id": "portrait",
+        "look": "Tall dark portrait in a gold frame with a brass plate: THE INVENTOR",
+        "beats": [
+          "swab",
+          "ink",
+          "sleeve",
+          "both"
+        ]
+      },
+      {
+        "id": "swab",
+        "look": "Cotton on a stick",
+        "beats": [
+          "swab",
+          "lid",
+          "next"
+        ]
+      },
+      {
+        "id": "solvent",
+        "look": "Small brown bottle, screw lid",
+        "beats": [
+          "swab",
+          "doorway",
+          "lid"
+        ]
+      },
+      {
+        "id": "dot",
+        "look": "Round red SOLD sticker",
+        "beats": [
+          "doorway",
+          "sleeve"
+        ]
+      },
+      {
+        "id": "next-portrait",
+        "look": "A different man, a different frame, the same hand",
+        "beats": [
+          "next"
+        ]
+      }
+    ],
+    "scenes": [
+      {
+        "id": "studio",
+        "look": "One lamp, one easel, deep shadow",
+        "beats": [
+          "swab",
+          "ink",
+          "doorway",
+          "lid",
+          "sleeve",
+          "both",
+          "next"
+        ],
+        "reuse": "Forger, tailor or watchmaker at night. Only the thing on the easel changes."
+      }
+    ],
+    "production_effort": {
+      "points": 30,
+      "band": "medium",
+      "why": [
+        {
+          "what": "beats",
+          "count": 7,
+          "each": 1,
+          "points": 7
+        },
+        {
+          "what": "scenes to build",
+          "count": 1,
+          "each": 3,
+          "points": 3
+        },
+        {
+          "what": "characters on screen",
+          "count": 3,
+          "each": 2,
+          "points": 6
+        },
+        {
+          "what": "voices",
+          "count": 2,
+          "each": 1,
+          "points": 2
+        },
+        {
+          "what": "props",
+          "count": 5,
+          "each": 1,
+          "points": 5
+        },
+        {
+          "what": "prop changes to animate",
+          "count": 7,
+          "each": 1,
+          "points": 7
+        }
+      ]
+    }
+  },
+  "measured": {
+    "spoken_words": 22,
+    "on_screen_words": 2,
+    "runtime": 28.0,
+    "runtime_fast_read": 28.0,
+    "runtime_slow_read": 28.0,
+    "speech": 8.46,
+    "no_speech": 19.54,
+    "talk_share": 0.3,
+    "pace": 2.6,
+    "beats": [
+      {
+        "beat": "swab",
+        "words": 4,
+        "speech": 1.54,
+        "talk": 2.29,
+        "picture": 4,
+        "reading": 0.0,
+        "seconds": 4,
+        "starts": 0.0
+      },
+      {
+        "beat": "ink",
+        "words": 6,
+        "speech": 2.31,
+        "talk": 2.96,
+        "picture": 4.8,
+        "reading": 0.7,
+        "seconds": 4.8,
+        "starts": 4.0
+      },
+      {
+        "beat": "doorway",
+        "words": 7,
+        "speech": 2.69,
+        "talk": 3.24,
+        "picture": 4,
+        "reading": 0.0,
+        "seconds": 4,
+        "starts": 8.8
+      },
+      {
+        "beat": "lid",
+        "words": 0,
+        "speech": 0.0,
+        "talk": 0.0,
+        "picture": 3.2,
+        "reading": 0.0,
+        "seconds": 3.2,
+        "starts": 12.8
+      },
+      {
+        "beat": "sleeve",
+        "words": 0,
+        "speech": 0.0,
+        "talk": 0.0,
+        "picture": 4,
+        "reading": 0.0,
+        "seconds": 4,
+        "starts": 16.0
+      },
+      {
+        "beat": "both",
+        "words": 5,
+        "speech": 1.92,
+        "talk": 2.77,
+        "picture": 5.2,
+        "reading": 0.0,
+        "seconds": 5.2,
+        "starts": 20.0
+      },
+      {
+        "beat": "next",
+        "words": 0,
+        "speech": 0.0,
+        "talk": 0.0,
+        "picture": 2.8,
+        "reading": 0.0,
+        "seconds": 2.8,
+        "starts": 25.2
+      }
+    ]
+  },
+  "clues_before_the_reveal": [
+    {
+      "fact": "There is a third hand in a portrait of one man",
+      "seen_in": [
+        "swab"
+      ]
+    },
+    {
+      "fact": "The man's own hands are spotless",
+      "seen_in": [
+        "ink"
+      ]
+    },
+    {
+      "fact": "The third hand has ink under its nails",
+      "seen_in": [
+        "ink"
+      ]
+    },
+    {
+      "fact": "The plate names the man as the inventor",
+      "seen_in": [
+        "ink"
+      ]
+    }
+  ],
+  "continuity": {
+    "timeline": [
+      {
+        "at": 0,
+        "beat": "swab",
+        "scene": "studio",
+        "who": [
+          "restorer",
+          "sitter"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 2,
+        "beat": "ink",
+        "scene": "studio",
+        "who": [
+          "restorer",
+          "sitter"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 10,
+        "beat": "doorway",
+        "scene": "studio",
+        "who": [
+          "restorer",
+          "owner"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 12,
+        "beat": "lid",
+        "scene": "studio",
+        "who": [
+          "restorer"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 180,
+        "beat": "sleeve",
+        "scene": "studio",
+        "who": [
+          "restorer"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 240,
+        "beat": "both",
+        "scene": "studio",
+        "who": [
+          "restorer",
+          "sitter"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 1440,
+        "beat": "next",
+        "scene": "studio",
+        "who": [
+          "restorer"
+        ],
+        "time_cue": ""
+      }
+    ],
+    "props": {
+      "portrait": [
+        {
+          "at": 0,
+          "beat": "swab",
+          "is": "a man on black"
+        },
+        {
+          "at": 2,
+          "beat": "ink",
+          "is": "a man on black"
+        },
+        {
+          "at": 180,
+          "beat": "sleeve",
+          "is": "a man on black",
+          "becomes": "half uncovered"
+        },
+        {
+          "at": 240,
+          "beat": "both",
+          "is": "half uncovered",
+          "becomes": "a woman and her assistant"
+        }
+      ],
+      "swab": [
+        {
+          "at": 0,
+          "beat": "swab",
+          "is": "clean",
+          "becomes": "brown"
+        },
+        {
+          "at": 12,
+          "beat": "lid",
+          "is": "brown"
+        },
+        {
+          "at": 1440,
+          "beat": "next",
+          "is": "clean",
+          "offscreen": "It is a new one, a day later."
+        }
+      ],
+      "solvent": [
+        {
+          "at": 0,
+          "beat": "swab",
+          "is": "open"
+        },
+        {
+          "at": 10,
+          "beat": "doorway",
+          "is": "open",
+          "becomes": "shut"
+        },
+        {
+          "at": 12,
+          "beat": "lid",
+          "is": "shut",
+          "becomes": "open"
+        }
+      ],
+      "dot": [
+        {
+          "at": 10,
+          "beat": "doorway",
+          "is": "on the frame"
+        },
+        {
+          "at": 180,
+          "beat": "sleeve",
+          "is": "on the frame",
+          "becomes": "on the floor"
+        }
+      ],
+      "next-portrait": [
+        {
+          "at": 1440,
+          "beat": "next",
+          "is": "waiting in the rack",
+          "becomes": "on the easel"
+        }
+      ]
+    },
+    "known_from_the_start": {},
+    "learned": {
+      "restorer": [
+        {
+          "at": 0,
+          "beat": "swab",
+          "learns": "There is a third hand in a portrait of one man"
+        },
+        {
+          "at": 2,
+          "beat": "ink",
+          "learns": "The man's own hands are spotless"
+        },
+        {
+          "at": 2,
+          "beat": "ink",
+          "learns": "The third hand has ink under its nails"
+        },
+        {
+          "at": 240,
+          "beat": "both",
+          "learns": "A painted-out woman is the real inventor"
+        }
+      ]
+    },
+    "never_learns_the_reveal": [
+      {
+        "who": "sitter",
+        "never_learns": "A painted-out woman is the real inventor"
+      },
+      {
+        "who": "owner",
+        "never_learns": "A painted-out woman is the real inventor"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "rule": "prop-offscreen",
+      "group": "continuity",
+      "level": "look",
+      "where": "next",
+      "message": "lid left swab \"brown\", but here it is \"clean\". Reason given: It is a new one, a day later.",
+      "do": "Will a viewer accept this without seeing it happen?"
+    }
+  ],
+  "opinions": [
+    {
+      "by": "The AI that wrote it (not an audience)",
+      "scores": {
+        "surprise": {
+          "score": 3,
+          "why": "Once the sleeve appears, most people will be ahead of the pull-back."
+        },
+        "fair_clue": {
+          "score": 5,
+          "why": "An inky hand and two clean ones sit side by side in close-up."
+        },
+        "feeling": {
+          "score": 3,
+          "why": "The injustice lands, but the restorer risks a job we never see."
+        },
+        "clear_muted": {
+          "score": 4,
+          "why": "Hands, sleeve and pull-back read alone. The word INVENTOR has to be read."
+        },
+        "second_watch": {
+          "score": 4,
+          "why": "The opening swab becomes the start of another rescue."
+        }
+      }
+    }
+  ],
+  "review_prompts": [
+    "Show a friend only the first 4 seconds, with no sound. What do they want to know next? You want it to be about: A famous portrait of an inventor has one hand too many.",
+    "Stop just before the reveal (both). Can they guess it? If everyone can, the clue in swab, ink is too loud. If nobody accepts it afterwards, it is too quiet.",
+    "Does the choice cost something you can see? Told to stop because the painting is sold as it is, the restorer unscrews the solvent again.",
+    "Put the last frame (next) beside the first (swab). Do shape, direction of movement and light match?",
+    "Does it remind you of an existing film, book or series? The tool only compares drafts with each other.",
+    "Something changes off screen before next. Would a viewer accept it?"
+  ],
+  "story": {
+    "title": "The Extra Hand",
+    "premise": "A famous portrait of an inventor has one hand too many.",
+    "visual_clue": "The hand on his shoulder has ink under its nails. His own two are spotless.",
+    "choice": "Told to stop because the painting is sold as it is, the restorer unscrews the solvent again.",
+    "consequence": "The black background dissolves up to a green sleeve, and the red SOLD dot slides off the frame.",
+    "payoff": "A woman stands behind him, inky pen in her other hand, her drawings pinned all round her. The hand was hers, and so was the invention.",
+    "id": "the-extra-hand",
+    "setting": "Painting repair studio, night",
+    "told_by": "A restorer talking to a voice recorder",
+    "shape": "layers",
+    "first_frame": "A cotton swab wipes brown varnish off a painted hand gripping a man's shoulder.",
+    "muted_clue": "Two clean hands in his lap. A third, inky, on his shoulder. A brass plate that says INVENTOR.",
+    "note": "",
+    "emotion": {
+      "from": "unease",
+      "to": "vindication"
+    },
+    "twist": {
+      "mechanism": "Someone was painted out",
+      "how": "An extra hand looks like the painter's mistake. It is the only part of a person that somebody forgot to hide."
+    },
+    "loop": {
+      "last_frame": "A fresh swab touches another painted hand, on another man's shoulder.",
+      "why": "The first frame is no longer one odd painting. It is one of many."
+    },
+    "facts": {
+      "third-hand": "There is a third hand in a portrait of one man",
+      "clean-hands": "The man's own hands are spotless",
+      "inky-hand": "The third hand has ink under its nails",
+      "plate-says-inventor": "The plate names the man as the inventor",
+      "woman-is-inventor": "A painted-out woman is the real inventor",
+      "more-portraits": "Another portrait has the same extra hand"
+    },
+    "cast": {
+      "restorer": {
+        "name": "The restorer",
+        "look": "Magnifying visor, rolled sleeves, tea going cold",
+        "knows": []
+      },
+      "owner": {
+        "name": "The owner",
+        "look": "A long shadow and a good coat in a doorway",
+        "knows": []
+      },
+      "sitter": {
+        "name": "The painted man",
+        "look": "Smug, brown, stiff-collared",
+        "knows": []
+      }
+    },
+    "props": {
+      "portrait": {
+        "look": "Tall dark portrait in a gold frame with a brass plate: THE INVENTOR",
+        "start": "a man on black"
+      },
+      "swab": {
+        "look": "Cotton on a stick",
+        "start": "clean"
+      },
+      "solvent": {
+        "look": "Small brown bottle, screw lid",
+        "start": "open"
+      },
+      "dot": {
+        "look": "Round red SOLD sticker",
+        "start": "on the frame"
+      },
+      "next-portrait": {
+        "look": "A different man, a different frame, the same hand",
+        "start": "waiting in the rack"
+      }
+    },
+    "scenes": {
+      "studio": {
+        "look": "One lamp, one easel, deep shadow",
+        "reuse": "Forger, tailor or watchmaker at night. Only the thing on the easel changes."
+      }
+    },
+    "beats": [
+      {
+        "id": "swab",
+        "action": "A swab wipes brown away from a hand gripping a painted shoulder. The camera slides down: his two hands lie folded in his lap.",
+        "role": "hook",
+        "time_cue": "",
+        "text": "",
+        "scene": "studio",
+        "at": 0,
+        "hold": 4,
+        "pause": 0.5,
+        "cast": [
+          "restorer",
+          "sitter"
+        ],
+        "seen": [
+          "third-hand"
+        ],
+        "heard": [],
+        "special": [],
+        "say": [
+          {
+            "who": "restorer",
+            "line": "He has three hands.",
+            "off": false
+          }
+        ],
+        "learns": {
+          "restorer": [
+            "third-hand"
+          ]
+        },
+        "uses": {},
+        "props": {
+          "portrait": {
+            "is": "a man on black",
+            "becomes": "",
+            "offscreen": ""
+          },
+          "swab": {
+            "is": "clean",
+            "becomes": "brown",
+            "offscreen": ""
+          },
+          "solvent": {
+            "is": "open",
+            "becomes": "",
+            "offscreen": ""
+          }
+        }
+      },
+      {
+        "id": "ink",
+        "action": "Through the magnifier: his nails, pink and perfect. The third hand's, black with ink. A brass plate glints beneath them.",
+        "role": "clue",
+        "time_cue": "",
+        "text": "THE INVENTOR",
+        "scene": "studio",
+        "at": 2,
+        "hold": 4.8,
+        "pause": 0.4,
+        "cast": [
+          "restorer",
+          "sitter"
+        ],
+        "seen": [
+          "clean-hands",
+          "inky-hand",
+          "plate-says-inventor"
+        ],
+        "heard": [],
+        "special": [],
+        "say": [
+          {
+            "who": "restorer",
+            "line": "Two have never worked. One has.",
+            "off": false
+          }
+        ],
+        "learns": {
+          "restorer": [
+            "clean-hands",
+            "inky-hand"
+          ]
+        },
+        "uses": {},
+        "props": {
+          "portrait": {
+            "is": "a man on black",
+            "becomes": "",
+            "offscreen": ""
+          }
+        }
+      },
+      {
+        "id": "doorway",
+        "action": "A long shadow crosses the canvas. A gloved finger presses a red SOLD dot to the frame and screws the lid back on the bottle.",
+        "role": "clue",
+        "time_cue": "",
+        "text": "",
+        "scene": "studio",
+        "at": 10,
+        "hold": 4,
+        "pause": 0.3,
+        "cast": [
+          "restorer",
+          "owner"
+        ],
+        "seen": [],
+        "heard": [],
+        "special": [],
+        "say": [
+          {
+            "who": "owner",
+            "line": "Stop there. He's sold as he is.",
+            "off": false
+          }
+        ],
+        "learns": {},
+        "uses": {},
+        "props": {
+          "dot": {
+            "is": "on the frame",
+            "becomes": "",
+            "offscreen": ""
+          },
+          "solvent": {
+            "is": "open",
+            "becomes": "shut",
+            "offscreen": ""
+          }
+        }
+      },
+      {
+        "id": "lid",
+        "action": "Alone. Lamp off. In the dark, the squeak of a lid. Lamp on.",
+        "role": "choice",
+        "time_cue": "",
+        "text": "",
+        "scene": "studio",
+        "at": 12,
+        "hold": 3.2,
+        "pause": 0,
+        "cast": [
+          "restorer"
+        ],
+        "seen": [],
+        "heard": [],
+        "special": [],
+        "say": [],
+        "learns": {},
+        "uses": {
+          "restorer": [
+            "inky-hand"
+          ]
+        },
+        "props": {
+          "solvent": {
+            "is": "shut",
+            "becomes": "open",
+            "offscreen": ""
+          },
+          "swab": {
+            "is": "brown",
+            "becomes": "",
+            "offscreen": ""
+          }
+        }
+      },
+      {
+        "id": "sleeve",
+        "action": "Black melts away: a wrist, a green sleeve, a shoulder that is not his. The red dot loses its grip and slides to the floor.",
+        "role": "consequence",
+        "time_cue": "",
+        "text": "",
+        "scene": "studio",
+        "at": 180,
+        "hold": 4,
+        "pause": 0,
+        "cast": [
+          "restorer"
+        ],
+        "seen": [],
+        "heard": [],
+        "special": [],
+        "say": [],
+        "learns": {},
+        "uses": {},
+        "props": {
+          "portrait": {
+            "is": "a man on black",
+            "becomes": "half uncovered",
+            "offscreen": ""
+          },
+          "dot": {
+            "is": "on the frame",
+            "becomes": "on the floor",
+            "offscreen": ""
+          }
+        }
+      },
+      {
+        "id": "both",
+        "action": "Pull back. A woman in green blazes behind him, pen in hand, machine drawings pinned all round her. He looks like her furniture.",
+        "role": "reveal",
+        "time_cue": "",
+        "text": "",
+        "scene": "studio",
+        "at": 240,
+        "hold": 5.2,
+        "pause": 0.6,
+        "cast": [
+          "restorer",
+          "sitter"
+        ],
+        "seen": [
+          "woman-is-inventor"
+        ],
+        "heard": [],
+        "special": [],
+        "say": [
+          {
+            "who": "restorer",
+            "line": "It was never his portrait.",
+            "off": false
+          }
+        ],
+        "learns": {
+          "restorer": [
+            "woman-is-inventor"
+          ]
+        },
+        "uses": {},
+        "props": {
+          "portrait": {
+            "is": "half uncovered",
+            "becomes": "a woman and her assistant",
+            "offscreen": ""
+          }
+        }
+      },
+      {
+        "id": "next",
+        "action": "A new man on the easel, with a hand on his shoulder. A clean swab moves in.",
+        "role": "tag",
+        "time_cue": "",
+        "text": "",
+        "scene": "studio",
+        "at": 1440,
+        "hold": 2.8,
+        "pause": 0,
+        "cast": [
+          "restorer"
+        ],
+        "seen": [
+          "more-portraits"
+        ],
+        "heard": [],
+        "special": [],
+        "say": [],
+        "learns": {},
+        "uses": {
+          "restorer": [
+            "woman-is-inventor"
+          ]
+        },
+        "props": {
+          "next-portrait": {
+            "is": "waiting in the rack",
+            "becomes": "on the easel",
+            "offscreen": ""
+          },
+          "swab": {
+            "is": "clean",
+            "becomes": "",
+            "offscreen": "It is a new one, a day later."
+          }
+        }
+      }
+    ],
+    "reveal": "woman-is-inventor",
+    "reveal_needs": [
+      "third-hand",
+      "clean-hands",
+      "inky-hand",
+      "plate-says-inventor"
+    ]
+  }
+}

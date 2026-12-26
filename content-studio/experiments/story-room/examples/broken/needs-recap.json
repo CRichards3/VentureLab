@@ -1,0 +1,607 @@
+{
+  "kind": "pair",
+  "id": "needs-recap",
+  "title": "Needs a Recap",
+  "why_two": "Broken on purpose. Part 2 makes no sense unless part 1 was seen first.",
+  "shared": {
+    "facts": {
+      "baby-mark": "The new knee-high line is a baby's first height mark",
+      "frame-saved": "The painter cuts the door frame out and wraps it instead of painting it",
+      "two-people": "A gran shrank as a child grew, and one year they were the same height"
+    },
+    "props": {
+      "frame": {
+        "look": "Old wooden door frame, two edges of pencil marks",
+        "start": "old marks only"
+      },
+      "paint": {
+        "look": "Big tin labelled WHITE, brush across the lid",
+        "start": "shut beside the frame"
+      }
+    },
+    "scenes": {
+      "empty-room": {
+        "look": "Bare boards, pale squares where pictures hung, one door frame",
+        "reuse": "Moving in, moving out, ghosts, auctions. It is the cheapest set in the collection."
+      }
+    }
+  },
+  "parts": [
+    {
+      "id": "recap-first",
+      "title": "First Night",
+      "setting": "Empty family house, morning",
+      "told_by": "A house painter thinking aloud",
+      "shape": "evidence_first",
+      "emotion": {
+        "from": "curiosity",
+        "to": "bittersweet warmth"
+      },
+      "twist": {
+        "mechanism": "Half the evidence was covered",
+        "how": "One edge of the frame is under masking tape. Seen alone, the marks tell a sad, impossible story."
+      },
+      "premise": "A painter finds a child's height chart on which the child gets shorter every year.",
+      "visual_clue": "Pencil lines step down the frame while the years beside them go up.",
+      "choice": "Told to have it white by noon, he puts down the brush and picks up a saw.",
+      "consequence": "The frame comes out, a hole gapes in the wall, and the foreman takes it from his wages.",
+      "payoff": "The masking tape peels away with a second set of lines, climbing. A gran was shrinking while a child grew, and on one line, marked with a star, the two were the same height.",
+      "first_frame": "A wide white brush stroke sweeps down and stops dead above a pencil line.",
+      "muted_clue": "Years rising, lines falling, and a strip of tape down the other edge.",
+      "loop": {
+        "last_frame": "A wide white brush stroke sweeps down the wall beside the hole.",
+        "why": "The first stroke stops for a pencil line. This time we know what he stopped for."
+      },
+      "facts": {
+        "marks-go-down": "The marks get lower as the years go up",
+        "tape-on-edge": "Masking tape covers the other edge of the frame",
+        "fresh-mark": "There is a brand new line at knee height"
+      },
+      "reveal": "two-people",
+      "reveal_needs": [
+        "marks-go-down",
+        "tape-on-edge"
+      ],
+      "cast": {
+        "painter": {
+          "name": "The painter",
+          "look": "Paper hat, white eyebrows (paint), careful hands"
+        },
+        "foreman": {
+          "name": "The foreman",
+          "look": "A clipboard, and boots on the stairs"
+        }
+      },
+      "props": {
+        "brush": {
+          "look": "Widest brush in the shop",
+          "start": "loaded"
+        },
+        "tape": {
+          "look": "Blue masking tape",
+          "start": "on one edge of the frame"
+        },
+        "saw": {
+          "look": "Small hand saw",
+          "start": "in the toolbox"
+        }
+      },
+      "beats": [
+        {
+          "id": "stroke",
+          "role": "hook",
+          "at": 540,
+          "scene": "empty-room",
+          "cast": [
+            "painter"
+          ],
+          "action": "A wide white stroke sweeps down a door frame and stops dead above a pencil line. A drip hangs. He catches it on his thumb.",
+          "hold": 3.4,
+          "pause": 0.3,
+          "say": [
+            {
+              "who": "painter",
+              "line": "Someone in this house was shrinking."
+            }
+          ],
+          "props": {
+            "brush": {
+              "is": "loaded"
+            },
+            "paint": {
+              "is": "open beside the frame",
+              "offscreen": "He has just started work."
+            },
+            "frame": {
+              "is": "old marks and one new"
+            }
+          }
+        },
+        {
+          "id": "years",
+          "role": "clue",
+          "at": 541,
+          "scene": "empty-room",
+          "cast": [
+            "painter"
+          ],
+          "action": "His thumb goes down the lines. The years climb: 1988, 1994, 1999, 2006. Every line is lower than the last. Blue masking tape hides the other edge.",
+          "hold": 5,
+          "text": "1988 1994 1999 2006",
+          "seen": [
+            "marks-go-down",
+            "tape-on-edge"
+          ],
+          "learns": {
+            "painter": [
+              "marks-go-down"
+            ]
+          },
+          "props": {
+            "tape": {
+              "is": "on one edge of the frame"
+            },
+            "frame": {
+              "is": "old marks and one new"
+            }
+          }
+        },
+        {
+          "id": "saw",
+          "role": "choice",
+          "at": 543,
+          "scene": "empty-room",
+          "cast": [
+            "painter"
+          ],
+          "action": "Boots thud on the stairs. Brush in one hand, he looks at the lines. He lays the brush down and opens his toolbox.",
+          "hold": 3.8,
+          "pause": 0.3,
+          "say": [
+            {
+              "who": "foreman",
+              "line": "All white by noon!",
+              "off": true
+            }
+          ],
+          "uses": {
+            "painter": [
+              "marks-go-down"
+            ]
+          },
+          "props": {
+            "brush": {
+              "is": "loaded",
+              "becomes": "resting on the tin"
+            },
+            "saw": {
+              "is": "in the toolbox",
+              "becomes": "in his hand"
+            }
+          }
+        },
+        {
+          "id": "hole",
+          "role": "consequence",
+          "at": 700,
+          "scene": "empty-room",
+          "cast": [
+            "painter",
+            "foreman"
+          ],
+          "action": "The frame leans against the wall. Where it was, a ragged hole. The foreman looks from the hole to the clipboard and crosses something out.",
+          "hold": 3.6,
+          "pause": 0.3,
+          "say": [
+            {
+              "who": "foreman",
+              "line": "That's your wages."
+            }
+          ],
+          "seen": [
+            "frame-saved"
+          ],
+          "props": {
+            "saw": {
+              "is": "in his hand"
+            },
+            "frame": {
+              "is": "old marks and one new",
+              "becomes": "cut out and safe"
+            }
+          }
+        },
+        {
+          "id": "same",
+          "role": "reveal",
+          "at": 702,
+          "scene": "empty-room",
+          "cast": [
+            "painter"
+          ],
+          "action": "He peels off the blue tape. Under it a second ladder of lines, climbing. Gran down one edge, Rosa up the other. In 1999 both share one line, with a wobbly star.",
+          "hold": 5.2,
+          "pause": 0.5,
+          "text": "GRAN = ME!",
+          "say": [
+            {
+              "who": "painter",
+              "line": "One up. One down."
+            }
+          ],
+          "seen": [
+            "two-people"
+          ],
+          "learns": {
+            "painter": [
+              "two-people"
+            ]
+          },
+          "props": {
+            "tape": {
+              "is": "on one edge of the frame",
+              "becomes": "peeled off"
+            },
+            "frame": {
+              "is": "cut out and safe"
+            }
+          }
+        },
+        {
+          "id": "knee",
+          "role": "tag",
+          "at": 705,
+          "scene": "empty-room",
+          "cast": [
+            "painter"
+          ],
+          "action": "He folds a dust sheet round the frame and pauses. At knee height, one more line, so new that the pencil dust blows away. He looks round the empty house. Then he picks up his brush, and a white stroke sweeps down the wall.",
+          "hold": 5,
+          "pause": 0.4,
+          "say": [
+            {
+              "who": "painter",
+              "line": "Then who's this?"
+            }
+          ],
+          "seen": [
+            "fresh-mark"
+          ],
+          "props": {
+            "frame": {
+              "is": "cut out and safe",
+              "becomes": "wrapped"
+            },
+            "brush": {
+              "is": "resting on the tin",
+              "becomes": "loaded"
+            }
+          },
+          "special": [
+            "cloth"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recap-second",
+      "title": "Second Night",
+      "setting": "The same empty house, the night before",
+      "told_by": "A nosy neighbour on the phone",
+      "shape": "misread",
+      "emotion": {
+        "from": "tension",
+        "to": "hush"
+      },
+      "twist": {
+        "mechanism": "The intruder came to leave something",
+        "how": "The neighbour tells us what to think. The coat is full on the way in, which is the wrong way round for a thief."
+      },
+      "premise": "A neighbour watches a burglar climb into a house that has nothing in it.",
+      "visual_clue": "The burglar's coat is already bulging on the way in, and one hand never leaves it.",
+      "choice": "Blue light sweeps the ceiling. Instead of running, the burglar takes out a pencil.",
+      "consequence": "A police torch pins her to the door frame, and she is told to open the coat.",
+      "payoff": "The bulge in the coat is a sleeping baby. She has broken into her old home to draw one line on the door frame, above a very small head, below her own childhood marks.",
+      "first_frame": "A torch clicks on and a sash window slides up from outside.",
+      "muted_clue": "A full coat going in to an empty house, cradled in one arm.",
+      "loop": {
+        "last_frame": "The sash window slides down from outside and a torch clicks off.",
+        "why": "The torch clicks on again, and this time we watch the coat."
+      },
+      "facts": {
+        "house-empty": "There is nothing in the house to steal",
+        "coat-full-going-in": "The coat is already full on the way in",
+        "own-marks": "The door frame carries the burglar's own childhood marks",
+        "painted-tomorrow": "A note says the woodwork will be painted white tomorrow",
+        "came-to-add": "The burglar came to mark a baby's height, not to take anything"
+      },
+      "reveal": "came-to-add",
+      "reveal_needs": [
+        "house-empty",
+        "coat-full-going-in",
+        "two-people"
+      ],
+      "cast": {
+        "rosa": {
+          "name": "The burglar",
+          "look": "Long coat, wool hat, soft shoes",
+          "knows": [
+            "came-to-add",
+            "own-marks",
+            "house-empty",
+            "two-people"
+          ]
+        },
+        "baby": {
+          "name": "The baby",
+          "look": "One yellow sock, fast asleep"
+        },
+        "officer": {
+          "name": "The officer",
+          "look": "Tall, torch held high, tired eyes"
+        },
+        "neighbour": {
+          "name": "The neighbour",
+          "look": "Curlers and a phone in the window opposite"
+        }
+      },
+      "props": {
+        "window": {
+          "look": "Old sash window with a loose catch",
+          "start": "shut"
+        },
+        "torch": {
+          "look": "Small torch with a warm beam",
+          "start": "off"
+        },
+        "coat": {
+          "look": "Long coat, clearly holding something",
+          "start": "bulging"
+        },
+        "pencil": {
+          "look": "Carpenter's pencil",
+          "start": "in her pocket"
+        }
+      },
+      "beats": [
+        {
+          "id": "window",
+          "role": "hook",
+          "at": 0,
+          "scene": "empty-room",
+          "cast": [
+            "rosa"
+          ],
+          "action": "A torch clicks on. The sash slides up. A figure in a bulging coat climbs in, one arm round the bulge, into a room with nothing in it.",
+          "hold": 4,
+          "pause": 0.2,
+          "say": [
+            {
+              "who": "neighbour",
+              "line": "There's a burglar next door!",
+              "off": true
+            }
+          ],
+          "seen": [
+            "house-empty",
+            "coat-full-going-in"
+          ],
+          "props": {
+            "torch": {
+              "is": "off",
+              "becomes": "on"
+            },
+            "window": {
+              "is": "shut",
+              "becomes": "open"
+            },
+            "coat": {
+              "is": "bulging"
+            }
+          }
+        },
+        {
+          "id": "coat",
+          "role": "clue",
+          "at": 2,
+          "scene": "empty-room",
+          "cast": [
+            "rosa"
+          ],
+          "action": "Her beam slides over bare boards and pale squares on the wall. She steps round a creaky board without looking down. One hand pats the bulge.",
+          "hold": 4.4,
+          "pause": 0.3,
+          "say": [
+            {
+              "who": "neighbour",
+              "line": "As we saw last time, Gran shrank.",
+              "off": true
+            }
+          ],
+          "seen": [
+            "coat-full-going-in"
+          ],
+          "props": {
+            "coat": {
+              "is": "bulging"
+            },
+            "torch": {
+              "is": "on"
+            }
+          }
+        },
+        {
+          "id": "pencil",
+          "role": "choice",
+          "at": 4,
+          "scene": "empty-room",
+          "cast": [
+            "rosa"
+          ],
+          "action": "Blue light sweeps the ceiling. She looks at the open window. She looks at the door frame, and the tin of white paint waiting beside it. She takes out a pencil.",
+          "hold": 4.4,
+          "text": "WHITE",
+          "seen": [
+            "painted-tomorrow"
+          ],
+          "learns": {
+            "rosa": [
+              "painted-tomorrow"
+            ]
+          },
+          "uses": {
+            "rosa": [
+              "came-to-add",
+              "two-people"
+            ]
+          },
+          "props": {
+            "paint": {
+              "is": "shut beside the frame"
+            },
+            "pencil": {
+              "is": "in her pocket",
+              "becomes": "in her hand"
+            },
+            "window": {
+              "is": "open"
+            },
+            "frame": {
+              "is": "old marks only"
+            }
+          }
+        },
+        {
+          "id": "torch",
+          "role": "consequence",
+          "at": 6,
+          "scene": "empty-room",
+          "cast": [
+            "rosa",
+            "officer"
+          ],
+          "action": "A hard white beam hits her, face to the frame, pencil raised like a knife. Everything stops.",
+          "hold": 3,
+          "pause": 0.4,
+          "say": [
+            {
+              "who": "officer",
+              "line": "Open the coat."
+            }
+          ],
+          "props": {
+            "pencil": {
+              "is": "in her hand"
+            },
+            "coat": {
+              "is": "bulging"
+            }
+          }
+        },
+        {
+          "id": "first-line",
+          "role": "reveal",
+          "at": 7,
+          "scene": "empty-room",
+          "cast": [
+            "rosa",
+            "officer",
+            "baby"
+          ],
+          "action": "A yellow sock. A sleeping baby. She stands the small feet against the frame and draws a line above the head, at knee height, below a ladder of old lines marked ROSA. The hard beam softens and drops to help.",
+          "hold": 5.6,
+          "pause": 0.5,
+          "say": [
+            {
+              "who": "rosa",
+              "line": "Hold the light steady?"
+            }
+          ],
+          "seen": [
+            "came-to-add",
+            "own-marks",
+            "baby-mark"
+          ],
+          "learns": {
+            "officer": [
+              "came-to-add"
+            ]
+          },
+          "props": {
+            "coat": {
+              "is": "bulging",
+              "becomes": "open"
+            },
+            "frame": {
+              "is": "old marks only",
+              "becomes": "old marks and one new"
+            },
+            "pencil": {
+              "is": "in her hand"
+            }
+          }
+        },
+        {
+          "id": "sash",
+          "role": "tag",
+          "at": 12,
+          "scene": "empty-room",
+          "cast": [
+            "officer",
+            "rosa"
+          ],
+          "action": "From outside, the officer holds the sash for her. Her torch crosses the new line, then the tin of white paint right beneath it. The window slides down. The torch clicks off.",
+          "hold": 4.6,
+          "pause": 0.4,
+          "say": [
+            {
+              "who": "neighbour",
+              "line": "What did they take?",
+              "off": true
+            },
+            {
+              "who": "officer",
+              "line": "Nothing."
+            }
+          ],
+          "seen": [
+            "painted-tomorrow"
+          ],
+          "props": {
+            "frame": {
+              "is": "old marks and one new"
+            },
+            "paint": {
+              "is": "shut beside the frame"
+            },
+            "window": {
+              "is": "open",
+              "becomes": "shut"
+            },
+            "torch": {
+              "is": "on",
+              "becomes": "off"
+            },
+            "coat": {
+              "is": "bulging",
+              "offscreen": "She buttons the baby back in."
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "asked_by": 1,
+      "beat": "knee",
+      "prop": "frame",
+      "question": "Who made the new line at knee height?",
+      "before": "A child got in here, or the house is not as empty as it looks.",
+      "changed_by": 2,
+      "changed_in": "first-line",
+      "fact": "baby-mark",
+      "after": "Rosa, the child on the chart, came back in the night with her own baby."
+    }
+  ]
+}

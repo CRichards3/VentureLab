@@ -1,0 +1,411 @@
+{
+  "made_by": "story-room",
+  "id": "the-snowman-is-closer",
+  "title": "Closer and Runners",
+  "why_two": "The same three nights on one glacier. Seen from inside the hut it is a story about being hunted. Seen from outside it is a story about a very odd set of tracks. Each solves its own mystery, and each leaves an object that only the other explains.",
+  "note": "",
+  "questions": [
+    {
+      "beat": "mitten",
+      "prop": "peg-mitten",
+      "question": "Whose mitten is on the peg?",
+      "before": "Somebody has been out there the whole time, and has not said so.",
+      "changed_in": "peg",
+      "fact": "surveyor-tied-hut",
+      "after": "He was no watcher. He passed once in fog, saved the hut with his last mitten, and never learned who was inside.",
+      "asked_by": 1,
+      "changed_by": 2
+    },
+    {
+      "beat": "bandage",
+      "prop": "axe",
+      "question": "Who would put an axe in a snowman?",
+      "before": "Something out here is violent, and it is close.",
+      "changed_in": "axe",
+      "fact": "axe-is-hers",
+      "after": "It was the frightened person in the hut he had just saved, who thought his warning sign was hunting her.",
+      "asked_by": 2,
+      "changed_by": 1
+    }
+  ],
+  "parts": [
+    "closer",
+    "runners"
+  ],
+  "findings": [
+    {
+      "rule": "prop-offscreen",
+      "group": "continuity",
+      "level": "look",
+      "where": "part 2: window",
+      "message": "part 1: morning-two left hut \"halfway down\", but here it is \"nearly at the crack\". Reason given: It has been sliding downhill all along.",
+      "do": "Will a viewer accept this without seeing it happen?"
+    }
+  ],
+  "continuity": {
+    "timeline": [
+      {
+        "at": 0,
+        "beat": "part 2: marker",
+        "scene": "slope",
+        "who": [
+          "surveyor"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 1000,
+        "beat": "part 1: morning-one",
+        "scene": "hut-inside",
+        "who": [
+          "operator"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 1002,
+        "beat": "part 1: pencil",
+        "scene": "hut-inside",
+        "who": [
+          "operator"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 2440,
+        "beat": "part 1: morning-two",
+        "scene": "hut-inside",
+        "who": [
+          "operator"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 3000,
+        "beat": "part 1: axe",
+        "scene": "slope",
+        "who": [
+          "operator"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 3060,
+        "beat": "part 2: trail",
+        "scene": "slope",
+        "who": [
+          "surveyor"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 3065,
+        "beat": "part 2: turn",
+        "scene": "slope",
+        "who": [
+          "surveyor"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 3080,
+        "beat": "part 2: fog",
+        "scene": "slope",
+        "who": [
+          "surveyor"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 3090,
+        "beat": "part 2: window",
+        "scene": "slope",
+        "who": [
+          "surveyor",
+          "operator"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 3095,
+        "beat": "part 2: peg",
+        "scene": "slope",
+        "who": [
+          "surveyor"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 3100,
+        "beat": "part 2: bandage",
+        "scene": "slope",
+        "who": [
+          "surveyor"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 3880,
+        "beat": "part 1: morning-three",
+        "scene": "hut-inside",
+        "who": [
+          "operator"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 3882,
+        "beat": "part 1: grooves",
+        "scene": "slope",
+        "who": [
+          "operator"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 3886,
+        "beat": "part 1: mitten",
+        "scene": "hut-inside",
+        "who": [
+          "operator"
+        ],
+        "time_cue": ""
+      }
+    ],
+    "props": {
+      "snowman": [
+        {
+          "at": 0,
+          "beat": "part 2: marker",
+          "is": "finished"
+        },
+        {
+          "at": 1000,
+          "beat": "part 1: morning-one",
+          "is": "finished"
+        },
+        {
+          "at": 3000,
+          "beat": "part 1: axe",
+          "is": "finished",
+          "becomes": "axed"
+        },
+        {
+          "at": 3100,
+          "beat": "part 2: bandage",
+          "is": "axed",
+          "offscreen": "He does not know. That is the open question, and the other episode shows it."
+        },
+        {
+          "at": 3880,
+          "beat": "part 1: morning-three",
+          "is": "axed"
+        },
+        {
+          "at": 3882,
+          "beat": "part 1: grooves",
+          "is": "axed"
+        }
+      ],
+      "curtain": [
+        {
+          "at": 1000,
+          "beat": "part 1: morning-one",
+          "is": "shut",
+          "becomes": "open"
+        },
+        {
+          "at": 2440,
+          "beat": "part 1: morning-two",
+          "is": "shut",
+          "becomes": "open",
+          "offscreen": "She closes it every night."
+        },
+        {
+          "at": 3880,
+          "beat": "part 1: morning-three",
+          "is": "shut",
+          "becomes": "open",
+          "offscreen": "She closes it every night."
+        },
+        {
+          "at": 3886,
+          "beat": "part 1: mitten",
+          "is": "open",
+          "becomes": "shut"
+        }
+      ],
+      "hut": [
+        {
+          "at": 1000,
+          "beat": "part 1: morning-one",
+          "is": "far up the slope"
+        },
+        {
+          "at": 2440,
+          "beat": "part 1: morning-two",
+          "is": "halfway down",
+          "offscreen": "It slides overnight. That is the mystery."
+        },
+        {
+          "at": 3090,
+          "beat": "part 2: window",
+          "is": "nearly at the crack",
+          "offscreen": "It has been sliding downhill all along."
+        },
+        {
+          "at": 3095,
+          "beat": "part 2: peg",
+          "is": "nearly at the crack",
+          "becomes": "one stride from the crack"
+        },
+        {
+          "at": 3880,
+          "beat": "part 1: morning-three",
+          "is": "one stride from the crack",
+          "offscreen": "It slides overnight. That is the mystery."
+        },
+        {
+          "at": 3882,
+          "beat": "part 1: grooves",
+          "is": "one stride from the crack"
+        }
+      ],
+      "pencil": [
+        {
+          "at": 1002,
+          "beat": "part 1: pencil",
+          "is": "on the desk",
+          "becomes": "on the floor"
+        },
+        {
+          "at": 2440,
+          "beat": "part 1: morning-two",
+          "is": "on the desk",
+          "becomes": "on the floor",
+          "offscreen": "She keeps putting it back."
+        }
+      ],
+      "radio": [
+        {
+          "at": 3000,
+          "beat": "part 1: axe",
+          "is": "on the wall",
+          "becomes": "hanging by its cord"
+        }
+      ],
+      "axe": [
+        {
+          "at": 3000,
+          "beat": "part 1: axe",
+          "is": "on the hut wall",
+          "becomes": "in the snowman"
+        },
+        {
+          "at": 3100,
+          "beat": "part 2: bandage",
+          "is": "in the snowman"
+        },
+        {
+          "at": 3880,
+          "beat": "part 1: morning-three",
+          "is": "in the snowman"
+        }
+      ],
+      "lantern": [
+        {
+          "at": 3060,
+          "beat": "part 2: trail",
+          "is": "unlit"
+        },
+        {
+          "at": 3065,
+          "beat": "part 2: turn",
+          "is": "unlit",
+          "becomes": "lit"
+        },
+        {
+          "at": 3080,
+          "beat": "part 2: fog",
+          "is": "lit"
+        },
+        {
+          "at": 3100,
+          "beat": "part 2: bandage",
+          "is": "lit"
+        }
+      ],
+      "peg": [
+        {
+          "at": 3095,
+          "beat": "part 2: peg",
+          "is": "in his pack",
+          "becomes": "in the ice"
+        }
+      ],
+      "rope": [
+        {
+          "at": 3095,
+          "beat": "part 2: peg",
+          "is": "loose behind the hut",
+          "becomes": "tied to the peg"
+        },
+        {
+          "at": 3886,
+          "beat": "part 1: mitten",
+          "is": "tied to the peg"
+        }
+      ],
+      "peg-mitten": [
+        {
+          "at": 3095,
+          "beat": "part 2: peg",
+          "is": "on the surveyor's hand",
+          "becomes": "on the peg"
+        },
+        {
+          "at": 3886,
+          "beat": "part 1: mitten",
+          "is": "on the peg"
+        }
+      ]
+    },
+    "known_from_the_start": {
+      "surveyor": [
+        "The snowman marks a crevasse, because flags blow away"
+      ]
+    },
+    "learned": {
+      "operator": [
+        {
+          "at": 1000,
+          "beat": "part 1: morning-one",
+          "learns": "The snowman looks nearer each morning"
+        },
+        {
+          "at": 3882,
+          "beat": "part 1: grooves",
+          "learns": "The hut is sliding down to the snowman, which marks a crevasse"
+        }
+      ],
+      "surveyor": [
+        {
+          "at": 3060,
+          "beat": "part 2: trail",
+          "learns": "There are no prints of any kind beside the grooves"
+        },
+        {
+          "at": 3060,
+          "beat": "part 2: trail",
+          "learns": "A line of chimney soot runs between the grooves"
+        },
+        {
+          "at": 3090,
+          "beat": "part 2: window",
+          "learns": "The grooves were made by a sliding hut"
+        }
+      ]
+    },
+    "never_learns_the_reveal": []
+  }
+}

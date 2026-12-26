@@ -1,0 +1,59 @@
+{
+  "id": "the-extra-hand",
+  "title": "The Extra Hand",
+  "setting": "Painting repair studio, night",
+  "told_by": "A restorer talking to a voice recorder",
+  "shape": "layers",
+  "emotion": {"from": "unease", "to": "vindication"},
+  "twist": {"mechanism": "Someone was painted out", "how": "An extra hand looks like the painter's mistake. It is the only part of a person that somebody forgot to hide."},
+  "premise": "A famous portrait of an inventor has one hand too many.",
+  "visual_clue": "The hand on his shoulder has ink under its nails. His own two are spotless.",
+  "choice": "Told to stop because the painting is sold as it is, the restorer unscrews the solvent again.",
+  "consequence": "The black background dissolves up to a green sleeve, and the red SOLD dot slides off the frame.",
+  "payoff": "A woman stands behind him, inky pen in her other hand, her drawings pinned all round her. The hand was hers, and so was the invention.",
+  "first_frame": "A cotton swab wipes brown varnish off a painted hand gripping a man's shoulder.",
+  "muted_clue": "Two clean hands in his lap. A third, inky, on his shoulder. A brass plate that says INVENTOR.",
+  "loop": {"last_frame": "A fresh swab touches another painted hand, on another man's shoulder.", "why": "The first frame is no longer one odd painting. It is one of many."},
+  "facts": {
+    "third-hand": "There is a third hand in a portrait of one man",
+    "clean-hands": "The man's own hands are spotless",
+    "inky-hand": "The third hand has ink under its nails",
+    "plate-says-inventor": "The plate names the man as the inventor",
+    "woman-is-inventor": "A painted-out woman is the real inventor",
+    "more-portraits": "Another portrait has the same extra hand"
+  },
+  "reveal": "woman-is-inventor",
+  "reveal_needs": ["third-hand", "clean-hands", "inky-hand", "plate-says-inventor"],
+  "cast": {
+    "restorer": {"name": "The restorer", "look": "Magnifying visor, rolled sleeves, tea going cold"},
+    "owner": {"name": "The owner", "look": "A long shadow and a good coat in a doorway"},
+    "sitter": {"name": "The painted man", "look": "Smug, brown, stiff-collared"}
+  },
+  "props": {
+    "portrait": {"look": "Tall dark portrait in a gold frame with a brass plate: THE INVENTOR", "start": "a man on black"},
+    "swab": {"look": "Cotton on a stick", "start": "clean"},
+    "solvent": {"look": "Small brown bottle, screw lid", "start": "open"},
+    "dot": {"look": "Round red SOLD sticker", "start": "on the frame"},
+    "next-portrait": {"look": "A different man, a different frame, the same hand", "start": "waiting in the rack"}
+  },
+  "scenes": {"studio": {"look": "One lamp, one easel, deep shadow", "reuse": "Forger, tailor or watchmaker at night. Only the thing on the easel changes."}},
+  "beats": [
+    {"id": "swab", "role": "hook", "at": 0, "scene": "studio", "cast": ["restorer", "sitter"], "action": "A swab wipes brown away from a hand gripping a painted shoulder. The camera slides down: his two hands lie folded in his lap.", "hold": 4, "pause": 0.5,
+     "say": [{"who": "restorer", "line": "He has three hands."}], "seen": ["third-hand"], "learns": {"restorer": ["third-hand"]}, "props": {"portrait": {"is": "a man on black"}, "swab": {"is": "clean", "becomes": "brown"}, "solvent": {"is": "open"}}},
+    {"id": "ink", "role": "clue", "at": 2, "scene": "studio", "cast": ["restorer", "sitter"], "action": "Through the magnifier: his nails, pink and perfect. The third hand's, black with ink. A brass plate glints beneath them.", "hold": 4.8, "pause": 0.4, "text": "THE INVENTOR",
+     "say": [{"who": "restorer", "line": "Two have never worked. One has."}], "seen": ["clean-hands", "inky-hand", "plate-says-inventor"], "learns": {"restorer": ["clean-hands", "inky-hand"]}, "props": {"portrait": {"is": "a man on black"}}},
+    {"id": "doorway", "role": "clue", "at": 10, "scene": "studio", "cast": ["restorer", "owner"], "action": "A long shadow crosses the canvas. A gloved finger presses a red SOLD dot to the frame and screws the lid back on the bottle.", "hold": 4, "pause": 0.3,
+     "say": [{"who": "owner", "line": "Stop there. He's sold as he is."}], "props": {"dot": {"is": "on the frame"}, "solvent": {"is": "open", "becomes": "shut"}}},
+    {"id": "lid", "role": "choice", "at": 12, "scene": "studio", "cast": ["restorer"], "action": "Alone. Lamp off. In the dark, the squeak of a lid. Lamp on.", "hold": 3.2, "uses": {"restorer": ["inky-hand"]}, "props": {"solvent": {"is": "shut", "becomes": "open"}, "swab": {"is": "brown"}}},
+    {"id": "sleeve", "role": "consequence", "at": 180, "scene": "studio", "cast": ["restorer"], "action": "Black melts away: a wrist, a green sleeve, a shoulder that is not his. The red dot loses its grip and slides to the floor.", "hold": 4, "props": {"portrait": {"is": "a man on black", "becomes": "half uncovered"}, "dot": {"is": "on the frame", "becomes": "on the floor"}}},
+    {"id": "both", "role": "reveal", "at": 240, "scene": "studio", "cast": ["restorer", "sitter"], "action": "Pull back. A woman in green blazes behind him, pen in hand, machine drawings pinned all round her. He looks like her furniture.", "hold": 5.2, "pause": 0.6,
+     "say": [{"who": "restorer", "line": "It was never his portrait."}], "seen": ["woman-is-inventor"], "learns": {"restorer": ["woman-is-inventor"]}, "props": {"portrait": {"is": "half uncovered", "becomes": "a woman and her assistant"}}},
+    {"id": "next", "role": "tag", "at": 1440, "scene": "studio", "cast": ["restorer"], "action": "A new man on the easel, with a hand on his shoulder. A clean swab moves in.", "hold": 2.8, "seen": ["more-portraits"], "uses": {"restorer": ["woman-is-inventor"]}, "props": {"next-portrait": {"is": "waiting in the rack", "becomes": "on the easel"}, "swab": {"is": "clean", "offscreen": "It is a new one, a day later."}}}
+  ],
+  "review": [{"by": "The AI that wrote it (not an audience)", "scores": {
+    "surprise": {"score": 3, "why": "Once the sleeve appears, most people will be ahead of the pull-back."},
+    "fair_clue": {"score": 5, "why": "An inky hand and two clean ones sit side by side in close-up."},
+    "feeling": {"score": 3, "why": "The injustice lands, but the restorer risks a job we never see."},
+    "clear_muted": {"score": 4, "why": "Hands, sleeve and pull-back read alone. The word INVENTOR has to be read."},
+    "second_watch": {"score": 4, "why": "The opening swab becomes the start of another rescue."}}}]
+}

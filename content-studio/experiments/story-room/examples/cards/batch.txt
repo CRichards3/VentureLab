@@ -1,0 +1,26 @@
+# Five sentences a story. A line of --- starts a new card. All invented.
+title: The Quiet Bell
+setting: School corridor in summer holidays
+emotion: boredom -> alarm
+premise: A caretaker rings an empty school's bell every day because nobody told him to stop.
+clue: Thirty chairs in one classroom are warm.
+choice: He leaves the bell silent for one day to see who complains.
+consequence: By evening every tap in the school is running.
+payoff: Swallows nest in the bell tower and thirty foxes sleep on the chairs. The bell was what sent them out before the cleaners came.
+---
+title: The Friday Parcel
+setting: Small island post office
+premise: One parcel comes back to the post office every Friday with no address on it.
+clue: The string is tied in a sailor's knot, and the paper is damp on one side only.
+choice: The clerk opens it instead of sending it out again.
+consequence: The parcel is empty, and the tide clock on the wall stops.
+payoff: The boatman posts himself an empty box each week so that the ferry must still run to an island of one.
+---
+title: The Silent School Bell
+setting: Village school, August
+emotion: boredom -> alarm
+premise: The caretaker rings the bell in an empty school every day because nobody told him to stop.
+clue: Thirty chairs in one empty classroom are warm.
+choice: He leaves the bell silent for one day to see who complains.
+consequence: By evening every tap is running.
+payoff: Thirty foxes sleep on the chairs, and the bell was what sent them out each morning.

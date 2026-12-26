@@ -1,0 +1,64 @@
+{
+  "id": "keep-it-burning",
+  "title": "Keep It Burning",
+  "setting": "Lamp room on a storm coast, night",
+  "told_by": "A child, with one line looking back",
+  "shape": "misread",
+  "emotion": {"from": "trust", "to": "defiance"},
+  "twist": {"mechanism": "The trusted voice is the villain", "how": "We believe the uncle because he is warm, close and speaks first. The room he sits in says otherwise."},
+  "premise": "A girl keeps a lamp burning for ships, and is told that the second light across the bay belongs to wreckers.",
+  "visual_clue": "The shelf by the lamp holds six mugs, each stamped with a different ship's name, one still full of wet sand.",
+  "choice": "With a ship turning towards her, she smothers her own lamp.",
+  "consequence": "In the dark the ship swings to the other light, and lightning shows the rocks below her window full of broken hulls.",
+  "payoff": "Dawn shows her lighthouse is a wooden box on a cart, parked above the wrecks. The mugs were taken from ships it had called in.",
+  "first_frame": "A match flares in the dark and touches the wick of a brass lamp.",
+  "muted_clue": "Mugs, lifebelts and a ship's bell, all with different names, furnish one small room. Across the bay the other light turns. Hers does not.",
+  "loop": {"last_frame": "In the stone tower across the bay, she strikes a match and leans to a wick.", "why": "The same match first drowned ships. Now it guides them."},
+  "facts": {
+    "second-light": "A second light turns slowly across the bay",
+    "ours-is-still": "The girl's own lamp never turns",
+    "mugs-from-ships": "Every mug in the room comes from a different ship",
+    "wrecks-below": "The rocks below the window are full of wrecks",
+    "we-are-wreckers": "The girl's lighthouse is the false one"
+  },
+  "reveal": "we-are-wreckers",
+  "reveal_needs": ["second-light", "ours-is-still", "mugs-from-ships", "wrecks-below"],
+  "cast": {
+    "tam": {"name": "Tam", "look": "Eleven, oversized oilskin, lamp-lit from below"},
+    "uncle": {"name": "Uncle", "look": "Broad back, kind voice, face rarely in the light", "knows": ["we-are-wreckers"]}
+  },
+  "props": {
+    "lamp": {"look": "Big brass oil lamp with a glass chimney", "start": "unlit"},
+    "mugs": {"look": "Six enamel mugs, six different ship names, chipped", "start": "on the shelf"},
+    "blanket": {"look": "Heavy grey wool", "start": "round Tam's shoulders"},
+    "matches": {"look": "A long match, always the same close-up", "start": "one struck"},
+    "toy-boat": {"look": "Matchstick boat on the window sill", "start": "whole"},
+    "tower-lamp": {"look": "Same shape of lamp inside a turning glass lens", "start": "unlit"},
+    "ship": {"look": "One bow lantern and a dark hull", "start": "far out"}
+  },
+  "scenes": {
+    "false-lamp-room": {"look": "Tight wooden room, one window, one lamp, things saved from the sea", "reuse": "Cabin, attic or ship's cabin with new objects on the shelf"},
+    "bay": {"look": "Black cliffs facing each other over rough water", "reuse": "Any coast story. Night, storm and dawn come from light alone."},
+    "stone-tower": {"look": "Same framing as the lamp room, in stone, with a turning lens", "reuse": "Keeper stories. The opening close-up is reused exactly."}
+  },
+  "beats": [
+    {"id": "match", "role": "hook", "at": 0, "scene": "false-lamp-room", "cast": ["tam", "uncle"], "action": "Black. A match flares, touches a wick, and Tam's face appears behind the glass. A large hand steadies the lamp.", "hold": 3.2, "pause": 0.3,
+     "say": [{"who": "uncle", "line": "Keep it burning. Ships are out there."}], "seen": ["ours-is-still"], "props": {"matches": {"is": "one struck"}, "lamp": {"is": "unlit", "becomes": "lit"}}},
+    {"id": "second", "role": "hook", "at": 1, "scene": "false-lamp-room", "cast": ["tam", "uncle"], "action": "Through rain on the window, another light turns slowly across the bay. Uncle nods at it, snaps a little matchstick boat in two, and gently turns Tam back to the lamp.", "hold": 5, "pause": 0.4,
+     "say": [{"who": "tam", "line": "There's another light."}, {"who": "uncle", "line": "Wreckers. They want those ships on the rocks."}], "seen": ["second-light"], "learns": {"tam": ["second-light"]}, "props": {"lamp": {"is": "lit"}, "toy-boat": {"is": "whole", "becomes": "snapped"}}},
+    {"id": "mugs", "role": "clue", "at": 2, "scene": "false-lamp-room", "cast": ["tam"], "action": "Uncle's boots go down a ladder with a coil of rope and hooks. Tam takes down a mug stamped with a ship's name. All six are different. The last one tips out wet sand.", "hold": 5, "seen": ["mugs-from-ships"], "learns": {"tam": ["mugs-from-ships"]}, "props": {"mugs": {"is": "on the shelf", "becomes": "one tipped over"}}},
+    {"id": "smother", "role": "choice", "at": 3, "scene": "false-lamp-room", "cast": ["tam"], "action": "Out in the storm a bow lantern swings to point straight at her. Tam looks at the sand, then drags the blanket off her shoulders and throws it over the lamp. Black.", "hold": 4, "pause": 0.3,
+     "say": [{"who": "uncle", "line": "Tam! The light!", "off": true}], "uses": {"tam": ["mugs-from-ships"]},
+     "props": {"ship": {"is": "far out", "becomes": "heading for the rocks"}, "blanket": {"is": "round Tam's shoulders", "becomes": "over the lamp"}, "lamp": {"is": "lit", "becomes": "smothered"}}, "special": ["cloth"]},
+    {"id": "turns", "role": "consequence", "at": 4, "scene": "bay", "action": "The bow lantern hesitates, then swings to the turning light. Lightning. The rocks below Tam's window are a graveyard of ribs and masts.", "hold": 3.8, "seen": ["wrecks-below"], "props": {"ship": {"is": "heading for the rocks", "becomes": "safe"}}, "special": ["water"]},
+    {"id": "dawn", "role": "reveal", "at": 420, "scene": "bay", "cast": ["tam"], "action": "Dawn. Pull back from the window. The lighthouse is a wooden box on a cart, wheels chocked at the cliff edge above the wrecks. Tam walks away from it, towards a stone tower across the bay.", "hold": 4.6, "pause": 0.6,
+     "say": [{"who": "narrator", "line": "We were the wreckers."}], "seen": ["we-are-wreckers"], "learns": {"tam": ["we-are-wreckers", "wrecks-below"]}, "props": {"lamp": {"is": "smothered"}}, "special": ["water"]},
+    {"id": "tower", "role": "tag", "at": 1440, "scene": "stone-tower", "cast": ["tam"], "action": "Stone walls now, and a great lens turning. Tam strikes a match and leans in to the wick.", "hold": 2.6, "uses": {"tam": ["we-are-wreckers"]}, "props": {"matches": {"is": "one struck"}, "tower-lamp": {"is": "unlit", "becomes": "lit"}}}
+  ],
+  "review": [{"by": "The AI that wrote it (not an audience)", "scores": {
+    "surprise": {"score": 4, "why": "The uncle names the wreckers first, so suspicion points across the bay."},
+    "fair_clue": {"score": 4, "why": "Six ship names in one room is plain, though a viewer has to read them."},
+    "feeling": {"score": 5, "why": "A child turns against the only adult she has, alone in the dark."},
+    "clear_muted": {"score": 4, "why": "The snapped toy boat carries the uncle's lie, but some will miss who he blames."},
+    "second_watch": {"score": 5, "why": "The first match changes from a kindness to a crime."}}}]
+}

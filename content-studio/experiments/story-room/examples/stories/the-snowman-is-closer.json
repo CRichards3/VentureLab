@@ -1,0 +1,137 @@
+{
+  "kind": "pair",
+  "id": "the-snowman-is-closer",
+  "title": "Closer and Runners",
+  "why_two": "The same three nights on one glacier. Seen from inside the hut it is a story about being hunted. Seen from outside it is a story about a very odd set of tracks. Each solves its own mystery, and each leaves an object that only the other explains.",
+  "shared": {
+    "facts": {
+      "axe-is-hers": "The hut operator put the axe in the snowman because it frightened her",
+      "surveyor-tied-hut": "A lone surveyor tied the hut to the ice and left his mitten to mark the peg"
+    },
+    "cast": {
+      "operator": {"name": "The operator", "look": "Striped jumper, headset, one braid"},
+      "surveyor": {"name": "The surveyor", "look": "Frosted beard, red mittens, short skis"}
+    },
+    "props": {
+      "snowman": {"look": "Human height, twig arms spread wide, one red mitten", "start": "finished"},
+      "hut": {"look": "Small yellow-windowed hut on wooden runners, chimney smoking", "start": "far up the slope"},
+      "rope": {"look": "Old mooring rope, frayed end", "start": "loose behind the hut"},
+      "axe": {"look": "Ice axe with a striped handle", "start": "on the hut wall"},
+      "peg-mitten": {"look": "The other red mitten", "start": "on the surveyor's hand"}
+    },
+    "scenes": {
+      "slope": {"look": "White glacier under a big sky, falling gently to one blue crack", "reuse": "Any snow or desert journey. Day, dusk and fog are colour changes."}
+    }
+  },
+  "parts": [
+    {
+      "id": "closer",
+      "title": "Closer",
+      "setting": "Weather hut on a glacier, seen from inside",
+      "told_by": "The operator, alone, in very few words",
+      "shape": "same_view",
+      "emotion": {"from": "unease", "to": "a cold laugh of relief"},
+      "twist": {"mechanism": "The watcher is the one moving", "how": "Three identical window shots teach us to watch the snowman. The pencil rolling inside the room says to watch the floor."},
+      "premise": "Every morning, the snowman outside a lonely weather hut stands closer to the window.",
+      "visual_clue": "Each time the curtain opens, a pencil rolls across the desk towards the snowman's side of the hut.",
+      "choice": "She puts down the radio, takes the axe, and goes out in the dark to attack it.",
+      "consequence": "In the morning its face fills the window, with her axe still in its chest.",
+      "payoff": "Two long grooves run downhill to the hut's runners. The snowman never moved. The hut has been sliding towards it, as the pencil kept saying, and it stands at the edge of a crevasse.",
+      "first_frame": "A hand rips a curtain open.",
+      "muted_clue": "The rolling pencil and the hut's ski-like runners. Same window, bigger snowman.",
+      "loop": {"last_frame": "She smiles at the snowman and pulls the curtain shut.", "why": "When it is ripped open again, the snowman is far off and we know which of them is about to move."},
+      "facts": {
+        "snowman-nearer": "The snowman looks nearer each morning",
+        "pencil-rolls": "The pencil rolls towards the window by itself",
+        "hut-on-runners": "The hut stands on runners like skis",
+        "hut-is-sliding": "The hut is sliding down to the snowman, which marks a crevasse"
+      },
+      "reveal": "hut-is-sliding",
+      "reveal_needs": ["snowman-nearer", "pencil-rolls", "hut-on-runners"],
+      "props": {
+        "curtain": {"look": "Heavy striped curtain on rings", "start": "shut"},
+        "pencil": {"look": "Yellow pencil stub", "start": "on the desk"},
+        "radio": {"look": "Radio with a coiled handset", "start": "on the wall"}
+      },
+      "scenes": {"hut-inside": {"look": "Bunk, desk, one square window in the middle of frame", "reuse": "Ship's cabin, sleeper train or lift. The square window is the whole set."}},
+      "beats": [
+        {"id": "morning-one", "role": "hook", "at": 1000, "scene": "hut-inside", "cast": ["operator"], "action": "A curtain is ripped open. Endless white. Far off, a snowman with its arms spread. She counts on her fingers who else lives here. One finger.", "hold": 3.8, "pause": 0.4,
+         "say": [{"who": "operator", "line": "That wasn't there yesterday."}], "seen": ["snowman-nearer"], "learns": {"operator": ["snowman-nearer"]}, "props": {"curtain": {"is": "shut", "becomes": "open"}, "snowman": {"is": "finished"}, "hut": {"is": "far up the slope"}}},
+        {"id": "pencil", "role": "clue", "at": 1002, "scene": "hut-inside", "cast": ["operator"], "action": "She turns to her log. Behind her the pencil rolls the length of the desk to the window side and drops. She puts it back without looking.", "hold": 3.8, "seen": ["pencil-rolls"], "props": {"pencil": {"is": "on the desk", "becomes": "on the floor"}}},
+        {"id": "morning-two", "role": "clue", "at": 2440, "scene": "hut-inside", "cast": ["operator"], "action": "Same shot. The curtain is ripped open. The snowman is twice the size. The pencil rolls, faster.", "hold": 3, "pause": 0.4,
+         "say": [{"who": "operator", "line": "No."}], "seen": ["snowman-nearer", "pencil-rolls"],
+         "props": {"curtain": {"is": "shut", "becomes": "open", "offscreen": "She closes it every night."}, "pencil": {"is": "on the desk", "becomes": "on the floor", "offscreen": "She keeps putting it back."}, "hut": {"is": "halfway down", "offscreen": "It slides overnight. That is the mystery."}}},
+        {"id": "axe", "role": "choice", "at": 3000, "scene": "slope", "cast": ["operator"], "action": "Night. Radio handset in one hand, axe in the other. She drops the handset, jumps down past the hut's long wooden runners, charges, and swings. The axe sticks. She runs.", "hold": 4.8, "seen": ["hut-on-runners", "axe-is-hers"], "uses": {"operator": ["snowman-nearer"]},
+         "props": {"radio": {"is": "on the wall", "becomes": "hanging by its cord"}, "axe": {"is": "on the hut wall", "becomes": "in the snowman"}, "snowman": {"is": "finished", "becomes": "axed"}}},
+        {"id": "morning-three", "role": "consequence", "at": 3880, "scene": "hut-inside", "cast": ["operator"], "action": "Same shot. The curtain is ripped open. Its face fills the glass in silence, arms spread, her axe in its chest.", "hold": 2.8, "seen": ["snowman-nearer"],
+         "props": {"curtain": {"is": "shut", "becomes": "open", "offscreen": "She closes it every night."}, "snowman": {"is": "axed"}, "axe": {"is": "in the snowman"}, "hut": {"is": "one stride from the crack", "offscreen": "It slides overnight. That is the mystery."}}},
+        {"id": "grooves", "role": "reveal", "at": 3882, "scene": "slope", "cast": ["operator"], "action": "She backs out of the far door and stops. The camera rises. Two long grooves run all the way down the slope to the hut's runners. The snowman stands where it always stood, arms out, at the lip of a blue crevasse.", "hold": 5.4, "pause": 0.6,
+         "say": [{"who": "operator", "line": "It never moved. I did."}], "seen": ["hut-is-sliding"], "learns": {"operator": ["hut-is-sliding"]}, "props": {"snowman": {"is": "axed"}, "hut": {"is": "one stride from the crack"}}},
+        {"id": "mitten", "role": "tag", "at": 3886, "scene": "hut-inside", "cast": ["operator"], "action": "Through the open door behind her: the hut's old rope, pulled tight to a peg in the ice. On the peg, a red mitten. It matches the snowman's. She looks at it for a long time, smiles, and draws the curtain.", "hold": 4.4, "uses": {"operator": ["hut-is-sliding"]},
+         "props": {"rope": {"is": "tied to the peg"}, "peg-mitten": {"is": "on the peg"}, "curtain": {"is": "open", "becomes": "shut"}}, "special": ["cloth"]}
+      ],
+      "review": [{"by": "The AI that wrote it (not an audience)", "scores": {
+        "surprise": {"score": 5, "why": "Three identical shots train the eye on the wrong object."},
+        "fair_clue": {"score": 5, "why": "The pencil rolls twice in plain view, and the runners are shown."},
+        "feeling": {"score": 4, "why": "Fear turns to gratitude for the thing she attacked."},
+        "clear_muted": {"score": 5, "why": "It has only ten spoken words, and the pictures carry every turn."},
+        "second_watch": {"score": 5, "why": "The snowman's open arms change from a threat to a stop sign."}}}]
+    },
+    {
+      "id": "runners",
+      "title": "Runners",
+      "setting": "Open glacier, dusk and fog",
+      "told_by": "The surveyor, muttering to himself",
+      "shape": "trail",
+      "emotion": {"from": "grumpy solitude", "to": "baffled fondness"},
+      "twist": {"mechanism": "The thing being followed is a house", "how": "Tracks suggest a sled and a driver. What is missing, prints of any kind, is the clue."},
+      "premise": "A surveyor alone on a glacier finds two perfectly straight grooves heading for a crevasse, with no footprints beside them.",
+      "visual_clue": "No dogs, no boots, no skis. Between the grooves lies a dotted line of chimney soot.",
+      "choice": "With the light going, he turns away from his own warm tent and follows the grooves into fog.",
+      "consequence": "The grooves get fresher, the ice cracks, and something huge is scraping along ahead of him.",
+      "payoff": "A lit window slides past his nose. The grooves are the runners of a whole hut, chimney and soot and all, sliding to the edge with someone asleep inside. He ropes it to the ice, one stride short.",
+      "first_frame": "A red mitten slaps snow on to a snowman's shoulder.",
+      "muted_clue": "Two grooves with nothing beside them, and soot where no fire should be.",
+      "loop": {"last_frame": "His bare hand packs fresh snow round the axe in the snowman's chest.", "why": "The first pat finished a warning sign. The last one bandages a friend."},
+      "facts": {
+        "snowman-is-marker": "The snowman marks a crevasse, because flags blow away",
+        "no-prints": "There are no prints of any kind beside the grooves",
+        "soot-line": "A line of chimney soot runs between the grooves",
+        "a-hut-made-them": "The grooves were made by a sliding hut"
+      },
+      "reveal": "a-hut-made-them",
+      "reveal_needs": ["no-prints", "soot-line"],
+      "cast": {"surveyor": {"name": "The surveyor", "look": "Frosted beard, red mittens, short skis", "knows": ["snowman-is-marker"]}},
+      "props": {
+        "peg": {"look": "Iron ice peg and a mallet", "start": "in his pack"},
+        "lantern": {"look": "Small storm lantern", "start": "unlit"}
+      },
+      "beats": [
+        {"id": "marker", "role": "hook", "at": 0, "scene": "slope", "cast": ["surveyor"], "action": "Red mittens slap a snowman's shoulder into shape and push one mitten on to its twig hand. One step behind it, the ice drops away, blue and bottomless.", "hold": 4, "pause": 0.3,
+         "say": [{"who": "surveyor", "line": "Flags blow away. You stay."}], "seen": ["snowman-is-marker"], "props": {"snowman": {"is": "finished"}}},
+        {"id": "trail", "role": "clue", "at": 3060, "scene": "slope", "cast": ["surveyor"], "action": "Two days on, dusk. He skis across two dead-straight grooves and stops. No prints on either side. He pinches a speck of soot from between them.", "hold": 5, "pause": 0.4,
+         "say": [{"who": "surveyor", "line": "No dogs. No boots."}], "seen": ["no-prints", "soot-line"], "learns": {"surveyor": ["no-prints", "soot-line"]}, "props": {"lantern": {"is": "unlit"}}},
+        {"id": "turn", "role": "choice", "at": 3065, "scene": "slope", "cast": ["surveyor"], "action": "Uphill, his tent glows orange. Downhill, the grooves run into fog. He lights the lantern, groans, and points his skis down.", "hold": 3.6, "uses": {"surveyor": ["snowman-is-marker", "no-prints"]}, "props": {"lantern": {"is": "unlit", "becomes": "lit"}}, "special": ["fog"]},
+        {"id": "fog", "role": "consequence", "at": 3080, "scene": "slope", "cast": ["surveyor"], "action": "Fog. The grooves turn sharp-edged and new. A crack jumps across the ice between his skis. Somewhere ahead, a long, heavy scrape.", "hold": 3.4, "props": {"lantern": {"is": "lit"}}, "special": ["fog"]},
+        {"id": "window", "role": "reveal", "at": 3090, "scene": "slope", "cast": ["surveyor", "operator"], "action": "A yellow window slides past, an inch from his face. Then a door. Then a smoking chimney. Inside, someone is asleep with a blanket over their head.", "hold": 4.2, "pause": 0.4,
+         "say": [{"who": "surveyor", "line": "That's a house."}], "seen": ["a-hut-made-them"], "learns": {"surveyor": ["a-hut-made-them"]}, "props": {"hut": {"is": "nearly at the crack", "offscreen": "It has been sliding downhill all along."}}, "special": ["fog", "smoke"]},
+        {"id": "peg", "role": "consequence", "at": 3095, "scene": "slope", "cast": ["surveyor"], "action": "He hammers a peg and loops the hut's trailing rope round it. The rope sings tight, and the hut stops one stride from the snowman. He hangs his last mitten on the peg.", "hold": 5, "seen": ["surveyor-tied-hut"], "uses": {"surveyor": ["a-hut-made-them"]},
+         "props": {"peg": {"is": "in his pack", "becomes": "in the ice"}, "rope": {"is": "loose behind the hut", "becomes": "tied to the peg"}, "hut": {"is": "nearly at the crack", "becomes": "one stride from the crack"}, "peg-mitten": {"is": "on the surveyor's hand", "becomes": "on the peg"}}},
+        {"id": "bandage", "role": "tag", "at": 3100, "scene": "slope", "cast": ["surveyor"], "action": "He lifts the lantern to thank his snowman. There is an axe in its chest. He looks round at the empty ice, then packs fresh snow about the blade and pats the shoulder.", "hold": 4, "pause": 0.4,
+         "say": [{"who": "surveyor", "line": "Who did this to you?"}], "props": {"axe": {"is": "in the snowman"}, "snowman": {"is": "axed", "offscreen": "He does not know. That is the open question, and the other episode shows it."}, "lantern": {"is": "lit"}}}
+      ],
+      "review": [{"by": "The AI that wrote it (not an audience)", "scores": {
+        "surprise": {"score": 4, "why": "A house is the last thing anyone expects to overtake them."},
+        "fair_clue": {"score": 4, "why": "Soot and missing prints point the right way, but soot is small on a phone."},
+        "feeling": {"score": 4, "why": "He gives his last mitten to a stranger who will never meet him."},
+        "clear_muted": {"score": 4, "why": "The rescue is all action. The reason for the snowman needs the crevasse in shot."},
+        "second_watch": {"score": 4, "why": "The first pat looks different once it has been a bandage."}}}]
+    }
+  ],
+  "questions": [
+    {"asked_by": 1, "beat": "mitten", "prop": "peg-mitten", "question": "Whose mitten is on the peg?", "before": "Somebody has been out there the whole time, and has not said so.",
+     "changed_by": 2, "changed_in": "peg", "fact": "surveyor-tied-hut", "after": "He was no watcher. He passed once in fog, saved the hut with his last mitten, and never learned who was inside."},
+    {"asked_by": 2, "beat": "bandage", "prop": "axe", "question": "Who would put an axe in a snowman?", "before": "Something out here is violent, and it is close.",
+     "changed_by": 1, "changed_in": "axe", "fact": "axe-is-hers", "after": "It was the frightened person in the hut he had just saved, who thought his warning sign was hunting her."}
+  ]
+}

@@ -1,0 +1,836 @@
+{
+  "made_by": "story-room",
+  "id": "runners",
+  "title": "Runners",
+  "pair": "the-snowman-is-closer",
+  "part": 2,
+  "stage": "story",
+  "summary": {
+    "spoken_words": 17,
+    "estimated_runtime_seconds": 29.2,
+    "first_frame_action": "A red mitten slaps snow on to a snowman's shoulder.",
+    "muted_viewing_clue": "Two grooves with nothing beside them, and soot where no fire should be.",
+    "payoff": "A lit window slides past his nose. The grooves are the runners of a whole hut, chimney and soot and all, sliding to the edge with someone asleep inside. He ropes it to the ice, one stride short.",
+    "last_to_first_loop": {
+      "last_frame": "His bare hand packs fresh snow round the axe in the snowman's chest.",
+      "why": "The first pat finished a warning sign. The last one bandages a friend."
+    },
+    "required_props": [
+      {
+        "id": "snowman",
+        "look": "Human height, twig arms spread wide, one red mitten",
+        "beats": [
+          "marker",
+          "bandage"
+        ]
+      },
+      {
+        "id": "lantern",
+        "look": "Small storm lantern",
+        "beats": [
+          "trail",
+          "turn",
+          "fog",
+          "bandage"
+        ]
+      },
+      {
+        "id": "hut",
+        "look": "Small yellow-windowed hut on wooden runners, chimney smoking",
+        "beats": [
+          "window",
+          "peg"
+        ]
+      },
+      {
+        "id": "peg",
+        "look": "Iron ice peg and a mallet",
+        "beats": [
+          "peg"
+        ]
+      },
+      {
+        "id": "rope",
+        "look": "Old mooring rope, frayed end",
+        "beats": [
+          "peg"
+        ]
+      },
+      {
+        "id": "peg-mitten",
+        "look": "The other red mitten",
+        "beats": [
+          "peg"
+        ]
+      },
+      {
+        "id": "axe",
+        "look": "Ice axe with a striped handle",
+        "beats": [
+          "bandage"
+        ]
+      }
+    ],
+    "scenes": [
+      {
+        "id": "slope",
+        "look": "White glacier under a big sky, falling gently to one blue crack",
+        "beats": [
+          "marker",
+          "trail",
+          "turn",
+          "fog",
+          "window",
+          "peg",
+          "bandage"
+        ],
+        "reuse": "Any snow or desert journey. Day, dusk and fog are colour changes."
+      }
+    ],
+    "production_effort": {
+      "points": 29,
+      "band": "medium",
+      "why": [
+        {
+          "what": "beats",
+          "count": 7,
+          "each": 1,
+          "points": 7
+        },
+        {
+          "what": "scenes to build",
+          "count": 1,
+          "each": 3,
+          "points": 3
+        },
+        {
+          "what": "characters on screen",
+          "count": 2,
+          "each": 2,
+          "points": 4
+        },
+        {
+          "what": "voices",
+          "count": 1,
+          "each": 1,
+          "points": 1
+        },
+        {
+          "what": "props",
+          "count": 7,
+          "each": 1,
+          "points": 7
+        },
+        {
+          "what": "prop changes to animate",
+          "count": 5,
+          "each": 1,
+          "points": 5
+        },
+        {
+          "what": "special: fog",
+          "count": 1,
+          "each": 1,
+          "points": 1
+        },
+        {
+          "what": "special: smoke",
+          "count": 1,
+          "each": 1,
+          "points": 1
+        }
+      ]
+    }
+  },
+  "measured": {
+    "spoken_words": 17,
+    "on_screen_words": 0,
+    "runtime": 29.2,
+    "runtime_fast_read": 29.2,
+    "runtime_slow_read": 29.2,
+    "speech": 6.54,
+    "no_speech": 22.66,
+    "talk_share": 0.22,
+    "pace": 2.6,
+    "beats": [
+      {
+        "beat": "marker",
+        "words": 5,
+        "speech": 1.92,
+        "talk": 2.47,
+        "picture": 4,
+        "reading": 0.0,
+        "seconds": 4,
+        "starts": 0.0
+      },
+      {
+        "beat": "trail",
+        "words": 4,
+        "speech": 1.54,
+        "talk": 2.19,
+        "picture": 5,
+        "reading": 0.0,
+        "seconds": 5,
+        "starts": 4.0
+      },
+      {
+        "beat": "turn",
+        "words": 0,
+        "speech": 0.0,
+        "talk": 0.0,
+        "picture": 3.6,
+        "reading": 0.0,
+        "seconds": 3.6,
+        "starts": 9.0
+      },
+      {
+        "beat": "fog",
+        "words": 0,
+        "speech": 0.0,
+        "talk": 0.0,
+        "picture": 3.4,
+        "reading": 0.0,
+        "seconds": 3.4,
+        "starts": 12.6
+      },
+      {
+        "beat": "window",
+        "words": 3,
+        "speech": 1.15,
+        "talk": 1.8,
+        "picture": 4.2,
+        "reading": 0.0,
+        "seconds": 4.2,
+        "starts": 16.0
+      },
+      {
+        "beat": "peg",
+        "words": 0,
+        "speech": 0.0,
+        "talk": 0.0,
+        "picture": 5,
+        "reading": 0.0,
+        "seconds": 5,
+        "starts": 20.2
+      },
+      {
+        "beat": "bandage",
+        "words": 5,
+        "speech": 1.92,
+        "talk": 2.57,
+        "picture": 4,
+        "reading": 0.0,
+        "seconds": 4,
+        "starts": 25.2
+      }
+    ]
+  },
+  "clues_before_the_reveal": [
+    {
+      "fact": "There are no prints of any kind beside the grooves",
+      "seen_in": [
+        "trail"
+      ]
+    },
+    {
+      "fact": "A line of chimney soot runs between the grooves",
+      "seen_in": [
+        "trail"
+      ]
+    }
+  ],
+  "continuity": {
+    "timeline": [
+      {
+        "at": 0,
+        "beat": "marker",
+        "scene": "slope",
+        "who": [
+          "surveyor"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 3060,
+        "beat": "trail",
+        "scene": "slope",
+        "who": [
+          "surveyor"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 3065,
+        "beat": "turn",
+        "scene": "slope",
+        "who": [
+          "surveyor"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 3080,
+        "beat": "fog",
+        "scene": "slope",
+        "who": [
+          "surveyor"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 3090,
+        "beat": "window",
+        "scene": "slope",
+        "who": [
+          "surveyor",
+          "operator"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 3095,
+        "beat": "peg",
+        "scene": "slope",
+        "who": [
+          "surveyor"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 3100,
+        "beat": "bandage",
+        "scene": "slope",
+        "who": [
+          "surveyor"
+        ],
+        "time_cue": ""
+      }
+    ],
+    "props": {
+      "snowman": [
+        {
+          "at": 0,
+          "beat": "marker",
+          "is": "finished"
+        },
+        {
+          "at": 3100,
+          "beat": "bandage",
+          "is": "axed",
+          "offscreen": "He does not know. That is the open question, and the other episode shows it."
+        }
+      ],
+      "lantern": [
+        {
+          "at": 3060,
+          "beat": "trail",
+          "is": "unlit"
+        },
+        {
+          "at": 3065,
+          "beat": "turn",
+          "is": "unlit",
+          "becomes": "lit"
+        },
+        {
+          "at": 3080,
+          "beat": "fog",
+          "is": "lit"
+        },
+        {
+          "at": 3100,
+          "beat": "bandage",
+          "is": "lit"
+        }
+      ],
+      "hut": [
+        {
+          "at": 3090,
+          "beat": "window",
+          "is": "nearly at the crack",
+          "offscreen": "It has been sliding downhill all along."
+        },
+        {
+          "at": 3095,
+          "beat": "peg",
+          "is": "nearly at the crack",
+          "becomes": "one stride from the crack"
+        }
+      ],
+      "peg": [
+        {
+          "at": 3095,
+          "beat": "peg",
+          "is": "in his pack",
+          "becomes": "in the ice"
+        }
+      ],
+      "rope": [
+        {
+          "at": 3095,
+          "beat": "peg",
+          "is": "loose behind the hut",
+          "becomes": "tied to the peg"
+        }
+      ],
+      "peg-mitten": [
+        {
+          "at": 3095,
+          "beat": "peg",
+          "is": "on the surveyor's hand",
+          "becomes": "on the peg"
+        }
+      ],
+      "axe": [
+        {
+          "at": 3100,
+          "beat": "bandage",
+          "is": "in the snowman"
+        }
+      ]
+    },
+    "known_from_the_start": {
+      "surveyor": [
+        "The snowman marks a crevasse, because flags blow away"
+      ]
+    },
+    "learned": {
+      "surveyor": [
+        {
+          "at": 3060,
+          "beat": "trail",
+          "learns": "There are no prints of any kind beside the grooves"
+        },
+        {
+          "at": 3060,
+          "beat": "trail",
+          "learns": "A line of chimney soot runs between the grooves"
+        },
+        {
+          "at": 3090,
+          "beat": "window",
+          "learns": "The grooves were made by a sliding hut"
+        }
+      ]
+    },
+    "never_learns_the_reveal": [
+      {
+        "who": "operator",
+        "never_learns": "The grooves were made by a sliding hut"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "rule": "prop-offscreen",
+      "group": "continuity",
+      "level": "look",
+      "where": "bandage",
+      "message": "marker left snowman \"finished\", but here it is \"axed\". Reason given: He does not know. That is the open question, and the other episode shows it.",
+      "do": "Will a viewer accept this without seeing it happen?"
+    }
+  ],
+  "opinions": [
+    {
+      "by": "The AI that wrote it (not an audience)",
+      "scores": {
+        "surprise": {
+          "score": 4,
+          "why": "A house is the last thing anyone expects to overtake them."
+        },
+        "fair_clue": {
+          "score": 4,
+          "why": "Soot and missing prints point the right way, but soot is small on a phone."
+        },
+        "feeling": {
+          "score": 4,
+          "why": "He gives his last mitten to a stranger who will never meet him."
+        },
+        "clear_muted": {
+          "score": 4,
+          "why": "The rescue is all action. The reason for the snowman needs the crevasse in shot."
+        },
+        "second_watch": {
+          "score": 4,
+          "why": "The first pat looks different once it has been a bandage."
+        }
+      }
+    }
+  ],
+  "review_prompts": [
+    "Show a friend only the first 4 seconds, with no sound. What do they want to know next? You want it to be about: A surveyor alone on a glacier finds two perfectly straight grooves heading for a crevasse, with no footprints beside them.",
+    "Stop just before the reveal (window). Can they guess it? If everyone can, the clue in trail is too loud. If nobody accepts it afterwards, it is too quiet.",
+    "Does the choice cost something you can see? With the light going, he turns away from his own warm tent and follows the grooves into fog.",
+    "Put the last frame (bandage) beside the first (marker). Do shape, direction of movement and light match?",
+    "Does it remind you of an existing film, book or series? The tool only compares drafts with each other.",
+    "Something changes off screen before window, bandage. Would a viewer accept it?",
+    "Show this episode to someone who has not seen the other. Do they ask what they missed?"
+  ],
+  "story": {
+    "title": "Runners",
+    "premise": "A surveyor alone on a glacier finds two perfectly straight grooves heading for a crevasse, with no footprints beside them.",
+    "visual_clue": "No dogs, no boots, no skis. Between the grooves lies a dotted line of chimney soot.",
+    "choice": "With the light going, he turns away from his own warm tent and follows the grooves into fog.",
+    "consequence": "The grooves get fresher, the ice cracks, and something huge is scraping along ahead of him.",
+    "payoff": "A lit window slides past his nose. The grooves are the runners of a whole hut, chimney and soot and all, sliding to the edge with someone asleep inside. He ropes it to the ice, one stride short.",
+    "id": "runners",
+    "setting": "Open glacier, dusk and fog",
+    "told_by": "The surveyor, muttering to himself",
+    "shape": "trail",
+    "first_frame": "A red mitten slaps snow on to a snowman's shoulder.",
+    "muted_clue": "Two grooves with nothing beside them, and soot where no fire should be.",
+    "note": "",
+    "emotion": {
+      "from": "grumpy solitude",
+      "to": "baffled fondness"
+    },
+    "twist": {
+      "mechanism": "The thing being followed is a house",
+      "how": "Tracks suggest a sled and a driver. What is missing, prints of any kind, is the clue."
+    },
+    "loop": {
+      "last_frame": "His bare hand packs fresh snow round the axe in the snowman's chest.",
+      "why": "The first pat finished a warning sign. The last one bandages a friend."
+    },
+    "facts": {
+      "axe-is-hers": "The hut operator put the axe in the snowman because it frightened her",
+      "surveyor-tied-hut": "A lone surveyor tied the hut to the ice and left his mitten to mark the peg",
+      "snowman-is-marker": "The snowman marks a crevasse, because flags blow away",
+      "no-prints": "There are no prints of any kind beside the grooves",
+      "soot-line": "A line of chimney soot runs between the grooves",
+      "a-hut-made-them": "The grooves were made by a sliding hut"
+    },
+    "cast": {
+      "operator": {
+        "name": "The operator",
+        "look": "Striped jumper, headset, one braid",
+        "knows": []
+      },
+      "surveyor": {
+        "name": "The surveyor",
+        "look": "Frosted beard, red mittens, short skis",
+        "knows": [
+          "snowman-is-marker"
+        ]
+      }
+    },
+    "props": {
+      "snowman": {
+        "look": "Human height, twig arms spread wide, one red mitten",
+        "start": "finished"
+      },
+      "hut": {
+        "look": "Small yellow-windowed hut on wooden runners, chimney smoking",
+        "start": "far up the slope"
+      },
+      "rope": {
+        "look": "Old mooring rope, frayed end",
+        "start": "loose behind the hut"
+      },
+      "axe": {
+        "look": "Ice axe with a striped handle",
+        "start": "on the hut wall"
+      },
+      "peg-mitten": {
+        "look": "The other red mitten",
+        "start": "on the surveyor's hand"
+      },
+      "peg": {
+        "look": "Iron ice peg and a mallet",
+        "start": "in his pack"
+      },
+      "lantern": {
+        "look": "Small storm lantern",
+        "start": "unlit"
+      }
+    },
+    "scenes": {
+      "slope": {
+        "look": "White glacier under a big sky, falling gently to one blue crack",
+        "reuse": "Any snow or desert journey. Day, dusk and fog are colour changes."
+      }
+    },
+    "beats": [
+      {
+        "id": "marker",
+        "action": "Red mittens slap a snowman's shoulder into shape and push one mitten on to its twig hand. One step behind it, the ice drops away, blue and bottomless.",
+        "role": "hook",
+        "time_cue": "",
+        "text": "",
+        "scene": "slope",
+        "at": 0,
+        "hold": 4,
+        "pause": 0.3,
+        "cast": [
+          "surveyor"
+        ],
+        "seen": [
+          "snowman-is-marker"
+        ],
+        "heard": [],
+        "special": [],
+        "say": [
+          {
+            "who": "surveyor",
+            "line": "Flags blow away. You stay.",
+            "off": false
+          }
+        ],
+        "learns": {},
+        "uses": {},
+        "props": {
+          "snowman": {
+            "is": "finished",
+            "becomes": "",
+            "offscreen": ""
+          }
+        }
+      },
+      {
+        "id": "trail",
+        "action": "Two days on, dusk. He skis across two dead-straight grooves and stops. No prints on either side. He pinches a speck of soot from between them.",
+        "role": "clue",
+        "time_cue": "",
+        "text": "",
+        "scene": "slope",
+        "at": 3060,
+        "hold": 5,
+        "pause": 0.4,
+        "cast": [
+          "surveyor"
+        ],
+        "seen": [
+          "no-prints",
+          "soot-line"
+        ],
+        "heard": [],
+        "special": [],
+        "say": [
+          {
+            "who": "surveyor",
+            "line": "No dogs. No boots.",
+            "off": false
+          }
+        ],
+        "learns": {
+          "surveyor": [
+            "no-prints",
+            "soot-line"
+          ]
+        },
+        "uses": {},
+        "props": {
+          "lantern": {
+            "is": "unlit",
+            "becomes": "",
+            "offscreen": ""
+          }
+        }
+      },
+      {
+        "id": "turn",
+        "action": "Uphill, his tent glows orange. Downhill, the grooves run into fog. He lights the lantern, groans, and points his skis down.",
+        "role": "choice",
+        "time_cue": "",
+        "text": "",
+        "scene": "slope",
+        "at": 3065,
+        "hold": 3.6,
+        "pause": 0,
+        "cast": [
+          "surveyor"
+        ],
+        "seen": [],
+        "heard": [],
+        "special": [
+          "fog"
+        ],
+        "say": [],
+        "learns": {},
+        "uses": {
+          "surveyor": [
+            "snowman-is-marker",
+            "no-prints"
+          ]
+        },
+        "props": {
+          "lantern": {
+            "is": "unlit",
+            "becomes": "lit",
+            "offscreen": ""
+          }
+        }
+      },
+      {
+        "id": "fog",
+        "action": "Fog. The grooves turn sharp-edged and new. A crack jumps across the ice between his skis. Somewhere ahead, a long, heavy scrape.",
+        "role": "consequence",
+        "time_cue": "",
+        "text": "",
+        "scene": "slope",
+        "at": 3080,
+        "hold": 3.4,
+        "pause": 0,
+        "cast": [
+          "surveyor"
+        ],
+        "seen": [],
+        "heard": [],
+        "special": [
+          "fog"
+        ],
+        "say": [],
+        "learns": {},
+        "uses": {},
+        "props": {
+          "lantern": {
+            "is": "lit",
+            "becomes": "",
+            "offscreen": ""
+          }
+        }
+      },
+      {
+        "id": "window",
+        "action": "A yellow window slides past, an inch from his face. Then a door. Then a smoking chimney. Inside, someone is asleep with a blanket over their head.",
+        "role": "reveal",
+        "time_cue": "",
+        "text": "",
+        "scene": "slope",
+        "at": 3090,
+        "hold": 4.2,
+        "pause": 0.4,
+        "cast": [
+          "surveyor",
+          "operator"
+        ],
+        "seen": [
+          "a-hut-made-them"
+        ],
+        "heard": [],
+        "special": [
+          "fog",
+          "smoke"
+        ],
+        "say": [
+          {
+            "who": "surveyor",
+            "line": "That's a house.",
+            "off": false
+          }
+        ],
+        "learns": {
+          "surveyor": [
+            "a-hut-made-them"
+          ]
+        },
+        "uses": {},
+        "props": {
+          "hut": {
+            "is": "nearly at the crack",
+            "becomes": "",
+            "offscreen": "It has been sliding downhill all along."
+          }
+        }
+      },
+      {
+        "id": "peg",
+        "action": "He hammers a peg and loops the hut's trailing rope round it. The rope sings tight, and the hut stops one stride from the snowman. He hangs his last mitten on the peg.",
+        "role": "consequence",
+        "time_cue": "",
+        "text": "",
+        "scene": "slope",
+        "at": 3095,
+        "hold": 5,
+        "pause": 0,
+        "cast": [
+          "surveyor"
+        ],
+        "seen": [
+          "surveyor-tied-hut"
+        ],
+        "heard": [],
+        "special": [],
+        "say": [],
+        "learns": {},
+        "uses": {
+          "surveyor": [
+            "a-hut-made-them"
+          ]
+        },
+        "props": {
+          "peg": {
+            "is": "in his pack",
+            "becomes": "in the ice",
+            "offscreen": ""
+          },
+          "rope": {
+            "is": "loose behind the hut",
+            "becomes": "tied to the peg",
+            "offscreen": ""
+          },
+          "hut": {
+            "is": "nearly at the crack",
+            "becomes": "one stride from the crack",
+            "offscreen": ""
+          },
+          "peg-mitten": {
+            "is": "on the surveyor's hand",
+            "becomes": "on the peg",
+            "offscreen": ""
+          }
+        }
+      },
+      {
+        "id": "bandage",
+        "action": "He lifts the lantern to thank his snowman. There is an axe in its chest. He looks round at the empty ice, then packs fresh snow about the blade and pats the shoulder.",
+        "role": "tag",
+        "time_cue": "",
+        "text": "",
+        "scene": "slope",
+        "at": 3100,
+        "hold": 4,
+        "pause": 0.4,
+        "cast": [
+          "surveyor"
+        ],
+        "seen": [],
+        "heard": [],
+        "special": [],
+        "say": [
+          {
+            "who": "surveyor",
+            "line": "Who did this to you?",
+            "off": false
+          }
+        ],
+        "learns": {},
+        "uses": {},
+        "props": {
+          "axe": {
+            "is": "in the snowman",
+            "becomes": "",
+            "offscreen": ""
+          },
+          "snowman": {
+            "is": "axed",
+            "becomes": "",
+            "offscreen": "He does not know. That is the open question, and the other episode shows it."
+          },
+          "lantern": {
+            "is": "lit",
+            "becomes": "",
+            "offscreen": ""
+          }
+        }
+      }
+    ],
+    "reveal": "a-hut-made-them",
+    "reveal_needs": [
+      "no-prints",
+      "soot-line"
+    ],
+    "pair": "the-snowman-is-closer",
+    "part": 2
+  }
+}

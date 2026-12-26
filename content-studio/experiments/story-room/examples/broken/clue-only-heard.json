@@ -1,0 +1,283 @@
+{
+  "id": "clue-only-heard",
+  "title": "Clue Only Heard",
+  "setting": "Botanic garden glasshouse, snow outside",
+  "told_by": "A night guard and a bored radio",
+  "shape": "aftermath_first",
+  "emotion": {
+    "from": "suspicion",
+    "to": "wonder"
+  },
+  "twist": {
+    "mechanism": "Kindness sets it off",
+    "how": "The guard treats the plant as the victim. It is the culprit, and his care is what it was waiting for."
+  },
+  "premise": "A pane bursts in a locked glasshouse, one seed pod is gone, and there is not a single footprint in the snow.",
+  "visual_clue": "The broken glass lies outside on the snow, and eleven pods are still trembling beside one that has split.",
+  "choice": "Rather than chase a thief into the snow, the guard wraps the shivering pods in his own coat and drags the heater to them.",
+  "consequence": "Frost slides off the label he never read: KEEP COLD. The pods swell and begin to tick.",
+  "payoff": "Eleven pods fire through the roof and burst into silver seeds. Nothing broke in for the first pod. It broke out.",
+  "first_frame": "Shards of glass tumble in slow motion on to untouched snow, outside a glowing glasshouse.",
+  "muted_clue": "Glass outside, no footprints, pods that tremble, and a frosted label with a snowflake on it.",
+  "loop": {
+    "last_frame": "Shards of glass tumble in slow motion towards untouched snow.",
+    "why": "The first pane was not a break-in. Somebody else had felt sorry for a plant."
+  },
+  "facts": {
+    "glass-outside": "The broken glass fell outwards",
+    "no-footprints": "Nobody walked through the snow",
+    "pods-tremble": "The remaining pods are trembling",
+    "keep-cold": "The label says to keep the plant cold",
+    "pods-burst-out": "The pods themselves burst out through the glass when warm"
+  },
+  "reveal": "pods-burst-out",
+  "reveal_needs": [
+    "glass-outside",
+    "no-footprints",
+    "pods-tremble",
+    "keep-cold"
+  ],
+  "cast": {
+    "guard": {
+      "name": "The guard",
+      "look": "Huge coat, small torch, breath like a kettle"
+    },
+    "radio": {
+      "name": "Radio",
+      "look": "A voice and one red light on the guard's collar"
+    }
+  },
+  "props": {
+    "panes": {
+      "look": "Tall arched panes in iron ribs",
+      "start": "one broken"
+    },
+    "pods": {
+      "look": "Fat green pods like sleeping birds",
+      "start": "eleven, trembling"
+    },
+    "label": {
+      "look": "Brass label, snowflake and two words",
+      "start": "frosted over"
+    },
+    "coat": {
+      "look": "The guard's huge coat",
+      "start": "on the guard"
+    },
+    "heater": {
+      "look": "Small orange heater on wheels, a stranger's mug on top",
+      "start": "in the corner"
+    }
+  },
+  "scenes": {
+    "glasshouse": {
+      "look": "Iron ribs, giant leaves, snow light from above. Seen from inside and out.",
+      "reuse": "Aviary, station or ballroom with the plants changed"
+    }
+  },
+  "beats": [
+    {
+      "id": "shards",
+      "role": "hook",
+      "at": 0,
+      "scene": "glasshouse",
+      "cast": [
+        "guard"
+      ],
+      "action": "Outside. Shards tumble slowly on to perfect snow. A torch beam swings on to them, and its owner follows, leaving the only footprints there are.",
+      "hold": 4,
+      "pause": 0.3,
+      "say": [
+        {
+          "who": "guard",
+          "line": "Break-in. Glasshouse nine."
+        }
+      ],
+      "seen": [
+        "glass-outside"
+      ],
+      "learns": {
+        "guard": [
+          "glass-outside"
+        ]
+      },
+      "props": {
+        "panes": {
+          "is": "one broken"
+        }
+      },
+      "special": [
+        "breakage"
+      ]
+    },
+    {
+      "id": "pods",
+      "role": "clue",
+      "at": 2,
+      "scene": "glasshouse",
+      "cast": [
+        "guard"
+      ],
+      "action": "Inside. Snow sifts through the hole on to a plant: one pod split wide open, eleven trembling. His sleeve brushes a label furred with frost, showing only a snowflake.",
+      "hold": 5,
+      "pause": 0.4,
+      "say": [
+        {
+          "who": "radio",
+          "line": "Anything missing?",
+          "off": true
+        },
+        {
+          "who": "guard",
+          "line": "One seed. Poor things are freezing."
+        }
+      ],
+      "seen": [
+        "pods-tremble"
+      ],
+      "learns": {
+        "guard": [
+          "pods-tremble"
+        ]
+      },
+      "props": {
+        "pods": {
+          "is": "eleven, trembling"
+        },
+        "label": {
+          "is": "frosted over"
+        }
+      },
+      "special": [
+        "particles"
+      ]
+    },
+    {
+      "id": "coat",
+      "role": "choice",
+      "at": 5,
+      "scene": "glasshouse",
+      "cast": [
+        "guard"
+      ],
+      "action": "The open door and the snow on one side, the plant on the other. He takes off his coat, tucks it round the pods, and wheels the heater up close. He sits beside them, hugging his knees.",
+      "hold": 5,
+      "pause": 0.3,
+      "say": [
+        {
+          "who": "guard",
+          "line": "He can wait. You can't."
+        }
+      ],
+      "uses": {
+        "guard": [
+          "pods-tremble"
+        ]
+      },
+      "props": {
+        "coat": {
+          "is": "on the guard",
+          "becomes": "round the pods"
+        },
+        "heater": {
+          "is": "in the corner",
+          "becomes": "beside the pods"
+        }
+      },
+      "special": [
+        "cloth"
+      ]
+    },
+    {
+      "id": "label",
+      "role": "consequence",
+      "at": 40,
+      "scene": "glasshouse",
+      "cast": [
+        "guard"
+      ],
+      "action": "He dozes. Frost slides off the label. Behind his ear the coat swells, and starts to tick.",
+      "hold": 4,
+      "text": "",
+      "seen": [],
+      "props": {
+        "label": {
+          "is": "frosted over",
+          "becomes": "clear"
+        },
+        "pods": {
+          "is": "eleven, trembling",
+          "becomes": "swollen"
+        },
+        "coat": {
+          "is": "round the pods"
+        }
+      },
+      "heard": [
+        "keep-cold"
+      ]
+    },
+    {
+      "id": "burst",
+      "role": "reveal",
+      "at": 41,
+      "scene": "glasshouse",
+      "cast": [
+        "guard"
+      ],
+      "action": "Bang. The coat leaps. Eleven pods go up through the roof like fireworks and open into silver seeds over the whole white garden. The guard's mouth falls open.",
+      "hold": 5,
+      "pause": 0.5,
+      "say": [
+        {
+          "who": "radio",
+          "line": "Seen the thief?",
+          "off": true
+        },
+        {
+          "who": "guard",
+          "line": "All twelve."
+        }
+      ],
+      "seen": [
+        "pods-burst-out"
+      ],
+      "learns": {
+        "guard": [
+          "pods-burst-out"
+        ]
+      },
+      "props": {
+        "pods": {
+          "is": "swollen",
+          "becomes": "flown"
+        },
+        "panes": {
+          "is": "one broken",
+          "becomes": "many broken"
+        }
+      },
+      "special": [
+        "breakage",
+        "particles"
+      ]
+    },
+    {
+      "id": "fall",
+      "role": "tag",
+      "at": 42,
+      "scene": "glasshouse",
+      "action": "Outside. The last shards tumble slowly towards perfect snow.",
+      "hold": 2.6,
+      "props": {
+        "panes": {
+          "is": "many broken"
+        }
+      },
+      "special": [
+        "breakage"
+      ]
+    }
+  ],
+  "note": "Broken on purpose. The label is read aloud instead of shown, and nobody mentions the footprints."
+}

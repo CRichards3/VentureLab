@@ -1,0 +1,393 @@
+{
+  "made_by": "story-room",
+  "id": "the-door-frame",
+  "title": "Shrinking and Nothing Taken",
+  "why_two": "One door frame, one night and the next morning. The painter's episode is about the past and the burglar's is about the future. Either can be seen first: one leaves a pencil mark nobody can explain, the other leaves a tin of white paint beside it.",
+  "note": "",
+  "questions": [
+    {
+      "beat": "knee",
+      "prop": "frame",
+      "question": "Who made the new line at knee height?",
+      "before": "A child got in here, or the house is not as empty as it looks.",
+      "changed_in": "first-line",
+      "fact": "baby-mark",
+      "after": "Rosa, the child on the chart, came back in the night with her own baby.",
+      "asked_by": 1,
+      "changed_by": 2
+    },
+    {
+      "beat": "sash",
+      "prop": "frame",
+      "question": "Will the new line survive the white paint?",
+      "before": "It lasted one night. By noon it will be gone.",
+      "changed_in": "hole",
+      "fact": "frame-saved",
+      "after": "A painter who never met her gave up his wages to cut the frame out whole.",
+      "asked_by": 2,
+      "changed_by": 1
+    }
+  ],
+  "parts": [
+    "shrinking",
+    "nothing-taken"
+  ],
+  "findings": [
+    {
+      "rule": "prop-offscreen",
+      "group": "continuity",
+      "level": "look",
+      "where": "part 1: stroke",
+      "message": "part 2: sash left paint \"shut beside the frame\", but here it is \"open beside the frame\". Reason given: He has just started work.",
+      "do": "Will a viewer accept this without seeing it happen?"
+    }
+  ],
+  "continuity": {
+    "timeline": [
+      {
+        "at": 0,
+        "beat": "part 2: window",
+        "scene": "empty-room",
+        "who": [
+          "rosa"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 2,
+        "beat": "part 2: coat",
+        "scene": "empty-room",
+        "who": [
+          "rosa"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 4,
+        "beat": "part 2: pencil",
+        "scene": "empty-room",
+        "who": [
+          "rosa"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 6,
+        "beat": "part 2: torch",
+        "scene": "empty-room",
+        "who": [
+          "rosa",
+          "officer"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 7,
+        "beat": "part 2: first-line",
+        "scene": "empty-room",
+        "who": [
+          "rosa",
+          "officer",
+          "baby"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 12,
+        "beat": "part 2: sash",
+        "scene": "empty-room",
+        "who": [
+          "officer",
+          "rosa"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 540,
+        "beat": "part 1: stroke",
+        "scene": "empty-room",
+        "who": [
+          "painter"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 541,
+        "beat": "part 1: years",
+        "scene": "empty-room",
+        "who": [
+          "painter"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 543,
+        "beat": "part 1: saw",
+        "scene": "empty-room",
+        "who": [
+          "painter"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 700,
+        "beat": "part 1: hole",
+        "scene": "empty-room",
+        "who": [
+          "painter",
+          "foreman"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 702,
+        "beat": "part 1: same",
+        "scene": "empty-room",
+        "who": [
+          "painter"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 705,
+        "beat": "part 1: knee",
+        "scene": "empty-room",
+        "who": [
+          "painter"
+        ],
+        "time_cue": ""
+      }
+    ],
+    "props": {
+      "torch": [
+        {
+          "at": 0,
+          "beat": "part 2: window",
+          "is": "off",
+          "becomes": "on"
+        },
+        {
+          "at": 2,
+          "beat": "part 2: coat",
+          "is": "on"
+        },
+        {
+          "at": 12,
+          "beat": "part 2: sash",
+          "is": "on",
+          "becomes": "off"
+        }
+      ],
+      "window": [
+        {
+          "at": 0,
+          "beat": "part 2: window",
+          "is": "shut",
+          "becomes": "open"
+        },
+        {
+          "at": 4,
+          "beat": "part 2: pencil",
+          "is": "open"
+        },
+        {
+          "at": 12,
+          "beat": "part 2: sash",
+          "is": "open",
+          "becomes": "shut"
+        }
+      ],
+      "coat": [
+        {
+          "at": 0,
+          "beat": "part 2: window",
+          "is": "bulging"
+        },
+        {
+          "at": 2,
+          "beat": "part 2: coat",
+          "is": "bulging"
+        },
+        {
+          "at": 6,
+          "beat": "part 2: torch",
+          "is": "bulging"
+        },
+        {
+          "at": 7,
+          "beat": "part 2: first-line",
+          "is": "bulging",
+          "becomes": "open"
+        },
+        {
+          "at": 12,
+          "beat": "part 2: sash",
+          "is": "bulging",
+          "offscreen": "She buttons the baby back in."
+        }
+      ],
+      "paint": [
+        {
+          "at": 4,
+          "beat": "part 2: pencil",
+          "is": "shut beside the frame"
+        },
+        {
+          "at": 12,
+          "beat": "part 2: sash",
+          "is": "shut beside the frame"
+        },
+        {
+          "at": 540,
+          "beat": "part 1: stroke",
+          "is": "open beside the frame",
+          "offscreen": "He has just started work."
+        }
+      ],
+      "pencil": [
+        {
+          "at": 4,
+          "beat": "part 2: pencil",
+          "is": "in her pocket",
+          "becomes": "in her hand"
+        },
+        {
+          "at": 6,
+          "beat": "part 2: torch",
+          "is": "in her hand"
+        },
+        {
+          "at": 7,
+          "beat": "part 2: first-line",
+          "is": "in her hand"
+        }
+      ],
+      "frame": [
+        {
+          "at": 4,
+          "beat": "part 2: pencil",
+          "is": "old marks only"
+        },
+        {
+          "at": 7,
+          "beat": "part 2: first-line",
+          "is": "old marks only",
+          "becomes": "old marks and one new"
+        },
+        {
+          "at": 12,
+          "beat": "part 2: sash",
+          "is": "old marks and one new"
+        },
+        {
+          "at": 540,
+          "beat": "part 1: stroke",
+          "is": "old marks and one new"
+        },
+        {
+          "at": 541,
+          "beat": "part 1: years",
+          "is": "old marks and one new"
+        },
+        {
+          "at": 700,
+          "beat": "part 1: hole",
+          "is": "old marks and one new",
+          "becomes": "cut out and safe"
+        },
+        {
+          "at": 702,
+          "beat": "part 1: same",
+          "is": "cut out and safe"
+        },
+        {
+          "at": 705,
+          "beat": "part 1: knee",
+          "is": "cut out and safe",
+          "becomes": "wrapped"
+        }
+      ],
+      "brush": [
+        {
+          "at": 540,
+          "beat": "part 1: stroke",
+          "is": "loaded"
+        },
+        {
+          "at": 543,
+          "beat": "part 1: saw",
+          "is": "loaded",
+          "becomes": "resting on the tin"
+        },
+        {
+          "at": 705,
+          "beat": "part 1: knee",
+          "is": "resting on the tin",
+          "becomes": "loaded"
+        }
+      ],
+      "tape": [
+        {
+          "at": 541,
+          "beat": "part 1: years",
+          "is": "on one edge of the frame"
+        },
+        {
+          "at": 702,
+          "beat": "part 1: same",
+          "is": "on one edge of the frame",
+          "becomes": "peeled off"
+        }
+      ],
+      "saw": [
+        {
+          "at": 543,
+          "beat": "part 1: saw",
+          "is": "in the toolbox",
+          "becomes": "in his hand"
+        },
+        {
+          "at": 700,
+          "beat": "part 1: hole",
+          "is": "in his hand"
+        }
+      ]
+    },
+    "known_from_the_start": {
+      "rosa": [
+        "The burglar came to mark a baby's height, not to take anything",
+        "The door frame carries the burglar's own childhood marks",
+        "There is nothing in the house to steal"
+      ]
+    },
+    "learned": {
+      "rosa": [
+        {
+          "at": 4,
+          "beat": "part 2: pencil",
+          "learns": "A note says the woodwork will be painted white tomorrow"
+        }
+      ],
+      "officer": [
+        {
+          "at": 7,
+          "beat": "part 2: first-line",
+          "learns": "The burglar came to mark a baby's height, not to take anything"
+        }
+      ],
+      "painter": [
+        {
+          "at": 541,
+          "beat": "part 1: years",
+          "learns": "The marks get lower as the years go up"
+        },
+        {
+          "at": 702,
+          "beat": "part 1: same",
+          "learns": "A gran shrank as a child grew, and one year they were the same height"
+        }
+      ]
+    },
+    "never_learns_the_reveal": []
+  }
+}

@@ -1,0 +1,750 @@
+{
+  "made_by": "story-room",
+  "id": "shrinking",
+  "title": "Shrinking",
+  "pair": "the-door-frame",
+  "part": 1,
+  "stage": "story",
+  "summary": {
+    "spoken_words": 20,
+    "estimated_runtime_seconds": 26.0,
+    "first_frame_action": "A wide white brush stroke sweeps down and stops dead above a pencil line.",
+    "muted_viewing_clue": "Years rising, lines falling, and a strip of tape down the other edge.",
+    "payoff": "The masking tape peels away with a second set of lines, climbing. A gran was shrinking while a child grew, and on one line, marked with a star, the two were the same height.",
+    "last_to_first_loop": {
+      "last_frame": "A wide white brush stroke sweeps down the wall beside the hole.",
+      "why": "The first stroke stops for a pencil line. This time we know what he stopped for."
+    },
+    "required_props": [
+      {
+        "id": "brush",
+        "look": "Widest brush in the shop",
+        "beats": [
+          "stroke",
+          "saw",
+          "knee"
+        ]
+      },
+      {
+        "id": "paint",
+        "look": "Big tin labelled WHITE, brush across the lid",
+        "beats": [
+          "stroke"
+        ]
+      },
+      {
+        "id": "frame",
+        "look": "Old wooden door frame, two edges of pencil marks",
+        "beats": [
+          "stroke",
+          "years",
+          "hole",
+          "same",
+          "knee"
+        ]
+      },
+      {
+        "id": "tape",
+        "look": "Blue masking tape",
+        "beats": [
+          "years",
+          "same"
+        ]
+      },
+      {
+        "id": "saw",
+        "look": "Small hand saw",
+        "beats": [
+          "saw",
+          "hole"
+        ]
+      }
+    ],
+    "scenes": [
+      {
+        "id": "empty-room",
+        "look": "Bare boards, pale squares where pictures hung, one door frame",
+        "beats": [
+          "stroke",
+          "years",
+          "saw",
+          "hole",
+          "same",
+          "knee"
+        ],
+        "reuse": "Moving in, moving out, ghosts, auctions. It is the cheapest set in the collection."
+      }
+    ],
+    "production_effort": {
+      "points": 28,
+      "band": "medium",
+      "why": [
+        {
+          "what": "beats",
+          "count": 6,
+          "each": 1,
+          "points": 6
+        },
+        {
+          "what": "scenes to build",
+          "count": 1,
+          "each": 3,
+          "points": 3
+        },
+        {
+          "what": "characters on screen",
+          "count": 2,
+          "each": 2,
+          "points": 4
+        },
+        {
+          "what": "voices",
+          "count": 2,
+          "each": 1,
+          "points": 2
+        },
+        {
+          "what": "props",
+          "count": 5,
+          "each": 1,
+          "points": 5
+        },
+        {
+          "what": "prop changes to animate",
+          "count": 6,
+          "each": 1,
+          "points": 6
+        },
+        {
+          "what": "special: cloth",
+          "count": 1,
+          "each": 2,
+          "points": 2
+        }
+      ]
+    }
+  },
+  "measured": {
+    "spoken_words": 20,
+    "on_screen_words": 6,
+    "runtime": 26.0,
+    "runtime_fast_read": 26.0,
+    "runtime_slow_read": 26.0,
+    "speech": 7.69,
+    "no_speech": 18.31,
+    "talk_share": 0.3,
+    "pace": 2.6,
+    "beats": [
+      {
+        "beat": "stroke",
+        "words": 6,
+        "speech": 2.31,
+        "talk": 2.86,
+        "picture": 3.4,
+        "reading": 0.0,
+        "seconds": 3.4,
+        "starts": 0.0
+      },
+      {
+        "beat": "years",
+        "words": 0,
+        "speech": 0.0,
+        "talk": 0.0,
+        "picture": 5,
+        "reading": 1.4,
+        "seconds": 5,
+        "starts": 3.4
+      },
+      {
+        "beat": "saw",
+        "words": 4,
+        "speech": 1.54,
+        "talk": 2.09,
+        "picture": 3.8,
+        "reading": 0.0,
+        "seconds": 3.8,
+        "starts": 8.4
+      },
+      {
+        "beat": "hole",
+        "words": 3,
+        "speech": 1.15,
+        "talk": 1.7,
+        "picture": 3.6,
+        "reading": 0.0,
+        "seconds": 3.6,
+        "starts": 12.2
+      },
+      {
+        "beat": "same",
+        "words": 4,
+        "speech": 1.54,
+        "talk": 2.29,
+        "picture": 5.2,
+        "reading": 0.7,
+        "seconds": 5.2,
+        "starts": 15.8
+      },
+      {
+        "beat": "knee",
+        "words": 3,
+        "speech": 1.15,
+        "talk": 1.8,
+        "picture": 5,
+        "reading": 0.0,
+        "seconds": 5,
+        "starts": 21.0
+      }
+    ]
+  },
+  "clues_before_the_reveal": [
+    {
+      "fact": "The marks get lower as the years go up",
+      "seen_in": [
+        "years"
+      ]
+    },
+    {
+      "fact": "Masking tape covers the other edge of the frame",
+      "seen_in": [
+        "years"
+      ]
+    }
+  ],
+  "continuity": {
+    "timeline": [
+      {
+        "at": 540,
+        "beat": "stroke",
+        "scene": "empty-room",
+        "who": [
+          "painter"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 541,
+        "beat": "years",
+        "scene": "empty-room",
+        "who": [
+          "painter"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 543,
+        "beat": "saw",
+        "scene": "empty-room",
+        "who": [
+          "painter"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 700,
+        "beat": "hole",
+        "scene": "empty-room",
+        "who": [
+          "painter",
+          "foreman"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 702,
+        "beat": "same",
+        "scene": "empty-room",
+        "who": [
+          "painter"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 705,
+        "beat": "knee",
+        "scene": "empty-room",
+        "who": [
+          "painter"
+        ],
+        "time_cue": ""
+      }
+    ],
+    "props": {
+      "brush": [
+        {
+          "at": 540,
+          "beat": "stroke",
+          "is": "loaded"
+        },
+        {
+          "at": 543,
+          "beat": "saw",
+          "is": "loaded",
+          "becomes": "resting on the tin"
+        },
+        {
+          "at": 705,
+          "beat": "knee",
+          "is": "resting on the tin",
+          "becomes": "loaded"
+        }
+      ],
+      "paint": [
+        {
+          "at": 540,
+          "beat": "stroke",
+          "is": "open beside the frame",
+          "offscreen": "He has just started work."
+        }
+      ],
+      "frame": [
+        {
+          "at": 540,
+          "beat": "stroke",
+          "is": "old marks and one new"
+        },
+        {
+          "at": 541,
+          "beat": "years",
+          "is": "old marks and one new"
+        },
+        {
+          "at": 700,
+          "beat": "hole",
+          "is": "old marks and one new",
+          "becomes": "cut out and safe"
+        },
+        {
+          "at": 702,
+          "beat": "same",
+          "is": "cut out and safe"
+        },
+        {
+          "at": 705,
+          "beat": "knee",
+          "is": "cut out and safe",
+          "becomes": "wrapped"
+        }
+      ],
+      "tape": [
+        {
+          "at": 541,
+          "beat": "years",
+          "is": "on one edge of the frame"
+        },
+        {
+          "at": 702,
+          "beat": "same",
+          "is": "on one edge of the frame",
+          "becomes": "peeled off"
+        }
+      ],
+      "saw": [
+        {
+          "at": 543,
+          "beat": "saw",
+          "is": "in the toolbox",
+          "becomes": "in his hand"
+        },
+        {
+          "at": 700,
+          "beat": "hole",
+          "is": "in his hand"
+        }
+      ]
+    },
+    "known_from_the_start": {},
+    "learned": {
+      "painter": [
+        {
+          "at": 541,
+          "beat": "years",
+          "learns": "The marks get lower as the years go up"
+        },
+        {
+          "at": 702,
+          "beat": "same",
+          "learns": "A gran shrank as a child grew, and one year they were the same height"
+        }
+      ]
+    },
+    "never_learns_the_reveal": [
+      {
+        "who": "foreman",
+        "never_learns": "A gran shrank as a child grew, and one year they were the same height"
+      }
+    ]
+  },
+  "findings": [],
+  "opinions": [
+    {
+      "by": "The AI that wrote it (not an audience)",
+      "scores": {
+        "surprise": {
+          "score": 4,
+          "why": "Shrinking sounds sinister until the second ladder appears."
+        },
+        "fair_clue": {
+          "score": 4,
+          "why": "The tape is in plain view, but it reads as ordinary decorating."
+        },
+        "feeling": {
+          "score": 5,
+          "why": "A whole shared life is told in pencil lines that cross once."
+        },
+        "clear_muted": {
+          "score": 3,
+          "why": "It leans on reading four years and two names quickly."
+        },
+        "second_watch": {
+          "score": 4,
+          "why": "The brush that stops becomes a small act of respect."
+        }
+      }
+    }
+  ],
+  "review_prompts": [
+    "Show a friend only the first 3 seconds, with no sound. What do they want to know next? You want it to be about: A painter finds a child's height chart on which the child gets shorter every year.",
+    "Stop just before the reveal (same). Can they guess it? If everyone can, the clue in years is too loud. If nobody accepts it afterwards, it is too quiet.",
+    "Does the choice cost something you can see? Told to have it white by noon, he puts down the brush and picks up a saw.",
+    "Put the last frame (knee) beside the first (stroke). Do shape, direction of movement and light match?",
+    "Does it remind you of an existing film, book or series? The tool only compares drafts with each other.",
+    "Something changes off screen before stroke. Would a viewer accept it?",
+    "Show this episode to someone who has not seen the other. Do they ask what they missed?"
+  ],
+  "story": {
+    "title": "Shrinking",
+    "premise": "A painter finds a child's height chart on which the child gets shorter every year.",
+    "visual_clue": "Pencil lines step down the frame while the years beside them go up.",
+    "choice": "Told to have it white by noon, he puts down the brush and picks up a saw.",
+    "consequence": "The frame comes out, a hole gapes in the wall, and the foreman takes it from his wages.",
+    "payoff": "The masking tape peels away with a second set of lines, climbing. A gran was shrinking while a child grew, and on one line, marked with a star, the two were the same height.",
+    "id": "shrinking",
+    "setting": "Empty family house, morning",
+    "told_by": "A house painter thinking aloud",
+    "shape": "evidence_first",
+    "first_frame": "A wide white brush stroke sweeps down and stops dead above a pencil line.",
+    "muted_clue": "Years rising, lines falling, and a strip of tape down the other edge.",
+    "note": "",
+    "emotion": {
+      "from": "curiosity",
+      "to": "bittersweet warmth"
+    },
+    "twist": {
+      "mechanism": "Half the evidence was covered",
+      "how": "One edge of the frame is under masking tape. Seen alone, the marks tell a sad, impossible story."
+    },
+    "loop": {
+      "last_frame": "A wide white brush stroke sweeps down the wall beside the hole.",
+      "why": "The first stroke stops for a pencil line. This time we know what he stopped for."
+    },
+    "facts": {
+      "baby-mark": "The new knee-high line is a baby's first height mark",
+      "frame-saved": "The painter cuts the door frame out and wraps it instead of painting it",
+      "marks-go-down": "The marks get lower as the years go up",
+      "tape-on-edge": "Masking tape covers the other edge of the frame",
+      "two-people": "A gran shrank as a child grew, and one year they were the same height",
+      "fresh-mark": "There is a brand new line at knee height"
+    },
+    "cast": {
+      "painter": {
+        "name": "The painter",
+        "look": "Paper hat, white eyebrows (paint), careful hands",
+        "knows": []
+      },
+      "foreman": {
+        "name": "The foreman",
+        "look": "A clipboard, and boots on the stairs",
+        "knows": []
+      }
+    },
+    "props": {
+      "frame": {
+        "look": "Old wooden door frame, two edges of pencil marks",
+        "start": "old marks only"
+      },
+      "paint": {
+        "look": "Big tin labelled WHITE, brush across the lid",
+        "start": "shut beside the frame"
+      },
+      "brush": {
+        "look": "Widest brush in the shop",
+        "start": "loaded"
+      },
+      "tape": {
+        "look": "Blue masking tape",
+        "start": "on one edge of the frame"
+      },
+      "saw": {
+        "look": "Small hand saw",
+        "start": "in the toolbox"
+      }
+    },
+    "scenes": {
+      "empty-room": {
+        "look": "Bare boards, pale squares where pictures hung, one door frame",
+        "reuse": "Moving in, moving out, ghosts, auctions. It is the cheapest set in the collection."
+      }
+    },
+    "beats": [
+      {
+        "id": "stroke",
+        "action": "A wide white stroke sweeps down a door frame and stops dead above a pencil line. A drip hangs. He catches it on his thumb.",
+        "role": "hook",
+        "time_cue": "",
+        "text": "",
+        "scene": "empty-room",
+        "at": 540,
+        "hold": 3.4,
+        "pause": 0.3,
+        "cast": [
+          "painter"
+        ],
+        "seen": [],
+        "heard": [],
+        "special": [],
+        "say": [
+          {
+            "who": "painter",
+            "line": "Someone in this house was shrinking.",
+            "off": false
+          }
+        ],
+        "learns": {},
+        "uses": {},
+        "props": {
+          "brush": {
+            "is": "loaded",
+            "becomes": "",
+            "offscreen": ""
+          },
+          "paint": {
+            "is": "open beside the frame",
+            "becomes": "",
+            "offscreen": "He has just started work."
+          },
+          "frame": {
+            "is": "old marks and one new",
+            "becomes": "",
+            "offscreen": ""
+          }
+        }
+      },
+      {
+        "id": "years",
+        "action": "His thumb goes down the lines. The years climb: 1988, 1994, 1999, 2006. Every line is lower than the last. Blue masking tape hides the other edge.",
+        "role": "clue",
+        "time_cue": "",
+        "text": "1988 1994 1999 2006",
+        "scene": "empty-room",
+        "at": 541,
+        "hold": 5,
+        "pause": 0,
+        "cast": [
+          "painter"
+        ],
+        "seen": [
+          "marks-go-down",
+          "tape-on-edge"
+        ],
+        "heard": [],
+        "special": [],
+        "say": [],
+        "learns": {
+          "painter": [
+            "marks-go-down"
+          ]
+        },
+        "uses": {},
+        "props": {
+          "tape": {
+            "is": "on one edge of the frame",
+            "becomes": "",
+            "offscreen": ""
+          },
+          "frame": {
+            "is": "old marks and one new",
+            "becomes": "",
+            "offscreen": ""
+          }
+        }
+      },
+      {
+        "id": "saw",
+        "action": "Boots thud on the stairs. Brush in one hand, he looks at the lines. He lays the brush down and opens his toolbox.",
+        "role": "choice",
+        "time_cue": "",
+        "text": "",
+        "scene": "empty-room",
+        "at": 543,
+        "hold": 3.8,
+        "pause": 0.3,
+        "cast": [
+          "painter"
+        ],
+        "seen": [],
+        "heard": [],
+        "special": [],
+        "say": [
+          {
+            "who": "foreman",
+            "line": "All white by noon!",
+            "off": true
+          }
+        ],
+        "learns": {},
+        "uses": {
+          "painter": [
+            "marks-go-down"
+          ]
+        },
+        "props": {
+          "brush": {
+            "is": "loaded",
+            "becomes": "resting on the tin",
+            "offscreen": ""
+          },
+          "saw": {
+            "is": "in the toolbox",
+            "becomes": "in his hand",
+            "offscreen": ""
+          }
+        }
+      },
+      {
+        "id": "hole",
+        "action": "The frame leans against the wall. Where it was, a ragged hole. The foreman looks from the hole to the clipboard and crosses something out.",
+        "role": "consequence",
+        "time_cue": "",
+        "text": "",
+        "scene": "empty-room",
+        "at": 700,
+        "hold": 3.6,
+        "pause": 0.3,
+        "cast": [
+          "painter",
+          "foreman"
+        ],
+        "seen": [
+          "frame-saved"
+        ],
+        "heard": [],
+        "special": [],
+        "say": [
+          {
+            "who": "foreman",
+            "line": "That's your wages.",
+            "off": false
+          }
+        ],
+        "learns": {},
+        "uses": {},
+        "props": {
+          "saw": {
+            "is": "in his hand",
+            "becomes": "",
+            "offscreen": ""
+          },
+          "frame": {
+            "is": "old marks and one new",
+            "becomes": "cut out and safe",
+            "offscreen": ""
+          }
+        }
+      },
+      {
+        "id": "same",
+        "action": "He peels off the blue tape. Under it a second ladder of lines, climbing. Gran down one edge, Rosa up the other. In 1999 both share one line, with a wobbly star.",
+        "role": "reveal",
+        "time_cue": "",
+        "text": "GRAN = ME!",
+        "scene": "empty-room",
+        "at": 702,
+        "hold": 5.2,
+        "pause": 0.5,
+        "cast": [
+          "painter"
+        ],
+        "seen": [
+          "two-people"
+        ],
+        "heard": [],
+        "special": [],
+        "say": [
+          {
+            "who": "painter",
+            "line": "One up. One down.",
+            "off": false
+          }
+        ],
+        "learns": {
+          "painter": [
+            "two-people"
+          ]
+        },
+        "uses": {},
+        "props": {
+          "tape": {
+            "is": "on one edge of the frame",
+            "becomes": "peeled off",
+            "offscreen": ""
+          },
+          "frame": {
+            "is": "cut out and safe",
+            "becomes": "",
+            "offscreen": ""
+          }
+        }
+      },
+      {
+        "id": "knee",
+        "action": "He folds a dust sheet round the frame and pauses. At knee height, one more line, so new that the pencil dust blows away. He looks round the empty house. Then he picks up his brush, and a white stroke sweeps down the wall.",
+        "role": "tag",
+        "time_cue": "",
+        "text": "",
+        "scene": "empty-room",
+        "at": 705,
+        "hold": 5,
+        "pause": 0.4,
+        "cast": [
+          "painter"
+        ],
+        "seen": [
+          "fresh-mark"
+        ],
+        "heard": [],
+        "special": [
+          "cloth"
+        ],
+        "say": [
+          {
+            "who": "painter",
+            "line": "Then who's this?",
+            "off": false
+          }
+        ],
+        "learns": {},
+        "uses": {},
+        "props": {
+          "frame": {
+            "is": "cut out and safe",
+            "becomes": "wrapped",
+            "offscreen": ""
+          },
+          "brush": {
+            "is": "resting on the tin",
+            "becomes": "loaded",
+            "offscreen": ""
+          }
+        }
+      }
+    ],
+    "reveal": "two-people",
+    "reveal_needs": [
+      "marks-go-down",
+      "tape-on-edge"
+    ],
+    "pair": "the-door-frame",
+    "part": 1
+  }
+}

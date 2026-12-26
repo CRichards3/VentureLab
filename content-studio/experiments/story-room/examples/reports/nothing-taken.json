@@ -1,0 +1,869 @@
+{
+  "made_by": "story-room",
+  "id": "nothing-taken",
+  "title": "Nothing Taken",
+  "pair": "the-door-frame",
+  "part": 2,
+  "stage": "story",
+  "summary": {
+    "spoken_words": 22,
+    "estimated_runtime_seconds": 26.0,
+    "first_frame_action": "A torch clicks on and a sash window slides up from outside.",
+    "muted_viewing_clue": "A full coat going in to an empty house, cradled in one arm.",
+    "payoff": "The bulge in the coat is a sleeping baby. She has broken into her old home to draw one line on the door frame, above a very small head, below her own childhood marks.",
+    "last_to_first_loop": {
+      "last_frame": "The sash window slides down from outside and a torch clicks off.",
+      "why": "The torch clicks on again, and this time we watch the coat."
+    },
+    "required_props": [
+      {
+        "id": "torch",
+        "look": "Small torch with a warm beam",
+        "beats": [
+          "window",
+          "coat",
+          "sash"
+        ]
+      },
+      {
+        "id": "window",
+        "look": "Old sash window with a loose catch",
+        "beats": [
+          "window",
+          "pencil",
+          "sash"
+        ]
+      },
+      {
+        "id": "coat",
+        "look": "Long coat, clearly holding something",
+        "beats": [
+          "window",
+          "coat",
+          "torch",
+          "first-line",
+          "sash"
+        ]
+      },
+      {
+        "id": "paint",
+        "look": "Big tin labelled WHITE, brush across the lid",
+        "beats": [
+          "pencil",
+          "sash"
+        ]
+      },
+      {
+        "id": "pencil",
+        "look": "Carpenter's pencil",
+        "beats": [
+          "pencil",
+          "torch",
+          "first-line"
+        ]
+      },
+      {
+        "id": "frame",
+        "look": "Old wooden door frame, two edges of pencil marks",
+        "beats": [
+          "pencil",
+          "first-line",
+          "sash"
+        ]
+      }
+    ],
+    "scenes": [
+      {
+        "id": "empty-room",
+        "look": "Bare boards, pale squares where pictures hung, one door frame",
+        "beats": [
+          "window",
+          "coat",
+          "pencil",
+          "torch",
+          "first-line",
+          "sash"
+        ],
+        "reuse": "Moving in, moving out, ghosts, auctions. It is the cheapest set in the collection."
+      }
+    ],
+    "production_effort": {
+      "points": 31,
+      "band": "medium",
+      "why": [
+        {
+          "what": "beats",
+          "count": 6,
+          "each": 1,
+          "points": 6
+        },
+        {
+          "what": "scenes to build",
+          "count": 1,
+          "each": 3,
+          "points": 3
+        },
+        {
+          "what": "characters on screen",
+          "count": 3,
+          "each": 2,
+          "points": 6
+        },
+        {
+          "what": "voices",
+          "count": 3,
+          "each": 1,
+          "points": 3
+        },
+        {
+          "what": "props",
+          "count": 6,
+          "each": 1,
+          "points": 6
+        },
+        {
+          "what": "prop changes to animate",
+          "count": 7,
+          "each": 1,
+          "points": 7
+        }
+      ]
+    }
+  },
+  "measured": {
+    "spoken_words": 22,
+    "on_screen_words": 1,
+    "runtime": 26.0,
+    "runtime_fast_read": 26.0,
+    "runtime_slow_read": 26.0,
+    "speech": 8.46,
+    "no_speech": 17.54,
+    "talk_share": 0.33,
+    "pace": 2.6,
+    "beats": [
+      {
+        "beat": "window",
+        "words": 5,
+        "speech": 1.92,
+        "talk": 2.37,
+        "picture": 4,
+        "reading": 0.0,
+        "seconds": 4,
+        "starts": 0.0
+      },
+      {
+        "beat": "coat",
+        "words": 5,
+        "speech": 1.92,
+        "talk": 2.47,
+        "picture": 4.4,
+        "reading": 0.0,
+        "seconds": 4.4,
+        "starts": 4.0
+      },
+      {
+        "beat": "pencil",
+        "words": 0,
+        "speech": 0.0,
+        "talk": 0.0,
+        "picture": 4.4,
+        "reading": 0.35,
+        "seconds": 4.4,
+        "starts": 8.4
+      },
+      {
+        "beat": "torch",
+        "words": 3,
+        "speech": 1.15,
+        "talk": 1.8,
+        "picture": 3,
+        "reading": 0.0,
+        "seconds": 3,
+        "starts": 12.8
+      },
+      {
+        "beat": "first-line",
+        "words": 4,
+        "speech": 1.54,
+        "talk": 2.29,
+        "picture": 5.6,
+        "reading": 0.0,
+        "seconds": 5.6,
+        "starts": 15.8
+      },
+      {
+        "beat": "sash",
+        "words": 5,
+        "speech": 1.92,
+        "talk": 2.82,
+        "picture": 4.6,
+        "reading": 0.0,
+        "seconds": 4.6,
+        "starts": 21.4
+      }
+    ]
+  },
+  "clues_before_the_reveal": [
+    {
+      "fact": "There is nothing in the house to steal",
+      "seen_in": [
+        "window"
+      ]
+    },
+    {
+      "fact": "The coat is already full on the way in",
+      "seen_in": [
+        "window",
+        "coat"
+      ]
+    }
+  ],
+  "continuity": {
+    "timeline": [
+      {
+        "at": 0,
+        "beat": "window",
+        "scene": "empty-room",
+        "who": [
+          "rosa"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 2,
+        "beat": "coat",
+        "scene": "empty-room",
+        "who": [
+          "rosa"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 4,
+        "beat": "pencil",
+        "scene": "empty-room",
+        "who": [
+          "rosa"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 6,
+        "beat": "torch",
+        "scene": "empty-room",
+        "who": [
+          "rosa",
+          "officer"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 7,
+        "beat": "first-line",
+        "scene": "empty-room",
+        "who": [
+          "rosa",
+          "officer",
+          "baby"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 12,
+        "beat": "sash",
+        "scene": "empty-room",
+        "who": [
+          "officer",
+          "rosa"
+        ],
+        "time_cue": ""
+      }
+    ],
+    "props": {
+      "torch": [
+        {
+          "at": 0,
+          "beat": "window",
+          "is": "off",
+          "becomes": "on"
+        },
+        {
+          "at": 2,
+          "beat": "coat",
+          "is": "on"
+        },
+        {
+          "at": 12,
+          "beat": "sash",
+          "is": "on",
+          "becomes": "off"
+        }
+      ],
+      "window": [
+        {
+          "at": 0,
+          "beat": "window",
+          "is": "shut",
+          "becomes": "open"
+        },
+        {
+          "at": 4,
+          "beat": "pencil",
+          "is": "open"
+        },
+        {
+          "at": 12,
+          "beat": "sash",
+          "is": "open",
+          "becomes": "shut"
+        }
+      ],
+      "coat": [
+        {
+          "at": 0,
+          "beat": "window",
+          "is": "bulging"
+        },
+        {
+          "at": 2,
+          "beat": "coat",
+          "is": "bulging"
+        },
+        {
+          "at": 6,
+          "beat": "torch",
+          "is": "bulging"
+        },
+        {
+          "at": 7,
+          "beat": "first-line",
+          "is": "bulging",
+          "becomes": "open"
+        },
+        {
+          "at": 12,
+          "beat": "sash",
+          "is": "bulging",
+          "offscreen": "She buttons the baby back in."
+        }
+      ],
+      "paint": [
+        {
+          "at": 4,
+          "beat": "pencil",
+          "is": "shut beside the frame"
+        },
+        {
+          "at": 12,
+          "beat": "sash",
+          "is": "shut beside the frame"
+        }
+      ],
+      "pencil": [
+        {
+          "at": 4,
+          "beat": "pencil",
+          "is": "in her pocket",
+          "becomes": "in her hand"
+        },
+        {
+          "at": 6,
+          "beat": "torch",
+          "is": "in her hand"
+        },
+        {
+          "at": 7,
+          "beat": "first-line",
+          "is": "in her hand"
+        }
+      ],
+      "frame": [
+        {
+          "at": 4,
+          "beat": "pencil",
+          "is": "old marks only"
+        },
+        {
+          "at": 7,
+          "beat": "first-line",
+          "is": "old marks only",
+          "becomes": "old marks and one new"
+        },
+        {
+          "at": 12,
+          "beat": "sash",
+          "is": "old marks and one new"
+        }
+      ]
+    },
+    "known_from_the_start": {
+      "rosa": [
+        "The burglar came to mark a baby's height, not to take anything",
+        "The door frame carries the burglar's own childhood marks",
+        "There is nothing in the house to steal"
+      ]
+    },
+    "learned": {
+      "rosa": [
+        {
+          "at": 4,
+          "beat": "pencil",
+          "learns": "A note says the woodwork will be painted white tomorrow"
+        }
+      ],
+      "officer": [
+        {
+          "at": 7,
+          "beat": "first-line",
+          "learns": "The burglar came to mark a baby's height, not to take anything"
+        }
+      ]
+    },
+    "never_learns_the_reveal": [
+      {
+        "who": "baby",
+        "never_learns": "The burglar came to mark a baby's height, not to take anything"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "rule": "prop-offscreen",
+      "group": "continuity",
+      "level": "look",
+      "where": "sash",
+      "message": "first-line left coat \"open\", but here it is \"bulging\". Reason given: She buttons the baby back in.",
+      "do": "Will a viewer accept this without seeing it happen?"
+    }
+  ],
+  "opinions": [
+    {
+      "by": "The AI that wrote it (not an audience)",
+      "scores": {
+        "surprise": {
+          "score": 4,
+          "why": "The neighbour labels her a thief before we have seen her face."
+        },
+        "fair_clue": {
+          "score": 5,
+          "why": "The full coat is on screen from the first second and said aloud."
+        },
+        "feeling": {
+          "score": 5,
+          "why": "The harsh torch becomes a helping light without anyone apologising."
+        },
+        "clear_muted": {
+          "score": 4,
+          "why": "Coat, baby and pencil line read alone. The neighbour's mistake is lost."
+        },
+        "second_watch": {
+          "score": 4,
+          "why": "You notice how carefully she climbs in, and the creaky board."
+        }
+      }
+    }
+  ],
+  "review_prompts": [
+    "Show a friend only the first 4 seconds, with no sound. What do they want to know next? You want it to be about: A neighbour watches a burglar climb into a house that has nothing in it.",
+    "Stop just before the reveal (first-line). Can they guess it? If everyone can, the clue in window, coat is too loud. If nobody accepts it afterwards, it is too quiet.",
+    "Does the choice cost something you can see? Blue light sweeps the ceiling. Instead of running, the burglar takes out a pencil.",
+    "Put the last frame (sash) beside the first (window). Do shape, direction of movement and light match?",
+    "Does it remind you of an existing film, book or series? The tool only compares drafts with each other.",
+    "Something changes off screen before sash. Would a viewer accept it?",
+    "Show this episode to someone who has not seen the other. Do they ask what they missed?"
+  ],
+  "story": {
+    "title": "Nothing Taken",
+    "premise": "A neighbour watches a burglar climb into a house that has nothing in it.",
+    "visual_clue": "The burglar's coat is already bulging on the way in, and one hand never leaves it.",
+    "choice": "Blue light sweeps the ceiling. Instead of running, the burglar takes out a pencil.",
+    "consequence": "A police torch pins her to the door frame, and she is told to open the coat.",
+    "payoff": "The bulge in the coat is a sleeping baby. She has broken into her old home to draw one line on the door frame, above a very small head, below her own childhood marks.",
+    "id": "nothing-taken",
+    "setting": "The same empty house, the night before",
+    "told_by": "A nosy neighbour on the phone",
+    "shape": "misread",
+    "first_frame": "A torch clicks on and a sash window slides up from outside.",
+    "muted_clue": "A full coat going in to an empty house, cradled in one arm.",
+    "note": "",
+    "emotion": {
+      "from": "tension",
+      "to": "hush"
+    },
+    "twist": {
+      "mechanism": "The intruder came to leave something",
+      "how": "The neighbour tells us what to think. The coat is full on the way in, which is the wrong way round for a thief."
+    },
+    "loop": {
+      "last_frame": "The sash window slides down from outside and a torch clicks off.",
+      "why": "The torch clicks on again, and this time we watch the coat."
+    },
+    "facts": {
+      "baby-mark": "The new knee-high line is a baby's first height mark",
+      "frame-saved": "The painter cuts the door frame out and wraps it instead of painting it",
+      "house-empty": "There is nothing in the house to steal",
+      "coat-full-going-in": "The coat is already full on the way in",
+      "own-marks": "The door frame carries the burglar's own childhood marks",
+      "painted-tomorrow": "A note says the woodwork will be painted white tomorrow",
+      "came-to-add": "The burglar came to mark a baby's height, not to take anything"
+    },
+    "cast": {
+      "rosa": {
+        "name": "The burglar",
+        "look": "Long coat, wool hat, soft shoes",
+        "knows": [
+          "came-to-add",
+          "own-marks",
+          "house-empty"
+        ]
+      },
+      "baby": {
+        "name": "The baby",
+        "look": "One yellow sock, fast asleep",
+        "knows": []
+      },
+      "officer": {
+        "name": "The officer",
+        "look": "Tall, torch held high, tired eyes",
+        "knows": []
+      },
+      "neighbour": {
+        "name": "The neighbour",
+        "look": "Curlers and a phone in the window opposite",
+        "knows": []
+      }
+    },
+    "props": {
+      "frame": {
+        "look": "Old wooden door frame, two edges of pencil marks",
+        "start": "old marks only"
+      },
+      "paint": {
+        "look": "Big tin labelled WHITE, brush across the lid",
+        "start": "shut beside the frame"
+      },
+      "window": {
+        "look": "Old sash window with a loose catch",
+        "start": "shut"
+      },
+      "torch": {
+        "look": "Small torch with a warm beam",
+        "start": "off"
+      },
+      "coat": {
+        "look": "Long coat, clearly holding something",
+        "start": "bulging"
+      },
+      "pencil": {
+        "look": "Carpenter's pencil",
+        "start": "in her pocket"
+      }
+    },
+    "scenes": {
+      "empty-room": {
+        "look": "Bare boards, pale squares where pictures hung, one door frame",
+        "reuse": "Moving in, moving out, ghosts, auctions. It is the cheapest set in the collection."
+      }
+    },
+    "beats": [
+      {
+        "id": "window",
+        "action": "A torch clicks on. The sash slides up. A figure in a bulging coat climbs in, one arm round the bulge, into a room with nothing in it.",
+        "role": "hook",
+        "time_cue": "",
+        "text": "",
+        "scene": "empty-room",
+        "at": 0,
+        "hold": 4,
+        "pause": 0.2,
+        "cast": [
+          "rosa"
+        ],
+        "seen": [
+          "house-empty",
+          "coat-full-going-in"
+        ],
+        "heard": [],
+        "special": [],
+        "say": [
+          {
+            "who": "neighbour",
+            "line": "There's a burglar next door!",
+            "off": true
+          }
+        ],
+        "learns": {},
+        "uses": {},
+        "props": {
+          "torch": {
+            "is": "off",
+            "becomes": "on",
+            "offscreen": ""
+          },
+          "window": {
+            "is": "shut",
+            "becomes": "open",
+            "offscreen": ""
+          },
+          "coat": {
+            "is": "bulging",
+            "becomes": "",
+            "offscreen": ""
+          }
+        }
+      },
+      {
+        "id": "coat",
+        "action": "Her beam slides over bare boards and pale squares on the wall. She steps round a creaky board without looking down. One hand pats the bulge.",
+        "role": "clue",
+        "time_cue": "",
+        "text": "",
+        "scene": "empty-room",
+        "at": 2,
+        "hold": 4.4,
+        "pause": 0.3,
+        "cast": [
+          "rosa"
+        ],
+        "seen": [
+          "coat-full-going-in"
+        ],
+        "heard": [],
+        "special": [],
+        "say": [
+          {
+            "who": "neighbour",
+            "line": "Odd. Her coat's already full.",
+            "off": true
+          }
+        ],
+        "learns": {},
+        "uses": {},
+        "props": {
+          "coat": {
+            "is": "bulging",
+            "becomes": "",
+            "offscreen": ""
+          },
+          "torch": {
+            "is": "on",
+            "becomes": "",
+            "offscreen": ""
+          }
+        }
+      },
+      {
+        "id": "pencil",
+        "action": "Blue light sweeps the ceiling. She looks at the open window. She looks at the door frame, and the tin of white paint waiting beside it. She takes out a pencil.",
+        "role": "choice",
+        "time_cue": "",
+        "text": "WHITE",
+        "scene": "empty-room",
+        "at": 4,
+        "hold": 4.4,
+        "pause": 0,
+        "cast": [
+          "rosa"
+        ],
+        "seen": [
+          "painted-tomorrow"
+        ],
+        "heard": [],
+        "special": [],
+        "say": [],
+        "learns": {
+          "rosa": [
+            "painted-tomorrow"
+          ]
+        },
+        "uses": {
+          "rosa": [
+            "came-to-add"
+          ]
+        },
+        "props": {
+          "paint": {
+            "is": "shut beside the frame",
+            "becomes": "",
+            "offscreen": ""
+          },
+          "pencil": {
+            "is": "in her pocket",
+            "becomes": "in her hand",
+            "offscreen": ""
+          },
+          "window": {
+            "is": "open",
+            "becomes": "",
+            "offscreen": ""
+          },
+          "frame": {
+            "is": "old marks only",
+            "becomes": "",
+            "offscreen": ""
+          }
+        }
+      },
+      {
+        "id": "torch",
+        "action": "A hard white beam hits her, face to the frame, pencil raised like a knife. Everything stops.",
+        "role": "consequence",
+        "time_cue": "",
+        "text": "",
+        "scene": "empty-room",
+        "at": 6,
+        "hold": 3,
+        "pause": 0.4,
+        "cast": [
+          "rosa",
+          "officer"
+        ],
+        "seen": [],
+        "heard": [],
+        "special": [],
+        "say": [
+          {
+            "who": "officer",
+            "line": "Open the coat.",
+            "off": false
+          }
+        ],
+        "learns": {},
+        "uses": {},
+        "props": {
+          "pencil": {
+            "is": "in her hand",
+            "becomes": "",
+            "offscreen": ""
+          },
+          "coat": {
+            "is": "bulging",
+            "becomes": "",
+            "offscreen": ""
+          }
+        }
+      },
+      {
+        "id": "first-line",
+        "action": "A yellow sock. A sleeping baby. She stands the small feet against the frame and draws a line above the head, at knee height, below a ladder of old lines marked ROSA. The hard beam softens and drops to help.",
+        "role": "reveal",
+        "time_cue": "",
+        "text": "",
+        "scene": "empty-room",
+        "at": 7,
+        "hold": 5.6,
+        "pause": 0.5,
+        "cast": [
+          "rosa",
+          "officer",
+          "baby"
+        ],
+        "seen": [
+          "came-to-add",
+          "own-marks",
+          "baby-mark"
+        ],
+        "heard": [],
+        "special": [],
+        "say": [
+          {
+            "who": "rosa",
+            "line": "Hold the light steady?",
+            "off": false
+          }
+        ],
+        "learns": {
+          "officer": [
+            "came-to-add"
+          ]
+        },
+        "uses": {},
+        "props": {
+          "coat": {
+            "is": "bulging",
+            "becomes": "open",
+            "offscreen": ""
+          },
+          "frame": {
+            "is": "old marks only",
+            "becomes": "old marks and one new",
+            "offscreen": ""
+          },
+          "pencil": {
+            "is": "in her hand",
+            "becomes": "",
+            "offscreen": ""
+          }
+        }
+      },
+      {
+        "id": "sash",
+        "action": "From outside, the officer holds the sash for her. Her torch crosses the new line, then the tin of white paint right beneath it. The window slides down. The torch clicks off.",
+        "role": "tag",
+        "time_cue": "",
+        "text": "",
+        "scene": "empty-room",
+        "at": 12,
+        "hold": 4.6,
+        "pause": 0.4,
+        "cast": [
+          "officer",
+          "rosa"
+        ],
+        "seen": [
+          "painted-tomorrow"
+        ],
+        "heard": [],
+        "special": [],
+        "say": [
+          {
+            "who": "neighbour",
+            "line": "What did they take?",
+            "off": true
+          },
+          {
+            "who": "officer",
+            "line": "Nothing.",
+            "off": false
+          }
+        ],
+        "learns": {},
+        "uses": {},
+        "props": {
+          "frame": {
+            "is": "old marks and one new",
+            "becomes": "",
+            "offscreen": ""
+          },
+          "paint": {
+            "is": "shut beside the frame",
+            "becomes": "",
+            "offscreen": ""
+          },
+          "window": {
+            "is": "open",
+            "becomes": "shut",
+            "offscreen": ""
+          },
+          "torch": {
+            "is": "on",
+            "becomes": "off",
+            "offscreen": ""
+          },
+          "coat": {
+            "is": "bulging",
+            "becomes": "",
+            "offscreen": "She buttons the baby back in."
+          }
+        }
+      }
+    ],
+    "reveal": "came-to-add",
+    "reveal_needs": [
+      "house-empty",
+      "coat-full-going-in"
+    ],
+    "pair": "the-door-frame",
+    "part": 2
+  }
+}

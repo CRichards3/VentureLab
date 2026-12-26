@@ -1,0 +1,64 @@
+{
+  "id": "one-boot",
+  "title": "One Boot",
+  "setting": "Hill street and registry office, rainy city",
+  "told_by": "Pictures running backwards, with four short lines",
+  "shape": "backwards",
+  "emotion": {"from": "bafflement", "to": "delight"},
+  "twist": {"mechanism": "The person asking is the reason", "how": "Every rewind explains one thing and hides another. The man under the umbrella is kept faceless until the last."},
+  "premise": "A bride arrives at her wedding in one satin shoe and one enormous yellow boot.",
+  "visual_clue": "The groom has a smear of pink paint on the back of his jacket, and nobody has told him.",
+  "choice": "A driverless pink van is rolling at a man who cannot hear her shout, so she jams her wedding shoe under its wheel.",
+  "consequence": "The van stops, the shoe is ruined, and she must hop to her own wedding through the rain.",
+  "payoff": "The man was the groom, headphones on, rehearsing his vows. The van stopped against his back, left its pink paint, and he never turned round.",
+  "first_frame": "Registry office doors burst open and a huge yellow boot lands on the polished floor.",
+  "muted_clue": "Pink smear on the groom's back in the first shot. Pink van in the third.",
+  "loop": {"last_frame": "The groom, humming, pushes open the registry office doors.", "why": "The doors he opens at the end swing straight into her entrance, and now we know why she grins."},
+  "facts": {
+    "one-boot": "The bride wears one satin shoe and one yellow boot",
+    "pink-smear": "There is pink paint on the back of the groom's jacket",
+    "boot-was-gift": "A road digger gave her the boot",
+    "shoe-stopped-van": "Her satin shoe is crushed under the wheel of a pink van",
+    "man-cannot-hear": "The man in the van's path is wearing headphones",
+    "van-would-hit-groom": "The man she saved is the groom, and he never knew"
+  },
+  "reveal": "van-would-hit-groom",
+  "reveal_needs": ["pink-smear", "shoe-stopped-van", "man-cannot-hear"],
+  "cast": {
+    "juno": {"name": "The bride", "look": "Short rain-soaked dress, enormous grin"},
+    "abel": {"name": "The groom", "look": "Green jacket, big headphones, a card of vows"},
+    "digger": {"name": "A road digger", "look": "Orange coat, yellow boots, mud to the eyebrows"}
+  },
+  "props": {
+    "shoe": {"look": "White satin shoe with a buckle", "start": "on the bride's foot"},
+    "boot": {"look": "Yellow rubber boot, four sizes too big", "start": "on the digger's foot"},
+    "van": {"look": "Pink ice-cream van, freshly painted", "start": "parked at the top of the hill"},
+    "umbrella": {"look": "Wide black umbrella that hides a face", "start": "over the man"},
+    "headphones": {"look": "Big, round, unmistakable", "start": "over his ears"},
+    "jacket": {"look": "Green wedding jacket", "start": "clean"},
+    "doors": {"look": "Tall double doors", "start": "shut"}
+  },
+  "scenes": {
+    "hall": {"look": "Polished floor, rows of chairs, double doors", "reuse": "School hall, courtroom or theatre lobby"},
+    "hill": {"look": "One steep wet street, seen from the side", "reuse": "Chases, deliveries and anything that rolls. Used for four beats here."}
+  },
+  "beats": [
+    {"id": "boot", "role": "hook", "at": 20, "scene": "hall", "cast": ["juno", "abel"], "action": "The doors burst open. A yellow boot squelches down, then a satin shoe. Guests stare at the boot. Nobody sees the pink smear on the groom's back as he turns.", "hold": 4.5, "pause": 0.6,
+     "say": [{"who": "abel", "line": "What happened to your shoe?"}, {"who": "juno", "line": "Traffic."}], "seen": ["one-boot", "pink-smear"], "learns": {"abel": ["one-boot"]}, "uses": {"juno": ["van-would-hit-groom"]},
+     "props": {"boot": {"is": "on the bride's foot"}, "jacket": {"is": "smeared pink"}, "doors": {"is": "ajar", "becomes": "wide open"}}},
+    {"id": "digger", "role": "clue", "at": 12, "time_cue": "Rain falls upwards and the picture spools back", "scene": "hill", "cast": ["juno", "digger"], "action": "The bride hops through the rain, one foot bare. A road digger, already standing on one sock, holds out a yellow boot.", "hold": 4.2, "pause": 0.3,
+     "say": [{"who": "digger", "line": "Go on. I've got another."}], "seen": ["boot-was-gift"], "props": {"boot": {"is": "on the digger's foot", "becomes": "on the bride's foot"}}, "special": ["water"]},
+    {"id": "crushed", "role": "consequence", "at": 6, "time_cue": "Rain falls upwards again and she hops backwards up the hill", "scene": "hill", "cast": ["juno"], "action": "A pink van stands dead on the slope. Under its front wheel, one crushed satin shoe. The bride tugs it, gives up, and pats the van.", "hold": 3.8, "seen": ["shoe-stopped-van"], "props": {"van": {"is": "stopped by the shoe"}, "shoe": {"is": "under the wheel"}}, "special": ["water", "vehicle"]},
+    {"id": "wheel", "role": "choice", "at": 4, "time_cue": "The van rolls back up the hill by itself", "scene": "hill", "cast": ["juno"], "action": "The van rolls, nobody at the wheel. Below it a man under an umbrella ties his lace, headphones over his ears. She shouts. Nothing. She looks at her perfect shoe, and dives.", "hold": 5, "pause": 0.2,
+     "say": [{"who": "juno", "line": "Hey! Move!"}], "seen": ["man-cannot-hear"], "props": {"van": {"is": "parked at the top of the hill", "becomes": "stopped by the shoe"}, "shoe": {"is": "on the bride's foot", "becomes": "under the wheel"}, "umbrella": {"is": "over the man"}, "headphones": {"is": "over his ears"}}, "special": ["water", "vehicle"]},
+    {"id": "umbrella", "role": "reveal", "at": 5, "scene": "hill", "cast": ["juno", "abel"], "action": "The van's nose stops against the man's back with a tiny pat. He stands, and the umbrella tips. It is the groom, lips moving over a card of vows. A pink smear on his jacket. He strolls on.", "hold": 5, "seen": ["van-would-hit-groom"], "learns": {"juno": ["van-would-hit-groom"]},
+     "props": {"jacket": {"is": "clean", "becomes": "smeared pink"}, "van": {"is": "stopped by the shoe"}, "umbrella": {"is": "over the man", "becomes": "tipped back"}, "headphones": {"is": "over his ears"}}, "special": ["water", "vehicle"]},
+    {"id": "doors", "role": "tag", "at": 7, "scene": "hall", "cast": ["abel"], "action": "Humming, he shoulders open the registry office doors. They swing.", "hold": 2.6, "props": {"doors": {"is": "shut", "becomes": "ajar"}, "jacket": {"is": "smeared pink"}}}
+  ],
+  "review": [{"by": "The AI that wrote it (not an audience)", "scores": {
+    "surprise": {"score": 5, "why": "We think the question is about a boot. It is about the man asking."},
+    "fair_clue": {"score": 4, "why": "The smear is on screen at once, while the boot takes all the attention."},
+    "feeling": {"score": 5, "why": "She saves him, tells nobody, and says only one word about it."},
+    "clear_muted": {"score": 4, "why": "Reversed rain helps, but three rewinds in twenty-five seconds is a lot to follow."},
+    "second_watch": {"score": 5, "why": "Her grin and her one-word answer become the whole love story."}}}]
+}

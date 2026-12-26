@@ -1,0 +1,800 @@
+{
+  "made_by": "story-room",
+  "id": "no-fault-found",
+  "title": "No Fault Found",
+  "pair": null,
+  "part": null,
+  "stage": "story",
+  "summary": {
+    "spoken_words": 22,
+    "estimated_runtime_seconds": 27.0,
+    "first_frame_action": "An inspector on a ladder leans in to a station clock and holds his pocket watch beside it.",
+    "muted_viewing_clue": "Fingerprints on the glass match the hands on the platform: a baker's flour, a driver's soot, a child's jam.",
+    "payoff": "Floury, sooty and jammy hands all point at the clock. The whole platform has been holding the train for him, and the last fingerprint is the inspector's own.",
+    "last_to_first_loop": {
+      "last_frame": "The inspector on the ladder, pocket watch beside the clock, finger on the minute hand.",
+      "why": "The same pose was an inspection. Now he is in on it, and the word \"again\" is a joke."
+    },
+    "required_props": [
+      {
+        "id": "clock",
+        "look": "Round station clock with a smudged glass door",
+        "beats": [
+          "inspection",
+          "prints",
+          "corrected",
+          "hands",
+          "again"
+        ]
+      },
+      {
+        "id": "watch",
+        "look": "Silver pocket watch",
+        "beats": [
+          "inspection",
+          "again"
+        ]
+      },
+      {
+        "id": "padlock",
+        "look": "Brass padlock, far too big",
+        "beats": [
+          "corrected",
+          "again"
+        ]
+      },
+      {
+        "id": "train",
+        "look": "One engine, two small carriages",
+        "beats": [
+          "missed"
+        ]
+      }
+    ],
+    "scenes": [
+      {
+        "id": "platform",
+        "look": "One platform, one clock, two hundred steps down to the valley",
+        "beats": [
+          "inspection",
+          "prints",
+          "corrected",
+          "missed",
+          "hands",
+          "again"
+        ],
+        "reuse": "Any arrival, parting or lost-property story. Change the weather and the people."
+      }
+    ],
+    "production_effort": {
+      "points": 31,
+      "band": "medium",
+      "why": [
+        {
+          "what": "beats",
+          "count": 6,
+          "each": 1,
+          "points": 6
+        },
+        {
+          "what": "scenes to build",
+          "count": 1,
+          "each": 3,
+          "points": 3
+        },
+        {
+          "what": "characters on screen",
+          "count": 5,
+          "each": 2,
+          "points": 10
+        },
+        {
+          "what": "voices",
+          "count": 1,
+          "each": 1,
+          "points": 1
+        },
+        {
+          "what": "props",
+          "count": 4,
+          "each": 1,
+          "points": 4
+        },
+        {
+          "what": "prop changes to animate",
+          "count": 5,
+          "each": 1,
+          "points": 5
+        },
+        {
+          "what": "special: vehicle",
+          "count": 1,
+          "each": 2,
+          "points": 2
+        }
+      ]
+    }
+  },
+  "measured": {
+    "spoken_words": 22,
+    "on_screen_words": 0,
+    "runtime": 27.0,
+    "runtime_fast_read": 27.0,
+    "runtime_slow_read": 27.49,
+    "speech": 8.46,
+    "no_speech": 18.54,
+    "talk_share": 0.31,
+    "pace": 2.6,
+    "beats": [
+      {
+        "beat": "inspection",
+        "words": 8,
+        "speech": 3.08,
+        "talk": 3.53,
+        "picture": 3.6,
+        "reading": 0.0,
+        "seconds": 3.6,
+        "starts": 0.0
+      },
+      {
+        "beat": "prints",
+        "words": 3,
+        "speech": 1.15,
+        "talk": 1.9,
+        "picture": 5,
+        "reading": 0.0,
+        "seconds": 5,
+        "starts": 3.6
+      },
+      {
+        "beat": "corrected",
+        "words": 1,
+        "speech": 0.38,
+        "talk": 1.03,
+        "picture": 3.6,
+        "reading": 0.0,
+        "seconds": 3.6,
+        "starts": 8.6
+      },
+      {
+        "beat": "missed",
+        "words": 5,
+        "speech": 1.92,
+        "talk": 2.77,
+        "picture": 5.2,
+        "reading": 0.0,
+        "seconds": 5.2,
+        "starts": 12.2
+      },
+      {
+        "beat": "hands",
+        "words": 2,
+        "speech": 0.77,
+        "talk": 1.82,
+        "picture": 5,
+        "reading": 0.0,
+        "seconds": 5,
+        "starts": 17.4
+      },
+      {
+        "beat": "again",
+        "words": 3,
+        "speech": 1.15,
+        "talk": 1.9,
+        "picture": 4.6,
+        "reading": 0.0,
+        "seconds": 4.6,
+        "starts": 22.4
+      }
+    ]
+  },
+  "clues_before_the_reveal": [
+    {
+      "fact": "The clock runs two minutes behind the inspector's watch",
+      "seen_in": [
+        "inspection"
+      ]
+    },
+    {
+      "fact": "The glass carries many different people's fingerprints",
+      "seen_in": [
+        "prints"
+      ]
+    },
+    {
+      "fact": "The baker, the driver and a child have floury, sooty and jammy hands",
+      "seen_in": [
+        "prints"
+      ]
+    },
+    {
+      "fact": "A boy on crutches needs two more minutes to climb the steps",
+      "seen_in": [
+        "missed"
+      ]
+    }
+  ],
+  "continuity": {
+    "timeline": [
+      {
+        "at": 0,
+        "beat": "inspection",
+        "scene": "platform",
+        "who": [
+          "inspector"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 1,
+        "beat": "prints",
+        "scene": "platform",
+        "who": [
+          "inspector",
+          "baker",
+          "driver",
+          "jam-child"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 2,
+        "beat": "corrected",
+        "scene": "platform",
+        "who": [
+          "inspector"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 30,
+        "beat": "missed",
+        "scene": "platform",
+        "who": [
+          "inspector",
+          "boy",
+          "baker"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 31,
+        "beat": "hands",
+        "scene": "platform",
+        "who": [
+          "inspector",
+          "baker",
+          "driver",
+          "jam-child"
+        ],
+        "time_cue": ""
+      },
+      {
+        "at": 1440,
+        "beat": "again",
+        "scene": "platform",
+        "who": [
+          "inspector",
+          "boy"
+        ],
+        "time_cue": ""
+      }
+    ],
+    "props": {
+      "clock": [
+        {
+          "at": 0,
+          "beat": "inspection",
+          "is": "two minutes slow"
+        },
+        {
+          "at": 1,
+          "beat": "prints",
+          "is": "two minutes slow"
+        },
+        {
+          "at": 2,
+          "beat": "corrected",
+          "is": "two minutes slow",
+          "becomes": "right and locked"
+        },
+        {
+          "at": 31,
+          "beat": "hands",
+          "is": "right and locked"
+        },
+        {
+          "at": 1440,
+          "beat": "again",
+          "is": "right and locked",
+          "becomes": "two minutes slow"
+        }
+      ],
+      "watch": [
+        {
+          "at": 0,
+          "beat": "inspection",
+          "is": "in his hand"
+        },
+        {
+          "at": 1440,
+          "beat": "again",
+          "is": "in his hand"
+        }
+      ],
+      "padlock": [
+        {
+          "at": 2,
+          "beat": "corrected",
+          "is": "in the inspector's bag",
+          "becomes": "on the clock"
+        },
+        {
+          "at": 1440,
+          "beat": "again",
+          "is": "on the clock",
+          "becomes": "in the snow"
+        }
+      ],
+      "train": [
+        {
+          "at": 30,
+          "beat": "missed",
+          "is": "away",
+          "becomes": "gone without the boy",
+          "offscreen": "It arrives between beats, as trains do."
+        }
+      ]
+    },
+    "known_from_the_start": {
+      "baker": [
+        "Everyone on the platform has been setting the clock back for the boy",
+        "A boy on crutches needs two more minutes to climb the steps"
+      ],
+      "driver": [
+        "Everyone on the platform has been setting the clock back for the boy",
+        "A boy on crutches needs two more minutes to climb the steps"
+      ],
+      "jam-child": [
+        "Everyone on the platform has been setting the clock back for the boy",
+        "A boy on crutches needs two more minutes to climb the steps"
+      ]
+    },
+    "learned": {
+      "inspector": [
+        {
+          "at": 0,
+          "beat": "inspection",
+          "learns": "The clock runs two minutes behind the inspector's watch"
+        },
+        {
+          "at": 1,
+          "beat": "prints",
+          "learns": "The glass carries many different people's fingerprints"
+        },
+        {
+          "at": 30,
+          "beat": "missed",
+          "learns": "A boy on crutches needs two more minutes to climb the steps"
+        },
+        {
+          "at": 31,
+          "beat": "hands",
+          "learns": "Everyone on the platform has been setting the clock back for the boy"
+        }
+      ]
+    },
+    "never_learns_the_reveal": [
+      {
+        "who": "boy",
+        "never_learns": "Everyone on the platform has been setting the clock back for the boy"
+      }
+    ]
+  },
+  "findings": [],
+  "opinions": [
+    {
+      "by": "The AI that wrote it (not an audience)",
+      "scores": {
+        "surprise": {
+          "score": 3,
+          "why": "Many viewers will guess kindness once they see the crutches."
+        },
+        "fair_clue": {
+          "score": 5,
+          "why": "Prints and guilty hands share one shot in the second beat."
+        },
+        "feeling": {
+          "score": 5,
+          "why": "A rule-follower breaks a rule, and we see only his finger do it."
+        },
+        "clear_muted": {
+          "score": 4,
+          "why": "The clock and the missed train read clearly. The dry report is lost."
+        },
+        "second_watch": {
+          "score": 5,
+          "why": "The first line and pose repeat exactly with the opposite meaning."
+        }
+      }
+    }
+  ],
+  "review_prompts": [
+    "Show a friend only the first 4 seconds, with no sound. What do they want to know next? You want it to be about: Somebody keeps setting the station clock two minutes slow, and an inspector has been sent to stop it.",
+    "Stop just before the reveal (hands). Can they guess it? If everyone can, the clue in inspection, prints, missed is too loud. If nobody accepts it afterwards, it is too quiet.",
+    "Does the choice cost something you can see? The inspector sets the clock right and locks it.",
+    "Put the last frame (again) beside the first (inspection). Do shape, direction of movement and light match?",
+    "Does it remind you of an existing film, book or series? The tool only compares drafts with each other.",
+    "Something changes off screen before missed. Would a viewer accept it?"
+  ],
+  "story": {
+    "title": "No Fault Found",
+    "premise": "Somebody keeps setting the station clock two minutes slow, and an inspector has been sent to stop it.",
+    "visual_clue": "The clock glass is covered in fingerprints: floury, sooty, sticky with jam, and none the same size.",
+    "choice": "The inspector sets the clock right and locks it.",
+    "consequence": "The train leaves exactly on time, and a boy on crutches reaches the top of the steps as it goes.",
+    "payoff": "Floury, sooty and jammy hands all point at the clock. The whole platform has been holding the train for him, and the last fingerprint is the inspector's own.",
+    "id": "no-fault-found",
+    "setting": "Mountain railway halt, winter mornings",
+    "told_by": "An inspector dictating a report",
+    "shape": "wrong_fix",
+    "first_frame": "An inspector on a ladder leans in to a station clock and holds his pocket watch beside it.",
+    "muted_clue": "Fingerprints on the glass match the hands on the platform: a baker's flour, a driver's soot, a child's jam.",
+    "note": "",
+    "emotion": {
+      "from": "irritation",
+      "to": "tenderness"
+    },
+    "twist": {
+      "mechanism": "Everybody did it",
+      "how": "The inspector looks for one culprit. The clue has a dozen, and in the end he adds himself."
+    },
+    "loop": {
+      "last_frame": "The inspector on the ladder, pocket watch beside the clock, finger on the minute hand.",
+      "why": "The same pose was an inspection. Now he is in on it, and the word \"again\" is a joke."
+    },
+    "facts": {
+      "clock-slow": "The clock runs two minutes behind the inspector's watch",
+      "many-prints": "The glass carries many different people's fingerprints",
+      "hands-match": "The baker, the driver and a child have floury, sooty and jammy hands",
+      "boy-late": "A boy on crutches needs two more minutes to climb the steps",
+      "everyone-did-it": "Everyone on the platform has been setting the clock back for the boy"
+    },
+    "cast": {
+      "inspector": {
+        "name": "The inspector",
+        "look": "Long coat, buttoned to the chin, ink on one fingertip",
+        "knows": []
+      },
+      "baker": {
+        "name": "The baker",
+        "look": "Floury to the elbows",
+        "knows": [
+          "everyone-did-it",
+          "boy-late"
+        ]
+      },
+      "driver": {
+        "name": "The driver",
+        "look": "Soot, goggles, enormous gloves",
+        "knows": [
+          "everyone-did-it",
+          "boy-late"
+        ]
+      },
+      "jam-child": {
+        "name": "A child",
+        "look": "Bobble hat, jam sandwich",
+        "knows": [
+          "everyone-did-it",
+          "boy-late"
+        ]
+      },
+      "boy": {
+        "name": "The boy",
+        "look": "Red scarf, two crutches, satchel",
+        "knows": []
+      }
+    },
+    "props": {
+      "clock": {
+        "look": "Round station clock with a smudged glass door",
+        "start": "two minutes slow"
+      },
+      "padlock": {
+        "look": "Brass padlock, far too big",
+        "start": "in the inspector's bag"
+      },
+      "watch": {
+        "look": "Silver pocket watch",
+        "start": "in his hand"
+      },
+      "train": {
+        "look": "One engine, two small carriages",
+        "start": "away"
+      }
+    },
+    "scenes": {
+      "platform": {
+        "look": "One platform, one clock, two hundred steps down to the valley",
+        "reuse": "Any arrival, parting or lost-property story. Change the weather and the people."
+      }
+    },
+    "beats": [
+      {
+        "id": "inspection",
+        "action": "The inspector, on a ladder, holds his watch to the clock. The two minute hands disagree. He sighs so hard the glass fogs.",
+        "role": "hook",
+        "time_cue": "",
+        "text": "",
+        "scene": "platform",
+        "at": 0,
+        "hold": 3.6,
+        "pause": 0.2,
+        "cast": [
+          "inspector"
+        ],
+        "seen": [
+          "clock-slow"
+        ],
+        "heard": [],
+        "special": [],
+        "say": [
+          {
+            "who": "inspector",
+            "line": "The station clock is two minutes slow. Again.",
+            "off": false
+          }
+        ],
+        "learns": {
+          "inspector": [
+            "clock-slow"
+          ]
+        },
+        "uses": {},
+        "props": {
+          "clock": {
+            "is": "two minutes slow",
+            "becomes": "",
+            "offscreen": ""
+          },
+          "watch": {
+            "is": "in his hand",
+            "becomes": "",
+            "offscreen": ""
+          }
+        }
+      },
+      {
+        "id": "prints",
+        "action": "The fog clears around fingerprints: white, black, pink and sticky. Through the glass, out of focus, a baker, a driver and a child put their hands behind their backs.",
+        "role": "clue",
+        "time_cue": "",
+        "text": "",
+        "scene": "platform",
+        "at": 1,
+        "hold": 5,
+        "pause": 0.5,
+        "cast": [
+          "inspector",
+          "baker",
+          "driver",
+          "jam-child"
+        ],
+        "seen": [
+          "many-prints",
+          "hands-match"
+        ],
+        "heard": [],
+        "special": [],
+        "say": [
+          {
+            "who": "inspector",
+            "line": "I suspect tampering.",
+            "off": false
+          }
+        ],
+        "learns": {
+          "inspector": [
+            "many-prints"
+          ]
+        },
+        "uses": {},
+        "props": {
+          "clock": {
+            "is": "two minutes slow",
+            "becomes": "",
+            "offscreen": ""
+          }
+        }
+      },
+      {
+        "id": "corrected",
+        "action": "One finger pushes the minute hand forward. The padlock snaps shut. Behind him every shoulder drops.",
+        "role": "choice",
+        "time_cue": "",
+        "text": "",
+        "scene": "platform",
+        "at": 2,
+        "hold": 3.6,
+        "pause": 0.4,
+        "cast": [
+          "inspector"
+        ],
+        "seen": [],
+        "heard": [],
+        "special": [],
+        "say": [
+          {
+            "who": "inspector",
+            "line": "Corrected.",
+            "off": false
+          }
+        ],
+        "learns": {},
+        "uses": {
+          "inspector": [
+            "clock-slow"
+          ]
+        },
+        "props": {
+          "clock": {
+            "is": "two minutes slow",
+            "becomes": "right and locked",
+            "offscreen": ""
+          },
+          "padlock": {
+            "is": "in the inspector's bag",
+            "becomes": "on the clock",
+            "offscreen": ""
+          }
+        }
+      },
+      {
+        "id": "missed",
+        "action": "The train pulls out on the dot. Two crutches, then a red scarf, rise over the top step. The boy watches the last carriage go. He has clearly run.",
+        "role": "consequence",
+        "time_cue": "",
+        "text": "",
+        "scene": "platform",
+        "at": 30,
+        "hold": 5.2,
+        "pause": 0.6,
+        "cast": [
+          "inspector",
+          "boy",
+          "baker"
+        ],
+        "seen": [
+          "boy-late"
+        ],
+        "heard": [],
+        "special": [
+          "vehicle"
+        ],
+        "say": [
+          {
+            "who": "inspector",
+            "line": "The train left on time.",
+            "off": false
+          }
+        ],
+        "learns": {
+          "inspector": [
+            "boy-late"
+          ]
+        },
+        "uses": {},
+        "props": {
+          "train": {
+            "is": "away",
+            "becomes": "gone without the boy",
+            "offscreen": "It arrives between beats, as trains do."
+          }
+        }
+      },
+      {
+        "id": "hands",
+        "action": "The inspector turns. A floury hand, a sooty glove and a jammy finger all point at the clock. He looks from the hands to the prints. He takes his hat off.",
+        "role": "reveal",
+        "time_cue": "",
+        "text": "",
+        "scene": "platform",
+        "at": 31,
+        "hold": 5,
+        "pause": 0.8,
+        "cast": [
+          "inspector",
+          "baker",
+          "driver",
+          "jam-child"
+        ],
+        "seen": [
+          "everyone-did-it"
+        ],
+        "heard": [],
+        "special": [],
+        "say": [
+          {
+            "who": "inspector",
+            "line": "Suspects: everyone.",
+            "off": false
+          }
+        ],
+        "learns": {
+          "inspector": [
+            "everyone-did-it"
+          ]
+        },
+        "uses": {
+          "inspector": [
+            "many-prints"
+          ]
+        },
+        "props": {
+          "clock": {
+            "is": "right and locked",
+            "becomes": "",
+            "offscreen": ""
+          }
+        }
+      },
+      {
+        "id": "again",
+        "action": "Next morning. The padlock lies in the snow. Below, the boy swings aboard. On the ladder, an inky finger leaves a new print and nudges the minute hand back.",
+        "role": "tag",
+        "time_cue": "",
+        "text": "",
+        "scene": "platform",
+        "at": 1440,
+        "hold": 4.6,
+        "pause": 0.5,
+        "cast": [
+          "inspector",
+          "boy"
+        ],
+        "seen": [],
+        "heard": [],
+        "special": [],
+        "say": [
+          {
+            "who": "inspector",
+            "line": "No fault found.",
+            "off": false
+          }
+        ],
+        "learns": {},
+        "uses": {
+          "inspector": [
+            "everyone-did-it",
+            "boy-late"
+          ]
+        },
+        "props": {
+          "padlock": {
+            "is": "on the clock",
+            "becomes": "in the snow",
+            "offscreen": ""
+          },
+          "clock": {
+            "is": "right and locked",
+            "becomes": "two minutes slow",
+            "offscreen": ""
+          },
+          "watch": {
+            "is": "in his hand",
+            "becomes": "",
+            "offscreen": ""
+          }
+        }
+      }
+    ],
+    "reveal": "everyone-did-it",
+    "reveal_needs": [
+      "clock-slow",
+      "many-prints",
+      "hands-match",
+      "boy-late"
+    ]
+  }
+}

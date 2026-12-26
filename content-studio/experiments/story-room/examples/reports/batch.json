@@ -1,0 +1,1498 @@
+{
+  "made_by": "story-room",
+  "stories": [
+    {
+      "id": "breaking-out",
+      "title": "Breaking Out",
+      "stage": "story",
+      "spoken_words": 22,
+      "estimated_runtime_seconds": 25.6,
+      "first_frame_action": "Shards of glass tumble in slow motion on to untouched snow, outside a glowing glasshouse.",
+      "muted_viewing_clue": "Glass outside, no footprints, pods that tremble, and a frosted label with a snowflake on it.",
+      "payoff": "Eleven pods fire through the roof and burst into silver seeds. Nothing broke in for the first pod. It broke out.",
+      "last_to_first_loop": {
+        "last_frame": "Shards of glass tumble in slow motion towards untouched snow.",
+        "why": "The first pane was not a break-in. Somebody else had felt sorry for a plant."
+      },
+      "required_props": [
+        {
+          "id": "panes",
+          "look": "Tall arched panes in iron ribs",
+          "beats": [
+            "shards",
+            "burst",
+            "fall"
+          ]
+        },
+        {
+          "id": "pods",
+          "look": "Fat green pods like sleeping birds",
+          "beats": [
+            "pods",
+            "label",
+            "burst"
+          ]
+        },
+        {
+          "id": "label",
+          "look": "Brass label, snowflake and two words",
+          "beats": [
+            "pods",
+            "label"
+          ]
+        },
+        {
+          "id": "coat",
+          "look": "The guard's huge coat",
+          "beats": [
+            "coat",
+            "label"
+          ]
+        },
+        {
+          "id": "heater",
+          "look": "Small orange heater on wheels, a stranger's mug on top",
+          "beats": [
+            "coat"
+          ]
+        }
+      ],
+      "scenes": [
+        {
+          "id": "glasshouse",
+          "look": "Iron ribs, giant leaves, snow light from above. Seen from inside and out.",
+          "beats": [
+            "shards",
+            "pods",
+            "coat",
+            "label",
+            "burst",
+            "fall"
+          ],
+          "reuse": "Aviary, station or ballroom with the plants changed"
+        }
+      ],
+      "production_effort": {
+        "points": 30,
+        "band": "medium",
+        "why": [
+          {
+            "what": "beats",
+            "count": 6,
+            "each": 1,
+            "points": 6
+          },
+          {
+            "what": "scenes to build",
+            "count": 1,
+            "each": 3,
+            "points": 3
+          },
+          {
+            "what": "characters on screen",
+            "count": 1,
+            "each": 2,
+            "points": 2
+          },
+          {
+            "what": "voices",
+            "count": 2,
+            "each": 1,
+            "points": 2
+          },
+          {
+            "what": "props",
+            "count": 5,
+            "each": 1,
+            "points": 5
+          },
+          {
+            "what": "prop changes to animate",
+            "count": 6,
+            "each": 1,
+            "points": 6
+          },
+          {
+            "what": "special: breakage",
+            "count": 1,
+            "each": 2,
+            "points": 2
+          },
+          {
+            "what": "special: cloth",
+            "count": 1,
+            "each": 2,
+            "points": 2
+          },
+          {
+            "what": "special: particles",
+            "count": 1,
+            "each": 2,
+            "points": 2
+          }
+        ]
+      },
+      "findings": []
+    },
+    {
+      "id": "keep-it-burning",
+      "title": "Keep It Burning",
+      "stage": "story",
+      "spoken_words": 25,
+      "estimated_runtime_seconds": 28.37,
+      "first_frame_action": "A match flares in the dark and touches the wick of a brass lamp.",
+      "muted_viewing_clue": "Mugs, lifebelts and a ship's bell, all with different names, furnish one small room. Across the bay the other light turns. Hers does not.",
+      "payoff": "Dawn shows her lighthouse is a wooden box on a cart, parked above the wrecks. The mugs were taken from ships it had called in.",
+      "last_to_first_loop": {
+        "last_frame": "In the stone tower across the bay, she strikes a match and leans to a wick.",
+        "why": "The same match first drowned ships. Now it guides them."
+      },
+      "required_props": [
+        {
+          "id": "matches",
+          "look": "A long match, always the same close-up",
+          "beats": [
+            "match",
+            "tower"
+          ]
+        },
+        {
+          "id": "lamp",
+          "look": "Big brass oil lamp with a glass chimney",
+          "beats": [
+            "match",
+            "second",
+            "smother",
+            "dawn"
+          ]
+        },
+        {
+          "id": "toy-boat",
+          "look": "Matchstick boat on the window sill",
+          "beats": [
+            "second"
+          ]
+        },
+        {
+          "id": "mugs",
+          "look": "Six enamel mugs, six different ship names, chipped",
+          "beats": [
+            "mugs"
+          ]
+        },
+        {
+          "id": "ship",
+          "look": "One bow lantern and a dark hull",
+          "beats": [
+            "smother",
+            "turns"
+          ]
+        },
+        {
+          "id": "blanket",
+          "look": "Heavy grey wool",
+          "beats": [
+            "smother"
+          ]
+        },
+        {
+          "id": "tower-lamp",
+          "look": "Same shape of lamp inside a turning glass lens",
+          "beats": [
+            "tower"
+          ]
+        }
+      ],
+      "scenes": [
+        {
+          "id": "false-lamp-room",
+          "look": "Tight wooden room, one window, one lamp, things saved from the sea",
+          "beats": [
+            "match",
+            "second",
+            "mugs",
+            "smother"
+          ],
+          "reuse": "Cabin, attic or ship's cabin with new objects on the shelf"
+        },
+        {
+          "id": "bay",
+          "look": "Black cliffs facing each other over rough water",
+          "beats": [
+            "turns",
+            "dawn"
+          ],
+          "reuse": "Any coast story. Night, storm and dawn come from light alone."
+        },
+        {
+          "id": "stone-tower",
+          "look": "Same framing as the lamp room, in stone, with a turning lens",
+          "beats": [
+            "tower"
+          ],
+          "reuse": "Keeper stories. The opening close-up is reused exactly."
+        }
+      ],
+      "production_effort": {
+        "points": 43,
+        "band": "large",
+        "why": [
+          {
+            "what": "beats",
+            "count": 7,
+            "each": 1,
+            "points": 7
+          },
+          {
+            "what": "scenes to build",
+            "count": 3,
+            "each": 3,
+            "points": 9
+          },
+          {
+            "what": "characters on screen",
+            "count": 2,
+            "each": 2,
+            "points": 4
+          },
+          {
+            "what": "voices",
+            "count": 3,
+            "each": 1,
+            "points": 3
+          },
+          {
+            "what": "props",
+            "count": 7,
+            "each": 1,
+            "points": 7
+          },
+          {
+            "what": "prop changes to animate",
+            "count": 8,
+            "each": 1,
+            "points": 8
+          },
+          {
+            "what": "special: cloth",
+            "count": 1,
+            "each": 2,
+            "points": 2
+          },
+          {
+            "what": "special: water",
+            "count": 1,
+            "each": 3,
+            "points": 3
+          }
+        ]
+      },
+      "findings": []
+    },
+    {
+      "id": "no-fault-found",
+      "title": "No Fault Found",
+      "stage": "story",
+      "spoken_words": 22,
+      "estimated_runtime_seconds": 27.0,
+      "first_frame_action": "An inspector on a ladder leans in to a station clock and holds his pocket watch beside it.",
+      "muted_viewing_clue": "Fingerprints on the glass match the hands on the platform: a baker's flour, a driver's soot, a child's jam.",
+      "payoff": "Floury, sooty and jammy hands all point at the clock. The whole platform has been holding the train for him, and the last fingerprint is the inspector's own.",
+      "last_to_first_loop": {
+        "last_frame": "The inspector on the ladder, pocket watch beside the clock, finger on the minute hand.",
+        "why": "The same pose was an inspection. Now he is in on it, and the word \"again\" is a joke."
+      },
+      "required_props": [
+        {
+          "id": "clock",
+          "look": "Round station clock with a smudged glass door",
+          "beats": [
+            "inspection",
+            "prints",
+            "corrected",
+            "hands",
+            "again"
+          ]
+        },
+        {
+          "id": "watch",
+          "look": "Silver pocket watch",
+          "beats": [
+            "inspection",
+            "again"
+          ]
+        },
+        {
+          "id": "padlock",
+          "look": "Brass padlock, far too big",
+          "beats": [
+            "corrected",
+            "again"
+          ]
+        },
+        {
+          "id": "train",
+          "look": "One engine, two small carriages",
+          "beats": [
+            "missed"
+          ]
+        }
+      ],
+      "scenes": [
+        {
+          "id": "platform",
+          "look": "One platform, one clock, two hundred steps down to the valley",
+          "beats": [
+            "inspection",
+            "prints",
+            "corrected",
+            "missed",
+            "hands",
+            "again"
+          ],
+          "reuse": "Any arrival, parting or lost-property story. Change the weather and the people."
+        }
+      ],
+      "production_effort": {
+        "points": 31,
+        "band": "medium",
+        "why": [
+          {
+            "what": "beats",
+            "count": 6,
+            "each": 1,
+            "points": 6
+          },
+          {
+            "what": "scenes to build",
+            "count": 1,
+            "each": 3,
+            "points": 3
+          },
+          {
+            "what": "characters on screen",
+            "count": 5,
+            "each": 2,
+            "points": 10
+          },
+          {
+            "what": "voices",
+            "count": 1,
+            "each": 1,
+            "points": 1
+          },
+          {
+            "what": "props",
+            "count": 4,
+            "each": 1,
+            "points": 4
+          },
+          {
+            "what": "prop changes to animate",
+            "count": 5,
+            "each": 1,
+            "points": 5
+          },
+          {
+            "what": "special: vehicle",
+            "count": 1,
+            "each": 2,
+            "points": 2
+          }
+        ]
+      },
+      "findings": []
+    },
+    {
+      "id": "one-boot",
+      "title": "One Boot",
+      "stage": "story",
+      "spoken_words": 13,
+      "estimated_runtime_seconds": 25.1,
+      "first_frame_action": "Registry office doors burst open and a huge yellow boot lands on the polished floor.",
+      "muted_viewing_clue": "Pink smear on the groom's back in the first shot. Pink van in the third.",
+      "payoff": "The man was the groom, headphones on, rehearsing his vows. The van stopped against his back, left its pink paint, and he never turned round.",
+      "last_to_first_loop": {
+        "last_frame": "The groom, humming, pushes open the registry office doors.",
+        "why": "The doors he opens at the end swing straight into her entrance, and now we know why she grins."
+      },
+      "required_props": [
+        {
+          "id": "boot",
+          "look": "Yellow rubber boot, four sizes too big",
+          "beats": [
+            "boot",
+            "digger"
+          ]
+        },
+        {
+          "id": "jacket",
+          "look": "Green wedding jacket",
+          "beats": [
+            "boot",
+            "umbrella",
+            "doors"
+          ]
+        },
+        {
+          "id": "doors",
+          "look": "Tall double doors",
+          "beats": [
+            "boot",
+            "doors"
+          ]
+        },
+        {
+          "id": "van",
+          "look": "Pink ice-cream van, freshly painted",
+          "beats": [
+            "crushed",
+            "wheel",
+            "umbrella"
+          ]
+        },
+        {
+          "id": "shoe",
+          "look": "White satin shoe with a buckle",
+          "beats": [
+            "crushed",
+            "wheel"
+          ]
+        },
+        {
+          "id": "umbrella",
+          "look": "Wide black umbrella that hides a face",
+          "beats": [
+            "wheel",
+            "umbrella"
+          ]
+        },
+        {
+          "id": "headphones",
+          "look": "Big, round, unmistakable",
+          "beats": [
+            "wheel",
+            "umbrella"
+          ]
+        }
+      ],
+      "scenes": [
+        {
+          "id": "hall",
+          "look": "Polished floor, rows of chairs, double doors",
+          "beats": [
+            "boot",
+            "doors"
+          ],
+          "reuse": "School hall, courtroom or theatre lobby"
+        },
+        {
+          "id": "hill",
+          "look": "One steep wet street, seen from the side",
+          "beats": [
+            "digger",
+            "crushed",
+            "wheel",
+            "umbrella"
+          ],
+          "reuse": "Chases, deliveries and anything that rolls. Used for four beats here."
+        }
+      ],
+      "production_effort": {
+        "points": 40,
+        "band": "large",
+        "why": [
+          {
+            "what": "beats",
+            "count": 6,
+            "each": 1,
+            "points": 6
+          },
+          {
+            "what": "scenes to build",
+            "count": 2,
+            "each": 3,
+            "points": 6
+          },
+          {
+            "what": "characters on screen",
+            "count": 3,
+            "each": 2,
+            "points": 6
+          },
+          {
+            "what": "voices",
+            "count": 3,
+            "each": 1,
+            "points": 3
+          },
+          {
+            "what": "props",
+            "count": 7,
+            "each": 1,
+            "points": 7
+          },
+          {
+            "what": "prop changes to animate",
+            "count": 7,
+            "each": 1,
+            "points": 7
+          },
+          {
+            "what": "special: vehicle",
+            "count": 1,
+            "each": 2,
+            "points": 2
+          },
+          {
+            "what": "special: water",
+            "count": 1,
+            "each": 3,
+            "points": 3
+          }
+        ]
+      },
+      "findings": []
+    },
+    {
+      "id": "the-ants-knew",
+      "title": "The Ants Knew",
+      "stage": "story",
+      "spoken_words": 26,
+      "estimated_runtime_seconds": 26.4,
+      "first_frame_action": "Ants march in single file across a white tablecloth towards a towering strawberry cake.",
+      "muted_viewing_clue": "Ants refuse a cake as big as a house and fight over a crumb.",
+      "payoff": "The cake is foam under icing. The only real slice was the judge's, and the ants had eyes for nothing but its crumb.",
+      "last_to_first_loop": {
+        "last_frame": "Ants stream off the judge's shoe and away across the white tablecloth.",
+        "why": "The marching ants are no longer scenery. They are walking away from a fake."
+      },
+      "required_props": [
+        {
+          "id": "ants",
+          "look": "One black dotted line that behaves like a single creature",
+          "beats": [
+            "hook",
+            "crumb",
+            "moustache"
+          ]
+        },
+        {
+          "id": "cake",
+          "look": "Three tiers, strawberries, one slice missing beside a little JUDGE flag",
+          "beats": [
+            "hook",
+            "crumb",
+            "squeak",
+            "foam"
+          ]
+        },
+        {
+          "id": "crumb",
+          "look": "One pink crumb on a plate",
+          "beats": [
+            "crumb"
+          ]
+        },
+        {
+          "id": "knife",
+          "look": "Long cake knife",
+          "beats": [
+            "choice",
+            "squeak"
+          ]
+        }
+      ],
+      "scenes": [
+        {
+          "id": "tent",
+          "look": "White tablecloth, bunting, sunlight through canvas",
+          "beats": [
+            "hook",
+            "crumb",
+            "choice",
+            "squeak",
+            "foam",
+            "moustache"
+          ],
+          "reuse": "Any fair, wedding or market story. Swap the table top."
+        }
+      ],
+      "production_effort": {
+        "points": 35,
+        "band": "medium",
+        "why": [
+          {
+            "what": "beats",
+            "count": 6,
+            "each": 1,
+            "points": 6
+          },
+          {
+            "what": "scenes to build",
+            "count": 1,
+            "each": 3,
+            "points": 3
+          },
+          {
+            "what": "characters on screen",
+            "count": 3,
+            "each": 2,
+            "points": 6
+          },
+          {
+            "what": "voices",
+            "count": 3,
+            "each": 1,
+            "points": 3
+          },
+          {
+            "what": "props",
+            "count": 4,
+            "each": 1,
+            "points": 4
+          },
+          {
+            "what": "prop changes to animate",
+            "count": 5,
+            "each": 1,
+            "points": 5
+          },
+          {
+            "what": "special: animal",
+            "count": 1,
+            "each": 3,
+            "points": 3
+          },
+          {
+            "what": "special: crowd",
+            "count": 1,
+            "each": 3,
+            "points": 3
+          },
+          {
+            "what": "special: particles",
+            "count": 1,
+            "each": 2,
+            "points": 2
+          }
+        ]
+      },
+      "findings": []
+    },
+    {
+      "id": "shrinking",
+      "title": "Shrinking",
+      "stage": "story",
+      "spoken_words": 20,
+      "estimated_runtime_seconds": 26.0,
+      "first_frame_action": "A wide white brush stroke sweeps down and stops dead above a pencil line.",
+      "muted_viewing_clue": "Years rising, lines falling, and a strip of tape down the other edge.",
+      "payoff": "The masking tape peels away with a second set of lines, climbing. A gran was shrinking while a child grew, and on one line, marked with a star, the two were the same height.",
+      "last_to_first_loop": {
+        "last_frame": "A wide white brush stroke sweeps down the wall beside the hole.",
+        "why": "The first stroke stops for a pencil line. This time we know what he stopped for."
+      },
+      "required_props": [
+        {
+          "id": "brush",
+          "look": "Widest brush in the shop",
+          "beats": [
+            "stroke",
+            "saw",
+            "knee"
+          ]
+        },
+        {
+          "id": "paint",
+          "look": "Big tin labelled WHITE, brush across the lid",
+          "beats": [
+            "stroke"
+          ]
+        },
+        {
+          "id": "frame",
+          "look": "Old wooden door frame, two edges of pencil marks",
+          "beats": [
+            "stroke",
+            "years",
+            "hole",
+            "same",
+            "knee"
+          ]
+        },
+        {
+          "id": "tape",
+          "look": "Blue masking tape",
+          "beats": [
+            "years",
+            "same"
+          ]
+        },
+        {
+          "id": "saw",
+          "look": "Small hand saw",
+          "beats": [
+            "saw",
+            "hole"
+          ]
+        }
+      ],
+      "scenes": [
+        {
+          "id": "empty-room",
+          "look": "Bare boards, pale squares where pictures hung, one door frame",
+          "beats": [
+            "stroke",
+            "years",
+            "saw",
+            "hole",
+            "same",
+            "knee"
+          ],
+          "reuse": "Moving in, moving out, ghosts, auctions. It is the cheapest set in the collection."
+        }
+      ],
+      "production_effort": {
+        "points": 28,
+        "band": "medium",
+        "why": [
+          {
+            "what": "beats",
+            "count": 6,
+            "each": 1,
+            "points": 6
+          },
+          {
+            "what": "scenes to build",
+            "count": 1,
+            "each": 3,
+            "points": 3
+          },
+          {
+            "what": "characters on screen",
+            "count": 2,
+            "each": 2,
+            "points": 4
+          },
+          {
+            "what": "voices",
+            "count": 2,
+            "each": 1,
+            "points": 2
+          },
+          {
+            "what": "props",
+            "count": 5,
+            "each": 1,
+            "points": 5
+          },
+          {
+            "what": "prop changes to animate",
+            "count": 6,
+            "each": 1,
+            "points": 6
+          },
+          {
+            "what": "special: cloth",
+            "count": 1,
+            "each": 2,
+            "points": 2
+          }
+        ]
+      },
+      "findings": []
+    },
+    {
+      "id": "nothing-taken",
+      "title": "Nothing Taken",
+      "stage": "story",
+      "spoken_words": 22,
+      "estimated_runtime_seconds": 26.0,
+      "first_frame_action": "A torch clicks on and a sash window slides up from outside.",
+      "muted_viewing_clue": "A full coat going in to an empty house, cradled in one arm.",
+      "payoff": "The bulge in the coat is a sleeping baby. She has broken into her old home to draw one line on the door frame, above a very small head, below her own childhood marks.",
+      "last_to_first_loop": {
+        "last_frame": "The sash window slides down from outside and a torch clicks off.",
+        "why": "The torch clicks on again, and this time we watch the coat."
+      },
+      "required_props": [
+        {
+          "id": "torch",
+          "look": "Small torch with a warm beam",
+          "beats": [
+            "window",
+            "coat",
+            "sash"
+          ]
+        },
+        {
+          "id": "window",
+          "look": "Old sash window with a loose catch",
+          "beats": [
+            "window",
+            "pencil",
+            "sash"
+          ]
+        },
+        {
+          "id": "coat",
+          "look": "Long coat, clearly holding something",
+          "beats": [
+            "window",
+            "coat",
+            "torch",
+            "first-line",
+            "sash"
+          ]
+        },
+        {
+          "id": "paint",
+          "look": "Big tin labelled WHITE, brush across the lid",
+          "beats": [
+            "pencil",
+            "sash"
+          ]
+        },
+        {
+          "id": "pencil",
+          "look": "Carpenter's pencil",
+          "beats": [
+            "pencil",
+            "torch",
+            "first-line"
+          ]
+        },
+        {
+          "id": "frame",
+          "look": "Old wooden door frame, two edges of pencil marks",
+          "beats": [
+            "pencil",
+            "first-line",
+            "sash"
+          ]
+        }
+      ],
+      "scenes": [
+        {
+          "id": "empty-room",
+          "look": "Bare boards, pale squares where pictures hung, one door frame",
+          "beats": [
+            "window",
+            "coat",
+            "pencil",
+            "torch",
+            "first-line",
+            "sash"
+          ],
+          "reuse": "Moving in, moving out, ghosts, auctions. It is the cheapest set in the collection."
+        }
+      ],
+      "production_effort": {
+        "points": 31,
+        "band": "medium",
+        "why": [
+          {
+            "what": "beats",
+            "count": 6,
+            "each": 1,
+            "points": 6
+          },
+          {
+            "what": "scenes to build",
+            "count": 1,
+            "each": 3,
+            "points": 3
+          },
+          {
+            "what": "characters on screen",
+            "count": 3,
+            "each": 2,
+            "points": 6
+          },
+          {
+            "what": "voices",
+            "count": 3,
+            "each": 1,
+            "points": 3
+          },
+          {
+            "what": "props",
+            "count": 6,
+            "each": 1,
+            "points": 6
+          },
+          {
+            "what": "prop changes to animate",
+            "count": 7,
+            "each": 1,
+            "points": 7
+          }
+        ]
+      },
+      "findings": [
+        {
+          "rule": "prop-offscreen",
+          "group": "continuity",
+          "level": "look",
+          "where": "sash",
+          "message": "first-line left coat \"open\", but here it is \"bulging\". Reason given: She buttons the baby back in.",
+          "do": "Will a viewer accept this without seeing it happen?"
+        }
+      ]
+    },
+    {
+      "id": "the-extra-hand",
+      "title": "The Extra Hand",
+      "stage": "story",
+      "spoken_words": 22,
+      "estimated_runtime_seconds": 28.0,
+      "first_frame_action": "A cotton swab wipes brown varnish off a painted hand gripping a man's shoulder.",
+      "muted_viewing_clue": "Two clean hands in his lap. A third, inky, on his shoulder. A brass plate that says INVENTOR.",
+      "payoff": "A woman stands behind him, inky pen in her other hand, her drawings pinned all round her. The hand was hers, and so was the invention.",
+      "last_to_first_loop": {
+        "last_frame": "A fresh swab touches another painted hand, on another man's shoulder.",
+        "why": "The first frame is no longer one odd painting. It is one of many."
+      },
+      "required_props": [
+        {
+          "id": "portrait",
+          "look": "Tall dark portrait in a gold frame with a brass plate: THE INVENTOR",
+          "beats": [
+            "swab",
+            "ink",
+            "sleeve",
+            "both"
+          ]
+        },
+        {
+          "id": "swab",
+          "look": "Cotton on a stick",
+          "beats": [
+            "swab",
+            "lid",
+            "next"
+          ]
+        },
+        {
+          "id": "solvent",
+          "look": "Small brown bottle, screw lid",
+          "beats": [
+            "swab",
+            "doorway",
+            "lid"
+          ]
+        },
+        {
+          "id": "dot",
+          "look": "Round red SOLD sticker",
+          "beats": [
+            "doorway",
+            "sleeve"
+          ]
+        },
+        {
+          "id": "next-portrait",
+          "look": "A different man, a different frame, the same hand",
+          "beats": [
+            "next"
+          ]
+        }
+      ],
+      "scenes": [
+        {
+          "id": "studio",
+          "look": "One lamp, one easel, deep shadow",
+          "beats": [
+            "swab",
+            "ink",
+            "doorway",
+            "lid",
+            "sleeve",
+            "both",
+            "next"
+          ],
+          "reuse": "Forger, tailor or watchmaker at night. Only the thing on the easel changes."
+        }
+      ],
+      "production_effort": {
+        "points": 30,
+        "band": "medium",
+        "why": [
+          {
+            "what": "beats",
+            "count": 7,
+            "each": 1,
+            "points": 7
+          },
+          {
+            "what": "scenes to build",
+            "count": 1,
+            "each": 3,
+            "points": 3
+          },
+          {
+            "what": "characters on screen",
+            "count": 3,
+            "each": 2,
+            "points": 6
+          },
+          {
+            "what": "voices",
+            "count": 2,
+            "each": 1,
+            "points": 2
+          },
+          {
+            "what": "props",
+            "count": 5,
+            "each": 1,
+            "points": 5
+          },
+          {
+            "what": "prop changes to animate",
+            "count": 7,
+            "each": 1,
+            "points": 7
+          }
+        ]
+      },
+      "findings": [
+        {
+          "rule": "prop-offscreen",
+          "group": "continuity",
+          "level": "look",
+          "where": "next",
+          "message": "lid left swab \"brown\", but here it is \"clean\". Reason given: It is a new one, a day later.",
+          "do": "Will a viewer accept this without seeing it happen?"
+        }
+      ]
+    },
+    {
+      "id": "closer",
+      "title": "Closer",
+      "stage": "story",
+      "spoken_words": 10,
+      "estimated_runtime_seconds": 28.0,
+      "first_frame_action": "A hand rips a curtain open.",
+      "muted_viewing_clue": "The rolling pencil and the hut's ski-like runners. Same window, bigger snowman.",
+      "payoff": "Two long grooves run downhill to the hut's runners. The snowman never moved. The hut has been sliding towards it, as the pencil kept saying, and it stands at the edge of a crevasse.",
+      "last_to_first_loop": {
+        "last_frame": "She smiles at the snowman and pulls the curtain shut.",
+        "why": "When it is ripped open again, the snowman is far off and we know which of them is about to move."
+      },
+      "required_props": [
+        {
+          "id": "curtain",
+          "look": "Heavy striped curtain on rings",
+          "beats": [
+            "morning-one",
+            "morning-two",
+            "morning-three",
+            "mitten"
+          ]
+        },
+        {
+          "id": "snowman",
+          "look": "Human height, twig arms spread wide, one red mitten",
+          "beats": [
+            "morning-one",
+            "axe",
+            "morning-three",
+            "grooves"
+          ]
+        },
+        {
+          "id": "hut",
+          "look": "Small yellow-windowed hut on wooden runners, chimney smoking",
+          "beats": [
+            "morning-one",
+            "morning-two",
+            "morning-three",
+            "grooves"
+          ]
+        },
+        {
+          "id": "pencil",
+          "look": "Yellow pencil stub",
+          "beats": [
+            "pencil",
+            "morning-two"
+          ]
+        },
+        {
+          "id": "radio",
+          "look": "Radio with a coiled handset",
+          "beats": [
+            "axe"
+          ]
+        },
+        {
+          "id": "axe",
+          "look": "Ice axe with a striped handle",
+          "beats": [
+            "axe",
+            "morning-three"
+          ]
+        },
+        {
+          "id": "rope",
+          "look": "Old mooring rope, frayed end",
+          "beats": [
+            "mitten"
+          ]
+        },
+        {
+          "id": "peg-mitten",
+          "look": "The other red mitten",
+          "beats": [
+            "mitten"
+          ]
+        }
+      ],
+      "scenes": [
+        {
+          "id": "hut-inside",
+          "look": "Bunk, desk, one square window in the middle of frame",
+          "beats": [
+            "morning-one",
+            "pencil",
+            "morning-two",
+            "morning-three",
+            "mitten"
+          ],
+          "reuse": "Ship's cabin, sleeper train or lift. The square window is the whole set."
+        },
+        {
+          "id": "slope",
+          "look": "White glacier under a big sky, falling gently to one blue crack",
+          "beats": [
+            "axe",
+            "grooves"
+          ],
+          "reuse": "Any snow or desert journey. Day, dusk and fog are colour changes."
+        }
+      ],
+      "production_effort": {
+        "points": 35,
+        "band": "medium",
+        "why": [
+          {
+            "what": "beats",
+            "count": 7,
+            "each": 1,
+            "points": 7
+          },
+          {
+            "what": "scenes to build",
+            "count": 2,
+            "each": 3,
+            "points": 6
+          },
+          {
+            "what": "characters on screen",
+            "count": 1,
+            "each": 2,
+            "points": 2
+          },
+          {
+            "what": "voices",
+            "count": 1,
+            "each": 1,
+            "points": 1
+          },
+          {
+            "what": "props",
+            "count": 8,
+            "each": 1,
+            "points": 8
+          },
+          {
+            "what": "prop changes to animate",
+            "count": 9,
+            "each": 1,
+            "points": 9
+          },
+          {
+            "what": "special: cloth",
+            "count": 1,
+            "each": 2,
+            "points": 2
+          }
+        ]
+      },
+      "findings": [
+        {
+          "rule": "prop-offscreen",
+          "group": "continuity",
+          "level": "look",
+          "where": "morning-two",
+          "message": "morning-one left curtain \"open\", but here it is \"shut\". Reason given: She closes it every night.",
+          "do": "Will a viewer accept this without seeing it happen?"
+        },
+        {
+          "rule": "prop-offscreen",
+          "group": "continuity",
+          "level": "look",
+          "where": "morning-two",
+          "message": "pencil left pencil \"on the floor\", but here it is \"on the desk\". Reason given: She keeps putting it back.",
+          "do": "Will a viewer accept this without seeing it happen?"
+        },
+        {
+          "rule": "prop-offscreen",
+          "group": "continuity",
+          "level": "look",
+          "where": "morning-two",
+          "message": "morning-one left hut \"far up the slope\", but here it is \"halfway down\". Reason given: It slides overnight. That is the mystery.",
+          "do": "Will a viewer accept this without seeing it happen?"
+        },
+        {
+          "rule": "prop-offscreen",
+          "group": "continuity",
+          "level": "look",
+          "where": "morning-three",
+          "message": "morning-two left curtain \"open\", but here it is \"shut\". Reason given: She closes it every night.",
+          "do": "Will a viewer accept this without seeing it happen?"
+        },
+        {
+          "rule": "prop-offscreen",
+          "group": "continuity",
+          "level": "look",
+          "where": "morning-three",
+          "message": "morning-two left hut \"halfway down\", but here it is \"one stride from the crack\". Reason given: It slides overnight. That is the mystery.",
+          "do": "Will a viewer accept this without seeing it happen?"
+        }
+      ]
+    },
+    {
+      "id": "runners",
+      "title": "Runners",
+      "stage": "story",
+      "spoken_words": 17,
+      "estimated_runtime_seconds": 29.2,
+      "first_frame_action": "A red mitten slaps snow on to a snowman's shoulder.",
+      "muted_viewing_clue": "Two grooves with nothing beside them, and soot where no fire should be.",
+      "payoff": "A lit window slides past his nose. The grooves are the runners of a whole hut, chimney and soot and all, sliding to the edge with someone asleep inside. He ropes it to the ice, one stride short.",
+      "last_to_first_loop": {
+        "last_frame": "His bare hand packs fresh snow round the axe in the snowman's chest.",
+        "why": "The first pat finished a warning sign. The last one bandages a friend."
+      },
+      "required_props": [
+        {
+          "id": "snowman",
+          "look": "Human height, twig arms spread wide, one red mitten",
+          "beats": [
+            "marker",
+            "bandage"
+          ]
+        },
+        {
+          "id": "lantern",
+          "look": "Small storm lantern",
+          "beats": [
+            "trail",
+            "turn",
+            "fog",
+            "bandage"
+          ]
+        },
+        {
+          "id": "hut",
+          "look": "Small yellow-windowed hut on wooden runners, chimney smoking",
+          "beats": [
+            "window",
+            "peg"
+          ]
+        },
+        {
+          "id": "peg",
+          "look": "Iron ice peg and a mallet",
+          "beats": [
+            "peg"
+          ]
+        },
+        {
+          "id": "rope",
+          "look": "Old mooring rope, frayed end",
+          "beats": [
+            "peg"
+          ]
+        },
+        {
+          "id": "peg-mitten",
+          "look": "The other red mitten",
+          "beats": [
+            "peg"
+          ]
+        },
+        {
+          "id": "axe",
+          "look": "Ice axe with a striped handle",
+          "beats": [
+            "bandage"
+          ]
+        }
+      ],
+      "scenes": [
+        {
+          "id": "slope",
+          "look": "White glacier under a big sky, falling gently to one blue crack",
+          "beats": [
+            "marker",
+            "trail",
+            "turn",
+            "fog",
+            "window",
+            "peg",
+            "bandage"
+          ],
+          "reuse": "Any snow or desert journey. Day, dusk and fog are colour changes."
+        }
+      ],
+      "production_effort": {
+        "points": 29,
+        "band": "medium",
+        "why": [
+          {
+            "what": "beats",
+            "count": 7,
+            "each": 1,
+            "points": 7
+          },
+          {
+            "what": "scenes to build",
+            "count": 1,
+            "each": 3,
+            "points": 3
+          },
+          {
+            "what": "characters on screen",
+            "count": 2,
+            "each": 2,
+            "points": 4
+          },
+          {
+            "what": "voices",
+            "count": 1,
+            "each": 1,
+            "points": 1
+          },
+          {
+            "what": "props",
+            "count": 7,
+            "each": 1,
+            "points": 7
+          },
+          {
+            "what": "prop changes to animate",
+            "count": 5,
+            "each": 1,
+            "points": 5
+          },
+          {
+            "what": "special: fog",
+            "count": 1,
+            "each": 1,
+            "points": 1
+          },
+          {
+            "what": "special: smoke",
+            "count": 1,
+            "each": 1,
+            "points": 1
+          }
+        ]
+      },
+      "findings": [
+        {
+          "rule": "prop-offscreen",
+          "group": "continuity",
+          "level": "look",
+          "where": "bandage",
+          "message": "marker left snowman \"finished\", but here it is \"axed\". Reason given: He does not know. That is the open question, and the other episode shows it.",
+          "do": "Will a viewer accept this without seeing it happen?"
+        }
+      ]
+    }
+  ],
+  "pairs": [
+    "the-door-frame",
+    "the-snowman-is-closer"
+  ],
+  "findings": [],
+  "closest": [
+    {
+      "a": "shrinking",
+      "b": "nothing-taken",
+      "words": 0.08,
+      "shared_words": [
+        "climbing",
+        "frame",
+        "lines",
+        "marked",
+        "pencil",
+        "takes"
+      ],
+      "design": [
+        "order of beats"
+      ]
+    },
+    {
+      "a": "closer",
+      "b": "runners",
+      "words": 0.08,
+      "shared_words": [
+        "crevasse",
+        "edge",
+        "grooves",
+        "hut",
+        "runners",
+        "sliding",
+        "window"
+      ],
+      "design": []
+    },
+    {
+      "a": "shrinking",
+      "b": "runners",
+      "words": 0.06,
+      "shared_words": [
+        "away",
+        "beside",
+        "finds",
+        "gets",
+        "lines"
+      ],
+      "design": []
+    },
+    {
+      "a": "breaking-out",
+      "b": "the-ants-knew",
+      "words": 0.05,
+      "shared_words": [
+        "nothing",
+        "single",
+        "split",
+        "thief"
+      ],
+      "design": [
+        "order of beats"
+      ]
+    },
+    {
+      "a": "keep-it-burning",
+      "b": "nothing-taken",
+      "words": 0.05,
+      "shared_words": [
+        "above",
+        "below",
+        "broken",
+        "light"
+      ],
+      "design": [
+        "shape"
+      ]
+    }
+  ],
+  "could_not_be_read": []
+}

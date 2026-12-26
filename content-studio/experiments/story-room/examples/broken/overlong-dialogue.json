@@ -1,0 +1,294 @@
+{
+  "id": "overlong-dialogue",
+  "title": "Overlong Dialogue",
+  "setting": "Cake tent at a village fair, hot afternoon",
+  "told_by": "Voices in the tent",
+  "shape": "evidence_first",
+  "emotion": {
+    "from": "outrage",
+    "to": "glee"
+  },
+  "twist": {
+    "mechanism": "The victim is the cheat",
+    "how": "Everyone hunts for whoever robbed the champion. The theft matters only because it removed the one real slice."
+  },
+  "premise": "The champion's giant strawberry cake has been robbed of one slice, and every ant in the tent walks straight past what is left.",
+  "visual_clue": "A line of ants splits around the cake like water round a rock, then swarms a single crumb.",
+  "choice": "Instead of searching for the thief, a child decides to cut the cake and share it.",
+  "consequence": "The knife squeaks, sticks, and white beads float out of the cake.",
+  "payoff": "The cake is foam under icing. The only real slice was the judge's, and the ants had eyes for nothing but its crumb.",
+  "first_frame": "Ants march in single file across a white tablecloth towards a towering strawberry cake.",
+  "muted_clue": "Ants refuse a cake as big as a house and fight over a crumb.",
+  "loop": {
+    "last_frame": "Ants stream off the judge's shoe and away across the white tablecloth.",
+    "why": "The marching ants are no longer scenery. They are walking away from a fake."
+  },
+  "facts": {
+    "ants-avoid-cake": "Ants walk around the cake without touching it",
+    "ants-want-crumb": "The same ants swarm a real crumb",
+    "slice-was-judges": "The missing slice was the one flagged for the judge",
+    "cake-is-foam": "Everything left of the cake is foam under icing",
+    "judge-ate-it": "The judge ate the slice early"
+  },
+  "reveal": "cake-is-foam",
+  "reveal_needs": [
+    "ants-avoid-cake",
+    "ants-want-crumb",
+    "slice-was-judges"
+  ],
+  "cast": {
+    "champion": {
+      "name": "The champion",
+      "look": "Tall hat, sash crowded with old rosettes",
+      "knows": [
+        "cake-is-foam"
+      ]
+    },
+    "wren": {
+      "name": "Wren",
+      "look": "Small, sunhat too big, always crouching"
+    },
+    "judge": {
+      "name": "The judge",
+      "look": "Clipboard, magnificent white moustache",
+      "knows": [
+        "judge-ate-it"
+      ]
+    }
+  },
+  "props": {
+    "cake": {
+      "look": "Three tiers, strawberries, one slice missing beside a little JUDGE flag",
+      "start": "one slice missing"
+    },
+    "ants": {
+      "look": "One black dotted line that behaves like a single creature",
+      "start": "marching"
+    },
+    "crumb": {
+      "look": "One pink crumb on a plate",
+      "start": "on the plate"
+    },
+    "knife": {
+      "look": "Long cake knife",
+      "start": "beside the cake"
+    }
+  },
+  "scenes": {
+    "tent": {
+      "look": "White tablecloth, bunting, sunlight through canvas",
+      "reuse": "Any fair, wedding or market story. Swap the table top."
+    }
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "role": "hook",
+      "at": 0,
+      "scene": "tent",
+      "cast": [
+        "champion"
+      ],
+      "action": "Close on ants marching to the cake. They part around it without a sniff. Behind them the champion's hands fly up.",
+      "hold": 3.8,
+      "pause": 0.2,
+      "say": [
+        {
+          "who": "champion",
+          "line": "Thief! Somebody has crept into this tent while my back was turned and stolen a whole slice of the cake I spent three weeks baking!"
+        }
+      ],
+      "seen": [
+        "ants-avoid-cake"
+      ],
+      "props": {
+        "ants": {
+          "is": "marching"
+        },
+        "cake": {
+          "is": "one slice missing"
+        }
+      },
+      "special": [
+        "animal"
+      ]
+    },
+    {
+      "id": "crumb",
+      "role": "clue",
+      "at": 1,
+      "scene": "tent",
+      "cast": [
+        "wren",
+        "champion"
+      ],
+      "action": "Low angle beside Wren. The line closes up behind the cake and mobs one pink crumb on a plate. Above, the champion jabs at the gap, where a little JUDGE flag still stands.",
+      "hold": 5,
+      "pause": 0.5,
+      "text": "JUDGE",
+      "say": [
+        {
+          "who": "champion",
+          "line": "And not just any slice, but the very slice with the little flag that I had carefully set aside for the judge himself!"
+        }
+      ],
+      "seen": [
+        "ants-want-crumb",
+        "slice-was-judges"
+      ],
+      "learns": {
+        "wren": [
+          "ants-avoid-cake",
+          "ants-want-crumb"
+        ]
+      },
+      "props": {
+        "ants": {
+          "is": "marching",
+          "becomes": "swarming the crumb"
+        },
+        "crumb": {
+          "is": "on the plate"
+        },
+        "cake": {
+          "is": "one slice missing"
+        }
+      },
+      "special": [
+        "animal"
+      ]
+    },
+    {
+      "id": "choice",
+      "role": "choice",
+      "at": 2,
+      "scene": "tent",
+      "cast": [
+        "wren",
+        "champion",
+        "judge"
+      ],
+      "action": "Grown-ups turn out each other's pockets. Wren looks at the ants, then picks up the knife. The champion lunges across the table.",
+      "hold": 5,
+      "pause": 0.4,
+      "say": [
+        {
+          "who": "wren",
+          "line": "I have noticed that the ants are walking around the cake, so perhaps we should all try a piece and find out why."
+        },
+        {
+          "who": "champion",
+          "line": "No! Whatever you do, nobody must ever cut that cake!"
+        }
+      ],
+      "uses": {
+        "wren": [
+          "ants-avoid-cake"
+        ],
+        "champion": [
+          "cake-is-foam"
+        ]
+      },
+      "props": {
+        "knife": {
+          "is": "beside the cake",
+          "becomes": "in Wren's hand"
+        }
+      },
+      "special": [
+        "crowd"
+      ]
+    },
+    {
+      "id": "squeak",
+      "role": "consequence",
+      "at": 3,
+      "scene": "tent",
+      "cast": [
+        "wren"
+      ],
+      "action": "The knife goes in with a squeak and stops. White beads puff out and drift down like snow. One lands on an ant. The ant shrugs it off.",
+      "hold": 4,
+      "props": {
+        "knife": {
+          "is": "in Wren's hand",
+          "becomes": "stuck in the cake"
+        },
+        "cake": {
+          "is": "one slice missing",
+          "becomes": "cut open"
+        }
+      },
+      "special": [
+        "particles",
+        "animal"
+      ]
+    },
+    {
+      "id": "foam",
+      "role": "reveal",
+      "at": 4,
+      "scene": "tent",
+      "cast": [
+        "wren",
+        "champion"
+      ],
+      "action": "Wren hauls out a wedge: a skin of icing on solid white foam. Beads settle on every rosette on the champion's sash.",
+      "hold": 4.8,
+      "pause": 0.5,
+      "say": [
+        {
+          "who": "wren",
+          "line": "It was made of foam the whole time, which means there was only ever one real slice, and it was the one that was stolen."
+        }
+      ],
+      "seen": [
+        "cake-is-foam"
+      ],
+      "learns": {
+        "wren": [
+          "cake-is-foam"
+        ]
+      },
+      "props": {
+        "cake": {
+          "is": "cut open"
+        }
+      },
+      "special": [
+        "particles"
+      ]
+    },
+    {
+      "id": "moustache",
+      "role": "tag",
+      "at": 5,
+      "scene": "tent",
+      "cast": [
+        "judge"
+      ],
+      "action": "Everyone turns. The judge dabs strawberry from the moustache. The ants have found the judge's shoe, and file off across the cloth.",
+      "hold": 3.8,
+      "pause": 0.3,
+      "say": [
+        {
+          "who": "judge",
+          "line": "Delicious, though."
+        }
+      ],
+      "seen": [
+        "judge-ate-it"
+      ],
+      "props": {
+        "ants": {
+          "is": "swarming the crumb",
+          "becomes": "marching"
+        }
+      },
+      "special": [
+        "animal"
+      ]
+    }
+  ],
+  "note": "Broken on purpose. The characters explain what the pictures already show."
+}
