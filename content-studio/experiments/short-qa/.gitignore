@@ -1,0 +1,11 @@
+# Reports, contact sheets and fixtures hold frames of the film. Keep them private.
+out/
+fixtures/
+*.mp4
+*.m4a
+*.wav
+*.jpg
+*.jpeg
+*.png
+report.json
+report.txt
