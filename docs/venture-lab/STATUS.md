@@ -6,7 +6,7 @@ All three follow-up deliveries are in Git. No open pull requests at review. Sess
 
 | ID | Owner | Branch | Reviewed | Expected report |
 |---|---|---|---|---|
-| VL-01 | Video Studio | `claude/vigilant-dirac-4vhau9` | `4a15356` | `VIDEO_STUDIO_MORNING_BRIEFING.md` |
+| VL-01 | Video Studio | `claude/vigilant-dirac-4vhau9` | `53a6f94` | `VIDEO_STUDIO_MORNING_BRIEFING.md` |
 | VL-02 | Specreel | `claude/awesome-ptolemy-benje4` | `260a435` | `SPECREEL_MORNING_BRIEFING.md` |
 | VL-03 | Startup Validation | `claude/focused-dirac-8hrfna` | `db782aa` | `STARTUP_VALIDATION_MORNING_BRIEFING.md` |
 
@@ -61,16 +61,30 @@ All four new exports passed full decode and listening checks. All are vertical 1
 
 The owner approved a name and authorized dedicated Instagram, YouTube and TikTok profiles. The private kit includes an avatar, logo, banner, watermark, three episode covers and profile copy. All three signup pages were inaccessible in the cloud browser. No handles verified or accounts created. Owner signup is the next step. Keep the name and candidate handles out of public Git until secured.
 
+## Batch 03 · private cuts and new evidence
+
+- The owner selected opening B for episode 01 (SHA-256 prefix `41dec3b4d257f8d3`). Preserve A for comparison. Episodes 04 and 05 are rendered at 1080 × 1920, 30 fps, with narration, effects, captions and individual covers. Full decode, voice and sampled picture checks passed for 22 and 24 seconds respectively. Private checksums begin `c4bacdad3164b799` and `d39ce1e9dd43e135`. Owner liked both concepts. Cuts 02–05 need review. Account setup deferred by owner. No publication or scheduling approved.
+- **VL-01-SOURCES delivered.** Studio advanced from 4a15356 to 53a6f94 with three documentation files only. The worker identifies script and picture fixes. Hold Cloud and Voyager pending corrections, review and new exports. The instant answer is hypothetical. The cloud scenario requires qualified water content and a supported storm comparison. No independent verification of the external pages in this pass.
+
 ## Next work · proposed, not dispatched
 
-1. **Fiction.** Get owner feedback on the two new cuts. Proposed first-week test on Instagram Reels and YouTube Shorts, with TikTok optional. Run the pilot first, then the 25-second story on day three and the 24-second story on day five. Compare equal-age performance within each platform, including retention, watch ratio, shares per thousand views and production minutes. Require specific release approval first.
-2. **VL-01-SOURCES · Studio from 4a15356.** Review the two documentary source files and fact notes only. The calculations reconcile but primary pages were inaccessible during this review. Check the dated Voyager milestone, telemetry and transmitter power. Make the hypothetical reply clear. Confirm the cloud density, storm water content versus accumulated rain and vehicle comparison. Return direct source evidence and exact proposed corrections before changing any media.
-3. **VL-03-INTERVIEWS · optional from db782aa.** Consolidate existing sales research into a 15-minute interview sheet and scorecard only if one is missing. Obtain approval before outreach. No new product features.
-4. **Specreel.** Pause until evidence of demand.
+1. **Fiction.** Review four cuts. Start with the selected pilot. Test five self-contained releases and consider one connected pair, each with an independent payoff. Track equal-age completion, follows per thousand views, shares and production time. Keep private creative materials out of public Git.
+2. **Parallel Studio assignments** are prepared for three fresh Claude Code sessions at 53a6f94. Scope each to its own directory under `content-studio/experiments/`. No shared files, credentials, media exports, posting or merges. Return SHA, reproduction commands, tests and limitations. Confirm dispatch and new heads before review.
+
+| Task | Suggested branch | Directory | Acceptance |
+|---|---|---|---|
+| VL-02-QA | claude/vl02-short-qa | short-qa | Offline MP4, audio, captions and overlay checks with failure fixtures |
+| VL-01-RIG | claude/vl01-character | character-motion | Six-second motion proof, deterministic poses and foot drift checks |
+| VL-03-STORY | claude/vl03-story | story-room | Local beat sheets, continuity tests, six standalone and two paired examples |
+
+### Other projects on hold
+
+1. **VL-03-INTERVIEWS · optional from db782aa.** Consolidate existing sales research into a 15-minute interview sheet and scorecard only if one is missing. Obtain approval before outreach. No new product features.
+2. **Specreel.** Pause until evidence of demand.
 
 ## Resume on the next push or delivery
 
 1. Open `codex/venture-manager` in a clean checkout. Read this board, `CLAUDE.md`, `PROGRESS.md` and `DECISIONS.md`. Run `python3 docs/venture-lab/review.py` and check PRs. This is manual. The old import branch is already in main.
 2. Compare each recorded revision with its live head in isolation. Inspect tests before running. Record deltas, blockers, decisions, evidence and next action. Use safe IDs, producer SHAs and checksums for private artifacts. Keep contacts, private links and responses out of public Git.
 3. The manager owns shared files. Assign a stable ID, owner, base, branch, scope, exclusions, acceptance tests and outputs before new work. Confirm dispatch before marking assigned. Never push into worker branches.
-4. All three pairwise merge simulations and a combined temporary index were clean at the reviewed heads. No branches merged. Both Video Studio and Startup changed `PROGRESS.md`. Preserve both sections. Before any integration, resolve the Specreel export size exception and retest the combined tree. Rebuild shared docs and previews once. Run each project separately as `shared/check_all.sh` misses the new Specreel app and studio build. Obtain approval before merging to main, spending, opening accounts, contacting others, using customer data, payments, deployment or publication.
+4. Merge simulations were clean at the earlier heads including 4a15356. Recheck with 53a6f94 before integration. No branches merged. Both Video Studio and Startup changed `PROGRESS.md`. Preserve both sections. Before any integration, resolve the Specreel export size exception and retest the combined tree. Rebuild shared docs and previews once. Run each project separately as `shared/check_all.sh` misses the new Specreel app and studio build. Obtain approval before merging to main, spending, opening accounts, contacting others, using customer data, payments, deployment or publication.
